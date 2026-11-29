@@ -39,6 +39,14 @@ def test_blank_document_value_is_left_alone():
     assert _one(_row("Name", "", "", section="Shipper")) == "FAIL"          # Nexus extracted nothing from a scan (SEA-REG-009): stays
 
 
+def test_unreadable_document_value_with_nexus_value_is_check_by_eye():
+    assert _one(_row("Date", "", "09/10/2026", section="Packing List")) == "NOT_VERIFIABLE"
+
+
+def test_document_title_read_as_value():
+    assert _one(_row("Invoice Number", "INVOICE", "781/2026", section="Invoice")) == "NOT_VERIFIABLE"
+
+
 def test_no_document_value_is_info():
     assert _one(_row("Ctn Pol Ctry", "no value found in the document", "Italy")) == "INFO"
     assert _one(_row("Gross Weight", "(not available in the document)", "10", result="REVIEW", section="Cargo")) == "INFO"
@@ -116,3 +124,9 @@ def test_awb_numbers_and_same_mawb_consolidation():
     row = extra_rows(extras, "House", ["MI00000001"], {"MI00000002": ("DXB-011", "12345678901")})[0]
     assert row["result"] == "INFO" and "123-45678901" in row["note"]
     assert extra_rows(extras, "House", ["MI00000001"])[0]["result"] == "FAIL"      # no shared MAWB found: still reported
+
+
+def test_container_read_through_a_watermark():
+    text = "ABCU1234567 ML-IT2230024 40 DRY 23 PALLET\nXYZU765432T1 ML-IT22R30023 40 DURY 19 PAELLET OPY"   # 'TRUE COPY' letters inside
+    assert _one(_row("Container No", "ABCU1234567", "XYZU7654321"), text) == "INFO"
+    assert _one(_row("Container No", "ABCU1234567", "QQQU7654321"), text) == "FAIL"                      # a different number stays

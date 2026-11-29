@@ -65,11 +65,19 @@ def build_message(path, to_addr: str, subject: str, ref: str, priority: str = ""
     return msg
 
 
+def send_gate_path(cfg: Config) -> Path:
+    """ONE gate for every tenant: India, Japan and Dubai send to the same pre-alert mailbox (Nexus routes by the 'org :' body line), and
+    Nexus groups emails by arrival time, so emails of parallel tenant runs must also stay `gap` seconds apart (27 Nov 2026)."""
+    return Path(os.getenv("NEXUS_SEND_GATE_DIR") or cfg.path("state")) / "send_gate.json"
+
+
 class _SendGate:
-    """Emails go out one by one even when two regression runs are active at once (a run waiting for an approval, then a second run for the
-    approved case): a lock file serialises the sends and keeps at least `gap` seconds between any two emails of any process."""
+    """Emails go out one by one even when several regression runs are active at once (parallel tenants, or a run waiting for an approval and
+    a second run for the approved case): a lock file shared by ALL tenants serialises the sends and keeps at least `gap` seconds between
+    any two emails of any process."""
     def __init__(self, cfg: Config, gap: int):
-        self.path = cfg.state_dir / "send_gate.json"
+        self.path = send_gate_path(cfg)
+        self.tenant = cfg.tenant
         self.gap = max(int(gap or 0), 30)
 
     def __enter__(self):
@@ -86,7 +94,8 @@ class _SendGate:
             last = 0.0
         wait = last + self.gap - time.time()
         if wait > 0:
-            log.info("another run sent an email %ds ago: waiting %ds (one by one, never in parallel)", int(time.time() - last), int(wait))
+            log.info("[%s] another run (any tenant) sent an email %ds ago: waiting %ds (one by one, never in parallel)",
+                     self.tenant, int(time.time() - last), int(wait))
             time.sleep(wait)
         return self
 

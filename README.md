@@ -102,3 +102,5 @@ to the TMS and reconcile it. It is kept for reference; its settings are in `conf
 
 ## Sample gaps
 Scenarios that cannot run for lack of samples, per tenant, and what to request: [docs/SAMPLE_GAPS.md](docs/SAMPLE_GAPS.md).
+
+- Parallel runs of several tenants: `./run_parallel.sh india:air-daily japan:... dubai:...` (see regression_prompts/EXECUTE_CMD.md, 'Parallel runs').

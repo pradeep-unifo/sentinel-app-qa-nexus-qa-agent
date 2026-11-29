@@ -67,26 +67,31 @@ def sea_source(cfg: Config, case: Case, kind: str, bill_no: str = "") -> dict | 
     mapped = page_map_source(cfg, case, kind, bill_no)
     if mapped:
         return mapped
+    state: dict = {}                                     # the sample's first carrier bill is the master across ALL its files
+    files = []
     for f in [x for x in sample_files(cfg, case) if x.suffix.lower() == ".pdf"]:
         data = f.read_bytes()
         raw = page_texts_layout(data, ocr=False)
         scanned = {i for i, t in enumerate(raw) if len(t.strip()) < 25}
         texts = page_texts_layout(data, ocr=True) if scanned else raw
-        parts = detect_parts_sea(texts, sea)
-        part = None
-        if bill_no and norm(bill_no):
-            part = next((p for p in parts if p.label in ("MBL", "HBL") and norm(bill_no) in norm("\n".join(texts[i] for i in p.pages))), None)
-        part = part or next((p for p in parts if p.label == kind), None)
-        if part and bill_no and norm(bill_no):
-            # one screened part can hold several bills (two houses): keep only the pages that print exactly this bill number
-            # (BWSS 13760427 must not match the page of BWSS 13760427A)
-            exact = r"\s*".join(re.escape(c) for c in re.sub(r"\s+", "", bill_no)) + r"(?![A-Za-z0-9])"
-            own = [i for i in part.pages if re.search(exact, texts[i], re.IGNORECASE)]
-            if own and len(own) < len(part.pages):
-                part = type(part)(**{**part.__dict__, "pages": own}) if hasattr(part, "__dict__") else part
+        files.append((f, texts, scanned, detect_parts_sea(texts, sea, state)))
+    exact = (r"\s*".join(re.escape(c) for c in re.sub(r"\s+", "", bill_no)) + r"(?![A-Za-z0-9])") if bill_no and norm(bill_no) else ""
+
+    def _out(f, texts, scanned, part):
+        return {"pdf": f, "pages": [i + 1 for i in part.pages], "text": "\n".join(texts[i] for i in part.pages),
+                "scanned": any(i in scanned for i in part.pages)}
+
+    if exact:                                            # 1) the bill that prints EXACTLY this number, in ANY file of the sample
+        for f, texts, scanned, parts in files:           #    (302392/2026/GE-A must not take the page of 302392/2026/GE)
+            for p in parts:
+                if p.label in ("MBL", "HBL"):
+                    own = [i for i in p.pages if re.search(exact, texts[i], re.IGNORECASE)]
+                    if own:
+                        return _out(f, texts, scanned, type(p)(**{**p.__dict__, "pages": own}) if len(own) < len(p.pages) else p)
+    for f, texts, scanned, parts in files:               # 2) otherwise the first bill of the wanted kind
+        part = next((p for p in parts if p.label == kind), None)
         if part:
-            return {"pdf": f, "pages": [i + 1 for i in part.pages], "text": "\n".join(texts[i] for i in part.pages),
-                    "scanned": any(i in scanned for i in part.pages)}
+            return _out(f, texts, scanned, part)
     return None
 
 

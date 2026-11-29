@@ -207,3 +207,54 @@ Every check run (all tenants, all validate commands, `--validate` runs) captures
 the field is found inside its own section box, outlined red and screenshotted with the document beside it
 (`runs/<tenant>/<date>/<case>/<doc>_field_<Section>_<Label>.png`, max 15 per panel); the bug candidate uses that file as its evidence.
 No second visit to Nexus for screenshots. Unresolved Documents rows are read one by one with their remark ('duplicate MBL', 'Duplicate' badge, 'Not yet linked ...').
+
+### Parallel runs: all tenants at once (27 Nov 2026)
+`./run_parallel.sh india:air-daily "japan:JPN-AIR-001 JPN-AIR-002" "dubai:DXB-004 SEA-DXB-012"` (preview: `--dry-run` first).
+- One runner per tenant, started 1 minute apart; cases inside a tenant stay sequential. Air cases: sent + validated case by case;
+  Sea cases: sent, then `validate`, `validate-master`, `validate-house`, run report and Drive upload.
+- Emails of ALL tenants go out one by one, >= 30 s apart: one send gate for every tenant (`state/send_gate.json`), because they share the
+  pre-alert mailbox (Nexus groups emails by arrival time). PROGRESS_LOG writes are locked.
+- Logs: `runs/_parallel/<stamp>/<tenant>.log`; combined live page `runs/_parallel/<stamp>/index.html` (opens at the start).
+- Nothing asks mid-run: a case whose sample is already in Nexus is not sent and waits in `state/<tenant>/pending_approval.json`.
+- Logins: India and Dubai share `NEXUS_USER` (smoke test 27 Nov: both organisations at once work); Japan uses `NEXUS_USER_JAPAN`.
+  A tenant gets its own login by adding `NEXUS_USER_<TENANT>` / `NEXUS_PASSWORD_<TENANT>` to `.env`.
+
+### Run IDs and the result collector (stage 1 of the reporting redesign, 27 Nov 2026)
+- Every execution is ONE run: `<TEN>-<yyyymmdd>-<nnn>` (IND / JPN / DXB), folder `runs/<tenant>/<date>/<RUN-ID>/` (India: `runs/<date>/<RUN-ID>/`).
+- `run_regression.sh` and `run_parallel.sh` start it (`./nx run-start`), export `NEXUS_RUN_ID`, and every ./nx command of that tenant inside
+  joins it; the runner finalises it ONCE (`./nx run-finalise <RUN-ID>`), also on Ctrl+C / kill (state INTERRUPTED, results kept).
+  A command started on its own owns a fresh run and finalises it when it ends.
+- Lifecycle in `manifest.json`: INITIALISED -> RUNNING -> FINALISING -> COMPLETED | FAILED (run crashed) | INTERRUPTED.
+- Steps per case: Pre-send check, Email sent, Pre-alert in Nexus, Document mapping, Master / House / Manifest / Invoice / Packing List /
+  Debit Note / Shipper Document fields (+ NOT_EXECUTED for core checks after an early stop). `results.jsonl` (append-only, file-locked).
+- Statuses: PASSED (a check in Nexus ran and passed), FAILED (mapping / field FAIL, NOT_RECEIVED), BLOCKED (sample already in Nexus,
+  screening failed), SKIPPED (not sent / sent but not checked in this run), ERROR (automation / send error). REVIEW and NOT_VERIFIABLE rows
+  are a 'needs a look' count. Pass rate = PASSED / (scenarios - SKIPPED).
+- Output: `data.json`, `report/summary.csv` (one row per case), `report/details.csv` (one row per step). Finalising again with the same
+  results changes nothing; a report error is recorded in the manifest and never changes the results. Existing CSVs / daily report unchanged.
+
+### One report, one browser, one tab per run (stage 2, 27 Nov 2026)
+- `report/index.html` in the run folder: the run's one HTML report (summary first: outcome banner, counts, pass rate + basis, 'need a look'
+  count; then the cases by Air / Sea with status filters and search; a case opens its steps with expected / actual / reason / evidence links).
+  Teal with the Nexus logo, self-contained (no CDN), evidence links relative to the run folders ('not available' instead of a broken link).
+- One browser per run: `suite --validate` opens one Chromium for the preflight AND every case's checks (Air and Sea); `./nx validate-run
+  --cases ...` checks already-sent cases (mapping, Master, House, documents) in one browser. The old validate-* commands are unchanged.
+- One tab: the live page opens once per run (not once per command); inside a runner the daily report is not reopened and the run report
+  opens once at `run-finalise` (`--no-open` to skip). `run_parallel.sh` shows every tenant on its combined page and links the run reports there.
+- The daily report (runreport HTML + Drive PDF) is built once per run: at the end of the runner, or once by a command started on its own.
+- Guard: a document title read as a value ('INVOICE') and a value the checker could not read while Nexus shows one -> NOT_VERIFIABLE
+  (check by eye); blank on both sides stays a finding.
+
+### Unified dashboard: India, Dubai, Japan on one page (stage 3, 28 Nov 2026)
+`./nx dashboard` (today) / `--date 2026-11-27` / `--runs DXB-20261128-001 JPN-20261128-001` / `--tenants dubai japan` / `--no-open`.
+- Overall counts (scenarios, passed, failed, review needed, blocked, skipped, automation errors), then one collapsible section per tenant
+  with its counts and pass rate (passed / (scenarios - skipped)); a tenant without a run in the period says **Not executed**.
+- Inside a tenant: run picker, cases by module (failures first); a case opens into the step list (left, ✓ / ✕ / ! / ○, 📎 = evidence) and the
+  selected step's expected / actual / reason / time / evidence (right), plus logged bugs and items that need discussion.
+- REVIEW NEEDED (orange, bold): a case with a finding marked **[d] needs discussion** in `./nx bugs` (note required; every decision is
+  appended to `state/<tenant>/review_history.jsonl`). Failures stay FAILED; review items never count as passed.
+- Filters: status, tenant, module, search (case, task, scenario, module, tenant, run, reason); expand / collapse all; 'Compare with previous
+  run' (same tenant: newly failed, still failing, resolved, newly passed, not executed in this run).
+- Output: `runs/consolidated/<date>/SET-<hash>/report/index.html` + data.json + evidence-index.json; the same selection is written once,
+  a new selection gets a new folder. Days before run IDs show as 'day results (before run IDs)', rebuilt read-only from the CSVs.
+- `run_parallel.sh` ends with one dashboard of its tenants' runs.

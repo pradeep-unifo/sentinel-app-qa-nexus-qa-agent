@@ -32,8 +32,12 @@ def _note_bugs(cfg, mapping_rows=None, groups=None) -> None:
     """Saves FAIL / REVIEW findings as bug CANDIDATES (never adds anything to the bug sheet) and prints a one-line hint.
     groups = [(title, results)] with title Master | House | Manifest | Invoice | Packing List."""
     from . import bugs as B
+    from . import execution as EX
     from . import testsuite as T
     from .store import Store
+    EX.record_mapping(mapping_rows or [])                # the run's result collector (never changes an outcome)
+    for title, results in groups or []:
+        EX.record_checks(title, results)
     try:
         cases = {c.id: c for c in T.read_cases(cfg) + T.read_sea_cases(cfg) + T.read_extra_cases(cfg)}
         cands = B.candidates_from_mapping(mapping_rows or [], cases, cfg)
@@ -79,6 +83,91 @@ def _run_data_check(cfg, chosen, kind, air_runner, args) -> list:
     if sea:
         results += SC.run_sea_check(cfg, sea, kind, headless=args.headless, wait_seconds=args.wait)
     return results
+
+
+def _check_case(cfg, ui, store, case, vrows, mrows, hrows, drows) -> None:
+    """One case, in the run's open browser: pre-alert + mapping, then Master and House fields (Air or Sea checkers), then the other
+    documents. Each step is recorded in the run (execution.py) with its timing; nothing here changes a check's outcome."""
+    from . import bugs as _B
+    from . import docs_check as DC
+    from . import execution as EX
+    from . import house_check as HC
+    from . import master_check as MC
+    from . import sea_check as SC
+    from . import testsuite as T
+    from . import validate as V
+    sea = T.is_sea(case.id)
+    t0 = EX.now()
+    try:
+        vrows.append(V.validate_case(cfg, ui, store, case))
+        _baseline(cfg, mapping_rows=[vrows[-1]])
+    except Exception as exc:
+        vrows.append({"case_id": case.id, "ref": "", "ipa": "", "nexus_status": "ERROR", "verdict": "ERROR",
+                      "appeared_after_s": "", "details": f"{type(exc).__name__}: {exc}"[:300], "evidence": ""})
+    r = vrows[-1]
+    EX.record_mapping([r], started=t0)
+    print(f"{case.id}: {r['verdict']} {r['nexus_status']} {r['ipa']} (seen {r['appeared_after_s']}s after sending)", flush=True)
+    if r["nexus_status"] != "CREATED_IN_NEXUS":          # no pre-alert: the field checks cannot run (shown as NOT_EXECUTED)
+        return
+
+    def _one(title, fn):
+        t = EX.now()
+        try:
+            res = fn()
+        except Exception as exc:
+            res = {"case_id": case.id, "ipa": "", "source": "", "verdict": "ERROR", "rows": [],
+                   "message": f"{type(exc).__name__}: {str(exc).splitlines()[0][:160]}"}
+        _baseline(cfg, [res], title)
+        EX.record_checks(title, [res], started=t)
+        return res
+
+    print(f"{case.id}: checking the Master data against the document ...", flush=True)
+    mres = _one("Master", (lambda: SC.check_sea_one(cfg, ui, store, case, "MBL", 60)) if sea else (lambda: MC._check_one(cfg, ui, store, case, 60)))
+    mrows.append(mres)
+    print(MC.format_report([mres]), flush=True)
+    print(f"{case.id}: checking the House data against the document ...", flush=True)
+    hres = _one("House", (lambda: SC.check_sea_one(cfg, ui, store, case, "HBL", 60)) if sea else (lambda: HC.check_house_one(cfg, ui, store, case, 60)))
+    hrows.append(hres)
+    print(MC.format_report([hres], "HOUSE DATA"), flush=True)
+    print(f"{case.id}: checking the Manifest, Invoice and Packing List data against the documents ...", flush=True)
+    t3 = EX.now()
+    try:
+        dres = DC.check_docs_one(cfg, ui, store, case, 60, DC.kinds_for(cfg, case))
+    except Exception as exc:
+        dres = [{"case_id": case.id, "kind": k, "ipa": "", "source": "", "verdict": "ERROR", "rows": [],
+                 "message": f"{type(exc).__name__}: {str(exc).splitlines()[0][:160]}"} for k in ("MANIFEST", "INVOICE", "PACKING")]
+    for k in {x["kind"] for x in dres}:
+        _baseline(cfg, [x for x in dres if x["kind"] == k], _B.DOC_TITLES[k])
+        EX.record_checks(_B.DOC_TITLES[k], [x for x in dres if x["kind"] == k], started=t3)
+    drows.extend(dres)
+    for x in dres:
+        print(MC.format_report([x], DC.TITLES[x["kind"]]), flush=True)
+
+
+def _write_check_reports(cfg, vrows, mrows, hrows, drows) -> None:
+    """The per-kind CSVs and bug candidates of a set of checked cases (same files as before)."""
+    from . import bugs as B
+    from . import docs_check as DC
+    from . import master_check as MC
+    from . import validate as V
+    if vrows:
+        print("\nUI VALIDATION")
+        for r in vrows:
+            print(f"{r['case_id']:8} {r['verdict']:8} {r['nexus_status']:17} {r['ipa']}")
+            for part in r["details"].split(" | "):
+                print(f"           {part}")
+        print(f"Validation report: {V.write_report(cfg, vrows)}")
+    if mrows:
+        print(f"Master data report: {MC.write_report(cfg, mrows)}")
+    if hrows:
+        print(f"House data report: {MC.write_report(cfg, hrows, 'house_data')}")
+    if vrows or mrows or hrows or drows:
+        _note_bugs(cfg, mapping_rows=vrows, groups=[("Master", mrows), ("House", hrows)]
+                   + [(B.DOC_TITLES[k], [r for r in drows if r["kind"] == k]) for k in ("MANIFEST", "INVOICE", "PACKING", "DEBITNOTE", "SHIPPERDOC")])
+    for k in ("MANIFEST", "INVOICE", "PACKING", "DEBITNOTE", "SHIPPERDOC"):
+        part = [r for r in drows if r["kind"] == k]
+        if part:
+            print(f"{DC.TITLES[k].title()} report: {MC.write_report(cfg, part, k.lower() + '_data')}")
 
 
 def _main(argv: list[str] | None = None) -> int:
@@ -209,6 +298,21 @@ def _main(argv: list[str] | None = None) -> int:
     su.add_argument("--follow-up", action="store_true",
                     help="the named cases are a follow-up send to a job that is meant to exist (e.g. HBL after its MBL): skip the 'sample already in Nexus' stop for them only")
 
+    vr = sub.add_parser("validate-run", help="check already-sent cases in ONE browser: mapping, Master, House and document fields (Air and Sea)")
+    vr.add_argument("--cases", nargs="+", required=True)
+    vr.add_argument("--headless", action="store_true")
+    db_ = sub.add_parser("dashboard", help="the unified India / Dubai / Japan dashboard of a day (or of given run IDs), opened once")
+    db_.add_argument("--date", help="yyyy-mm-dd (default today)")
+    db_.add_argument("--runs", nargs="*", help="run IDs to show instead of a day, e.g. DXB-20261128-001 JPN-20261128-001")
+    db_.add_argument("--tenants", nargs="*", default=["india", "dubai", "japan"])
+    db_.add_argument("--no-open", action="store_true")
+    rs = sub.add_parser("run-start", help="start a run (prints its run ID; export it as NEXUS_RUN_ID so the commands of a runner share it)")
+    rs.add_argument("--label", default="")
+    rf = sub.add_parser("run-finalise", help="finalise a run once: data.json, report/summary.csv, report/details.csv, manifest.json")
+    rf.add_argument("run_id")
+    rf.add_argument("--interrupted", action="store_true")
+    rf.add_argument("--no-open", action="store_true", help="do not open the run report in the browser")
+
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -224,14 +328,63 @@ def _main(argv: list[str] | None = None) -> int:
     print(cfg.banner(), file=sys.stderr)          # stderr: stdout stays exactly as before for anything that reads it
     _CTX.update(cfg=cfg, cmd=args.cmd, dry=bool(getattr(args, "dry_run", False)) or bool(getattr(args, "auto", False)))
 
-    report_cmds = ("suite", "validate", "validate-master", "validate-house", "validate-docs", "validate-drafts", "validate-directbl")   # each rewrites today's HTML report
+    if args.cmd == "dashboard":
+        from . import dashboard as DB
+        page = DB.build(args.date, args.runs, tuple(args.tenants))
+        print(f"Dashboard: {page}")
+        if not args.no_open and not os.getenv("NEXUS_NO_LIVE"):
+            import webbrowser
+            webbrowser.open(page.resolve().as_uri())
+        return 0
+    if args.cmd == "run-start":
+        from . import execution as EX
+        print(EX.Run.start(cfg, args.label, owned=False).run_id)
+        return 0
+    if args.cmd == "run-finalise":
+        from . import execution as EX
+        if EX.tenant_of(args.run_id) != cfg.tenant:
+            print(f"{args.run_id} is not a run of tenant {cfg.tenant}: nothing was finalised", file=sys.stderr)
+            return 2
+        run = EX.Run(cfg, args.run_id, owned=True)
+        if not run.manifest_path.exists():
+            print(f"no run {args.run_id} under {run.dir}", file=sys.stderr)
+            return 2
+        if args.interrupted:
+            run._update(interrupted=True)
+        m = run.finalise("INTERRUPTED" if args.interrupted or run.manifest().get("interrupted") else "COMPLETED")
+        c = m.get("counts") or {}
+        print(f"Run {args.run_id}: {m.get('state')} - outcome {m.get('outcome')} | scenarios {c.get('total', 0)}: "
+              f"passed {c.get('PASSED', 0)}, failed {c.get('FAILED', 0)}, blocked {c.get('BLOCKED', 0)}, skipped {c.get('SKIPPED', 0)}, "
+              f"error {c.get('ERROR', 0)} | pass rate {c.get('pass_rate')}% ({c.get('pass_rate_basis', '')})"
+              + (f" | REPORT ERROR: {m['report_error']}" if m.get("report_error") else ""))
+        print(f"Run folder: {run.dir}")
+        page = run.dir / "report" / "index.html"
+        if page.exists():
+            print(f"Run report: {page}")
+            if not os.getenv("NEXUS_NO_LIVE") and not args.no_open:
+                import webbrowser
+                webbrowser.open(page.resolve().as_uri())   # the one report of this run, opened once at its end
+        return 0
+
+    run_cmds = ("suite", "validate", "validate-run", "validate-master", "validate-house", "validate-docs", "preflight", "delete")
+    if args.cmd in run_cmds and not getattr(args, "dry_run", False):
+        from . import execution as EX                 # one run per execution: a command inside a runner joins its NEXUS_RUN_ID
+        EX.activate(cfg, args.cmd, " ".join(getattr(args, "cases", None) or []))
+
+    report_cmds = ("suite", "validate", "validate-run", "validate-master", "validate-house", "validate-docs", "validate-drafts", "validate-directbl")   # each rewrites today's HTML report
     live_cmds = report_cmds + ("preflight", "delete", "validate-drafts", "validate-directbl", "validate-mhfields")   # every long Nexus job shows its live page
     if args.cmd in live_cmds and not getattr(args, "dry_run", False) and not os.getenv("NEXUS_NO_LIVE"):
         from . import live                        # live status page in the browser (runs/_live/index.html), refreshes by itself
-        live.install(cfg.runs_dir, f"{args.cmd} {' '.join(getattr(args, 'cases', None) or [])}".strip(), open_browser=True)    # standing rule: the live status page opens in the browser as soon as a run starts
+        from . import execution as EX
+        live.install(cfg.runs_dir, f"{args.cmd} {' '.join(getattr(args, 'cases', None) or [])}".strip(),
+                     open_browser=EX.claim_live_page())     # the live page opens ONCE per run, not once per command    # standing rule: the live status page opens in the browser as soon as a run starts
 
     if args.cmd in report_cmds and not getattr(args, "dry_run", False) and not os.getenv("NEXUS_NO_LIVE"):
-        def _report_after_run():                  # the detailed report of today's cases opens in the browser when a run ends
+        def _report_after_run():                  # the daily report of today's cases, refreshed ONCE per run
+            from . import execution as EX
+            run = EX.current()
+            if run is not None and not run.owned:  # inside a runner: the runner builds the daily report once at its end
+                return
             try:
                 import webbrowser
                 from . import runreport as RR
@@ -330,7 +483,7 @@ def _main(argv: list[str] | None = None) -> int:
         print(f"\nSaved: {path}")
         hp = RR.write_html(cfg, Store(cfg.state_dir / "agent.db"), args.date, with_sheet=False)
         print(f"HTML report: {hp}")
-        if not os.getenv("NEXUS_NO_LIVE"):
+        if not os.getenv("NEXUS_NO_LIVE") and not os.getenv("NEXUS_RUN_ID"):   # inside a runner the run report opens once instead
             import webbrowser
             webbrowser.open(hp.resolve().as_uri())
         return 0
@@ -516,6 +669,34 @@ def _main(argv: list[str] | None = None) -> int:
         _note_bugs(cfg, groups=[("House", results)])
         return 0 if all(r["verdict"] == "PASS" for r in results) else 2
 
+    if args.cmd == "validate-run":
+        from contextlib import ExitStack
+        from . import testsuite as T
+        from .nexus.session import NexusSession, SessionExpired
+        from .nexus.uat import UatPages
+        from .store import Store
+        wanted = {c.upper() for c in args.cases}
+        chosen = [c for c in T.read_cases_for(cfg, wanted) if c.id in wanted]
+        missing = wanted - {c.id for c in chosen}
+        if missing:
+            print(f"unknown or out-of-scope case(s): {', '.join(sorted(missing))}")
+            return 2
+        stack = ExitStack()
+        _CTX["stack"] = stack
+        sess = stack.enter_context(NexusSession(cfg, headless=args.headless))
+        try:
+            sess.ensure_logged_in()
+        except SessionExpired as exc:
+            print(f"Nothing was checked. {exc}")
+            return 2
+        ui, store = UatPages(sess.page, cfg), Store(cfg.state_dir / "agent.db")
+        vrows, mrows, hrows, drows = [], [], [], []
+        for case in chosen:
+            print(f"\n{case.id}: checking in Nexus ...", flush=True)
+            _check_case(cfg, ui, store, case, vrows, mrows, hrows, drows)
+        _write_check_reports(cfg, vrows, mrows, hrows, drows)
+        return 0 if vrows and all(r["verdict"] == "PASS" for r in vrows) and all(r["verdict"] in ("PASS", "KNOWN") for r in mrows + hrows + drows) else 2
+
     if args.cmd == "validate-master":
         from . import master_check as MC
         from . import testsuite as T
@@ -568,9 +749,18 @@ def _main(argv: list[str] | None = None) -> int:
         from .local_sender import LocalSender
         from .store import Store
         chosen = [c for c in cases if not wanted or c.id in wanted]
-        if args.validate and not args.dry_run and any(T.is_sea(c.id) for c in chosen):
-            print("Sea cases can be sent but not validated yet (the Nexus checks are Air-only). Run without --validate; nothing was sent.")
-            return 2
+        sess = None
+        if args.validate and not args.dry_run:           # ONE browser for the whole run: preflight, then every case's checks
+            from contextlib import ExitStack
+            from .nexus.session import NexusSession, SessionExpired
+            stack = ExitStack()
+            _CTX["stack"] = stack                         # closed in main() on every exit path (also Ctrl+C / SIGTERM)
+            sess = stack.enter_context(NexusSession(cfg, headless=False))
+            try:
+                sess.ensure_logged_in()                   # fail BEFORE sending anything
+            except SessionExpired as exc:
+                print(f"Nothing was sent. {exc}")
+                return 2
         if not args.dry_run and not getattr(args, "follow_up", False):                  # standing order: never send a sample that already exists in Nexus
             from . import cleanup as CL
             from .nexus.session import SessionExpired
@@ -579,10 +769,12 @@ def _main(argv: list[str] | None = None) -> int:
                 if reuse:
                     print(f"Pre-send check reused from the preflight just run (CLEAR, nothing sent since): {', '.join(reuse)}")
                 rest = [c.id for c in chosen if c.id not in reuse]
-                existing = {**{cid: [] for cid in reuse}, **(CL.preflight(cfg, rest) if rest else {})}
+                existing = {**{cid: [] for cid in reuse}, **(CL.preflight(cfg, rest, session=sess) if rest else {})}
             except SessionExpired as exc:
                 print(f"Nothing was sent. {exc}")
                 return 2
+            from . import execution as EX
+            EX.record_preflight(existing)
             blocked = [cid for cid, rows in existing.items() if rows]
             if blocked:                       # only the cases whose sample exists wait for your delete confirmation; the clear ones go on
                 chosen = [c for c in chosen if c.id not in blocked]
@@ -602,93 +794,28 @@ def _main(argv: list[str] | None = None) -> int:
         hrows: list[dict] = []
         drows: list[dict] = []
         if args.validate and not args.dry_run:
-            from . import docs_check as DC
-            from . import house_check as HC
-            from . import master_check as MC
-            from . import validate as V
             from .nexus.pages import NexusPages
-            from .nexus.session import NexusSession, SessionExpired
             from .nexus.uat import UatPages
             if args.interval is None:
                 interval = 0                  # the validation wait replaces the fixed gap between cases
-            with NexusSession(cfg, headless=False) as sess:
-                try:
-                    sess.ensure_logged_in()   # fail BEFORE sending anything
-                except SessionExpired as exc:
-                    print(f"Nothing was sent. {exc}")
-                    return 2
-                ui = UatPages(sess.page, cfg) if "uat" in cfg.selectors else NexusPages(sess.page, cfg)
+            ui = UatPages(sess.page, cfg) if "uat" in cfg.selectors else NexusPages(sess.page, cfg)
 
-                def after(case, case_rows):
-                    if not any(r["status"] == "SENT" for r in case_rows):
-                        return
-                    print(f"\n{case.id}: sent, now validating in Nexus ...", flush=True)
-                    try:
-                        vrows.append(V.validate_case(cfg, ui, store, case))
-                        _baseline(cfg, mapping_rows=[vrows[-1]])
-                    except Exception as exc:
-                        vrows.append({"case_id": case.id, "ref": "", "ipa": "", "nexus_status": "ERROR", "verdict": "ERROR",
-                                      "appeared_after_s": "", "details": f"{type(exc).__name__}: {exc}"[:300], "evidence": ""})
-                    r = vrows[-1]
-                    print(f"{case.id}: {r['verdict']} {r['nexus_status']} {r['ipa']} (seen {r['appeared_after_s']}s after sending)", flush=True)
-                    if r["nexus_status"] == "CREATED_IN_NEXUS":      # the pre-alert exists: now the Master data against the document
-                        print(f"{case.id}: checking the Master data against the document ...", flush=True)
-                        try:
-                            mres = MC._check_one(cfg, ui, store, case, 60)
-                        except Exception as exc:
-                            mres = {"case_id": case.id, "ipa": "", "source": "", "verdict": "ERROR", "rows": [],
-                                    "message": f"{type(exc).__name__}: {str(exc).splitlines()[0][:160]}"}
-                        _baseline(cfg, [mres], "Master")
-                        mrows.append(mres)
-                        print(MC.format_report([mres]), flush=True)
-                        print(f"{case.id}: checking the House data against the document ...", flush=True)
-                        try:
-                            hres = HC.check_house_one(cfg, ui, store, case, 60)
-                        except Exception as exc:
-                            hres = {"case_id": case.id, "ipa": "", "source": "", "verdict": "ERROR", "rows": [],
-                                    "message": f"{type(exc).__name__}: {str(exc).splitlines()[0][:160]}"}
-                        _baseline(cfg, [hres], "House")
-                        hrows.append(hres)
-                        print(MC.format_report([hres], "HOUSE DATA"), flush=True)
-                        print(f"{case.id}: checking the Manifest, Invoice and Packing List data against the documents ...", flush=True)
-                        try:
-                            dres = DC.check_docs_one(cfg, ui, store, case, 60, DC.kinds_for(cfg, case))
-                        except Exception as exc:
-                            dres = [{"case_id": case.id, "kind": k, "ipa": "", "source": "", "verdict": "ERROR", "rows": [],
-                                     "message": f"{type(exc).__name__}: {str(exc).splitlines()[0][:160]}"} for k in ("MANIFEST", "INVOICE", "PACKING")]
-                        from . import bugs as _B
-                        for k in {r["kind"] for r in dres}:
-                            _baseline(cfg, [r for r in dres if r["kind"] == k], _B.DOC_TITLES[k])
-                        drows.extend(dres)
-                        for r in dres:
-                            print(MC.format_report([r], DC.TITLES[r["kind"]]), flush=True)
+            def after(case, case_rows):
+                if not any(r["status"] == "SENT" for r in case_rows):
+                    return
+                print(f"\n{case.id}: sent, now validating in Nexus ...", flush=True)
+                _check_case(cfg, ui, store, case, vrows, mrows, hrows, drows)
 
-                rows = T.run_suite(cfg, sender, chosen, args.dry_run, args.force, args.resend,
-                                   interval_seconds=interval, after_case=after)
+            rows = T.run_suite(cfg, sender, chosen, args.dry_run, args.force, args.resend,
+                               interval_seconds=interval, after_case=after)
         else:
             rows = T.run_suite(cfg, sender, chosen, args.dry_run, args.force, args.resend, interval_seconds=interval)
+        from . import execution as EX
+        EX.record_send(rows)
         for r in rows:
             print(f"{r['case_id']:8} {r['status']:17} {r['subject'] or r['warnings']}")
         print(f"\nReport: {T.write_report(cfg, rows)}")
-        if vrows:
-            print("\nUI VALIDATION")
-            for r in vrows:
-                print(f"{r['case_id']:8} {r['verdict']:8} {r['nexus_status']:17} {r['ipa']}")
-                for part in r["details"].split(" | "):
-                    print(f"           {part}")
-            print(f"Validation report: {V.write_report(cfg, vrows)}")
-        if mrows:
-            print(f"Master data report: {MC.write_report(cfg, mrows)}")
-        if hrows:
-            print(f"House data report: {MC.write_report(cfg, hrows, 'house_data')}")
-        if vrows or mrows or hrows or drows:
-            from . import bugs as B
-            _note_bugs(cfg, mapping_rows=vrows, groups=[("Master", mrows), ("House", hrows)]
-                       + [(B.DOC_TITLES[k], [r for r in drows if r["kind"] == k]) for k in ("MANIFEST", "INVOICE", "PACKING", "DEBITNOTE", "SHIPPERDOC")])
-        for k in ("MANIFEST", "INVOICE", "PACKING", "DEBITNOTE", "SHIPPERDOC"):
-            part = [r for r in drows if r["kind"] == k]
-            if part:
-                print(f"{DC.TITLES[k].title()} report: {MC.write_report(cfg, part, k.lower() + '_data')}")
+        _write_check_reports(cfg, vrows, mrows, hrows, drows)
         return 0
 
     if args.cmd == "send-local":
@@ -717,9 +844,25 @@ _CTX: dict = {}
 
 def main(argv: list[str] | None = None) -> int:
     """Every command that produces evidence ends by starting the Drive upload in the background (daily evidence, never stops the run)."""
+    from . import execution as EX
     try:
-        return _main(argv)
+        rc = _main(argv)
+        EX.end("ok")
+        return rc
+    except KeyboardInterrupt:
+        EX.end("interrupted")                  # Ctrl+C / SIGTERM / SIGHUP: browsers were closed by their context managers on the way out
+        print("\nInterrupted: the results collected so far are kept and the run is marked INTERRUPTED.", file=sys.stderr)
+        return 130
+    except BaseException:
+        EX.end("crashed")
+        raise
     finally:
+        st = _CTX.pop("stack", None)
+        if st is not None:
+            try:
+                st.close()                     # the run's browser: closed on success, failure, Ctrl+C and SIGTERM alike
+            except Exception:
+                pass
         try:
             from . import drive_evidence as DE
             if _CTX.get("cmd") in DE.AUTO_CMDS and not _CTX.get("dry") and os.getenv("NEXUS_NO_AUTO_UPLOAD") is None:

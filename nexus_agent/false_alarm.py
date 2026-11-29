@@ -20,7 +20,10 @@ _LABEL_TEXT = re.compile(r"APPLICABLE FREE TIME|\bSEE CLAUSE\b|\bCLAUSE \d|VOYAG
                          r"PLACE OF (RECEIPT|DELIVERY)|TERMS AND CONDITIONS|={3,}|DETENTION|DEMURRAGE", re.IGNORECASE)
 _FREIGHT_WORDS = re.compile(r"\bFREIGHT (PREPAID|COLLECT)\b", re.IGNORECASE)
 _CARGO_BLOCK = re.compile(r"\d[\d,.]*\s*(KGS?|CBM|CARTONS?|PKGS?|PALLETS?)\b", re.IGNORECASE)
-_PLACEHOLDERS = {"SELECT", "SELECT BRANCH", "ENTER NO", "AGENT", "SHIPPER", "CONSIGNEE", "-", "N/A"}
+_PLACEHOLDERS = {"SELECT", "SELECT BRANCH", "ENTER NO", "AGENT", "SHIPPER", "CONSIGNEE", "-", "N/A",
+                 # a document's own title read as a field value (DXB-008, 27 Nov 2026: Invoice Number = 'INVOICE')
+                 "INVOICE", "COMMERCIAL INVOICE", "TAX INVOICE", "PACKING LIST", "PACKING", "BILL OF LADING", "AIR WAYBILL", "MANIFEST",
+                 "DEBIT NOTE", "INVOICE NO", "INVOICE NUMBER", "DATE", "NO"}
 # 2) 'no value' wordings of the document side
 _NO_DOC_VALUE = re.compile(r"^\(?(no value found in the document|not available in the document|not found in the scan|not found on the document|"
                            r"address on the document|printed on the document|found on the document)",
@@ -52,6 +55,16 @@ def _garbled(text: str) -> bool:
     return len(toks) >= 6 and sum(1 for t in toks if len(t) <= 2) / len(toks) >= 0.7
 
 
+def _in_watermarked(value: str, text: str, extra: int = 2) -> bool:
+    """`value` printed in `text` with at most `extra` stray characters inside it: a watermark ('CERTIFIED TRUE COPY') drawn over the
+    line puts its letters into the text the reader returns. Only for identifiers of 8+ characters, never for short values."""
+    v = re.sub(r"[^A-Z0-9]", "", (value or "").upper())
+    if len(v) < 8 or not text:
+        return False
+    pat = ".?".join(re.escape(ch) for ch in v)
+    return any(len(m.group(0)) <= len(v) + extra for m in re.finditer(pat, text.upper()))
+
+
 def _norm(s: str) -> str:
     return " ".join(re.sub(r"[^A-Z0-9 ]", " ", (s or "").upper()).split())
 
@@ -81,8 +94,10 @@ def guard(rows: list[dict], doc_text: str = "", location_codes: dict | None = No
         label = _label(r)
         doc = " ".join(str(r.get("expected_from_document", "")).split())
         shown = " ".join(str(r.get("shown_in_nexus", "")).split())
-        if not doc:                     # blank = the checker has no reading (e.g. a scan): never decided here, the row stays as it is
-            continue
+        if not doc:                     # blank = the checker has no reading (e.g. a scan)
+            if shown:                   # Nexus shows a value the checker could not read on the document: check by eye, not a FAIL
+                _set(r, "NOT_VERIFIABLE", "the checker could not read this field on the document; Nexus shows a value: check by eye")
+            continue                    # blank on BOTH sides stays as it is (Nexus extracted nothing: SEA-REG-009)
         if label in _WORKFLOW:          # a job stuck in a status can be a real bug (REG-001 was logged once): check by eye, not a data diff
             _set(r, "NOT_VERIFIABLE", "workflow status of the job, not a value printed on the document: check by eye if it looks stuck")
             continue
@@ -112,6 +127,8 @@ def guard(rows: list[dict], doc_text: str = "", location_codes: dict | None = No
             continue
         if label in _MULTI_ID:
             listed = set(_CONTAINER.findall((doc_text or "").upper())) | set(_CONTAINER.findall(doc.upper()))
+            if shown and shown.upper() not in listed and _in_watermarked(shown, doc_text):
+                listed.add(shown.upper())            # printed, but a watermark's letters were read into it ('TCKU699940T2', 27 Nov 2026)
             if shown and shown.upper() in listed and len(listed) > 1:
                 _set(r, "INFO", f"the document lists {len(listed)} ({', '.join(sorted(listed))}); Nexus shows {shown}, one of them")
                 continue

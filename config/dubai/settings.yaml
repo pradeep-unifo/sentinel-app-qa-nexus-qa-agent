@@ -197,6 +197,7 @@ testsuite_sea:
   id_pattern: ^SEA-DXB-\d{3}$
   scenarios:
   - As Received
+  - Individual Mapping
   exclude_doc_contains: []
   sample_ref_pattern: (DXB-REG-\d{3})
   columns:

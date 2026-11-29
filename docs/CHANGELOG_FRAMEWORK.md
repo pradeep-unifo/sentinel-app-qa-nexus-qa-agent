@@ -189,3 +189,36 @@ Plan: "Regression Quality Gate: Bug Patterns and Test Strategy" (approved 25 Nov
 - House Incoterm read from the panel field in any section and compared by code; no 'House number is not the HAWB sent' hint for case refs.
 - Report fix: an 'as received' email lists all its attachments (no false ALREADY_SENT). `_pages.json` / helper files never sent.
 - Gate: 298 passed, 0 failed.
+
+## 2026-11-27 - Parallel tenant runs
+- `run_parallel.sh`: one runner per tenant at the same time (1 min apart), Air validate-after-send, Sea send-then-validate, per-tenant logs,
+  combined live page. Global send gate `state/send_gate.json` for all tenants; PROGRESS_LOG writes locked (fcntl).
+- No-email smoke test: India + Dubai on the same Nexus user in two organisations + Japan, all validating at once: no conflict.
+- Gate: 301 passed, 0 failed.
+
+## 2026-11-27 - Reporting redesign stage 1: run ID, lifecycle, result collector
+- `nexus_agent/execution.py`: run ID per execution and tenant, manifest lifecycle, step collector fed from the existing results
+  (`_note_bugs`, suite preflight / send rows / per-step timing), idempotent `finalise()` -> data.json, report/summary.csv, report/details.csv.
+- CLI: `run-start`, `run-finalise`; every Nexus command opens or joins a run; SIGTERM / SIGHUP behave like Ctrl+C (browser closed,
+  run INTERRUPTED). Runners: run_regression.sh / run_parallel.sh share one run ID per tenant and finalise once.
+- Guard: container numbers read through a watermark ('TCKU699940T2') count as printed.
+- Checked live without emails: DXB-20261127-001 (validate + validate-master joined, finalised once, outcomes = checker verdicts).
+- Gate: 314 passed, 0 failed.
+
+## 2026-11-27 - Reporting redesign stage 2: one report, one browser, one tab per run
+- `run_package.py`: report/index.html per run (written by finalise, final state shown). `validate-run`; suite --validate validates Sea too.
+- One NexusSession per run (preflight reuses it; closed in main() on every exit path); live page opened once per run; runreport not reopened
+  inside a runner; run report opened once by run-finalise; daily report refreshed once per run.
+- Step times: an untimed copy keeps the timed step's end. Guard: document title as value, unreadable document value with a Nexus value.
+- Live check without emails: DXB-20261127-002 (validate-run, 1 browser launch, report rendered, 14 evidence links, none broken).
+- Gate: 318 passed. Logged-bug replay: India 52/66 stay FAIL/REVIEW, 14 check-by-eye (document value unreadable / wrong box).
+
+## 2026-11-28 - Reporting redesign stage 3: unified India / Dubai / Japan dashboard; Sea House checker
+- `dashboard.py` + `./nx dashboard`: one page for the selected runs of all tenants (Not executed when none), collapsible tenants / modules /
+  cases, left step list + right step detail, REVIEW NEEDED from `[d] needs discussion` (./nx bugs), filters, search, run picker, comparison
+  with the tenant's previous run, legacy day results; idempotent SET folders under runs/consolidated/.
+- Review history: `state/<tenant>/review_history.jsonl` (every status decision; no schema change).
+- Sea House checker: a carrier-bill title printed apart ('EXPRESS BILL OF ... LADING') is recognised; the sample's first bill is the master
+  across ALL its files; the exact bill number is looked up in every file before any fallback (302392/2026/GE-A no longer takes GE).
+  Offline check over 70 Sea case/kind selections of all tenants: only 3 Dubai House selections changed (all corrections).
+- Gate: 323 passed, 0 failed.
