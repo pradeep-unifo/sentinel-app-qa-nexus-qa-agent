@@ -69,6 +69,7 @@ def _now() -> str:
 class Store:
     def __init__(self, db_path: Path):
         db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.path = Path(db_path)
         self.db = sqlite3.connect(db_path)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
@@ -101,8 +102,17 @@ class Store:
         return [dict(r) for r in self.db.execute("SELECT * FROM bugs WHERE status=? ORDER BY found_at", (status,)).fetchall()]
 
     def bug_set_status(self, fingerprint: str, status: str, note: str = "") -> None:
+        old = self.db.execute("SELECT status, case_id, field FROM bugs WHERE fingerprint=?", (fingerprint,)).fetchone()
         self.db.execute("UPDATE bugs SET status=?, decided_at=?, note=? WHERE fingerprint=?", (status, _now(), note, fingerprint))
         self.db.commit()
+        try:                                   # review history (no schema change): every decision, never overwritten
+            import json
+            line = {"at": _now(), "fingerprint": fingerprint, "case_id": old["case_id"] if old else "", "field": old["field"] if old else "",
+                    "from": old["status"] if old else "", "to": status, "note": note}
+            with open(Path(self.path).parent / "review_history.jsonl", "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(line, ensure_ascii=False) + "\n")
+        except Exception:
+            pass
 
     # --- Gmail dedupe ---------------------------------------------------
     def post_add(self, day: str, target: str, digest: str) -> None:

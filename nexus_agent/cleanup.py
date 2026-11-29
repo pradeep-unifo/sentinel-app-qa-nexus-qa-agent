@@ -414,6 +414,22 @@ def sample_refs(cfg: Config, case_id: str) -> list[str]:
     return refs
 
 
+SEA_BILL_LABEL = re.compile(r"(?:\bB\s*/\s*L\s*(?:No\.?|Number|#)|\bBill\s*(?:/|of)\s*Lading\s*(?:No\.?|Number)|\bWaybill\s*(?:No\.?|Number)"
+                            r"|\b(?:MBL|HBL|SWB)\s*(?:No\.?|Number)?|\bMaster)\s*[:#.]?\s*([A-Z0-9][A-Z0-9\-/]{6,24})", re.IGNORECASE)
+
+
+def sea_bill_numbers(texts: list[str]) -> list[str]:
+    """Bill numbers printed right after a bill label ('B/L no.: NON-NGO-FI398900', 'Bill/Lading Number WBL0000000730',
+    'Master: NON-PUS-FI399133'). Only values that contain a digit and a letter-or-digit run of 8+; labels themselves are never taken."""
+    out: list[str] = []
+    for t in texts:
+        for m in SEA_BILL_LABEL.finditer(t or ""):
+            v = m.group(1).strip("-/").upper()
+            if re.search(r"\d", v) and len(re.sub(r"[^A-Z0-9]", "", v)) >= 8 and v not in out:
+                out.append(v)
+    return out
+
+
 def sample_bill_numbers(cfg: Config, case_id: str) -> list[str]:
     """Bill numbers of the case: those Nexus showed for it before (state/case_bills.json) plus the HAWBs read from an Air sample."""
     bills = list(known_bills(cfg, case_id))
@@ -421,6 +437,16 @@ def sample_bill_numbers(cfg: Config, case_id: str) -> list[str]:
     for b in [sc.get("master")] + list(sc.get("houses") or []):               # numbers listed for an air manifest scenario
         if b and b not in bills:
             bills.append(b)
+    if case_id.upper().startswith("SEA-"):            # Sea: the bill numbers printed next to a bill label on the sample (28 Nov 2026:
+        try:                                          # SEA-JPN-010 searched only its case reference and missed IPA/34's House)
+            from .pdf_split import page_texts, page_texts_layout
+            for f in [x for x in sample_files(cfg, SimpleNamespace(id=case_id)) if x.suffix.lower() == ".pdf"]:
+                data = f.read_bytes()                 # the layout text keeps 'B/L no.: NON-NGO-FI398900' on one line; the plain text other forms
+                for b in sea_bill_numbers(page_texts_layout(data, ocr=False) + page_texts(data)):
+                    if b not in bills:
+                        bills.append(b)
+        except Exception as exc:
+            log.warning("could not read the bill numbers of %s: %s", case_id, exc)
     if not case_id.upper().startswith("SEA-"):
         try:
             from .pdf_split import detect_parts, find_hawbs, page_texts
@@ -450,14 +476,22 @@ def recent_ipas(cfg: Config, case_id: str, limit: int = 4) -> list[str]:
     return ipas[:limit]
 
 
-def preflight(cfg: Config, case_ids: list[str], headless: bool = False, out=print) -> dict[str, list[dict]]:
+def preflight(cfg: Config, case_ids: list[str], headless: bool = False, out=print, session=None) -> dict[str, list[dict]]:
     """Standing order: before sending, look the case's bill numbers and FJ reference up in Nexus (Bill No and Email Subject search, Pre-Alerts and
-    Others). Returns {case: rows that already exist}; an empty list means the sample is not in Nexus and the case can be sent."""
-    result: dict[str, list[dict]] = {}
-    seen_terms: dict[tuple[str, str], list[dict]] = {}       # one search per (filter, text) per run: the AMF cases share 13 bills
+    Others). Returns {case: rows that already exist}; an empty list means the sample is not in Nexus and the case can be sent.
+    `session`: an open NexusSession of the run to reuse (one browser per run); without it the preflight opens and closes its own."""
+    if session is not None:
+        session.ensure_logged_in()
+        return _preflight(cfg, case_ids, UatPages(session.page, cfg), out)
     with NexusSession(cfg, headless=headless) as sess:
         sess.ensure_logged_in()
-        ui = UatPages(sess.page, cfg)
+        return _preflight(cfg, case_ids, UatPages(sess.page, cfg), out)
+
+
+def _preflight(cfg: Config, case_ids: list[str], ui, out) -> dict[str, list[dict]]:
+    result: dict[str, list[dict]] = {}
+    seen_terms: dict[tuple[str, str], list[dict]] = {}       # one search per (filter, text) per run: the AMF cases share 13 bills
+    if True:
         for case_id in case_ids:
             bills, refs = sample_bill_numbers(cfg, case_id), sample_refs(cfg, case_id)
             ipas = recent_ipas(cfg, case_id)

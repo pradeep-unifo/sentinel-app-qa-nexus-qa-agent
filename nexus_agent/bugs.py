@@ -512,7 +512,7 @@ def log_confirmed(cfg: Config, store: Store, c: dict, service=None, drive=None) 
 def review(cfg: Config, store: Store, ask=input, out=print, service=None, include_all: bool = False, drive=None) -> dict:
     """Walks through the pending candidates, one at a time, and asks. y = log it, n = not a bug (remembered), s = skip, q = stop."""
     counts = {"logged": 0, "not_a_bug": 0, "skipped": 0}
-    pending = store.bugs_by_status("PENDING")
+    pending = store.bugs_by_status("PENDING") + store.bugs_by_status("DISCUSSION")
     if not pending:
         out("No bug candidates are waiting for a decision.")
         return counts
@@ -538,8 +538,8 @@ def review(cfg: Config, store: Store, ask=input, out=print, service=None, includ
             out(f"  Screenshot   : {c['evidence']}")
         out("  Two-line bug :\n    " + two_lines(c).replace("\n", "\n    "))
         while True:
-            ans = ask("  Add this to the UAT bug sheet?  [y] yes   [n] not a bug   [s] skip for now   [q] quit : ").strip().lower()
-            if ans in ("y", "n", "s", "q"):
+            ans = ask("  Add this to the UAT bug sheet?  [y] yes   [n] not a bug   [d] needs discussion   [s] skip for now   [q] quit : ").strip().lower()
+            if ans in ("y", "n", "d", "s", "q"):
                 break
         if ans == "q":
             break
@@ -550,6 +550,11 @@ def review(cfg: Config, store: Store, ask=input, out=print, service=None, includ
             store.bug_set_status(c["fingerprint"], "NOT_A_BUG", "marked by the user")
             out("  -> marked as not a bug; it will not be asked again")
             counts["not_a_bug"] += 1
+        elif ans == "d":                      # REVIEW NEEDED on the dashboard (orange): business / developer confirmation pending
+            note = ask("  What needs to be discussed or confirmed (one line): ").strip() or "needs discussion"
+            store.bug_set_status(c["fingerprint"], "DISCUSSION", note)
+            out("  -> marked as needing discussion; it stays on the dashboard as REVIEW NEEDED until decided")
+            counts["discussion"] = counts.get("discussion", 0) + 1
         else:
             counts["skipped"] += 1
         out("")

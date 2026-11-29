@@ -84,7 +84,13 @@ def consolidation_map(samples_dir, case_id: str, extra_bills: list[str]) -> dict
         own |= awb_numbers(text(pdf))
     out: dict[str, tuple[str, str]] = {}
     wanted = {key(b): b for b in extra_bills if real_bill(b)}
-    if not own or not wanted:
+    if not wanted:
+        return out
+    own_flat = "".join(key(text(pdf)) for pdf in sorted((root / case_id).glob("*.pdf"))) if (root / case_id).is_dir() else ""
+    for k, b in wanted.items():                       # a second House printed in THIS case's own files (SEA-DXB-001: GE and GE-A)
+        if k and k in own_flat:
+            out[b] = (case_id, "")
+    if not own:
         return out
     for folder in sorted(x for x in root.iterdir() if x.is_dir() and x.name != case_id and not x.name.startswith(("_", "."))):
         for pdf in sorted(folder.glob("*.pdf")):
@@ -105,6 +111,11 @@ def extra_rows(extras: list[dict], kind: str, sample_bills: list[str], consol: d
     sample = ", ".join(b for b in sample_bills if b) or "the sample's House document"
     for r in extras:
         bill = r.get("Bill No.", "")
+        if consol and bill in consol and not consol[bill][1]:      # printed in this case's own sample files
+            out.append({"section": "Pre-alert", "label": f"Additional {kind}", "field": f"Pre-alert · additional {kind}",
+                        "expected_from_document": f"{bill}: another {kind} of this sample", "shown_in_nexus": f"Bill No. '{bill}' in this pre-alert",
+                        "result": "INFO", "note": f"expected: {bill} is printed in this case's own sample files (a second {kind} of the shipment)"})
+            continue
         if consol and bill in consol:
             other, mawb = consol[bill]
             m = f"{mawb[:3]}-{mawb[3:]}"

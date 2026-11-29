@@ -40,8 +40,21 @@ IFS=$'\t' read -r logdir recipient <<< "$info"
 [ "$logdir" = "ERROR" ] && { echo "Nothing was run. $recipient"; exit 2; }
 if [ ${#dry[@]} -eq 1 ]; then echo "DRY-RUN (nothing is sent): ${cases[*]}"
 else echo "SENDING to $recipient: ${cases[*]}  (old pre-alerts must be deleted in Nexus first)"; fi
+# One run per execution: start it here (unless a parallel runner already gave this tenant a NEXUS_RUN_ID), every command inside joins it,
+# and it is finalised ONCE at the end - also on Ctrl+C / kill (INTERRUPTED, with the results collected so far).
+own_run=0
+if [ ${#dry[@]} -eq 0 ] && [ -z "${NEXUS_RUN_ID:-}" ]; then
+  NEXUS_RUN_ID=$(python -m nexus_agent "${tenant[@]}" run-start --label "${cases[*]}" 2>/dev/null | tail -1) && export NEXUS_RUN_ID && own_run=1
+  echo "Run ID: $NEXUS_RUN_ID"
+  trap 'python -m nexus_agent "${tenant[@]}" run-finalise "$NEXUS_RUN_ID" --interrupted 2>/dev/null; exit 130' INT TERM HUP
+fi
 val=(); [ $validate -eq 1 ] && val=(--validate)      # validate right after each case is sent (headed browser, buffer + polling)
 mkdir -p "$logdir"
 python -m nexus_agent "${tenant[@]}" suite "${dry[@]}" "${force[@]}" "${wait[@]}" "${val[@]}" --cases "${cases[@]}" 2>&1 | grep --line-buffered -v -e fontTools -e "INFO nexus_agent.nexus.session" | tee -a "$logdir/run_$(date +%Y%m%d_%H%M%S).log"
 [ ${#dry[@]} -eq 0 ] && python -m nexus_agent "${tenant[@]}" runreport 2>&1 | grep --line-buffered -v -e fontTools -e "INFO nexus_agent" | tee -a "$logdir/run_$(date +%Y%m%d_%H%M%S).log"   # observations, bugs and passed bugs of this run
 [ ${#dry[@]} -eq 0 ] && python -m nexus_agent "${tenant[@]}" upload-evidence 2>&1 | grep --line-buffered -v -e fontTools | tee -a "$logdir/run_$(date +%Y%m%d_%H%M%S).log"   # screenshots + report PDF of the day to the Drive evidence folder
+if [ $own_run -eq 1 ]; then                      # finalise once, then ONE dashboard of this run, opened once
+  python -m nexus_agent "${tenant[@]}" run-finalise "$NEXUS_RUN_ID" --no-open 2>/dev/null | tee -a "$logdir/run_$(date +%Y%m%d_%H%M%S).log"
+  python -m nexus_agent dashboard --runs "$NEXUS_RUN_ID" 2>/dev/null | tee -a "$logdir/run_$(date +%Y%m%d_%H%M%S).log"
+fi
+exit 0

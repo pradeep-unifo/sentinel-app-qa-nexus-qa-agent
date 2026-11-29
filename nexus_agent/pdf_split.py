@@ -78,7 +78,17 @@ def detect_parts(texts: list[str], keywords: dict[str, list[str]]) -> list[Part]
     return parts
 
 
-def sea_page_labels(texts: list[str], sea: dict) -> list[str | None]:
+def _gapped(phrase: str, text: str, gap: int = 80) -> bool:
+    """A multi-word title whose words are printed apart: 'EXPRESS BILL OF 302392/2026/GE / MEKAR SRL / LADING' (the bill number and the
+    consignor sit between the words in the layout text, SEA-DXB-001, 28 Nov 2026). Words in order, at most `gap` characters apart."""
+    words = phrase.split()
+    if len(words) < 2:
+        return False
+    pat = r"(?<![A-Z0-9])" + (r"(?![A-Z0-9])[\s\S]{0,%d}?(?<![A-Z0-9])" % gap).join(re.escape(w) for w in words) + r"(?![A-Z0-9])"
+    return re.search(pat, text, re.IGNORECASE) is not None
+
+
+def sea_page_labels(texts: list[str], sea: dict, state: dict | None = None) -> list[str | None]:
     """Per-page type for a Sea PDF. The first carrier form is the MASTER; a later carrier form that is not a
     continuation or a copy of the master's first page is a HOUSE, and so is a page that starts with the
     forwarder's own reference or says HOUSE BILL OF LADING. Blank pages return None (they continue the previous document)."""
@@ -86,7 +96,8 @@ def sea_page_labels(texts: list[str], sea: dict) -> list[str | None]:
     n = sea.get("head_chars", 300)
     has = lambda phrases, text: any(re.search(r"(?<![A-Z0-9])" + re.escape(p) + r"(?![A-Z0-9])", text, re.IGNORECASE) for p in phrases)
     labels: list[str | None] = []
-    master_first = None
+    state = {} if state is None else state           # shared by the files of one sample: a bill in a LATER file is a house
+    master_first = state.get("master_first")
     for t in texts:
         lines = [l.strip() for l in t.splitlines() if l.strip()]
         if not lines:
@@ -107,7 +118,7 @@ def sea_page_labels(texts: list[str], sea: dict) -> list[str | None]:
             labels.append("HBL")
         elif any(first.upper().startswith(c.upper()) for c in sea["continuation_starts"]):
             labels.append(None)                                  # page 2+ of the previous bill
-        elif any(c in t[:600].upper() for c in sea["carrier_form"]):      # plain substring: SEAWAYBILL, WAYBILL, BILL OF LADING
+        elif any(c in t[:600].upper() for c in sea["carrier_form"]) or any(_gapped(c, t[:600]) for c in sea["carrier_form"]):   # SEAWAYBILL, WAYBILL, BILL OF (..) LADING
             if master_first is None:
                 master_first = first
                 labels.append("MBL")
@@ -115,12 +126,13 @@ def sea_page_labels(texts: list[str], sea: dict) -> list[str | None]:
                 labels.append("MBL" if first == master_first else "HBL")
         else:
             labels.append(None)
+    state["master_first"] = master_first
     return labels
 
 
-def detect_parts_sea(texts: list[str], sea: dict) -> list[Part]:
+def detect_parts_sea(texts: list[str], sea: dict, state: dict | None = None) -> list[Part]:
     parts: list[Part] = []
-    for i, label in enumerate(sea_page_labels(texts, sea)):
+    for i, label in enumerate(sea_page_labels(texts, sea, state)):
         label = label or (parts[-1].label if parts else "OTHER")
         if parts and parts[-1].label == label:
             parts[-1].pages.append(i)
