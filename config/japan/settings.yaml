@@ -304,4 +304,26 @@ bugsheet:
 air_manifest_scenarios:
   folder: air manifest individual scenarios
   cases: {}
+xml_rules:                          # ./nx --tenant japan validate-xml --xml <files or folder>  (offline, phase 1; see nexus_agent/xml_validate.py)
+  - id: SL53-SUB-STD
+    ref: "Japan sheet Sl 53"
+    label: "SubShipment ShipmentType code"
+    when: direct_bl
+    scope: subshipment
+    path: ShipmentType/Code
+    expect: STD
+    note: "Direct BL: SubShipment -> DataTarget ForwardingShipment -> ShipmentType Code must be STD (was DRT)"
+  - id: DBL-CONSOL-TYPE
+    ref: "Japan sheet Sl 53"
+    label: "Consol ShipmentType code"
+    when: direct_bl
+    scope: consol
+    path: ShipmentType/Code
+    report_only: true
+    note: "shown for reference; Sl 53 covers the SubShipment only"
+  - id: DBL-WAYBILL
+    ref: "Direct BL"
+    label: "SubShipment waybill = Consol waybill"
+    when: direct_bl
+    kind: waybill_agree
 tenant: japan

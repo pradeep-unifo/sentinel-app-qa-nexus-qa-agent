@@ -73,8 +73,14 @@ def sea_source(cfg: Config, case: Case, kind: str, bill_no: str = "") -> dict | 
         data = f.read_bytes()
         raw = page_texts_layout(data, ocr=False)
         scanned = {i for i, t in enumerate(raw) if len(t.strip()) < 25}
+        if f"{f.parent.name}/{f.name}" in (cfg.settings.get("pdf_split", {}).get("force_ocr") or []):   # text layer is only a watermark
+            scanned = set(range(len(raw)))                                                                # (MSC Direct BL, 02 Dec 2026)
         texts = page_texts_layout(data, ocr=True) if scanned else raw
-        files.append((f, texts, scanned, detect_parts_sea(texts, sea, state)))
+        if f"{f.parent.name}/{f.name}" in (cfg.settings.get("pdf_split", {}).get("force_ocr") or []):
+            from . import ocr as _ocr
+            texts = [_ocr.page_text(data, i) for i in range(len(raw))]
+        from .pdf_split import file_parts_sea
+        files.append((f, texts, scanned, file_parts_sea(cfg, f, texts, sea, state)))
     exact = (r"\s*".join(re.escape(c) for c in re.sub(r"\s+", "", bill_no)) + r"(?![A-Za-z0-9])") if bill_no and norm(bill_no) else ""
 
     def _out(f, texts, scanned, part):
@@ -82,8 +88,9 @@ def sea_source(cfg: Config, case: Case, kind: str, bill_no: str = "") -> dict | 
                 "scanned": any(i in scanned for i in part.pages)}
 
     if exact:                                            # 1) the bill that prints EXACTLY this number, in ANY file of the sample
-        for f, texts, scanned, parts in files:           #    (302392/2026/GE-A must not take the page of 302392/2026/GE)
-            for p in parts:
+        wanted_first = [(f, t, s, [p for p in ps if p.label == kind]) for f, t, s, ps in files] + files   # (302392/2026/GE-A must not take
+        for f, texts, scanned, parts in wanted_first:    #    the page of 302392/2026/GE); a bill of the WANTED kind first: an HBL that
+            for p in parts:                              #    prints 'MBL No.: X' must not win the Master check over MBL X (04 Dec 2026)
                 if p.label in ("MBL", "HBL"):
                     own = [i for i in p.pages if re.search(exact, texts[i], re.IGNORECASE)]
                     if own:
@@ -92,6 +99,11 @@ def sea_source(cfg: Config, case: Case, kind: str, bill_no: str = "") -> dict | 
         part = next((p for p in parts if p.label == kind), None)
         if part:
             return _out(f, texts, scanned, part)
+    if kind == "HBL" and case.id in ((cfg.settings.get("validation") or {}).get("direct_master_cases") or []):   # Direct BL: Nexus makes the
+        for f, texts, scanned, parts in files:                                                                     # House from the Master bill,
+            part = next((p for p in parts if p.label == "MBL"), None)                                            # so it is checked against it
+            if part:
+                return _out(f, texts, scanned, part)
     return None
 
 

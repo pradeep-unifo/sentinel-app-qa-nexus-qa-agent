@@ -320,9 +320,21 @@ class LocalSender:
                 return users.messages().send(userId="me", body=body).execute()
             except Exception as exc:
                 log.warning("send attempt %d/%d failed: %s", n, attempts, exc)
-                time.sleep(5)
+                time.sleep(5 * n)
                 q = f'in:sent newer_than:1h subject:"{subject}"'
-                found = users.messages().list(userId="me", q=q, maxResults=1).execute().get("messages", [])
+                # the Sent lookup can hit the same dropped connection (SSL EOF / broken pipe, 29 Nov 2026: 3 cases lost on attempt 1):
+                # retry it with growing waits; if Sent still cannot be read, stop rather than risk a duplicate in Nexus
+                found, looked = [], False
+                for k in range(4):
+                    try:
+                        found = users.messages().list(userId="me", q=q, maxResults=1).execute().get("messages", [])
+                        looked = True
+                        break
+                    except Exception as exc2:
+                        log.warning("Sent lookup %d/4 failed: %s", k + 1, exc2)
+                        time.sleep(10 * (k + 1))
+                if not looked:
+                    raise exc
                 if found:
                     log.warning("the timed-out email is already in Sent; not sending again")
                     return found[0]
