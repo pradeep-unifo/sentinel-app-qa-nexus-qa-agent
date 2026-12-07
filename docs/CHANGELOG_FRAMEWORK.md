@@ -238,3 +238,11 @@ Plan: "Regression Quality Gate: Bug Patterns and Test Strategy" (approved 25 Nov
 | What | Offline, rule-driven check of the CargoWise UniversalShipment XML files: Consol level + SubShipments, Direct BL detection by waybill, per-tenant rules (expect / expect_in / expect_absent / expect_present / report_only, kind waybill_agree); Sl 19 Debit Note check re-used for 'NEXUS PUSH DOC' files |
 | Verified | Japan Sl 53 reported XMLs (IPA/122, 276593545): SubShipment ShipmentType DRT -> FAIL on both files, waybill PASS; 331 tests pass |
 | Not in phase 1 | getting the XML (push / Nexus XML view), India and Dubai rules, HTML report / dashboard, field-by-field XML vs Nexus / document comparison |
+
+## 2026-12-07 - startup profile check, dubai_prod run prefix
+| Item | Detail |
+| --- | --- |
+| Files | `nexus_agent/config.py` (`is_real_nexus`, `profile_problem`), `nexus_agent/nexus/session.py` (check in `__enter__`), `nexus_agent/execution.py` (`PREFIX` + `dubai_prod: DUB`), `tests/test_profile_check.py` (new, 5 tests) |
+| Why | 04-Dec: a script built `Config(tenant=...)` without `profile="uat"`; the mock selectors loaded and a valid session looked logged out. Separately, `dubai_prod` had no run prefix, so `tenant_of('DUB-...')` was empty: runner runs never attached (each command opened its own run) and `run-finalise` refused them, leaving runs stuck in RUNNING. |
+| What | Opening a browser on a real Nexus without profile 'uat' now stops before Playwright starts, with a message naming the fix. Every configured tenant must have its own prefix (test). 17 stuck runs (1 dubai, 16 dubai_prod, 30-Nov to 04-Dec) finalised as INTERRUPTED. |
+| Verified | 341 tests pass |

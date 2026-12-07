@@ -27,7 +27,7 @@ from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
-PREFIX = {"india": "IND", "japan": "JPN", "dubai": "DXB"}
+PREFIX = {"india": "IND", "japan": "JPN", "dubai": "DXB", "dubai_prod": "DUB"}   # every tenant needs one: tenant_of() maps a run ID back
 STATES_FINAL = ("COMPLETED", "FAILED", "INTERRUPTED")
 STATUSES = ("PASSED", "FAILED", "BLOCKED", "SKIPPED", "ERROR")
 STEPS = ("Pre-send check", "Email sent", "Pre-alert in Nexus", "Document mapping", "Master fields", "House fields", "Manifest fields",

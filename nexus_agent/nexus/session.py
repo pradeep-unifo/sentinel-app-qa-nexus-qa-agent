@@ -48,6 +48,10 @@ class NexusSession:
 
     # --- lifecycle --------------------------------------------------------
     def __enter__(self) -> "NexusSession":
+        problem = self.cfg.profile_problem()          # checked before any browser opens: a wrong profile must not look like a logout
+        if problem:
+            from ..config import ConfigError
+            raise ConfigError(f"Nothing was opened. {problem}")
         self._pw = sync_playwright().start()
         self.browser = self._pw.chromium.launch(headless=self.headless)
         kwargs = {"accept_downloads": True, "viewport": {"width": 1800, "height": 1000}}   # wide enough to draw the whole Shipment Details table
