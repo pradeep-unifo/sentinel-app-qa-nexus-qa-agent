@@ -1,0 +1,477 @@
+# Dubai scenarios on the PRODUCTION demo tenant (Org Code UNI), user's go 01 Dec 2026. Copied from config/dubai; only the
+# environment differs: prod URL, prod mailbox, org UNI, own state/runs folders. Samples and the case workbook are Dubai's (read-only).
+# Login: NEXUS_USER_DUBAI_PROD / NEXUS_PASSWORD_DUBAI_PROD in .env (never in this file).
+gmail:
+  query: in:inbox subject:(pre-alert OR prealert) has:attachment -label:Nexus/Forwarded newer_than:2d
+  forward_to: prealert.nexus@unifo.in   # PROD demo tenant mailbox (user, 01 Dec 2026); 'Org:UNI' in the body routes the email
+  processed_label: Nexus/Forwarded
+  credentials_file: secrets/gmail_credentials.json
+  token_file: secrets/gmail_token.json
+  max_messages_per_run: 50
+references:
+  match_by: hawb
+  hawb_pattern: \b(UNF\d{4,10})\b
+  job_pattern: (?<![A-Za-z0-9])(FJ-\d{4,10})(?!\d)
+  mawb_pattern: \b(\d{3}-?\d{8})\b
+nexus:
+  base_url: https://sentinel.unifo.in
+  home_path: /sentinel-nexus/email
+  login_path: /auth/logIn
+  organisation_code: UNI
+  session_file: state/dubai_prod/nexus_session.json
+  navigation_timeout_ms: 30000
+timing:
+  prealert_wait_seconds: 600
+  prealert_poll_seconds: 30
+  approval_wait_seconds: 900
+  approval_poll_seconds: 30
+  ui_retries: 2
+paths:
+  state_dir: state/dubai_prod
+  runs_dir: runs/dubai_prod
+  corrections_dir: corrections/dubai_prod
+xml_capture:
+  mode: text
+local_docs:
+  preflight_reuse_minutes: 60
+  email_gap_seconds: 30
+  case_email_gap_seconds:
+    REG-011: 60
+  root: knowledge_base/dubai
+  consolidated_dir: consolidated
+  individual_dir: individual
+  subject_tag: QA agent trigger / Don't delete / Regression testing
+  subject_org_code: false   # the Org Code goes in the BODY, not the subject (user, 25 Nov 2026)
+  subject_org_format: ' | org : {org}'   # how the Org Code is written at the end of the subject (user, 25 Nov 2026)
+  body_org_code: true                      # first body line 'org : <Org Code>': one shared mailbox, Nexus routes by it
+  body_org_format: 'org:{org}'   # PROD demo tenant: exactly 'org:UNI' as the first body line (user, 01 Dec 2026)
+  same_subject_cases:
+    UNR-001:
+      ref: FJ-0003315
+      types: MASTER+MANIFEST+HOUSE
+  priority: high
+  archive_after_send: false
+  sent_dir: sent
+  skip_already_sent: false
+  email_subject_template: '{tag} | Pre-Alert {ref} | AS RECEIVED ({types})'   # one email, all documents attached
+  consolidated_subject_template: '{tag} | Pre-Alert {ref} | CONSOLIDATED ({types})'
+  subject_template: '{tag} | Pre-Alert {ref} | INDIVIDUAL | {doc}'
+  doc_labels:
+    MBL: MASTER
+    HBL: HOUSE
+    INVOICE: INVOICE
+    PACKING: PACKING LIST
+    MANIFEST: MANIFEST
+    SHIPPERDOC: SHIPPER DOC
+    DEBITNOTE: DEBIT NOTE
+    DELIVERY: DELIVERY NOTE
+    PO: PO
+    OTHER: DOCUMENT
+  filename_types:
+    MASTER: MBL
+    MBL: MBL
+    MAWB: MBL
+    HOUSE: HBL
+    HBL: HBL
+    HAWB: HBL
+    INVOICE: INVOICE
+    PACKING: PACKING
+    PACKINGLIST: PACKING
+    PL: PACKING
+    PKL: PACKING
+    MANIFEST: MANIFEST
+    SHIPPERDOC: SHIPPERDOC
+    SLI: SHIPPERDOC
+    CERTIFICATE: SHIPPERDOC
+    PO: PO
+    DEBITNOTE: DEBITNOTE
+    DELIVERY: DELIVERY
+    DELIVERYNOTE: DELIVERY
+screening:
+  required_types:
+  - MBL
+  - HBL
+  required_types_sea:
+  - MBL
+  - HBL
+pdf_split_sea:
+  house_ref_pattern: ^[A-Z]{2,10}\d{6,}[A-Z0-9]*$
+  carrier_form:
+  - WAYBILL
+  - BILL OF LADING
+  - SCAC
+  continuation_starts:
+  - 'B/L:'
+  - 'PAGE:'
+  invoice:
+  - COMMERCIAL INVOICE
+  - TAX INVOICE
+  - INVOICE NUMBER
+  - INVOICENUMBER
+  - INVOICE NO
+  packing:
+  - PACKING LIST
+  debitnote:
+  - DEBIT NOTE
+  manifest:
+  - CARGO MANIFEST
+  - MANIFEST
+  head_chars: 300
+  ocr_scanned: true
+pdf_split:
+  force_ocr:                          # files whose text layer is not the document's text (watermark only): always read with OCR
+  - SEA-DXB-015/BL-MEDUY0476679.pdf
+  page_types:                         # sample files the keywords cannot type (title printed as an image, or a scan), 01 Dec 2026
+    # Dubai mock edge cases (04 Dec 2026): typed by name - Sea mocks print 'BILL OF LADING' (House keyword) on the MBL and 'MBL No.' on the HBL
+    DXB-M01/01 MASTER - 999-90000011.pdf: [MBL]
+    DXB-M01/MANIFEST - 999-90000011.pdf: [MANIFEST]
+    DXB-M01/02 HOUSE - QAM-H0101.pdf: [HBL]
+    DXB-M01/03 HOUSE - QAM-H0102.pdf: [HBL]
+    DXB-M01/04 HOUSE - QAM-H0103.pdf: [HBL]
+    DXB-M01/05 HOUSE - QAM-H0104.pdf: [HBL]
+    DXB-M01/INVOICE - INV-M01-1.pdf: [INVOICE]
+    DXB-M01/INVOICE - INV-M01-2.pdf: [INVOICE]
+    DXB-M01/INVOICE - INV-M01-3.pdf: [INVOICE]
+    DXB-M01/INVOICE - INV-M01-4.pdf: [INVOICE]
+    DXB-M02/MAWB - 999-90000021.pdf: [MBL]
+    DXB-M02/HAWB - QAM-H0201.pdf: [HBL]
+    DXB-M02/CI - INV-M02-1.pdf: [INVOICE]
+    DXB-M02/PL - PL-M02-1.pdf: [PACKING]
+    DXB-M02/CERTIFICATE OF ORIGIN - COO-M02-1.pdf: [SHIPPERDOC]
+    DXB-M03/MAWB - 999-90000031.pdf: [MBL]
+    DXB-M03/HAWB - QAM-H0301.pdf: [HBL]
+    DXB-M03/INVOICE - INV-M03-1.pdf: [INVOICE]
+    SEA-DXB-M04/MBL - QAMOCKMBL0004.pdf: [MBL]
+    SEA-DXB-M04/HBL - QAMOCKHBL0004.pdf: [HBL]
+    SEA-DXB-M04/INVOICE - INV-M04-1.pdf: [INVOICE]
+    SEA-DXB-M05/MBL - QAMOCKMBL0005.pdf: [MBL]
+    SEA-DXB-M05/HBL - QAMOCKHBL0005.pdf: [HBL]
+    SEA-DXB-M05/DEBIT NOTE - DN-M05-1.pdf: [DEBITNOTE]
+    DXB-M06/COURIER - QAX-9990000061.pdf: [HBL]
+    DXB-M06/INVOICE - INV-M06-1.pdf: [INVOICE]
+    DXB-M07-1/INVOICE - INV-M07-1 (for DXB-007).pdf: [INVOICE]
+    DXB-M07-2/INVOICE - INV-M07-2 (for DXB-013).pdf: [INVOICE]
+    SEA-DXB-M07-3/INVOICE - INV-M07-3 (for SEA-DXB-001).pdf: [INVOICE]
+    SEA-DXB-M07-4/INVOICE - INV-M07-4 (for SEA-DXB-001).pdf: [INVOICE]
+    SEA-DXB-M07-5/INVOICE - INV-M07-5 (for SEA-DXB-002).pdf: [INVOICE]
+    SEA-DXB-E01/MBL - QAMOCKMBL0011.pdf: [MBL]
+    SEA-DXB-E01/HBL - QAMOCKHBL1101.pdf: [HBL]
+    SEA-DXB-E01/HBL - QAMOCKHBL1102.pdf: [HBL]
+    SEA-DXB-E01/HBL - QAMOCKHBL1103.pdf: [HBL]
+    SEA-DXB-E01/HBL - QAMOCKHBL1104.pdf: [HBL]
+    SEA-DXB-E01/HBL - QAMOCKHBL1105.pdf: [HBL]
+    DXB-E02/MAWB - 999-90000072.pdf: [MBL]
+    DXB-E02/HAWB - QAM-H0702.pdf: [HBL]
+    DXB-E03/MAWB - 999-90000073.pdf: [MBL]
+    DXB-E03/HAWB - QAM-H0703.pdf: [HBL]
+    DXB-E03/INVOICE - INV-E03-1.pdf: [INVOICE]
+    SEA-DXB-E04/01 MASTER - QAMOCKMBL0014.pdf: [MBL]
+    SEA-DXB-E04/02 HOUSE - QAMOCKHBL0014.pdf: [HBL]
+    DXB-E05/MAWB - 999-90000075.pdf: [MBL]
+    DXB-E05/HAWB - QAM-H0705.pdf: [HBL]
+    DXB-E06/MAWB - 999-90000076.pdf: [MBL]
+    DXB-E06/INVOICE - INV-E06-1.pdf: [INVOICE]
+    DXB-E07/MAWB - 999-90000077.pdf: [MBL]
+    DXB-E07/HAWB - QAM-H0707.pdf: [HBL]
+    DXB-E07/INVOICE - INV-E07-1.pdf: [INVOICE, INVOICE, INVOICE]
+    DXB-003/921-63946503 AWB (1).pdf: [MBL]
+    DXB-003/Invoice  EX2026203(air) (1).pdf: [INVOICE]
+    DXB-004/Scan2026-09-15_164856.pdf: [INVOICE]
+    DXB-006/SKM_C450i26100113210.pdf: [MBL, INVOICE]
+    DXB-010/607-54549994 AWB.pdf: [MBL]
+    DXB-010/CIPL.pdf: [PACKING]          # both pages are the packing list; the sample has no invoice (Nexus: Packing List x2, UAT + PROD)
+    DXB-005/SKM_C450i26092215140.pdf: [INVOICE]   # one 3-page Armare invoice 2026-FEMEE-0000778 ('Pag 1 di 3'), page 1 is not a PO
+    DXB-011/SKM_C450i26102916480.pdf: [INVOICE]   # one 7-page Armare invoice 2026-FEMEE-0000866 ('Pag 1 di 7'), pages 1-5 are not a PO
+    DXB-013/AWB Avis.-Nr. TWW-00222053.pdf: [HBL]
+    DXB-113/02 HOUSE - AWB Avis.-Nr. TWW-00222053.pdf: [HBL]
+    DXB-113/01 MASTER - AWB Avis.-Nr. 176-31528081.pdf: [MBL]
+    SEA-DXB-002/FLY EMIVINDDEL228779 (1).pdf: [MBL, OTHER, OTHER, OTHER]   # page 1 = the MBL; pages 2-4 = 'Appendix to Bill of Lading' (sanctions terms)
+    SEA-DXB-002/1943_001 (1).pdf: [HBL]          # scanned LOGISTEED HBL SSLIN0004987
+    SEA-DXB-014/876116001953.pdf: [HBL]          # 'MULTIMODAL TRANSPORT DOCUMENT' 876116001953 = the House
+    SEA-DXB-016/SSLIN0006315.pdf: [HBL]          # page 1 the HBL, page 2 blank, page 3 its continuation
+    SEA-DXB-015/BL-MEDUY0476679.pdf: [MBL, OTHER]   # MSC Direct BL (scanned, text layer is a watermark); the House is the same bill
+    SEA-DXB-102/01 MASTER - FLY EMIVINDDEL228779.pdf: [MBL, OTHER, OTHER, OTHER]   # same MBL as SEA-DXB-002 (appendix on pages 2-4)
+    SEA-DXB-102/02 HOUSE - 1943_001 SSLIN0004987.pdf: [HBL]
+  keywords:
+    MBL:
+    - MASTER AIR WAYBILL
+    - MASTER AIR WAY BILL
+    - MASTER BILL OF LADING
+    - MASTER B/L
+    - MBL NO
+    AWBFORM:
+    - SHIPPER'S NAME AND ADDRESS
+    - SHIPPER’S NAME AND ADDRESS
+    - CHECK B/L
+    MANIFEST:
+    - CARGO MANIFEST
+    - FREIGHT MANIFEST
+    - CONSOLIDATED CARGO MANIFEST
+    - HOUSE AIRWAYBILL LIST
+    - HOUSE AIR WAYBILL LIST
+    DELIVERY:
+    - DELIVERY NOTE
+    - DELIVERY CHALLAN
+    INVOICE__1:
+    - COMMERCIAL INVOICE
+    - TAX INVOICE
+    PACKING:
+    - PACKING LIST
+    INVOICE:
+    - INVOICE NO
+    - INVOICE DATE
+    - THIS INVOICE
+    DEBITNOTE:
+    - DEBIT NOTE
+    PO:
+    - PO CONFIRMATION
+    - PURCHASE ORDER
+    - ORDER CONFIRMATION
+    SHIPPERDOC:
+    - SHIPPER'S LETTER OF INSTRUCTION
+    - SHIPPERS LETTER OF INSTRUCTION
+    - SHIPPING INSTRUCTION
+    HBL:
+    - HAWB
+    - HOUSE AIR WAYBILL
+    - HOUSE AIR WAY BILL
+    - HOUSE BILL OF LADING
+    - BILL OF LADING
+    - HBL
+    MBL_WEAK:
+    - MAWB
+    - MASTER AWB
+  hawb_label_pattern: \bHAWB\s*(?:NO\.?|NUMBER|#)?\s*[:：#]?\s*([A-Z0-9]+(?:\s?-\s?[A-Z0-9]+)*)
+testsuite:                          # Dubai (LAE): 16 sets from the Dubai office / product team (samples/dubai/_inbox/SOURCES.md), 27 Nov 2026
+  workbook: knowledge_base/dubai/testcases/Dubai_Regression.xlsx
+  sheet_tab: Dubai - Regression
+  id_pattern: ^DXB-\d{3}$             # Air cases; Sea cases are SEA-DXB-nnn (testsuite_sea: the Sea checkers key on 'SEA-')
+  scenarios:
+  - As Received
+  exclude_doc_contains: []
+  sample_ref_pattern: (DXB-REG-\d{3})
+  extra_cases:                      # individual reply-mail scenarios, one email per document in file-name order (03 Dec 2026)
+    - {id: DXB-108, scenario: 'Individual mapping + reply mails: Master -> House -> Invoice -> Packing List', docs: 'MAWB, HAWB, Invoice, Packing List (one email each)', sample_ref: 176-63833486}
+    - {id: DXB-113, scenario: 'Individual mapping + reply mails: Master -> House -> Manifest', docs: 'MAWB, HAWB, Manifest (one email each)', sample_ref: 176-31528081}
+    # Dubai mock edge cases (knowledge_base/dubai/testcases/Dubai_Mock_Edge_Cases.xlsx, samples/dubai/<id>, 'QA MOCK' footer), 04 Dec 2026
+    - {id: DXB-M01, mode: email, scenario: 'Mock DXB-M01: Air consol: 1 MAWB + 4 HAWBs + Manifest + 4 Invoices', docs: 'MAWB 999-90000011, HAWB QAM-H0101..H0104, Air Manifest, Invoice INV-M01-1..4', sample_ref: 999-90000011, expected_mapping: 'MAWB -> Master; each HAWB -> its own House; Manifest -> Master; INV-M01-n -> House QAM-H010n', expected_result: '1 Master + 4 Houses created; each invoice under the right House; Missing Docs ''All present''; Master shows 4 Houses'}
+    - {id: DXB-M02, mode: email, scenario: 'Mock DXB-M02: Air 1 Master + 1 House with shipper documents', docs: 'MAWB 999-90000021, HAWB QAM-H0201, Commercial Invoice INV-M02-1, Packing List PL-M02-1, Certificate of Origin COO-M02-1', sample_ref: 999-90000021, expected_mapping: 'MAWB -> Master; HAWB -> House; Invoice, Packing List, COO -> House QAM-H0201', expected_result: 'All documents linked under House QAM-H0201 (COO as Shipper Document); nothing in Unmatched/Unclassified; Missing Docs ''All present'''}
+    - {id: DXB-M03, mode: email, scenario: 'Mock DXB-M03: Air third-country, complete set', docs: 'MAWB 999-90000031 (MXP -> ADD -> LUN), HAWB QAM-H0301, Invoice INV-M03-1', sample_ref: 999-90000031, expected_mapping: 'MAWB -> Master; HAWB -> House; Invoice -> House', expected_result: 'Master + House created; routing MXP -> ADD -> LUN (2 legs); final destination LUN; invoice under the House'}
+    - {id: SEA-DXB-M04, mode: email, scenario: 'Mock DXB-M04: Sea third-country, complete set', docs: 'MBL QAMOCKMBL0004 (Valencia -> Jebel Ali -> Dammam), HBL QAMOCKHBL0004, Invoice INV-M04-1', sample_ref: QAMOCKMBL0004, expected_mapping: 'MBL -> Master; HBL -> House; Invoice -> House', expected_result: 'Master + House created; Place of Delivery DAMMAM (SA); invoice under the House'}
+    - {id: SEA-DXB-M05, mode: email, scenario: 'Mock DXB-M05: Sea with agent Debit Note', docs: 'MBL QAMOCKMBL0005, HBL QAMOCKHBL0005, Debit Note DN-M05-1 billed to LOGISTEED MIDDLE EAST LOGISTICS LLC', sample_ref: QAMOCKMBL0005, expected_mapping: 'MBL -> Master; HBL -> House; Debit Note -> Master', expected_result: 'Debit Note linked under the Master (not as House invoice); Master Doc XML excludes it'}
+    - {id: DXB-M06, mode: email, scenario: 'Mock DXB-M06: Courier pre-alert', docs: 'Courier waybill QAX-9990000061 + Invoice INV-M06-1', sample_ref: QAX-9990000061, expected_mapping: 'To confirm with product: courier waybill -> House (Air), invoice -> House', expected_result: 'Pre-alert created, mode Air, courier waybill classified (not Unclassified); invoice linked'}
+    - {id: DXB-M07-1, mode: email, scenario: 'Mock DXB-M07: invoice for an existing set (DXB-007), sent alone as a follow-up', docs: 'Mock invoice quoting MI26107584', sample_ref: 'MI26107584', expected_mapping: 'Invoice -> House MI26107584 of DXB-007', expected_result: 'Invoice linked under House MI26107584; Missing Docs no longer shows Invoice'}
+    - {id: DXB-M07-2, mode: email, scenario: 'Mock DXB-M07: invoice for an existing set (DXB-013), sent alone as a follow-up', docs: 'Mock invoice quoting TWW-00222053', sample_ref: 'TWW-00222053', expected_mapping: 'Invoice -> House TWW-00222053 of DXB-013', expected_result: 'Invoice linked under House TWW-00222053; Missing Docs no longer shows Invoice'}
+    - {id: SEA-DXB-M07-3, mode: email, scenario: 'Mock DXB-M07: invoice for an existing set (SEA-DXB-001 House 1), sent alone as a follow-up', docs: 'Mock invoice quoting 302392/2026/GE', sample_ref: '302392/2026/GE', expected_mapping: 'Invoice -> House 302392/2026/GE of SEA-DXB-001 House 1', expected_result: 'Invoice linked under House 302392/2026/GE; Missing Docs no longer shows Invoice'}
+    - {id: SEA-DXB-M07-4, mode: email, scenario: 'Mock DXB-M07: invoice for an existing set (SEA-DXB-001 House 2), sent alone as a follow-up', docs: 'Mock invoice quoting 302392/2026/GE-A', sample_ref: '302392/2026/GE-A', expected_mapping: 'Invoice -> House 302392/2026/GE-A of SEA-DXB-001 House 2', expected_result: 'Invoice linked under House 302392/2026/GE-A; Missing Docs no longer shows Invoice'}
+    - {id: SEA-DXB-M07-5, mode: email, scenario: 'Mock DXB-M07: invoice for an existing set (SEA-DXB-002), sent alone as a follow-up', docs: 'Mock invoice quoting SSLIN0004987', sample_ref: 'SSLIN0004987', expected_mapping: 'Invoice -> House SSLIN0004987 of SEA-DXB-002', expected_result: 'Invoice linked under House SSLIN0004987; Missing Docs no longer shows Invoice'}
+    - {id: SEA-DXB-E01, mode: email, scenario: 'Mock DXB-E01: Move Type normalisation variants', docs: '5 HBLs QAMOCKHBL1101..1105 with Move Type printed as ''CFSCFS'', ''CYCY'', ''CY-CFS'', ''CFS CY'', ''CFSDR'' (+ one MBL)', sample_ref: QAMOCKMBL0011, expected_mapping: 'MBL -> Master; 5 HBLs -> 5 Houses', expected_result: 'Move Type shown as CFS/CFS, CY/CY, CY/CFS, CFS/CY, CFS/DR respectively'}
+    - {id: DXB-E02, mode: email, scenario: 'Mock DXB-E02: Freight payment not found', docs: 'MAWB 999-90000072 + HAWB QAM-H0702 with the freight / charges boxes left blank', sample_ref: 999-90000072, expected_mapping: 'MAWB -> Master; HAWB -> House', expected_result: 'Freight Payment empty or ''Freight Not Found''; on push: XML push blocked with the Freight Payment error message'}
+    - {id: DXB-E03, mode: email, scenario: 'Mock DXB-E03: House without Incoterm', docs: 'MAWB 999-90000073 + HAWB QAM-H0703 + Invoice INV-E03-1 (no Incoterm anywhere)', sample_ref: 999-90000073, expected_mapping: 'MAWB -> Master; HAWB, Invoice -> House', expected_result: 'House Incoterm empty; on push: ''House Job and Document XML push failed - the Incoterm field is empty'''}
+    - {id: SEA-DXB-E04, mode: individual, scenario: 'Mock DXB-E04: HBL sent alone that prints its MBL number', docs: 'Email 1: MBL QAMOCKMBL0014. Email 2: HBL QAMOCKHBL0014 printing ''MBL No.: QAMOCKMBL0014''', sample_ref: QAMOCKMBL0014, expected_mapping: 'MBL -> Master (email 1); HBL -> House of the same Master (email 2)', expected_result: 'Email 2 linked as follow-up of the MBL pre-alert; House created under Master QAMOCKMBL0014; Missing Docs updated; no Unmatched'}
+    - {id: DXB-E05, mode: email, scenario: 'Mock DXB-E05: Near-miss consignee name', docs: 'MAWB 999-90000075 + HAWB QAM-H0705, consignee ''QA MOCK BUILDING MATERIALS TRADING LLC'' (not in the party list)', sample_ref: 999-90000075, expected_mapping: 'MAWB -> Master; HAWB -> House', expected_result: 'House consignee name as printed; Consignee ID empty (no other party with the same words selected)'}
+    - {id: DXB-E06, mode: email, scenario: 'Mock DXB-E06: Direct Air third-country (no HAWB)', docs: 'MAWB 999-90000076 (MXP -> ADD -> LUN), consignee QA MOCK ZAMBIA LTD, + Invoice INV-E06-1', sample_ref: 999-90000076, expected_mapping: 'MAWB -> Master + House (''Direct BL - house from Master''); Invoice -> House', expected_result: 'Master + House from the same MAWB; invoice under the House; no Master draft ''Awaiting MAWB document'''}
+    - {id: DXB-E07, mode: email, scenario: 'Mock DXB-E07: Multi-page invoice with an order reference', docs: 'MAWB 999-90000077 + HAWB QAM-H0707 + 3-page Invoice INV-E07-1 (''Pag 1 di 3''.. ''Pag 3 di 3'', page 1 prints ''Order Confirmation OC-777'')', sample_ref: 999-90000077, expected_mapping: 'MAWB -> Master; HAWB -> House; Invoice (3 pages) -> House', expected_result: 'Invoice x3 linked as ONE invoice under the House; no page classified as PO / Shipper Document'}
+  sample_ref_overrides: {}
+  samples_dir: samples/dubai
+  case_interval_seconds: 30
+  subject_includes_case_id: true
+  columns:
+    case_id: TC ID
+    scenario: Scenario
+    docs: Document Combination
+    expected_mapping: Expected Mapping
+    xml_rule: XML / CargoWise Validation
+    expected_result: Expected Result
+    quadance_job: Quadance Job no.
+    nexus_job: NexusJob no.
+testsuite_sea:
+  workbook: knowledge_base/dubai/testcases/Dubai_Regression.xlsx
+  sheet_tab: Dubai - Regression
+  id_pattern: ^SEA-DXB-\d{3}$
+  scenarios:
+  - As Received
+  - Individual Mapping
+  exclude_doc_contains: []
+  sample_ref_pattern: (DXB-REG-\d{3})
+  columns:
+    case_id: TC ID
+    scenario: Scenario
+    docs: Document Combination
+    expected_mapping: Expected Mapping
+    xml_rule: XML / CargoWise Validation
+    expected_result: Expected Result
+    quadance_job: Quadance Job no.
+    nexus_job: NexusJob no.
+validation:
+  direct_master_cases: [DXB-003, DXB-006, DXB-010, SEA-DXB-015]   # Direct Master AWB: the House is checked against the same AWB page
+  case_ipa:                        # PROD demo tenant: our samples already there under another subject, validated in place (01 Dec 2026)
+    DXB-004: IPA/808/2026-27       # Kiransundhar 'Production for dubai testing 2' (MAWB 176-60398380 / HAWB MI26107171)
+    DXB-011: IPA/822/2026-27       # 2nd House MI26108527 of MAWB 607-53519476 (same as DXB-009): merged into IPA/822 as follow-up IPA/824
+    SEA-DXB-012: IPA/832/2026-27   # Elango 'Fwd: Dubai prealert testing with debit note' (HBL HNBJEA2604779, MBL HASLC56261001533)
+    SEA-DXB-015: IPA/837/2026-27   # Pradeep resent CLR2664 (Direct BL MEDUY0476679) on 02-12 16:59; IPA/826 removed
+  type_aliases:
+    MASTER:
+    - MASTER
+    - MAWB
+    - MBL
+    - MASTER AWB
+    - MASTER AIR WAYBILL
+    HOUSE:
+    - HOUSE
+    - HAWB
+    - HBL
+    - HOUSE AWB
+    - HOUSE AIR WAYBILL
+    MANIFEST:
+    - MANIFEST
+    PACKING LIST:
+    - PACKING
+    INVOICE:
+    - INVOICE
+    DEBIT NOTE:
+    - DEBIT
+    DELIVERY NOTE:
+    - DELIVERY NOTE
+    - DELIVERYNOTE
+    - DLV
+    SHIPPER DOCUMENT:
+    - SHIPPER DOC
+    - SHIPPERDOC
+    - CERTIFICATE OF ORIGIN
+    - DECLARATION
+    PO:
+    - PO CONFIRMATION
+    - PURCHASE ORDER
+    - ORDER CONFIRMATION
+    - PO
+  initial_wait_seconds: 180
+  poll_seconds: 20
+  max_wait_seconds: 420
+  expected_job_type: New Job
+  expected_master_status: CW Sync Pending
+  expected_house_status: CW Sync Pending
+  airport_names: {}
+  type_alternates:
+    PO:
+    - SHIPPER DOCUMENT
+  fail_on_unexpected: false
+  evidence: true
+bugsheet:
+  spreadsheet_id: TO-BE-PROVIDED
+  tab_gid: 0
+  tab_name: ''
+  backend: auto
+  token_file: secrets/google_bugs_token.json
+  evidence_folder_id: 1eHTlsLWfCO0zNkMFEdYvsLVppRdXZVYe   # the team's evidence folder; this tenant writes only under its own 'Dubai' sub-folder
+  evidence_path:
+  - Regression testing
+  - Nexus Automated Test Evidence
+  - Dubai PROD demo
+  - '{date}'
+  - 02 Bugs
+  evidence_date_format: '%Y-%m-%d'
+  reported_by: Vigneshwaran S
+  date_format: '%d/%m/%Y'
+  defaults:
+    Status: Not Taken
+    Severity: High
+    MOT: Air
+    Reported Team: QA Team
+  columns:
+  - Bug ID
+  - Date
+  - Module
+  - Test Case ID
+  - Quadance Job No
+  - Nexus Job No
+  - Bug Summary
+  - Expected Result
+  - Actual Result
+  - Severity
+  - Status
+  - Evidence
+  - Reported By
+air_manifest_scenarios:
+  folder: air manifest individual scenarios
+  cases: {}
+xml_rules:                          # Dubai XML checks (03 Dec 2026): ./nx --tenant dubai_prod validate-xml --xml <folder>; capture with capture-xml
+  - xml: job
+    id: DXB-BRANCH-EVENT
+    ref: "Dubai Sl 5 / Enhancement R9"
+    label: "Event branch code (Dubai branch)"
+    scope: consol
+    path: DataContext/EventBranch/Code
+    expect_contains: AEDXB
+  - xml: job
+    id: DXB-BRANCH-JOBCOSTING
+    ref: "Dubai Sl 5"
+    label: "House JobCosting branch code"
+    scope: subshipment
+    path: JobCosting/Branch/Code
+    expect_contains: AEDXB
+  - xml: job
+    id: DXB-SUB-EVENTBRANCH
+    ref: "Dubai Sl 5 / Enhancement R9"
+    label: "House event branch code"
+    scope: subshipment
+    path: DataContext/EventBranch/Code
+    expect_contains: AEDXB
+  - xml: job
+    id: DXB-PAYMENT-CONSOL
+    ref: "Dubai Sl 12 / UAT bug 123"
+    label: "Master payment method present (PPD/CCX)"
+    scope: consol
+    path: PaymentMethod/Code
+    expect_in: [PPD, CCX]
+  - xml: job
+    id: DXB-PAYMENT-HOUSE
+    ref: "Dubai Sl 12 / UAT bug 123"
+    label: "House payment method present (PPD/CCX)"
+    scope: subshipment
+    path: PaymentMethod/Code
+    expect_in: [PPD, CCX]
+  - xml: job
+    id: DXB-INCOTERM-HOUSE
+    ref: "House push rule (push fails on an empty Incoterm)"
+    label: "House Incoterm present"
+    scope: subshipment
+    path: ShipmentIncoTerm/Code
+    expect_present: true
+  - xml: job
+    id: DXB-CONTAINER-MODE
+    ref: "Enhancement R55 (Load Term, default FCL)"
+    label: "Container mode / load term"
+    scope: consol
+    path: ContainerMode/Code
+    expect_in: [FCL, LCL, LSE, ULD, BCN, BBK]
+  - xml: job
+    id: DXB-CONTAINER-TYPE
+    ref: "Enhancement R54 / UAT bug 294"
+    label: "First container type is a CargoWise code"
+    scope: consol
+    path: ContainerCollection/Container/ContainerType/Code
+    expect_in: [20GP, 40GP, 40HC, 45HC, 20RE, 40RE, 40RH, 20OT, 40OT, 20FR, 40FR, 20TK, 20HC]
+  - xml: job
+    id: DXB-DBL-CONSOL-TYPE
+    ref: "Enhancement R44/R52 / UAT bug 226 (DRT, not AGT)"
+    label: "Direct BL consol shipment type"
+    when: direct_bl
+    scope: consol
+    path: ShipmentType/Code
+    expect: DRT
+  - xml: job
+    id: DXB-DBL-WAYBILL
+    ref: "Enhancement R44/R52"
+    label: "Direct BL: House waybill = Master waybill"
+    kind: waybill_agree
+    when: direct_bl
+  - xml: job
+    id: DXB-SUB-TYPE
+    ref: "reference only (Japan rule Sl 53 = STD; Dubai rule to be confirmed)"
+    label: "House shipment type"
+    scope: subshipment
+    path: ShipmentType/Code
+    report_only: true
+uat_twin: dubai                     # PROD findings are compared with the same samples on Dubai UAT (user rule, 02 Dec 2026)
+tenant: dubai_prod

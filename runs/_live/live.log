@@ -67617,3 +67617,734 @@ Call log:
 14:08:06  BUG CANDIDATES: 0 new, 1 already known | 348 waiting for your decision.
 14:08:06  Nothing has been added to the bug sheet. Review them with:  ./nx bugs
 ===== finished =====
+
+===== preflight REG-001 REG-006 AMF-007 MH-001 · started 2026-11-29 23:37:17 =====
+23:37:17  live page: /home/unifo/Downloads/nexus_agent/runs/_live/index.html
+23:37:18  INFO session: Reusing saved Nexus session /home/unifo/Downloads/nexus_agent/state/nexus_session.json
+23:37:28  INFO cleanup: Bill No search 020-27293980 in Pre-Alerts: 0 row(s) []
+23:37:31  INFO cleanup: Bill No search 020-27293980 in Others: 0 row(s) []
+23:37:34  INFO cleanup: Bill No search ONAE26049373 in Pre-Alerts: 0 row(s) []
+23:37:37  INFO cleanup: Bill No search ONAE26049373 in Others: 0 row(s) []
+23:37:49  INFO cleanup: ID search IPA/2928/2026-27 in Pre-Alerts: 0 row(s) []
+23:37:52  INFO cleanup: ID search IPA/2928/2026-27 in Others: 0 row(s) []
+23:37:55  INFO cleanup: ID search IPA/2884/2026-27 in Pre-Alerts: 0 row(s) []
+23:37:58  INFO cleanup: ID search IPA/2884/2026-27 in Others: 0 row(s) []
+23:38:01  INFO cleanup: ID search IPA/2747/2026-27 in Pre-Alerts: 0 row(s) []
+23:38:05  INFO cleanup: ID search IPA/2747/2026-27 in Others: 0 row(s) []
+23:38:08  INFO cleanup: ID search IPA/2693/2026-27 in Pre-Alerts: 0 row(s) []
+23:38:11  INFO cleanup: ID search IPA/2693/2026-27 in Others: 0 row(s) []
+23:38:22  INFO cleanup: Email Subject search FJ-0000723 in Pre-Alerts: 0 row(s) []
+23:38:26  INFO cleanup: Email Subject search FJ-0000723 in Others: 0 row(s) []
+23:38:30  REG-001: CLEAR - not in Nexus (searched 020-27293980, ONAE26049373, IPA/2928/2026-27, IPA/2884/2026-27, IPA/2747/2026-27, IPA/2693/2026-27, FJ-0000723); it can be sent.
+23:38:38  INFO cleanup: Bill No search 160-15585765 in Pre-Alerts: 1 row(s) ['IPA/3058/2026-27']
+23:38:41  INFO cleanup: Bill No search 160-15585765 in Others: 0 row(s) []
+23:38:44  INFO cleanup: Bill No search FLD6445 in Pre-Alerts: 1 row(s) ['IPA/3058/2026-27']
+23:38:47  INFO cleanup: Bill No search FLD6445 in Others: 0 row(s) []
+23:39:53  WARNING uat: the email list did not finish loading
+23:39:58  INFO cleanup: ID search IPA/3058/2026-27 in Pre-Alerts: 1 row(s) ['IPA/3058/2026-27']
+23:40:01  INFO cleanup: ID search IPA/3058/2026-27 in Others: 0 row(s) []
+23:40:04  INFO cleanup: ID search IPA/2988/2026-27 in Pre-Alerts: 0 row(s) []
+23:40:07  INFO cleanup: ID search IPA/2988/2026-27 in Others: 0 row(s) []
+23:40:10  INFO cleanup: ID search IPA/2931/2026-27 in Pre-Alerts: 0 row(s) []
+23:40:13  INFO cleanup: ID search IPA/2931/2026-27 in Others: 0 row(s) []
+23:40:17  INFO cleanup: ID search IPA/2750/2026-27 in Pre-Alerts: 0 row(s) []
+23:40:20  INFO cleanup: ID search IPA/2750/2026-27 in Others: 0 row(s) []
+23:40:32  INFO cleanup: Email Subject search FJ-0000518 in Pre-Alerts: 0 row(s) []
+23:40:35  INFO cleanup: Email Subject search FJ-0000518 in Others: 0 row(s) []
+23:40:40  REG-006: BLOCKED - 1 row(s) of this sample exist in Nexus (searched 160-15585765, FLD6445, IPA/3058/2026-27, IPA/2988/2026-27, IPA/2931/2026-27, IPA/2750/2026-27, FJ-0000518); NOT sent. Confirm manually which to delete:
+23:40:40      Pre-Alerts IPA/3058/2026-27   subject: REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | MANIFEST
+23:40:40                 from: vigneshwaran.s@unifo.in   received: 25-11-2026 01:35:19 PM   matched: 160-15585765, FLD6445, IPA/3058/2026-27   (the agent's own row: ./nx delete REG-006)
+23:40:48  INFO cleanup: Bill No search 020-02468826 in Pre-Alerts: 1 row(s) ['IPA/3087/2026-27']
+23:40:51  INFO cleanup: Bill No search 020-02468826 in Others: 0 row(s) []
+23:40:55  INFO cleanup: Bill No search TWW-0022 1556 in Pre-Alerts: 0 row(s) []
+23:40:58  INFO cleanup: Bill No search TWW-0022 1556 in Others: 0 row(s) []
+23:41:01  INFO cleanup: Bill No search TWW-00221556 in Pre-Alerts: 0 row(s) []
+23:41:04  INFO cleanup: Bill No search TWW-00221556 in Others: 0 row(s) []
+23:41:16  INFO cleanup: ID search IPA/3087/2026-27 in Pre-Alerts: 1 row(s) ['IPA/3087/2026-27']
+23:41:19  INFO cleanup: ID search IPA/3087/2026-27 in Others: 0 row(s) []
+23:41:23  INFO cleanup: ID search IPA/3013/2026-27 in Pre-Alerts: 0 row(s) []
+23:41:26  INFO cleanup: ID search IPA/3013/2026-27 in Others: 0 row(s) []
+23:41:29  INFO cleanup: ID search IPA/2951/2026-27 in Pre-Alerts: 0 row(s) []
+23:41:32  INFO cleanup: ID search IPA/2951/2026-27 in Others: 0 row(s) []
+23:41:44  INFO cleanup: Email Subject search 020-02468826 in Pre-Alerts: 1 row(s) ['IPA/3087/2026-27']
+23:41:48  INFO cleanup: Email Subject search 020-02468826 in Others: 0 row(s) []
+23:41:52  AMF-007: BLOCKED - 1 row(s) of this sample exist in Nexus (searched 020-02468826, TWW-0022 1556, TWW-00221556, IPA/3087/2026-27, IPA/3013/2026-27, IPA/2951/2026-27, 020-02468826); NOT sent. Confirm manually which to delete:
+23:41:52      Pre-Alerts IPA/3087/2026-27   subject: AMF-007 | QA agent trigger / Don't delete / Regression testing | Pre-Alert 020-02468826 | INDIVIDUAL | MANIFEST
+23:41:52                 from: vigneshwaran.s@unifo.in   received: 25-11-2026 01:49:14 PM   matched: 020-02468826, IPA/3087/2026-27   (the agent's own row: ./nx delete AMF-007)
+23:42:02  INFO cleanup: Bill No search 098-45997836 in Pre-Alerts: 1 row(s) ['IPA/2860/2026-27']
+23:42:05  INFO cleanup: Bill No search 098-45997836 in Others: 0 row(s) []
+23:42:08  INFO cleanup: Bill No search CAE00684799 in Pre-Alerts: 0 row(s) []
+23:42:11  INFO cleanup: Bill No search CAE00684799 in Others: 0 row(s) []
+23:42:14  INFO cleanup: Bill No search EVLHR035455 in Pre-Alerts: 0 row(s) []
+23:42:18  INFO cleanup: Bill No search EVLHR035455 in Others: 0 row(s) []
+23:42:21  INFO cleanup: Bill No search EVLHR035456 in Pre-Alerts: 1 row(s) ['IPA/2860/2026-27']
+23:42:24  INFO cleanup: Bill No search EVLHR035456 in Others: 0 row(s) []
+23:42:27  INFO cleanup: Bill No search EVLHR035465 in Pre-Alerts: 1 row(s) ['IPA/2860/2026-27']
+23:42:31  INFO cleanup: Bill No search EVLHR035465 in Others: 0 row(s) []
+23:42:42  INFO cleanup: ID search IPA/2772/2026-27 in Pre-Alerts: 0 row(s) []
+23:42:45  INFO cleanup: ID search IPA/2772/2026-27 in Others: 0 row(s) []
+23:42:48  INFO cleanup: ID search IPA/2710/2026-27 in Pre-Alerts: 0 row(s) []
+23:42:52  INFO cleanup: ID search IPA/2710/2026-27 in Others: 0 row(s) []
+23:43:03  INFO cleanup: Email Subject search FJ-0000088 in Pre-Alerts: 0 row(s) []
+23:43:07  INFO cleanup: Email Subject search FJ-0000088 in Others: 0 row(s) []
+23:43:11  MH-001: BLOCKED - 1 row(s) of this sample exist in Nexus (searched 098-45997836, CAE00684799, EVLHR035455, EVLHR035456, EVLHR035465, IPA/2772/2026-27, IPA/2710/2026-27, FJ-0000088); NOT sent. Confirm manually which to delete:
+23:43:11      Pre-Alerts IPA/2860/2026-27   subject: MH-004 | QA agent trigger / Don't delete / Regression testing | Pre-Alert EVLHR035465 | INDIVIDUAL | MANIFEST
+23:43:11                 from: vigneshwaran.s@unifo.in   received: 18-11-2026 12:42:39 PM   matched: 098-45997836, EVLHR035456, EVLHR035465   (NOT the agent's: delete only if you name it)
+===== finished =====
+
+===== delete REG-006 AMF-007 IPA/2860/2026-27 · started 2026-11-29 23:47:22 =====
+23:47:22  live page: /home/unifo/Downloads/nexus_agent/runs/_live/index.html
+23:47:24  INFO session: Reusing saved Nexus session /home/unifo/Downloads/nexus_agent/state/nexus_session.json
+23:47:44  IPA/2860/2026-27: Pre-Alerts deleted (confirmed in the 'Delete job' dialog)   MH-004 | QA agent trigger / Don't delete / Regression testing | Pre-Al
+23:48:18  INFO cleanup: Bill No search 020-02468826 in Pre-Alerts: 1 row(s) ['IPA/3087/2026-27']
+23:48:21  INFO cleanup: Bill No search 020-02468826 in Others: 0 row(s) []
+23:48:25  INFO cleanup: Bill No search 160-15585765 in Pre-Alerts: 1 row(s) ['IPA/3058/2026-27']
+23:48:28  INFO cleanup: Bill No search 160-15585765 in Others: 0 row(s) []
+23:48:31  INFO cleanup: Bill No search FLD6445 in Pre-Alerts: 1 row(s) ['IPA/3058/2026-27']
+23:48:34  INFO cleanup: Bill No search FLD6445 in Others: 0 row(s) []
+23:48:38  INFO cleanup: Bill No search TWW-0022 1556 in Pre-Alerts: 0 row(s) []
+23:48:41  INFO cleanup: Bill No search TWW-0022 1556 in Others: 0 row(s) []
+23:48:45  REG-006: bill numbers of this case: 160-15585765, FLD6445
+23:48:45  REG-006: NOT deleted, needs your confirmation (1):
+23:48:45      Pre-Alerts IPA/3058/2026-27   subject: REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | MANIFEST
+23:48:45                 from: vigneshwaran.s@unifo.in   received: 25-11-2026 01:35:19 PM   bill: 160-15585765
+23:48:45                 why: carries bill 160-15585765 of this case, but its subject is not 'REG-006 | ... QA agent trigger'
+23:49:47  WARNING uat: the email list did not finish loading
+23:50:08  REG-006: Others     IPA/3065/2026-27   deleted (confirmed in the 'Delete job' dialog)   REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-A
+23:50:11  REG-006: tab counts Pre-Alerts 0, Others 0  ->  Pre-Alerts 210, Others 327  (Nexus also removes related follow-up jobs of the same thread)
+23:50:11  REG-006: NOT ready to send again: 1 row(s) of this shipment are still in Nexus (a new email would be absorbed into them)
+23:50:11  AMF-007: bill numbers of this case: 020-02468826, TWW-0022 1556
+23:50:28  AMF-007: Pre-Alerts IPA/3087/2026-27   deleted (confirmed in the 'Delete job' dialog)   AMF-007 | QA agent trigger / Don't delete / Regression testing | Pre-A
+23:50:32  AMF-007: tab counts Pre-Alerts 210, Others 327  ->  Pre-Alerts 209, Others 327  (Nexus also removes related follow-up jobs of the same thread)
+23:50:32  AMF-007: ready to send again without --resend (1 sent-file records cleared)
+===== finished =====
+
+===== delete IPA/3058/2026-27 · started 2026-11-29 23:50:39 =====
+23:50:39  live page: /home/unifo/Downloads/nexus_agent/runs/_live/index.html
+23:50:40  INFO session: Reusing saved Nexus session /home/unifo/Downloads/nexus_agent/state/nexus_session.json
+23:51:44  WARNING uat: the email list did not finish loading
+23:52:02  IPA/3058/2026-27: -          not found in Nexus (loaded list and ID search, both tabs)   
+===== finished =====
+
+===== suite REG-001 REG-006 AMF-007 MH-001 · started 2026-11-29 23:54:46 =====
+23:54:46  live page: /home/unifo/Downloads/nexus_agent/runs/_live/index.html
+23:54:48  INFO session: Reusing saved Nexus session /home/unifo/Downloads/nexus_agent/state/nexus_session.json
+23:54:49  Pre-send check reused from the preflight just run (CLEAR, nothing sent since): REG-001
+23:54:57  INFO cleanup: Bill No search 160-15585765 in Pre-Alerts: 0 row(s) []
+23:55:00  INFO cleanup: Bill No search 160-15585765 in Others: 0 row(s) []
+23:55:03  INFO cleanup: Bill No search FLD6445 in Pre-Alerts: 0 row(s) []
+23:55:07  INFO cleanup: Bill No search FLD6445 in Others: 0 row(s) []
+23:55:18  INFO cleanup: ID search IPA/3058/2026-27 in Pre-Alerts: 0 row(s) []
+23:55:21  INFO cleanup: ID search IPA/3058/2026-27 in Others: 0 row(s) []
+23:55:25  INFO cleanup: ID search IPA/2988/2026-27 in Pre-Alerts: 0 row(s) []
+23:55:28  INFO cleanup: ID search IPA/2988/2026-27 in Others: 0 row(s) []
+23:55:31  INFO cleanup: ID search IPA/2931/2026-27 in Pre-Alerts: 0 row(s) []
+23:55:34  INFO cleanup: ID search IPA/2931/2026-27 in Others: 0 row(s) []
+23:55:37  INFO cleanup: ID search IPA/2750/2026-27 in Pre-Alerts: 0 row(s) []
+23:55:41  INFO cleanup: ID search IPA/2750/2026-27 in Others: 0 row(s) []
+23:55:53  INFO cleanup: Email Subject search FJ-0000518 in Pre-Alerts: 0 row(s) []
+23:55:56  INFO cleanup: Email Subject search FJ-0000518 in Others: 0 row(s) []
+23:56:00  REG-006: CLEAR - not in Nexus (searched 160-15585765, FLD6445, IPA/3058/2026-27, IPA/2988/2026-27, IPA/2931/2026-27, IPA/2750/2026-27, FJ-0000518); it can be sent.
+23:56:08  INFO cleanup: Bill No search 020-02468826 in Pre-Alerts: 0 row(s) []
+23:56:11  INFO cleanup: Bill No search 020-02468826 in Others: 0 row(s) []
+23:56:14  INFO cleanup: Bill No search TWW-0022 1556 in Pre-Alerts: 0 row(s) []
+23:56:17  INFO cleanup: Bill No search TWW-0022 1556 in Others: 0 row(s) []
+23:56:21  INFO cleanup: Bill No search TWW-00221556 in Pre-Alerts: 0 row(s) []
+23:56:24  INFO cleanup: Bill No search TWW-00221556 in Others: 0 row(s) []
+23:56:36  INFO cleanup: ID search IPA/3087/2026-27 in Pre-Alerts: 0 row(s) []
+23:56:39  INFO cleanup: ID search IPA/3087/2026-27 in Others: 0 row(s) []
+23:56:42  INFO cleanup: ID search IPA/3013/2026-27 in Pre-Alerts: 0 row(s) []
+23:56:45  INFO cleanup: ID search IPA/3013/2026-27 in Others: 0 row(s) []
+23:56:48  INFO cleanup: ID search IPA/2951/2026-27 in Pre-Alerts: 0 row(s) []
+23:56:51  INFO cleanup: ID search IPA/2951/2026-27 in Others: 0 row(s) []
+23:57:03  INFO cleanup: Email Subject search 020-02468826 in Pre-Alerts: 0 row(s) []
+23:57:06  INFO cleanup: Email Subject search 020-02468826 in Others: 0 row(s) []
+23:57:10  AMF-007: CLEAR - not in Nexus (searched 020-02468826, TWW-0022 1556, TWW-00221556, IPA/3087/2026-27, IPA/3013/2026-27, IPA/2951/2026-27, 020-02468826); it can be sent.
+23:57:19  INFO cleanup: Bill No search 098-45997836 in Pre-Alerts: 0 row(s) []
+23:57:22  INFO cleanup: Bill No search 098-45997836 in Others: 0 row(s) []
+23:57:26  INFO cleanup: Bill No search CAE00684799 in Pre-Alerts: 0 row(s) []
+23:57:29  INFO cleanup: Bill No search CAE00684799 in Others: 0 row(s) []
+23:57:32  INFO cleanup: Bill No search EVLHR035455 in Pre-Alerts: 0 row(s) []
+23:57:35  INFO cleanup: Bill No search EVLHR035455 in Others: 0 row(s) []
+23:57:38  INFO cleanup: Bill No search EVLHR035456 in Pre-Alerts: 0 row(s) []
+23:57:41  INFO cleanup: Bill No search EVLHR035456 in Others: 0 row(s) []
+23:57:44  INFO cleanup: Bill No search EVLHR035465 in Pre-Alerts: 0 row(s) []
+23:57:48  INFO cleanup: Bill No search EVLHR035465 in Others: 0 row(s) []
+23:57:59  INFO cleanup: ID search IPA/2772/2026-27 in Pre-Alerts: 0 row(s) []
+23:58:02  INFO cleanup: ID search IPA/2772/2026-27 in Others: 0 row(s) []
+23:58:06  INFO cleanup: ID search IPA/2710/2026-27 in Pre-Alerts: 0 row(s) []
+23:58:09  INFO cleanup: ID search IPA/2710/2026-27 in Others: 0 row(s) []
+23:58:20  INFO cleanup: Email Subject search FJ-0000088 in Pre-Alerts: 0 row(s) []
+23:58:24  INFO cleanup: Email Subject search FJ-0000088 in Others: 0 row(s) []
+23:58:28  MH-001: CLEAR - not in Nexus (searched 098-45997836, CAE00684799, EVLHR035455, EVLHR035456, EVLHR035465, IPA/2772/2026-27, IPA/2710/2026-27, FJ-0000088); it can be sent.
+23:58:28  INFO local_sender: SCREENING FJ-0000723 - Consolidated - 1M,1H,Packinglist and CIV.pdf: 7 page(s): MBL pages 1; MANIFEST pages 2; HBL pages 3; INVOICE pages 4-6; PACKING pages 7
+23:58:32  INFO local_sender: Sent 'REG-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert ONAE26049373 | CONSOLIDATED (MASTER+MANIFEST+HOUSE+INVOICE+PACKING LIST)' to test.prealert.nexus@unifo.in (message id 1a22890d9296fa93)
+23:58:32  REG-001: sent, now validating in Nexus ...
+23:58:32  INFO validate: REG-001: waiting 179s for Nexus to process the email before checking
+23:59:02  INFO validate: REG-001: waiting 149s for Nexus to process the email before checking
+23:59:32  INFO validate: REG-001: waiting 119s for Nexus to process the email before checking
+00:00:02  INFO validate: REG-001: waiting 89s for Nexus to process the email before checking
+00:00:32  INFO validate: REG-001: waiting 59s for Nexus to process the email before checking
+00:01:02  INFO validate: REG-001: waiting 29s for Nexus to process the email before checking
+00:01:35  INFO uat: REG-001 | not ready in Nexus yet, retrying in 20s
+00:01:59  INFO uat: REG-001 | not ready in Nexus yet, retrying in 20s
+00:02:23  INFO uat: REG-001 | not ready in Nexus yet, retrying in 20s
+00:02:47  INFO uat: REG-001 | not ready in Nexus yet, retrying in 20s
+00:03:11  INFO uat: REG-001 | not ready in Nexus yet, retrying in 20s
+00:03:37  INFO uat: REG-001 | not ready in Nexus yet, retrying in 20s
+00:04:01  INFO uat: REG-001 | not ready in Nexus yet, retrying in 20s
+00:04:25  INFO uat: REG-001 | not ready in Nexus yet, retrying in 20s
+00:04:49  INFO uat: REG-001 | not ready in Nexus yet, retrying in 20s
+00:05:13  INFO uat: REG-001 | not ready in Nexus yet, retrying in 20s
+00:05:38  REG-001: FAIL NOT_RECEIVED  (seen s after sending)
+00:05:40  INFO local_sender: Sent 'REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | MANIFEST' to test.prealert.nexus@unifo.in (message id 1a22897620f41618)
+00:05:40  INFO local_sender: waiting 30s before the next email (one by one, never in parallel)
+00:06:12  INFO local_sender: Sent 'REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | DEBIT NOTE' to test.prealert.nexus@unifo.in (message id 1a22897e0b849c32)
+00:06:12  INFO local_sender: waiting 30s before the next email (one by one, never in parallel)
+00:06:44  INFO local_sender: Sent 'REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | HOUSE' to test.prealert.nexus@unifo.in (message id 1a228985ddbb91b8)
+00:06:44  INFO local_sender: waiting 30s before the next email (one by one, never in parallel)
+00:07:15  INFO local_sender: Sent 'REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | INVOICE' to test.prealert.nexus@unifo.in (message id 1a22898d6ae3793e)
+00:07:15  INFO local_sender: waiting 30s before the next email (one by one, never in parallel)
+11:54:29  WARNING local_sender: send attempt 1/3 failed: The read operation timed out
+11:54:37  INFO local_sender: Sent 'REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | MASTER' to test.prealert.nexus@unifo.in (message id 1a22b20716ef49b1)
+11:54:37  INFO local_sender: waiting 30s before the next email (one by one, never in parallel)
+11:58:13  INFO local_sender: [india] another run (any tenant) sent an email 0s ago: waiting 29s (one by one, never in parallel)
+11:58:45  INFO local_sender: Sent 'REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | PACKING LIST' to test.prealert.nexus@unifo.in (message id 1a22b243b635a81b)
+11:58:45  REG-006: sent, now validating in Nexus ...
+11:58:45  INFO validate: REG-006: waiting 179s for Nexus to process the email before checking
+11:59:15  INFO validate: REG-006: waiting 149s for Nexus to process the email before checking
+11:59:45  INFO validate: REG-006: waiting 119s for Nexus to process the email before checking
+12:00:15  INFO validate: REG-006: waiting 89s for Nexus to process the email before checking
+12:00:45  INFO validate: REG-006: waiting 59s for Nexus to process the email before checking
+12:01:15  INFO validate: REG-006: waiting 29s for Nexus to process the email before checking
+12:02:49  REG-006: PASS CREATED_IN_NEXUS IPA/3179/2026-27 (seen 185s after sending)
+12:02:49  REG-006: checking the Master data against the document ...
+12:03:53  WARNING uat: the email list did not finish loading
+12:03:54  REG-006  MASTER DATA  ERROR      source: FJ-0000518 - MA-1.pdf page 1   no pre-alert for REG-006 in Nexus (checked the Pre-Alerts tab)
+12:03:54  REG-006: checking the House data against the document ...
+12:04:31  REG-006  HOUSE DATA  PASS   IPA/3179/2026-27   source: FJ-0000518 - HA-4.pdf page 1
+12:04:31    ALL FIELDS SHOWN IN NEXUS (50)
+12:04:31       1. Shipment Details · Job Number : (empty)
+12:04:31       2. Shipment Details · Page Nos. : 1
+12:04:31       3. Shipment Details · Bill No. : FLD6445
+12:04:31       4. Shipment Details · Shipper : ARCONIC (KUNSHAN) ALUMINUM PRODUCTS CO.,LTD,
+12:04:31       5. Shipment Details · Shipper ID : ARCKUNBJS
+12:04:31       6. Shipment Details · Consignee : MODINE THERMAL SYSTEMS PVT LTD
+12:04:31       7. Shipment Details · Consignee ID : MODTHEMAA
+12:04:31       8. Shipment Details · Branch : MAA
+12:04:31       9. Shipment Details · Job Type : New Job
+12:04:31      10. Shipment Details · Status : CW Sync Pending
+12:04:31      11. House Air Waybill · House Number (top right) : FLD6445
+12:04:31      12. House Air Waybill · House Number (bottom right) : FLD6445
+12:04:31      13. House Air Waybill · Master AWB Reference : 160-15585765
+12:04:31      14. Shipper · Name : ARCONIC (KUNSHAN) ALUMINUM PRODUCTS CO.,LTD,
+12:04:31      15. Shipper · Address : NO.111 YANHU ROAD,HUAQIAO ECONOMIC DEVELOPMEN T, CN
+12:04:31      16. Shipper · Postal Code : (empty)
+12:04:31      17. Shipper · Party ID : ARCKUNBJS
+12:04:31      18. Consignee · Name : MODINE THERMAL SYSTEMS PVT LTD
+12:04:31      19. Consignee · Address : K-7,SIPCOT INDUSTRIAL PARK, MAMBAKKAM VILLAGE, SUNGUVARCHATIRAM 602106, TAMIL NADU, KANCHEEPURAM, TN, IN
+12:04:31      20. Consignee · Postal Code : 602106
+12:04:31      21. Consignee · Party ID : MODTHEMAA
+12:04:31      22. Agent · Agent / Origin Party (free text) : JIANGSU FEILIKS INTERNATIONAL LOGISTICS INC. SHANGHAI BRANCH
+12:04:31      23. Freight · Freight Payment : FREIGHT COLLECT
+12:04:31      24. Routing · Airport Of Departure : SHANGHAI
+12:04:31      25. Routing · Final Destination Airport : CHENNAI
+12:04:31      26. Flight Route · Type : direct
+12:04:31      27. Segment 1 · From : PVG
+12:04:31      28. Segment 1 · To : MAA
+12:04:31      29. Segment 1 · Polname : SHANGHAI
+12:04:31      30. Segment 1 · Polctry : CN
+12:04:31      31. Segment 1 · Podname : Madras
+12:04:31      32. Segment 1 · Podctry : IN
+12:04:31      33. Segment 1 · Carrier Name : Cathay Pacific
+12:04:31      34. Segment 1 · Carrier Code : CX
+12:04:31      35. Segment 1 · Flight Number : CX051
+12:04:31      36. Segment 1 · Flight Date : 20/08/2026
+12:04:31      37. Cargo · Pieces : 3
+12:04:31      38. Cargo · Pieces Unit : PCS
+12:04:31      39. Cargo · Gross Weight : 2683
+12:04:31      40. Cargo · Gross Weight Unit : KGS
+12:04:31      41. Cargo · Chargeable Weight : 2683
+12:04:31      42. Cargo · Chargeable Weight Unit : KGS
+12:04:31      43. Cargo · Nature And Quantity Of Goods : Cladding Aluminum Coiled Sheet
+12:04:31  INV:149335506
+12:04:31  DIM(CM):110*110*88*3
+12:04:31      44. Cargo · Volume : 3.194
+12:04:31      45. Cargo · Volume Unit : CBM
+12:04:31      46. Reference · Shippers Reference : (empty)
+12:04:31      47. Reference · (unlabelled, empty) : (empty)
+12:04:31      48. Reference · Executed On : 19/08/2026
+12:04:31      49. Reference · (unlabelled, empty) : (empty)
+12:04:31      50. Other · Incoterm : FOB – Free On Board
+12:04:31      count per section: Shipment Details 10, House Air Waybill 3, Shipper 4, Consignee 4, Agent 1, Freight 1, Routing 2, Flight Route 1, Segment 1 10, Cargo 9, Reference 4, Other 1  =  50 fields
+12:04:31    VALIDATION AGAINST THE DOCUMENT
+12:04:31    [Shipment Details]
+12:04:31      INFO            Job Number                     doc:                                          | nexus:    [assigned later when the job is created]
+12:04:31      INFO            Page Nos.                      doc:                                          | nexus: 1   [page of the house within its document group]
+12:04:31      PASS            Bill No.                       doc: FLD6445                                  | nexus: FLD6445
+12:04:31      PASS            Shipper                        doc: ARCONIC (KUNSHAN) ALUMINUM PRODUCTS CO., | nexus: ARCONIC (KUNSHAN) ALUMINUM PRODUCTS CO.,LT   [shipper found in the document block]
+12:04:31      PASS            Shipper ID                     doc: ARCKUNBJS                                | nexus: ARCKUNBJS   [same as the Party ID in the data panel]
+12:04:31      PASS            Consignee                      doc: MODINE THERMAL SYSTEMS PVT.LTD. K-7, SIP | nexus: MODINE THERMAL SYSTEMS PVT LTD   [consignee found in the document block]
+12:04:31      PASS            Consignee ID                   doc: MODTHEMAA                                | nexus: MODTHEMAA   [same as the Party ID in the data panel]
+12:04:31      PASS            Branch                         doc: MAA                                      | nexus: MAA   [MAA = Chennai]
+12:04:31      PASS            Job Type                       doc: New Job                                  | nexus: New Job
+12:04:31      PASS            Status                         doc: CW Sync Pending                          | nexus: CW Sync Pending
+12:04:31    [House Air Waybill]
+12:04:31      PASS            House Number (top right)       doc: FLD6445                                  | nexus: FLD6445
+12:04:31      PASS            House Number (bottom right)    doc: FLD6445                                  | nexus: FLD6445
+12:04:31      PASS            Master AWB Reference           doc: 160-15585765                             | nexus: 160-15585765
+12:04:31    [Shipper]
+12:04:31      PASS            Name                           doc: ARCONIC (KUNSHAN) ALUMINUM PRODUCTS CO., | nexus: ARCONIC (KUNSHAN) ALUMINUM PRODUCTS CO.,LT   [name found in the document block]
+12:04:31      INFO            Address                        doc: (not available in the document)          | nexus: NO.111 YANHU ROAD,HUAQIAO ECONOMIC DEVELOP   [the document prints no such value: not available in the document (6/9 words)  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+12:04:31      INFO            Postal Code                    doc: (see document block)                     | nexus:    [empty in the party master]
+12:04:31      INFO            Party ID                       doc:                                          | nexus: ARCKUNBJS   [assigned by the Nexus party master, not printed on the document]
+12:04:31    [Consignee]
+12:04:31      PASS            Name                           doc: MODINE THERMAL SYSTEMS PVT.LTD. K-7, SIP | nexus: MODINE THERMAL SYSTEMS PVT LTD   [name found in the document block]
+12:04:31      PASS            Address                        doc: VILLAGE,SUNGUVARCHATIRAM,KANCHEEPURAM DI | nexus: K-7,SIPCOT INDUSTRIAL PARK, MAMBAKKAM VILL   [9/10 words of the Nexus address are on the document]
+12:04:31      INFO            Postal Code                    doc: (none printed)                           | nexus: 602106   [no postal code is printed in the document block (party-master value)]
+12:04:31      INFO            Party ID                       doc:                                          | nexus: MODTHEMAA   [assigned by the Nexus party master, not printed on the document]
+12:04:31    [Agent]
+12:04:31      PASS            Agent / Origin Party (free text) doc: JIANGSU FEILIKS INTERNATIONAL LOGISTICS  | nexus: JIANGSU FEILIKS INTERNATIONAL LOGISTICS IN   [same party as the Master's shipper (origin agent)]
+12:04:31    [Freight]
+12:04:31      PASS            Freight Payment                doc: FREIGHT COLLECT (code CC)                | nexus: FREIGHT COLLECT
+12:04:31    [Routing]
+12:04:31      NOT_VERIFIABLE  Airport Of Departure           doc:                                          | nexus: SHANGHAI   [could not be read from the document]
+12:04:31      NOT_VERIFIABLE  Final Destination Airport      doc:                                          | nexus: CHENNAI   [could not be read from the document]
+12:04:31    [Flight Route]
+12:04:31      PASS            Type                           doc: direct                                   | nexus: direct
+12:04:31    [Segment 1]
+12:04:31      NOT_VERIFIABLE  From                           doc:                                          | nexus: PVG   [could not be read from the document]
+12:04:31      PASS            To                             doc: MAA                                      | nexus: MAA
+12:04:31      INFO            Polname                        doc:                                          | nexus: SHANGHAI   [airport name from the Nexus airport master]
+12:04:31      INFO            Polctry                        doc:                                          | nexus: CN   [country of the airport (Nexus airport master)]
+12:04:31      INFO            Podname                        doc:                                          | nexus: Madras   [airport name from the Nexus airport master]
+12:04:31      INFO            Podctry                        doc:                                          | nexus: IN   [country of the airport (Nexus airport master)]
+12:04:31      INFO            Carrier Name                   doc: (not available in the document)          | nexus: Cathay Pacific   [the document prints no such value: not available in the document (0/2 words)  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+12:04:31      PASS            Carrier Code                   doc: CX                                       | nexus: CX
+12:04:31      NOT_VERIFIABLE  Flight Number                  doc:                                          | nexus: CX051   [could not be read from the document]
+12:04:31      NOT_VERIFIABLE  Flight Date                    doc:                                          | nexus: 20/08/2026   [flight date not found in the document]
+12:04:31    [Cargo]
+12:04:31      PASS            Pieces                         doc: 3                                        | nexus: 3
+12:04:31      INFO            Pieces Unit                    doc:                                          | nexus: PCS   [unit not printed on the AWB (PCS is the Nexus default)]
+12:04:31      PASS            Gross Weight                   doc: 2683.00                                  | nexus: 2683
+12:04:31      PASS            Gross Weight Unit              doc: KGS                                      | nexus: KGS
+12:04:31      PASS            Chargeable Weight              doc: 2683                                     | nexus: 2683
+12:04:31      PASS            Chargeable Weight Unit         doc: KGS                                      | nexus: KGS
+12:04:31      PASS            Nature And Quantity Of Goods   doc: Cladding Aluminum Coiled Sheet INV:14933 | nexus: Cladding Aluminum Coiled Sheet INV:1493355
+12:04:31      NOT_VERIFIABLE  Volume                         doc:                                          | nexus: 3.194   [could not be read from the document]
+12:04:31      NOT_VERIFIABLE  Volume Unit                    doc:                                          | nexus: CBM   [could not be read from the document]
+12:04:31    [Reference]
+12:04:31      NOT_VERIFIABLE  Shippers Reference             doc:                                          | nexus:    [could not be read from the document]
+12:04:31      INFO            (unlabelled, empty)            doc:                                          | nexus:    [empty field, no label]
+12:04:31      PASS            Executed On                    doc: 19-Aug-26                                | nexus: 19/08/2026
+12:04:31      INFO            (unlabelled, empty)            doc:                                          | nexus:    [empty field, no label]
+12:04:31    [Other]
+12:04:31      NOT_VERIFIABLE  Incoterm                       doc:                                          | nexus: FOB – Free On Board   [could not be read from the document]
+12:04:31    50 fields shown in Nexus | compared with the document: 26 (PASS 26, FAIL 0, REVIEW 0, KNOWN 0) | INFO (no document value): 15 | NOT_VERIFIABLE: 9
+12:04:31  REG-006: checking the Manifest, Invoice and Packing List data against the documents ...
+12:05:33  (baseline) REG-006 Invoice · Invoice · Gross Weight now matches the document: bug possibly FIXED (bug sheet row 272)
+12:05:33  REG-006  MANIFEST DATA  PASS   IPA/3179/2026-27   source: FJ-0000518 - Airwaybill.pdf page 1
+12:05:33    ALL FIELDS SHOWN IN NEXUS (8)
+12:05:33       1. Manifest · Master Air Waybill : 160-15585765
+12:05:33       2. Manifest · Air Waybill No : FLD6445
+12:05:33       3. Manifest · Pieces : 3
+12:05:33       4. Manifest · Weight : 2683
+12:05:33       5. Shipper · Name : ARCONIC ( KUNSHAN ) CO . , LTD .
+12:05:33       6. Shipper · Address : NO.111 , YANHU ROAD , HUAQIAO TOWN , KUNSHAN CITY CHINA TEL : +86 512 57698888 FAX : +86 512 57698810 USCI : 913200007859834643
+12:05:33       7. Consignee · Name : MODINE THERMAL SYSTEMS ALUMINUM PRODUCTS PVT.LTD .
+12:05:33       8. Consignee · Address : K - 7 , SIPCOT INDUSTRIAL PARK , MAMBAKKAM VILLAGE , SUNGUVARCHATIRAM , KANCHEEPURAM DIST , TAMIL NADU
+12:05:33      count per section: Manifest 4, Shipper 2, Consignee 2  =  8 fields
+12:05:33    VALIDATION AGAINST THE DOCUMENT
+12:05:33    [Manifest]
+12:05:33      PASS            Master Air Waybill             doc: (found on the document)                  | nexus: 160-15585765   [value found on the document]
+12:05:33      PASS            Air Waybill No                 doc: (found on the document)                  | nexus: FLD6445   [value found on the document]
+12:05:33      PASS            Pieces                         doc: (found on the document)                  | nexus: 3   [value found on the document]
+12:05:33      PASS            Weight                         doc: (found on the document)                  | nexus: 2683   [value found on the document]
+12:05:33    [Shipper]
+12:05:33      PASS            Name                           doc: (found on the document)                  | nexus: ARCONIC ( KUNSHAN ) CO . , LTD .   [4/4 words found on the document]
+12:05:33      PASS            Address                        doc: (found on the document)                  | nexus: NO.111 , YANHU ROAD , HUAQIAO TOWN , KUNSH   [19/19 words found on the document]
+12:05:33    [Consignee]
+12:05:33      PASS            Name                           doc: (found on the document)                  | nexus: MODINE THERMAL SYSTEMS ALUMINUM PRODUCTS P   [7/7 words found on the document]
+12:05:33      PASS            Address                        doc: (found on the document)                  | nexus: K - 7 , SIPCOT INDUSTRIAL PARK , MAMBAKKAM   [11/12 words found on the document]
+12:05:33    8 fields shown in Nexus | compared with the document: 8 (PASS 8, FAIL 0, REVIEW 0, KNOWN 0) | INFO (no document value): 0 | NOT_VERIFIABLE: 0
+12:05:33  REG-006  INVOICE DATA  PASS   IPA/3179/2026-27   source: FJ-0000518 - IN-6.pdf page 1
+12:05:33    ALL FIELDS SHOWN IN NEXUS (19)
+12:05:33       1. Invoice · Invoice Number : 149335506
+12:05:33       2. Invoice · Invoice Date : 14/08/2026
+12:05:33       3. Invoice · Grand Total : 11, 273.41
+12:05:33       4. Invoice · Currency Code : USD
+12:05:33       5. Invoice · Po Number : 2026-08
+12:05:33       6. Invoice · Gross Weight : 2683
+12:05:33       7. Seller · Name : ARCONIC (KUNSHAN) ALUMINUM PRODUCTS CO., LTD.
+12:05:33       8. Seller · Address : NO.111, YANHU ROAD, HUAQIAO TOWN, KUNSHAN CITY CHINA
+12:05:33       9. Seller · Postal Code : 215332
+12:05:33      10. Buyer · Name : MODINE THERMAL SYSTEMS PVT.LTD.
+12:05:33      11. Buyer · Address : K-7, SIPCOT INDUSTRIAL PARK, MAMBAKKAM VILLAGE, SUNGUVARCHATIRAM, KANCHEEPURAM DIST, TAMIL NADU
+12:05:33      12. Buyer · Postal Code : (empty)
+12:05:33      13. Invoice · Order No : 1062778
+12:05:33      14. Invoice · Account No : (empty)
+12:05:33      15. Invoice · Customer No : (empty)
+12:05:33      16. Invoice · Delivery No : 149335506
+12:05:33      17. Invoice · Supplier No : (empty)
+12:05:33      18. Invoice · Reference No : (empty)
+12:05:33      19. Invoice · Incoterm : Select option
+12:05:33      count per section: Invoice 13, Seller 3, Buyer 3  =  19 fields
+12:05:33    VALIDATION AGAINST THE DOCUMENT
+12:05:33    [Invoice]
+12:05:33      PASS            Invoice Number                 doc: 149335506                                | nexus: 149335506   [same as the value printed on the document]
+12:05:33      PASS            Invoice Date                   doc: (found on the document)                  | nexus: 14/08/2026   [value found on the document]
+12:05:33      PASS            Grand Total                    doc: (found on the document)                  | nexus: 11, 273.41   [value found on the document]
+12:05:33      PASS            Currency Code                  doc: (found on the document)                  | nexus: USD   [value found on the document]
+12:05:33      PASS            Po Number                      doc: (found on the document)                  | nexus: 2026-08   [value found on the document]
+12:05:33      PASS            Gross Weight                   doc: (found on the document)                  | nexus: 2683   [value found on the document]
+12:05:33    [Seller]
+12:05:33      PASS            Name                           doc: (found on the document)                  | nexus: ARCONIC (KUNSHAN) ALUMINUM PRODUCTS CO., L   [6/6 words found on the document]
+12:05:33      PASS            Address                        doc: (found on the document)                  | nexus: NO.111, YANHU ROAD, HUAQIAO TOWN, KUNSHAN    [9/9 words found on the document]
+12:05:33      PASS            Postal Code                    doc: (found on the document)                  | nexus: 215332   [value found on the document]
+12:05:33    [Buyer]
+12:05:33      PASS            Name                           doc: (found on the document)                  | nexus: MODINE THERMAL SYSTEMS PVT.LTD.   [5/5 words found on the document]
+12:05:33      PASS            Address                        doc: (found on the document)                  | nexus: K-7, SIPCOT INDUSTRIAL PARK, MAMBAKKAM VIL   [12/12 words found on the document]
+12:05:33      INFO            Postal Code                    doc:                                          | nexus:    [empty in Nexus; no value located on the document]
+12:05:33    [Invoice]
+12:05:33      PASS            Order No                       doc: (found on the document)                  | nexus: 1062778   [value found on the document]
+12:05:33      INFO            Account No                     doc:                                          | nexus:    [empty in Nexus; no value located on the document]
+12:05:33      INFO            Customer No                    doc:                                          | nexus:    [empty in Nexus; no value located on the document]
+12:05:33      PASS            Delivery No                    doc: (found on the document)                  | nexus: 149335506   [value found on the document]
+12:05:33      INFO            Supplier No                    doc:                                          | nexus:    [empty in Nexus; no value located on the document]
+12:05:33      INFO            Reference No                   doc:                                          | nexus:    [empty in Nexus; no value located on the document]
+12:05:33      INFO            Incoterm                       doc: (not available in the document)          | nexus: Select option   [the document prints no such value: not available in the document (0/2 words)  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+12:05:33    19 fields shown in Nexus | compared with the document: 13 (PASS 13, FAIL 0, REVIEW 0, KNOWN 0) | INFO (no document value): 6 | NOT_VERIFIABLE: 0
+12:05:33  REG-006  PACKING LIST DATA  PASS   IPA/3179/2026-27   source: FJ-0000518 - PL.pdf page 1
+12:05:33    ALL FIELDS SHOWN IN NEXUS (16)
+12:05:33       1. Packing List · Packing List No : 149335506
+12:05:33       2. Packing List · Date : 14/08/2026
+12:05:33       3. Packing List · Invoice No : (empty)
+12:05:33       4. Packing List · Gross Weight : 2683
+12:05:33       5. Packing List · Supplier No : (empty)
+12:05:33       6. Packing List · Account No : (empty)
+12:05:33       7. Packing List · Customer No : (empty)
+12:05:33       8. Packing List · Order No : Description
+12:05:33       9. Packing List · Po Number : 1062778-10
+12:05:33      10. Packing List · Incoterm : Select option
+12:05:33      11. Shipper · Name : ARCONIC ( KUNSHAN ) ALUMINUM PRODUCTS CO ., LTD .
+12:05:33      12. Shipper · Address : NO.111, YANHU ROAD, HUAQIAO TOWN, KUNSHAN CITY, China
+12:05:33      13. Shipper · Postal Code : 215332
+12:05:33      14. Consignee · Name : MODINE THERMAL SYSTEMS PVT. LTD .
+12:05:33      15. Consignee · Address : K-7, SIPCOT INDUSTRIAL PARK, MAMBAKKAM VILLAGE, SUNGUVARCHATIRAM, KANCHEE PURAM DIST, TAMIL NADU
+12:05:33      16. Consignee · Postal Code : (empty)
+12:05:33      count per section: Packing List 10, Shipper 3, Consignee 3  =  16 fields
+12:05:33    VALIDATION AGAINST THE DOCUMENT
+12:05:33    [Packing List]
+12:05:33      PASS            Packing List No                doc: (found on the document)                  | nexus: 149335506   [value found on the document]
+12:05:33      PASS            Date                           doc: (found on the document)                  | nexus: 14/08/2026   [value found on the document]
+12:05:33      INFO            Invoice No                     doc:                                          | nexus:    [empty in Nexus; no value located on the document]
+12:05:33      PASS            Gross Weight                   doc: (found on the document)                  | nexus: 2683   [value found on the document]
+12:05:33      INFO            Supplier No                    doc:                                          | nexus:    [empty in Nexus; no value located on the document]
+12:05:33      INFO            Account No                     doc:                                          | nexus:    [empty in Nexus; no value located on the document]
+12:05:33      INFO            Customer No                    doc:                                          | nexus:    [empty in Nexus; no value located on the document]
+12:05:33      PASS            Order No                       doc: (found on the document)                  | nexus: Description   [value found on the document]
+12:05:33      PASS            Po Number                      doc: (found on the document)                  | nexus: 1062778-10   [value found on the document]
+12:05:33      INFO            Incoterm                       doc: (not available in the document)          | nexus: Select option   [the document prints no such value: not available in the document (0/2 words)  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+12:05:33    [Shipper]
+12:05:33      PASS            Name                           doc: (found on the document)                  | nexus: ARCONIC ( KUNSHAN ) ALUMINUM PRODUCTS CO .   [6/6 words found on the document]
+12:05:33      PASS            Address                        doc: (found on the document)                  | nexus: NO.111, YANHU ROAD, HUAQIAO TOWN, KUNSHAN    [9/9 words found on the document]
+12:05:33      PASS            Postal Code                    doc: (found on the document)                  | nexus: 215332   [value found on the document]
+12:05:33    [Consignee]
+12:05:33      PASS            Name                           doc: (found on the document)                  | nexus: MODINE THERMAL SYSTEMS PVT. LTD .   [5/5 words found on the document]
+12:05:33      PASS            Address                        doc: (found on the document)                  | nexus: K-7, SIPCOT INDUSTRIAL PARK, MAMBAKKAM VIL   [13/13 words found on the document]
+12:05:33      INFO            Postal Code                    doc:                                          | nexus:    [empty in Nexus; no value located on the document]
+12:05:33    16 fields shown in Nexus | compared with the document: 10 (PASS 10, FAIL 0, REVIEW 0, KNOWN 0) | INFO (no document value): 6 | NOT_VERIFIABLE: 0
+12:05:33  REG-006  DEBIT NOTE DATA  PASS   IPA/3179/2026-27   source: FJ-0000518 - DN-3.pdf page 1
+12:05:33    ALL FIELDS SHOWN IN NEXUS (21)
+12:05:33       1. Debit Note · House Bill No : FLD6445
+12:05:33       2. Debit Note · Master Bill No : 160-15585765
+12:05:33       3. Debit Note · Invoice Number : (empty)
+12:05:33       4. Debit Note · Invoice Date : (empty)
+12:05:33       5. Debit Note · Grand Total : (empty)
+12:05:33       6. Debit Note · Currency Code : (empty)
+12:05:33       7. Debit Note · Po Number : (empty)
+12:05:33       8. Debit Note · Gross Weight : (empty)
+12:05:33       9. Shipper · Name : (empty)
+12:05:33      10. Shipper · Address : (empty)
+12:05:33      11. Shipper · Postal Code : (empty)
+12:05:33      12. Consignee · Name : (empty)
+12:05:33      13. Consignee · Address : (empty)
+12:05:33      14. Consignee · Postal Code : (empty)
+12:05:33      15. Debit Note · Order No : (empty)
+12:05:33      16. Debit Note · Account No : (empty)
+12:05:33      17. Debit Note · Customer No : (empty)
+12:05:33      18. Debit Note · Delivery No : (empty)
+12:05:33      19. Debit Note · Supplier No : (empty)
+12:05:33      20. Debit Note · Reference No : (empty)
+12:05:33      21. Debit Note · Incoterm : Select option
+12:05:33      count per section: Debit Note 15, Shipper 3, Consignee 3  =  21 fields
+12:05:33    VALIDATION AGAINST THE DOCUMENT
+12:05:33    [Debit Note]
+12:05:33      PASS            House Bill No                  doc: FLD6445                                  | nexus: FLD6445   [same as the value printed on the document]
+12:05:33      PASS            Master Bill No                 doc: (found on the document)                  | nexus: 160-15585765   [value found on the document]
+12:05:33      INFO            Invoice Number                 doc:                                          | nexus:    [empty in Nexus]
+12:05:33      INFO            Invoice Date                   doc:                                          | nexus:    [empty in Nexus]
+12:05:33      INFO            Grand Total                    doc:                                          | nexus:    [empty in Nexus]
+12:05:33      INFO            Currency Code                  doc:                                          | nexus:    [empty in Nexus]
+12:05:33      INFO            Po Number                      doc:                                          | nexus:    [empty in Nexus]
+12:05:33      INFO            Gross Weight                   doc:                                          | nexus:    [empty in Nexus]
+12:05:33    [Shipper]
+12:05:33      INFO            Name                           doc:                                          | nexus:    [empty in Nexus]
+12:05:33      INFO            Address                        doc:                                          | nexus:    [empty in Nexus]
+12:05:33      INFO            Postal Code                    doc:                                          | nexus:    [empty in Nexus; no value located on the document]
+12:05:33    [Consignee]
+12:05:33      INFO            Name                           doc:                                          | nexus:    [empty in Nexus]
+12:05:33      INFO            Address                        doc:                                          | nexus:    [empty in Nexus]
+12:05:33      INFO            Postal Code                    doc:                                          | nexus:    [empty in Nexus; no value located on the document]
+12:05:33    [Debit Note]
+12:05:33      INFO            Order No                       doc:                                          | nexus:    [empty in Nexus]
+12:05:33      INFO            Account No                     doc:                                          | nexus:    [empty in Nexus]
+12:05:33      INFO            Customer No                    doc:                                          | nexus:    [empty in Nexus]
+12:05:33      INFO            Delivery No                    doc:                                          | nexus:    [empty in Nexus]
+12:05:33      INFO            Supplier No                    doc:                                          | nexus:    [empty in Nexus]
+12:05:33      INFO            Reference No                   doc:                                          | nexus:    [empty in Nexus]
+12:05:33      INFO            Incoterm                       doc:                                          | nexus: Select option   [shown by Nexus, no rule for this field]
+12:05:33    21 fields shown in Nexus | compared with the document: 2 (PASS 2, FAIL 0, REVIEW 0, KNOWN 0) | INFO (no document value): 19 | NOT_VERIFIABLE: 0
+12:06:36  INFO local_sender: [india] another run (any tenant) sent an email 0s ago: waiting 29s (one by one, never in parallel)
+12:07:08  INFO local_sender: Sent 'AMF-007 | QA agent trigger / Don't delete / Regression testing | Pre-Alert 020-02468826 | INDIVIDUAL | MANIFEST' to test.prealert.nexus@unifo.in (message id 1a22b2be6d304296)
+12:07:08  AMF-007: sent, now validating in Nexus ...
+12:07:08  INFO validate: AMF-007: waiting 179s for Nexus to process the email before checking
+12:07:38  INFO validate: AMF-007: waiting 149s for Nexus to process the email before checking
+12:08:08  INFO validate: AMF-007: waiting 119s for Nexus to process the email before checking
+12:08:38  INFO validate: AMF-007: waiting 89s for Nexus to process the email before checking
+12:09:08  INFO validate: AMF-007: waiting 59s for Nexus to process the email before checking
+12:09:38  INFO validate: AMF-007: waiting 29s for Nexus to process the email before checking
+12:10:34  AMF-007: FAIL CREATED_IN_NEXUS IPA/3185/2026-27 (seen 184s after sending)
+12:10:34  AMF-007: checking the Master data against the document ...
+12:10:34  AMF-007  MASTER DATA  ERROR      source:    no master page found in samples/AMF-007/
+12:10:34  AMF-007: checking the House data against the document ...
+12:10:34  AMF-007  HOUSE DATA  ERROR      source:    no house page found in samples/AMF-007/
+12:10:34  AMF-007: checking the Manifest, Invoice and Packing List data against the documents ...
+12:10:55  AMF-007  MANIFEST DATA  PASS   IPA/3185/2026-27   source: 01 020-02468826 - Manifest.pdf page 1
+12:10:55    ALL FIELDS SHOWN IN NEXUS (8)
+12:10:55       1. Manifest · Master Air Waybill : 020-02468826
+12:10:55       2. Manifest · Air Waybill No : TWW-0022 1556
+12:10:55       3. Manifest · Pieces : 2
+12:10:55       4. Manifest · Weight : 142
+12:10:55       5. Shipper · Name : BSB - BENTLAGE GMBH
+12:10:55       6. Shipper · Address : HERFORDER STR. 301 B 33609 BIELEFELD
+12:10:55       7. Consignee · Name : KOB MEDICAL TEXTILES PVT. LTD.
+12:10:55       8. Consignee · Address : PERUMPALI SEMMIPALAYAM VILLAGE 29 & 30, TRICHY ROAD, PALLADAM, TIRUPPUR, 641662 TAMIL NADU
+12:10:55      count per section: Manifest 4, Shipper 2, Consignee 2  =  8 fields
+12:10:55    VALIDATION AGAINST THE DOCUMENT
+12:10:55    [Manifest]
+12:10:55      PASS            Master Air Waybill             doc: (found on the document)                  | nexus: 020-02468826   [value found on the document]
+12:10:55      PASS            Air Waybill No                 doc: (found on the document)                  | nexus: TWW-0022 1556   [value found on the document]
+12:10:55      PASS            Pieces                         doc: (found on the document)                  | nexus: 2   [value found on the document]
+12:10:55      PASS            Weight                         doc: (found on the document)                  | nexus: 142   [value found on the document]
+12:10:55    [Shipper]
+12:10:55      PASS            Name                           doc: (found on the document)                  | nexus: BSB - BENTLAGE GMBH   [3/3 words found on the document]
+12:10:55      PASS            Address                        doc: (found on the document)                  | nexus: HERFORDER STR. 301 B 33609 BIELEFELD   [6/6 words found on the document]
+12:10:55    [Consignee]
+12:10:55      PASS            Name                           doc: (found on the document)                  | nexus: KOB MEDICAL TEXTILES PVT. LTD.   [5/5 words found on the document]
+12:10:55      PASS            Address                        doc: (found on the document)                  | nexus: PERUMPALI SEMMIPALAYAM VILLAGE 29 & 30, TR   [12/12 words found on the document]
+12:10:55    8 fields shown in Nexus | compared with the document: 8 (PASS 8, FAIL 0, REVIEW 0, KNOWN 0) | INFO (no document value): 0 | NOT_VERIFIABLE: 0
+12:10:55  AMF-007  INVOICE DATA  ERROR   IPA/3185/2026-27   source:    no invoice pages found in the sample for AMF-007
+12:10:58  WARNING local_sender: send attempt 1/3 failed: [Errno 32] Broken pipe
+12:11:03  WARNING local_sender: Sent lookup 1/4 failed: [SSL: UNEXPECTED_EOF_WHILE_READING] unexpected eof while reading (_ssl.c:2658)
+12:11:17  INFO local_sender: Sent 'MH-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert EVLHR035465 | INDIVIDUAL | HOUSE' to test.prealert.nexus@unifo.in (message id 1a22b2fb564dae06)
+12:11:17  MH-001: sent, now validating in Nexus ...
+12:11:17  INFO validate: MH-001: waiting 179s for Nexus to process the email before checking
+12:11:47  INFO validate: MH-001: waiting 149s for Nexus to process the email before checking
+12:12:17  INFO validate: MH-001: waiting 119s for Nexus to process the email before checking
+12:12:47  INFO validate: MH-001: waiting 89s for Nexus to process the email before checking
+12:13:17  INFO validate: MH-001: waiting 59s for Nexus to process the email before checking
+12:13:47  INFO validate: MH-001: waiting 29s for Nexus to process the email before checking
+12:15:02  MH-001: PASS CREATED_IN_NEXUS IPA/3186/2026-27 (seen 184s after sending)
+12:15:02  MH-001: checking the Master data against the document ...
+12:15:04  MH-001  MASTER DATA  ERROR      source:    no master page found in samples/MH-001/
+12:15:04  MH-001: checking the House data against the document ...
+12:15:31  MH-001  HOUSE DATA  PASS   IPA/3186/2026-27   source: FJ-0000088 - Consolidated- Multiple Houses.pdf page 4
+12:15:31    ALL FIELDS SHOWN IN NEXUS (52)
+12:15:31       1. Shipment Details · Job Number : (empty)
+12:15:31       2. Shipment Details · Page Nos. : 1
+12:15:31       3. Shipment Details · Bill No. : EVLHR035465
+12:15:31       4. Shipment Details · Shipper : Acron Aviation
+12:15:31       5. Shipment Details · Shipper ID : (empty)
+12:15:31       6. Shipment Details · Consignee : Airbus India
+12:15:31       7. Shipment Details · Consignee ID : (empty)
+12:15:31       8. Shipment Details · Branch : DEL
+12:15:31       9. Shipment Details · Job Type : New Job
+12:15:31      10. Shipment Details · Status : Shipper Mapping Pending
+12:15:31      11. House Air Waybill · House Number (top right) : EVLHR035465
+12:15:31      12. House Air Waybill · House Number (bottom right) : EVLHR035465
+12:15:31      13. House Air Waybill · Master AWB Reference : 098-45997836
+12:15:31      14. Shipper · Name : Acron Aviation
+12:15:31  Training Solutions Limited
+12:15:31      15. Shipper · Address : C/O ALLPORT CARGO SERVICES LTD
+12:15:31  UNIT 3, THE FARADAY CENTRE, FARADAY ROAD,
+12:15:31  CRAWLEY WEST SUSS RH10 9PX
+12:15:31      16. Shipper · Postal Code : RH10 9PX
+12:15:31      17. Shipper · Party ID : Select
+12:15:31      18. Consignee · Name : Airbus India
+12:15:31  Private Limited
+12:15:31      19. Consignee · Address : LP7A-2 Terminal 3 Indira Gandi Opp Terminal 3
+12:15:31  Indira Gandi Intl Terminal District LP7A-2
+12:15:31  New Delhi 110037 IN
+12:15:31      20. Consignee · Postal Code : 110037
+12:15:31      21. Consignee · Party ID : Select
+12:15:31      22. Agent · Agent / Origin Party (free text) : EV Cargo Global Forwarding Limited
+12:15:31  EmergeVest House, 13 Hayes Road
+12:15:31  Southall, UB2 5ND United Kingdom
+12:15:31      23. Freight · Freight Payment : FREIGHT PREPAID
+12:15:31      24. Routing · Airport Of Departure : HEATHROW APT/LONDON
+12:15:31      25. Routing · Final Destination Airport : DELHI
+12:15:31      26. Flight Route · Type : direct
+12:15:31      27. Segment 1 · From : LHR
+12:15:31      28. Segment 1 · To : DEL
+12:15:31      29. Segment 1 · Polname : London
+12:15:31      30. Segment 1 · Polctry : GB
+12:15:31      31. Segment 1 · Podname : Delhi
+12:15:31      32. Segment 1 · Podctry : IN
+12:15:31      33. Segment 1 · Carrier Name : AIR INDIA
+12:15:31      34. Segment 1 · Carrier Code : AI
+12:15:31      35. Segment 1 · Flight Number : AI162
+12:15:31      36. Segment 1 · Flight Date : 04/08/2026
+12:15:31      37. Cargo · Pieces : 1
+12:15:31      38. Cargo · Pieces Unit : PCS
+12:15:31      39. Cargo · Gross Weight : 1
+12:15:31      40. Cargo · Gross Weight Unit : KGS
+12:15:31      41. Cargo · Chargeable Weight : 1.5
+12:15:31      42. Cargo · Chargeable Weight Unit : KGS
+12:15:31      43. Cargo · Nature And Quantity Of Goods : FLIGHT STIMULATOR PARTS
+12:15:31  VOL 0.008 M3
+12:15:31      44. Cargo · Volume : 0.008
+12:15:31      45. Cargo · Volume Unit : CBM
+12:15:31      46. Reference · Shippers Reference : CAE00684799
+12:15:31      47. Reference · (unlabelled, empty) : (empty)
+12:15:31      48. Reference · Executed On : 03/08/2026
+12:15:31      49. Reference · (unlabelled, empty) : (empty)
+12:15:31      50. Other · Incoterm : DDP – Delivered Duty Paid
+12:15:31      51. Pre-alert · additional House : Bill No. 'EVLHR035456' in this pre-alert
+12:15:31      52. Pre-alert · additional House : Bill No. 'EVLHR035455' in this pre-alert
+12:15:31      count per section: Shipment Details 10, House Air Waybill 3, Shipper 4, Consignee 4, Agent 1, Freight 1, Routing 2, Flight Route 1, Segment 1 10, Cargo 9, Reference 4, Other 1, Pre-alert 2  =  52 fields
+12:15:31    VALIDATION AGAINST THE DOCUMENT
+12:15:31    [Shipment Details]
+12:15:31      INFO            Job Number                     doc:                                          | nexus:    [assigned later when the job is created]
+12:15:31      INFO            Page Nos.                      doc:                                          | nexus: 1   [page of the house within its document group]
+12:15:31      PASS            Bill No.                       doc: EVLHR035465                              | nexus: EVLHR035465
+12:15:31      PASS            Shipper                        doc: Acron Aviation L3COMMCWY Training Soluti | nexus: Acron Aviation   [shipper found in the document block]
+12:15:31      INFO            Shipper ID                     doc: Select                                   | nexus:    [party-master ID, not printed on the document]
+12:15:31      PASS            Consignee                      doc: Airbus India AIRINDDEL5 Private Limited  | nexus: Airbus India   [consignee found in the document block]
+12:15:31      INFO            Consignee ID                   doc: Select                                   | nexus:    [party-master ID, not printed on the document]
+12:15:31      PASS            Branch                         doc: DEL                                      | nexus: DEL   [DEL = Delhi, matches the document's destination]
+12:15:31      PASS            Job Type                       doc: New Job                                  | nexus: New Job
+12:15:31      NOT_VERIFIABLE  Status                         doc: CW Sync Pending                          | nexus: Shipper Mapping Pending   [not the final status yet: Nexus is still processing this House  [checker guard: workflow status of the job, not a value printed on the document: check by eye if it looks stuck]]
+12:15:31    [House Air Waybill]
+12:15:31      PASS            House Number (top right)       doc: EVLHR035465                              | nexus: EVLHR035465
+12:15:31      PASS            House Number (bottom right)    doc: EVLHR035465                              | nexus: EVLHR035465
+12:15:31      PASS            Master AWB Reference           doc: 098-45997836                             | nexus: 098-45997836
+12:15:31    [Shipper]
+12:15:31      PASS            Name                           doc: Acron Aviation L3COMMCWY Training Soluti | nexus: Acron Aviation Training Solutions Limited   [name found in the document block]
+12:15:31      PASS            Address                        doc: C/O ALLPORT CARGO SERVICES LTD UNIT 3, T | nexus: C/O ALLPORT CARGO SERVICES LTD UNIT 3, THE   [14/14 words of the Nexus address are on the document]
+12:15:31      PASS            Postal Code                    doc: RH10 9PX                                 | nexus: RH10 9PX
+12:15:31      INFO            Party ID                       doc:                                          | nexus: Select   [assigned by the Nexus party master, not printed on the document]
+12:15:31    [Consignee]
+12:15:31      PASS            Name                           doc: Airbus India AIRINDDEL5 Private Limited  | nexus: Airbus India Private Limited   [name found in the document block]
+12:15:31      PASS            Address                        doc: LP7A-2 Terminal 3 Indira Gandi Opp Termi | nexus: LP7A-2 Terminal 3 Indira Gandi Opp Termina   [10/10 words of the Nexus address are on the document]
+12:15:31      PASS            Postal Code                    doc: 110037                                   | nexus: 110037
+12:15:31      INFO            Party ID                       doc:                                          | nexus: Select   [assigned by the Nexus party master, not printed on the document]
+12:15:31    [Agent]
+12:15:31      INFO            Agent / Origin Party (free text) doc: (not available in the document)          | nexus: EV Cargo Global Forwarding Limited EmergeV   [the document prints no such value: not available in the document (8/16 words)  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+12:15:31    [Freight]
+12:15:31      PASS            Freight Payment                doc: FREIGHT PREPAID (code PP)                | nexus: FREIGHT PREPAID
+12:15:31    [Routing]
+12:15:31      PASS            Airport Of Departure           doc: HEATHROW APT/LONDON                      | nexus: HEATHROW APT/LONDON
+12:15:31      PASS            Final Destination Airport      doc: DELHI                                    | nexus: DELHI
+12:15:31    [Flight Route]
+12:15:31      PASS            Type                           doc: direct                                   | nexus: direct
+12:15:31    [Segment 1]
+12:15:31      PASS            From                           doc: LHR                                      | nexus: LHR
+12:15:31      PASS            To                             doc: DEL                                      | nexus: DEL
+12:15:31      INFO            Polname                        doc: HEATHROW APT/LONDON                      | nexus: London   [airport name differs from the document's departure airport]
+12:15:31      INFO            Polctry                        doc:                                          | nexus: GB   [country of the airport (Nexus airport master)]
+12:15:31      PASS            Podname                        doc: DELHI                                    | nexus: Delhi   [contained in the document's airport of destination]
+12:15:31      INFO            Podctry                        doc:                                          | nexus: IN   [country of the airport (Nexus airport master)]
+12:15:31      PASS            Carrier Name                   doc: (printed on the document)                | nexus: AIR INDIA   [carrier name appears on the document]
+12:15:31      PASS            Carrier Code                   doc: AI                                       | nexus: AI
+12:15:31      PASS            Flight Number                  doc: AI162                                    | nexus: AI162
+12:15:31      PASS            Flight Date                    doc: day 4                                    | nexus: 04/08/2026   [only the day is printed on the AWB]
+12:15:31    [Cargo]
+12:15:31      PASS            Pieces                         doc: 1                                        | nexus: 1
+12:15:31      INFO            Pieces Unit                    doc:                                          | nexus: PCS   [unit not printed on the AWB (PCS is the Nexus default)]
+12:15:31      PASS            Gross Weight                   doc: 1.0                                      | nexus: 1
+12:15:31      PASS            Gross Weight Unit              doc: KGS                                      | nexus: KGS
+12:15:31      PASS            Chargeable Weight              doc: 1.5                                      | nexus: 1.5
+12:15:31      PASS            Chargeable Weight Unit         doc: KGS                                      | nexus: KGS
+12:15:31      PASS            Nature And Quantity Of Goods   doc: FLIGHT STIMULATOR PARTS VOL 0.008 M3     | nexus: FLIGHT STIMULATOR PARTS VOL 0.008 M3
+12:15:31      PASS            Volume                         doc: 0.008                                    | nexus: 0.008
+12:15:31      PASS            Volume Unit                    doc: CBM                                      | nexus: CBM
+12:15:31    [Reference]
+12:15:31      PASS            Shippers Reference             doc: CAE00684799                              | nexus: CAE00684799
+12:15:31      INFO            (unlabelled, empty)            doc:                                          | nexus:    [empty field, no label]
+12:15:31      PASS            Executed On                    doc: 03-Aug-26                                | nexus: 03/08/2026
+12:15:31      INFO            (unlabelled, empty)            doc:                                          | nexus:    [empty field, no label]
+12:15:31    [Other]
+12:15:31      PASS            Incoterm                       doc: DDP                                      | nexus: DDP – Delivered Duty Paid
+12:15:31    [Pre-alert]
+12:15:31      INFO            Additional House               doc: EVLHR035456: another House of this sampl | nexus: Bill No. 'EVLHR035456' in this pre-alert   [expected: EVLHR035456 is printed in this case's own sample files (a second House of the shipment)]
+12:15:31      INFO            Additional House               doc: EVLHR035455: another House of this sampl | nexus: Bill No. 'EVLHR035455' in this pre-alert   [expected: EVLHR035455 is printed in this case's own sample files (a second House of the shipment)]
+12:15:31    52 fields shown in Nexus | compared with the document: 36 (PASS 36, FAIL 0, REVIEW 0, KNOWN 0) | INFO (no document value): 15 | NOT_VERIFIABLE: 1
+12:15:31  MH-001: checking the Manifest, Invoice and Packing List data against the documents ...
+12:15:53  MH-001  MANIFEST DATA  ERROR   IPA/3186/2026-27   source:    no manifest pages found in the sample for MH-001
+12:15:53  REG-001  SENT              REG-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert ONAE26049373 | CONSOLIDATED (MASTER+MANIFEST+HOUSE+INVOICE+PACKING LIST)
+12:15:53  REG-006  SENT              REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | MANIFEST
+12:15:53  REG-006  SENT              REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | DEBIT NOTE
+12:15:53  REG-006  SENT              REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | HOUSE
+12:15:53  REG-006  SENT              REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | INVOICE
+12:15:53  REG-006  SENT              REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | MASTER
+12:15:53  REG-006  SENT              REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | PACKING LIST
+12:15:53  AMF-007  SENT              AMF-007 | QA agent trigger / Don't delete / Regression testing | Pre-Alert 020-02468826 | INDIVIDUAL | MANIFEST
+12:15:53  MH-001   SENT              MH-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert EVLHR035465 | INDIVIDUAL | HOUSE
+12:15:53  Report: /home/unifo/Downloads/nexus_agent/runs/_reports/suite_20261130_121553.csv
+12:15:53  UI VALIDATION
+12:15:53  REG-001  FAIL     NOT_RECEIVED      
+12:15:53             no pre-alert for REG-001 after 240s
+12:15:53  REG-006  PASS     CREATED_IN_NEXUS  IPA/3179/2026-27
+12:15:53             MASTER: PASS (in Master)
+12:15:53             HOUSE: PASS (in House)
+12:15:53             MANIFEST: PASS (in Manifest)
+12:15:53             DEBIT NOTE: PASS (in Master)
+12:15:53             INVOICE: PASS (in House)
+12:15:53             PACKING LIST: PASS (in House)
+12:15:53             IPA/3179/2026-27 seen -> Master (160-15585765): MAWBx1, DEBITNOTEx1; House (FLD6445): HAWBx1, INVOICEx1, PACKINGLISTx1; Air Manifest: AIRMANIFESTx1
+12:15:53             also in Others tab: IPA/3184/2026-27, IPA/3183/2026-27, IPA/3182/2026-27, IPA/3181/2026-27, IPA/3180/2026-27
+12:15:53  AMF-007  FAIL     CREATED_IN_NEXUS  IPA/3185/2026-27
+12:15:53             MASTER: FAIL (not found in Nexus)
+12:15:53             MANIFEST: PASS (in Manifest)
+12:15:53             HOUSE: FAIL (not found in Nexus)
+12:15:53             INVOICE: FAIL (not found in Nexus)
+12:15:53             PROBABLE ROOT CAUSE: HOUSE not found anywhere in the pre-alert: look at the classification of the matching page (e.g. another type under the House).
+12:15:53             PROBABLE ROOT CAUSE: INVOICE not found anywhere in the pre-alert: look at the classification of the matching page (e.g. another type under the House).
+12:15:53             IPA/3185/2026-27 seen -> Air Manifest: AIRMANIFESTx1
+12:15:53  MH-001   PASS     CREATED_IN_NEXUS  IPA/3186/2026-27
+12:15:53             MASTER: PASS (in Master)
+12:15:53             MANIFEST: PASS (in Manifest)
+12:15:53             HOUSE: PASS (in House)
+12:15:53             MULTI-HOUSE PASS: One Master - 1 Master parent(s) in Nexus: Master (098-45997836)
+12:15:53             MULTI-HOUSE PASS: Master AWB - document 098-45997836
+12:15:53             Nexus parent 'Master (098-45997836)'
+12:15:53             MULTI-HOUSE PASS: House count - document has 3 distinct HAWB(s) (EVLHR035465, EVLHR035456, EVLHR035455); Nexus has 3 House parent(s): House (EVLHR035465), House (EVLHR035456), House (EVLHR035455)
+12:15:53             MULTI-HOUSE PASS: House EVLHR035465 - one House parent for this HAWB (House (EVLHR035465))
+12:15:53             MULTI-HOUSE PASS: House EVLHR035456 - one House parent for this HAWB (House (EVLHR035456))
+12:15:53             MULTI-HOUSE PASS: House EVLHR035455 - one House parent for this HAWB (House (EVLHR035455))
+12:15:53             MULTI-HOUSE PASS: Manifest - 1 Manifest parent(s) in Nexus
+12:15:53             MULTI-HOUSE PASS: Duplicate of EVLHR035456 (page 6) - 1 House parent(s) named EVLHR035456: the repeated page must not create another House
+12:15:53             MULTI-HOUSE PASS: Duplicate page flagged - remark in Unresolved Documents: Duplicate
+12:15:53             MULTI-HOUSE INFO: Scanned pages - page(s) 1, 2, 3 have no text in the PDF (Master / manifest scans, read by Nexus OCR)
+12:15:53             IPA/3186/2026-27 seen -> Master (098-45997836): MAWBx1; House (EVLHR035465): HAWBx1; House (EVLHR035456): HAWBx1; House (EVLHR035455): HAWBx1; Air Manifest: AIRMANIFESTx2
+12:15:53  Validation report: /home/unifo/Downloads/nexus_agent/runs/_reports/validate_20261130_121553.csv
+12:15:53  Master data report: /home/unifo/Downloads/nexus_agent/runs/_reports/master_data_20261130_121553.csv
+12:15:53  House data report: /home/unifo/Downloads/nexus_agent/runs/_reports/house_data_20261130_121553.csv
+12:15:53  BUG CANDIDATES: 0 new, 6 already known | 348 waiting for your decision.
+12:15:53  Nothing has been added to the bug sheet. Review them with:  ./nx bugs
+12:15:53  Manifest Data report: /home/unifo/Downloads/nexus_agent/runs/_reports/manifest_data_20261130_121553.csv
+12:15:53  Invoice Data report: /home/unifo/Downloads/nexus_agent/runs/_reports/invoice_data_20261130_121553.csv
+12:15:53  Packing List Data report: /home/unifo/Downloads/nexus_agent/runs/_reports/packing_data_20261130_121553.csv
+12:15:53  Debit Note Data report: /home/unifo/Downloads/nexus_agent/runs/_reports/debitnote_data_20261130_121553.csv
+===== finished =====

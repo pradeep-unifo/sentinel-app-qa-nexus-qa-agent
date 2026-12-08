@@ -85,8 +85,10 @@ def read_sea_cases(cfg: Config) -> list[Case]:
 
 
 def read_extra_cases(cfg: Config) -> list[Case]:
-    """Cases defined in settings.yaml (testsuite.extra_cases), e.g. the air manifest scenarios AMF-001..."""
-    return [Case(x["id"], x.get("scenario", ""), "individual", x.get("docs", ""), x.get("sample_ref"), "", "", "", "")
+    """Cases defined in settings.yaml (testsuite.extra_cases), e.g. the air manifest scenarios AMF-001...
+    mode: individual (default: one email per file, in file-name order) or email ('as received': one email, every file attached)."""
+    return [Case(x["id"], x.get("scenario", ""), x.get("mode", "individual"), x.get("docs", ""), x.get("sample_ref"),
+                 x.get("expected_mapping", ""), "", x.get("expected_result", ""), "")
             for x in cfg.settings["testsuite"].get("extra_cases") or []]
 
 

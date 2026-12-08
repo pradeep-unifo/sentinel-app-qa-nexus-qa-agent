@@ -46,6 +46,10 @@ LOCATION_CODES = {
     "SHA": ["Shanghai"], "PVG": ["Shanghai Pudong"], "HKG": ["Hong Kong"], "SIN": ["Singapore"], "MAA": ["Chennai", "Madras"],
     "BOM": ["Mumbai", "Bombay"], "NSA": ["Nhava Sheva", "JNPT"], "DEL": ["Delhi"], "BLR": ["Bengaluru", "Bangalore"],
 }
+# 7) a party line cut off at 'on behalf of': the checker took the start of another box's party line, not this field's value
+#    (SEA-JPN-004, 29 Nov 2026: Carrier Name = 'CMF CO.,LTD. O/B OF' - the Shipper box's first line; the carrier name FairCon Line is
+#    printed as a graphic and not in the text layer, Nexus shows it correctly)
+_DANGLING_AGENT = re.compile(r"\b(O/B OF|ON BEHALF OF|AS AGENTS? (FOR|OF)|C/O)\s*$", re.IGNORECASE)
 _CODE_FIELD = re.compile(r"(pol|pod|ctn pol|ctn pod)\s*city|^(from|to)$|port code|airport code", re.IGNORECASE)
 
 
@@ -114,6 +118,9 @@ def guard(rows: list[dict], doc_text: str = "", location_codes: dict | None = No
             continue
         if label == "name" and shown and re.search(r"\d", doc) and not re.search(r"\d", shown) and len(doc.split()) >= len(shown.split()) + 3:
             _set(r, "NOT_VERIFIABLE", "the checker's name box ran into the address lines (digits / place names after the name)")
+            continue
+        if _DANGLING_AGENT.search(doc):
+            _set(r, "NOT_VERIFIABLE", "the checker read a party line cut off at 'on behalf of' (another box's text), not this field's value")
             continue
         if _garbled(doc):
             _set(r, "NOT_VERIFIABLE", "the document text at this box is read letter by letter (rotated or spaced print): unreadable")

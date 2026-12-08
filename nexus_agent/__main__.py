@@ -284,6 +284,15 @@ def _main(argv: list[str] | None = None) -> int:
     dx.add_argument("--cases", nargs="+", required=True, help="case ids whose samples/<case>/xml folder holds the pushed XML files")
     dx.add_argument("--xml", help="folder with the pushed XML files instead of samples/<case>/xml (one case)")
 
+    vx = sub.add_parser("validate-xml", help="XML validation phase 1 (offline): check the CargoWise XML files Nexus pushed against the tenant's xml_rules (settings.yaml); nothing is pushed or opened")
+    vx.add_argument("--xml", nargs="+", required=True, help="XML files (.xml / .txt) or folders holding them")
+    vx.add_argument("--label", default="", help="what the files belong to, e.g. 'IPA/122 Sl 53' (report title and file name)")
+
+    cx = sub.add_parser("capture-xml", help="XML phase 1: after a push, hover each row's Push icon and copy 'Pushed Job XML' + 'Pushed Doc XML' into text files (view-only, nothing is pushed)")
+    cx.add_argument("--cases", nargs="+", required=True, help="case ids, e.g. SEA-JPN-007 (the newest pre-alert of each)")
+    cx.add_argument("--validate", action="store_true", help="run validate-xml on the captured files")
+    cx.add_argument("--headless", action="store_true", help="hide the browser (default: shown)")
+
     vd = sub.add_parser("validate-drafts", help="air manifest scenarios: after ONLY the Manifest was sent, check the Master draft and House draft numbers in the Nexus UI")
     vd.add_argument("--cases", nargs="+", required=True, help="scenario case ids, e.g. AMF-001 AMF-002")
 
@@ -297,6 +306,13 @@ def _main(argv: list[str] | None = None) -> int:
     su.add_argument("--resend", action="store_true", help="send again even if the file was sent before")
     su.add_argument("--follow-up", action="store_true",
                     help="the named cases are a follow-up send to a job that is meant to exist (e.g. HBL after its MBL): skip the 'sample already in Nexus' stop for them only")
+    su.add_argument("--no-preflight", action="store_true",
+                    help="skip the pre-send bill look-up (only when the user says so, e.g. an empty tenant: PROD demo 01 Dec 2026)")
+
+    uc = sub.add_parser("uat-compare", help="PROD tenant: compare every FAIL / REVIEW field with the same sample on the UAT twin (settings uat_twin)")
+    uc.add_argument("--cases", nargs="+", required=True)
+    uc.add_argument("--refresh", action="store_true", help="first re-read the UAT pre-alerts with validate-run (view only)")
+    uc.add_argument("--quiet", action="store_true", help="say nothing when the tenant has no uat_twin (used by run_regression.sh)")
 
     vr = sub.add_parser("validate-run", help="check already-sent cases in ONE browser: mapping, Master, House and document fields (Air and Sea)")
     vr.add_argument("--cases", nargs="+", required=True)
@@ -629,6 +645,29 @@ def _main(argv: list[str] | None = None) -> int:
             bad += sum(r["result"] == "FAIL" for r in rows)
         return 2 if bad else 0
 
+    if args.cmd == "capture-xml":
+        from . import xml_capture as XC
+        from . import xml_validate as XV
+        got = XC.run(cfg, [c.upper() for c in args.cases], headless=args.headless)
+        worst = 0
+        for case, (xdir, rows) in got.items():
+            print(XC.format_results(case, xdir, rows))
+            if args.validate and any(r["files"] for r in rows):
+                summaries, vrows = XV.run_for(cfg, XV.load_files([xdir]))
+                print("\n" + XV.format_report(case, summaries, vrows))
+                print(f"Report (csv): {XV.write_csv(cfg, case, vrows)}")
+                worst = max(worst, 0 if XV.verdict(vrows) == "PASS" else 2)
+        return worst
+
+    if args.cmd == "validate-xml":
+        from . import xml_validate as XV
+        if not cfg.settings.get("xml_rules"):
+            print(f"tenant {cfg.tenant}: no xml_rules in settings.yaml - nothing to check"); return 2
+        summaries, rows = XV.run_for(cfg, XV.load_files(args.xml))
+        print(XV.format_report(args.label, summaries, rows))
+        print(f"\nReport (csv): {XV.write_csv(cfg, args.label, rows)}")
+        return 0 if XV.verdict(rows) == "PASS" else 2
+
     if args.cmd == "validate-directbl":
         from . import directbl as DB
         from . import master_check as MC
@@ -668,6 +707,24 @@ def _main(argv: list[str] | None = None) -> int:
         print(f"\nReport: {MC.write_report(cfg, results, 'house_data')}")
         _note_bugs(cfg, groups=[("House", results)])
         return 0 if all(r["verdict"] == "PASS" for r in results) else 2
+
+    if args.cmd == "uat-compare":
+        twin = cfg.settings.get("uat_twin")
+        if not twin:
+            if not args.quiet:
+                print("no uat_twin in this tenant's settings: nothing to compare")
+            return 0
+        from . import uat_compare as UC
+        from .config import Config as _C
+        ucfg = _C(tenant=twin, profile=getattr(args, "profile", None))
+        cases = [c.upper() for c in args.cases]
+        if args.refresh:
+            import subprocess, sys as _s
+            subprocess.run([_s.executable, "-m", "nexus_agent", "--tenant", twin, "validate-run", "--cases", *cases])
+        rows, uonly = UC.compare(cfg.runs_dir, ucfg.runs_dir, cases)
+        print(UC.format_table(rows, uonly))
+        print(f"CSV: {UC.write_csv(cfg.runs_dir, rows, uonly)}")
+        return 0
 
     if args.cmd == "validate-run":
         from contextlib import ExitStack
@@ -761,7 +818,7 @@ def _main(argv: list[str] | None = None) -> int:
             except SessionExpired as exc:
                 print(f"Nothing was sent. {exc}")
                 return 2
-        if not args.dry_run and not getattr(args, "follow_up", False):                  # standing order: never send a sample that already exists in Nexus
+        if not args.dry_run and not getattr(args, "follow_up", False) and not getattr(args, "no_preflight", False):                  # standing order: never send a sample that already exists in Nexus
             from . import cleanup as CL
             from .nexus.session import SessionExpired
             try:

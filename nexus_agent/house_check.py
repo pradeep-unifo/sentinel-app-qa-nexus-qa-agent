@@ -39,11 +39,17 @@ def find_house_source(cfg: Config, case: Case) -> tuple[Path, int, str | None] |
         if case.mode == "individual" and sender.individual_type(f, case.sample_ref or case.id) != "HBL":
             continue
         texts = page_texts(f.read_bytes(), ocr=True)
-        labels = page_labels(texts, kw)
+        from .pdf_split import file_page_labels
+        labels = file_page_labels(cfg, f, texts)
         if "HBL" in labels:
             i = labels.index("HBL")
-            hawbs = find_hawbs(texts, detect_parts(texts, kw), cfg)        # HBL pages are searched first
+            hawbs = find_hawbs(texts, detect_parts(texts, kw, labels), cfg)        # HBL pages are searched first
             return f, i, (hawbs[0] if hawbs else None)
+    if case.id in (cfg.settings.get("validation", {}).get("direct_master_cases") or []):   # Direct Master: Nexus makes the House
+        from .master_check import find_master_source                                   # from the MAWB, so the House is checked
+        m = find_master_source(cfg, case)                                               # against the same page (01 Dec 2026)
+        if m:
+            return m[0], m[1], None
     return None
 
 

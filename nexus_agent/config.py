@@ -168,6 +168,22 @@ class Config:
                            f"e.g. state/{self.tenant}/ or runs/{self.tenant}/, so tenant '{self.tenant}' shares nothing with another tenant")
         return out
 
+    @property
+    def is_real_nexus(self) -> bool:
+        """True when base_url is a real Nexus (UAT or PROD), not the bundled mock on localhost."""
+        from urllib.parse import urlparse
+        host = (urlparse(self.base_url).hostname or "").lower()
+        return bool(host) and host not in ("localhost", "127.0.0.1", "::1")
+
+    def profile_problem(self) -> str | None:
+        """A real Nexus needs profile 'uat' (selectors.uat.yaml). Without it the mock selectors load, the login marker is never
+        found and the saved session looks logged out (seen 04-Dec on a script that built Config() without profile='uat')."""
+        if self.is_real_nexus and self.profile != "uat":
+            return (f"profile '{self.profile or 'mock'}' cannot be used with the real Nexus {self.base_url}: the mock selectors would "
+                    f"load and the session would look logged out. Build the config with Config(profile=\"uat\", tenant=...) "
+                    f"or run the ./nx command without --profile mock.")
+        return None
+
     def unset(self, value) -> bool:
         """A setting that still says TO-BE-PROVIDED (or is empty): the action that needs it must not run."""
         return not str(value or "").strip() or "TO-BE-PROVIDED" in str(value)
