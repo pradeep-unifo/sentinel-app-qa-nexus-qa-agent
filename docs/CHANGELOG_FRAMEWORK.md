@@ -222,3 +222,27 @@ Plan: "Regression Quality Gate: Bug Patterns and Test Strategy" (approved 25 Nov
   across ALL its files; the exact bill number is looked up in every file before any fallback (302392/2026/GE-A no longer takes GE).
   Offline check over 70 Sea case/kind selections of all tenants: only 3 Dubai House selections changed (all corrections).
 - Gate: 323 passed, 0 failed.
+
+## 2026-11-29 - two checker misreads from the Japan regression (JPN-20261129-009)
+- Guard rule 7 (`false_alarm._DANGLING_AGENT`): a document value ending in 'O/B OF' / 'ON BEHALF OF' / 'AS AGENT FOR' / 'C/O' is a party
+  line cut off from another box -> NOT_VERIFIABLE. Case: SEA-JPN-004 Master Carrier Name read as 'CMF CO.,LTD. O/B OF' (Shipper box);
+  the carrier FairCon Line is a graphic on the bill, Nexus shows it correctly. Test added; replay of logged bugs: 0 of 85 hidden.
+- `uat.read_panel_inputs`: a dropdown is named by its own `aria-label` first. Since the Japan Sl 22 fix the Incoterm dropdown shows the
+  selected code ('EXW') in a span inside the same box, which was taken as the field's label, so the House Incoterm read as empty
+  (JPN-AIR-001: document EXW vs Nexus '' although Nexus shows EXW). Gate: 325 passed.
+
+## XML validation phase 1 (2026-12-01)
+| Item | Detail |
+| --- | --- |
+| Files | `nexus_agent/xml_validate.py` (new), `nexus_agent/__main__.py` (`validate-xml`), `config/japan/settings.yaml` (`xml_rules:`), `tests/test_xml_validate.py` (new, 6 tests) |
+| What | Offline, rule-driven check of the CargoWise UniversalShipment XML files: Consol level + SubShipments, Direct BL detection by waybill, per-tenant rules (expect / expect_in / expect_absent / expect_present / report_only, kind waybill_agree); Sl 19 Debit Note check re-used for 'NEXUS PUSH DOC' files |
+| Verified | Japan Sl 53 reported XMLs (IPA/122, 276593545): SubShipment ShipmentType DRT -> FAIL on both files, waybill PASS; 331 tests pass |
+| Not in phase 1 | getting the XML (push / Nexus XML view), India and Dubai rules, HTML report / dashboard, field-by-field XML vs Nexus / document comparison |
+
+## 2026-12-07 - startup profile check, dubai_prod run prefix
+| Item | Detail |
+| --- | --- |
+| Files | `nexus_agent/config.py` (`is_real_nexus`, `profile_problem`), `nexus_agent/nexus/session.py` (check in `__enter__`), `nexus_agent/execution.py` (`PREFIX` + `dubai_prod: DUB`), `tests/test_profile_check.py` (new, 5 tests) |
+| Why | 04-Dec: a script built `Config(tenant=...)` without `profile="uat"`; the mock selectors loaded and a valid session looked logged out. Separately, `dubai_prod` had no run prefix, so `tenant_of('DUB-...')` was empty: runner runs never attached (each command opened its own run) and `run-finalise` refused them, leaving runs stuck in RUNNING. |
+| What | Opening a browser on a real Nexus without profile 'uat' now stops before Playwright starts, with a message naming the fix. Every configured tenant must have its own prefix (test). 17 stuck runs (1 dubai, 16 dubai_prod, 30-Nov to 04-Dec) finalised as INTERRUPTED. |
+| Verified | 341 tests pass |

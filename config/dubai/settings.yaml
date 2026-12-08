@@ -119,6 +119,27 @@ pdf_split_sea:
   head_chars: 300
   ocr_scanned: true
 pdf_split:
+  force_ocr:                          # files whose text layer is not the document's text (watermark only): always read with OCR
+  - SEA-DXB-015/BL-MEDUY0476679.pdf
+  page_types:                         # sample files (same as dubai_prod, 02 Dec 2026) the keywords cannot type (title printed as an image, or a scan), 01 Dec 2026
+    DXB-003/921-63946503 AWB (1).pdf: [MBL]
+    DXB-003/Invoice  EX2026203(air) (1).pdf: [INVOICE]
+    DXB-004/Scan2026-09-15_164856.pdf: [INVOICE]
+    DXB-006/SKM_C450i26100113210.pdf: [MBL, INVOICE]
+    DXB-010/607-54549994 AWB.pdf: [MBL]
+    DXB-010/CIPL.pdf: [PACKING]          # both pages are the packing list; the sample has no invoice (Nexus: Packing List x2, UAT + PROD)
+    DXB-005/SKM_C450i26092215140.pdf: [INVOICE]   # one 3-page Armare invoice 2026-FEMEE-0000778 ('Pag 1 di 3'), page 1 is not a PO
+    DXB-011/SKM_C450i26102916480.pdf: [INVOICE]   # one 7-page Armare invoice 2026-FEMEE-0000866 ('Pag 1 di 7'), pages 1-5 are not a PO
+    DXB-013/AWB Avis.-Nr. TWW-00222053.pdf: [HBL]
+    DXB-113/02 HOUSE - AWB Avis.-Nr. TWW-00222053.pdf: [HBL]
+    DXB-113/01 MASTER - AWB Avis.-Nr. 176-31528081.pdf: [MBL]
+    SEA-DXB-002/FLY EMIVINDDEL228779 (1).pdf: [MBL, OTHER, OTHER, OTHER]   # page 1 = the MBL; pages 2-4 = 'Appendix to Bill of Lading' (sanctions terms)
+    SEA-DXB-002/1943_001 (1).pdf: [HBL]          # scanned LOGISTEED HBL SSLIN0004987
+    SEA-DXB-014/876116001953.pdf: [HBL]          # 'MULTIMODAL TRANSPORT DOCUMENT' 876116001953 = the House
+    SEA-DXB-016/SSLIN0006315.pdf: [HBL]          # page 1 the HBL, page 2 blank, page 3 its continuation
+    SEA-DXB-015/BL-MEDUY0476679.pdf: [MBL, OTHER]   # MSC Direct BL (scanned, text layer is a watermark); the House is the same bill
+    SEA-DXB-102/01 MASTER - FLY EMIVINDDEL228779.pdf: [MBL, OTHER, OTHER, OTHER]   # same MBL as SEA-DXB-002 (appendix on pages 2-4)
+    SEA-DXB-102/02 HOUSE - 1943_001 SSLIN0004987.pdf: [HBL]
   keywords:
     MBL:
     - MASTER AIR WAYBILL
@@ -177,7 +198,9 @@ testsuite:                          # Dubai (LAE): 16 sets from the Dubai office
   - As Received
   exclude_doc_contains: []
   sample_ref_pattern: (DXB-REG-\d{3})
-  extra_cases: []
+  extra_cases:                      # individual reply-mail scenarios, one email per document in file-name order (03 Dec 2026)
+    - {id: DXB-108, scenario: 'Individual mapping + reply mails: Master -> House -> Invoice -> Packing List', docs: 'MAWB, HAWB, Invoice, Packing List (one email each)', sample_ref: 176-63833486}
+    - {id: DXB-113, scenario: 'Individual mapping + reply mails: Master -> House -> Manifest', docs: 'MAWB, HAWB, Manifest (one email each)', sample_ref: 176-31528081}
   sample_ref_overrides: {}
   samples_dir: samples/dubai
   case_interval_seconds: 30
@@ -210,6 +233,7 @@ testsuite_sea:
     quadance_job: Quadance Job no.
     nexus_job: NexusJob no.
 validation:
+  direct_master_cases: [DXB-003, DXB-006, DXB-010, SEA-DXB-015]   # Direct Master AWB: the House is checked against the same AWB page
   case_ipa:                        # sets already in Nexus under another subject: validated in place by IPA (27 Nov 2026)
     SEA-DXB-002: IPA/219/2026-27
     DXB-003: IPA/220/2026-27
@@ -303,4 +327,82 @@ bugsheet:
 air_manifest_scenarios:
   folder: air manifest individual scenarios
   cases: {}
+xml_rules:                          # Dubai XML checks (03 Dec 2026): ./nx --tenant dubai_prod validate-xml --xml <folder>; capture with capture-xml
+  - xml: job
+    id: DXB-BRANCH-EVENT
+    ref: "Dubai Sl 5 / Enhancement R9"
+    label: "Event branch code (Dubai branch)"
+    scope: consol
+    path: DataContext/EventBranch/Code
+    expect_contains: AEDXB
+  - xml: job
+    id: DXB-BRANCH-JOBCOSTING
+    ref: "Dubai Sl 5"
+    label: "House JobCosting branch code"
+    scope: subshipment
+    path: JobCosting/Branch/Code
+    expect_contains: AEDXB
+  - xml: job
+    id: DXB-SUB-EVENTBRANCH
+    ref: "Dubai Sl 5 / Enhancement R9"
+    label: "House event branch code"
+    scope: subshipment
+    path: DataContext/EventBranch/Code
+    expect_contains: AEDXB
+  - xml: job
+    id: DXB-PAYMENT-CONSOL
+    ref: "Dubai Sl 12 / UAT bug 123"
+    label: "Master payment method present (PPD/CCX)"
+    scope: consol
+    path: PaymentMethod/Code
+    expect_in: [PPD, CCX]
+  - xml: job
+    id: DXB-PAYMENT-HOUSE
+    ref: "Dubai Sl 12 / UAT bug 123"
+    label: "House payment method present (PPD/CCX)"
+    scope: subshipment
+    path: PaymentMethod/Code
+    expect_in: [PPD, CCX]
+  - xml: job
+    id: DXB-INCOTERM-HOUSE
+    ref: "House push rule (push fails on an empty Incoterm)"
+    label: "House Incoterm present"
+    scope: subshipment
+    path: ShipmentIncoTerm/Code
+    expect_present: true
+  - xml: job
+    id: DXB-CONTAINER-MODE
+    ref: "Enhancement R55 (Load Term, default FCL)"
+    label: "Container mode / load term"
+    scope: consol
+    path: ContainerMode/Code
+    expect_in: [FCL, LCL, LSE, ULD, BCN, BBK]
+  - xml: job
+    id: DXB-CONTAINER-TYPE
+    ref: "Enhancement R54 / UAT bug 294"
+    label: "First container type is a CargoWise code"
+    scope: consol
+    path: ContainerCollection/Container/ContainerType/Code
+    expect_in: [20GP, 40GP, 40HC, 45HC, 20RE, 40RE, 40RH, 20OT, 40OT, 20FR, 40FR, 20TK, 20HC]
+  - xml: job
+    id: DXB-DBL-CONSOL-TYPE
+    ref: "Enhancement R44/R52 / UAT bug 226 (DRT, not AGT)"
+    label: "Direct BL consol shipment type"
+    when: direct_bl
+    scope: consol
+    path: ShipmentType/Code
+    expect: DRT
+  - xml: job
+    id: DXB-DBL-WAYBILL
+    ref: "Enhancement R44/R52"
+    label: "Direct BL: House waybill = Master waybill"
+    kind: waybill_agree
+    when: direct_bl
+  - xml: job
+    id: DXB-SUB-TYPE
+    ref: "reference only (Japan rule Sl 53 = STD; Dubai rule to be confirmed)"
+    label: "House shipment type"
+    scope: subshipment
+    path: ShipmentType/Code
+    report_only: true
 tenant: dubai

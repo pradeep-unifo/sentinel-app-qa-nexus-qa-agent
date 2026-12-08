@@ -444,7 +444,8 @@ def find_master_source(cfg: Config, case: Case) -> tuple[Path, int] | None:
     for f in files:
         if case.mode == "individual" and sender.individual_type(f, case.sample_ref or case.id) != "MBL":
             continue
-        labels = page_labels(page_texts(f.read_bytes(), ocr=True), kw)
+        from .pdf_split import file_page_labels
+        labels = file_page_labels(cfg, f, page_texts(f.read_bytes(), ocr=True))
         if "MBL" in labels:
             return f, labels.index("MBL")
     return None

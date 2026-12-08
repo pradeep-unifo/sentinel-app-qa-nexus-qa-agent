@@ -574,8 +574,10 @@ def read_panel_inputs(page: Page) -> list[dict]:
         while ((e = w.nextNode())) {
           if (e.matches('input,textarea,select')) {
             out.push({tag: e.tagName,
-              label: ([...e.parentElement.querySelectorAll('label,span')].map(x => x.innerText.trim()).filter(Boolean)[0] || '')
-                     || (e.tagName === 'SELECT' ? (e.getAttribute('aria-label') || '') : ''),
+              // a dropdown's own name first: since 29 Nov 2026 the Incoterm dropdown shows the selected code ('EXW') as a span in the same
+              // box, which was read as the field's label (JPN-AIR-001 House Incoterm reported empty although Nexus showed EXW)
+              label: (e.tagName === 'SELECT' && e.getAttribute('aria-label'))
+                     || ([...e.parentElement.querySelectorAll('label,span')].map(x => x.innerText.trim()).filter(Boolean)[0] || ''),
               value: e.tagName === 'SELECT' ? (e.selectedOptions[0] ? e.selectedOptions[0].text : e.value) : (e.value || ''),
               readonly: !!(e.readOnly || e.disabled), block: cur});
           } else if (e.children.length === 0) {

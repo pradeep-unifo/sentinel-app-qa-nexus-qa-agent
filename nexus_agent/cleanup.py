@@ -131,6 +131,9 @@ def sample_text(cfg: Config, case_id: str) -> str:
             texts = page_texts_layout(data, ocr=False)
             if any(len(t.strip()) < 25 for t in texts):
                 texts = page_texts_layout(data, ocr=True)
+            if f"{f.parent.name}/{f.name}" in (cfg.settings.get("pdf_split", {}).get("force_ocr") or []):   # watermark-only text layer
+                from . import ocr as _ocr
+                texts = [_ocr.page_text(data, i) for i in range(len(texts))]
             out.append(norm("\n".join(texts)))
         except Exception as exc:
             log.warning("could not read %s: %s", f.name, exc)

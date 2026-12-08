@@ -130,3 +130,9 @@ def test_container_read_through_a_watermark():
     text = "ABCU1234567 ML-IT2230024 40 DRY 23 PALLET\nXYZU765432T1 ML-IT22R30023 40 DURY 19 PAELLET OPY"   # 'TRUE COPY' letters inside
     assert _one(_row("Container No", "ABCU1234567", "XYZU7654321"), text) == "INFO"
     assert _one(_row("Container No", "ABCU1234567", "QQQU7654321"), text) == "FAIL"                      # a different number stays
+
+
+def test_party_line_cut_at_on_behalf_of():
+    """SEA-JPN-004, 29 Nov 2026: Carrier Name read as the Shipper box's first line 'CMF CO.,LTD. O/B OF' (the carrier is a graphic)."""
+    assert _one(_row("Carrier Name", "CMF CO.,LTD. O/B OF", "FairCon Line Co. , Ltd.")) == "NOT_VERIFIABLE"
+    assert _one(_row("Carrier Name", "CMF CO.,LTD.", "FairCon Line Co. , Ltd.")) == "FAIL"          # a complete other name stays a FAIL

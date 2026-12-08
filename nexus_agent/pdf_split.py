@@ -66,10 +66,19 @@ def page_labels(texts: list[str], keywords: dict[str, list[str]]) -> list[str | 
     return labels
 
 
-def detect_parts(texts: list[str], keywords: dict[str, list[str]]) -> list[Part]:
+def file_page_labels(cfg, path, texts: list[str]) -> list[str | None]:
+    """page_labels(), unless the tenant names the page types of this sample file (settings pdf_split.page_types, key
+    '<case folder>/<file name>'): forms whose titles are printed as an image (DXB-003 AWB) or scans OCR cannot type (01 Dec 2026)."""
+    pt = (cfg.settings.get("pdf_split", {}).get("page_types") or {}).get(f"{path.parent.name}/{path.name}")
+    if pt:
+        return (list(pt) + [None] * len(texts))[:len(texts)]
+    return page_labels(texts, cfg.settings["pdf_split"]["keywords"])
+
+
+def detect_parts(texts: list[str], keywords: dict[str, list[str]], labels: list[str | None] | None = None) -> list[Part]:
     """Consecutive pages of the same type form one document. Unmatched pages continue the previous document."""
     parts: list[Part] = []
-    for i, label in enumerate(page_labels(texts, keywords)):
+    for i, label in enumerate(labels if labels is not None else page_labels(texts, keywords)):
         label = label or (parts[-1].label if parts else "OTHER")
         if parts and parts[-1].label == label:
             parts[-1].pages.append(i)
@@ -128,6 +137,25 @@ def sea_page_labels(texts: list[str], sea: dict, state: dict | None = None) -> l
             labels.append(None)
     state["master_first"] = master_first
     return labels
+
+
+def file_parts_sea(cfg, path, texts: list[str], sea: dict, state: dict | None = None) -> list[Part]:
+    """detect_parts_sea(), unless the tenant names this sample file's page types (settings pdf_split.page_types, key
+    '<case folder>/<file name>'): a carrier appendix read as a bill, an MTD or a scanned HBL the layout rules miss (02 Dec 2026).
+    'OTHER' pages belong to no document; a missing / null entry continues the previous page's document."""
+    pt = (cfg.settings.get("pdf_split", {}).get("page_types") or {}).get(f"{path.parent.name}/{path.name}")
+    if not pt:
+        return detect_parts_sea(texts, sea, state)
+    parts: list[Part] = []
+    for i, label in enumerate((list(pt) + [None] * len(texts))[:len(texts)]):
+        label = label or (parts[-1].label if parts else "OTHER")
+        if parts and parts[-1].label == label:
+            parts[-1].pages.append(i)
+        else:
+            parts.append(Part(label, [i]))
+    if state is not None and any(x.label == "MBL" for x in parts):
+        state.setdefault("master_first", "(page_types)")
+    return parts
 
 
 def detect_parts_sea(texts: list[str], sea: dict, state: dict | None = None) -> list[Part]:

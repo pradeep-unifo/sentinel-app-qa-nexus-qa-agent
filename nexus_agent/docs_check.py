@@ -252,10 +252,12 @@ def doc_text(cfg: Config, case: Case, kind: str) -> tuple[str, str] | None:
             if case.id.upper().startswith("SEA-"):          # Sea bills of lading are told apart by their layout (pdf_split_sea)
                 from .pdf_split import detect_parts_sea, page_texts_layout
                 texts = page_texts_layout(f.read_bytes(), ocr=True)
-                parts = detect_parts_sea(texts, cfg.settings["pdf_split_sea"])
+                from .pdf_split import file_parts_sea
+                parts = file_parts_sea(cfg, f, texts, cfg.settings["pdf_split_sea"])
             else:
                 texts = page_texts(f.read_bytes(), ocr=True)
-                parts = detect_parts(texts, kw)
+                from .pdf_split import file_page_labels
+                parts = detect_parts(texts, kw, file_page_labels(cfg, f, texts))
             pages = [i for part in parts if part.label in want for i in part.pages]   # incl. continuation pages
         if pages:
             data = f.read_bytes()
@@ -311,6 +313,14 @@ def check_docs_one(cfg: Config, ui: UatPages, store: Store, case: Case, wait_sec
             else:
                 under = "Master" if kind == "DEBITNOTE" else "House"
                 par = next((o for o in opts if o.startswith(under)), None)
+                if under == "House" and sum(1 for o in opts if o.startswith("House")) > 1:   # several Houses in one pre-alert (a 2nd House of the
+                    try:                                                                     # same MAWB, e.g. DXB-011 in IPA/822): read THIS case's
+                        from .house_check import find_house_source                          # House, matched by the HAWB number on its sample (02 Dec 2026)
+                        hs = find_house_source(cfg, case)
+                        own = hs[2] if hs else None
+                        par = next((o for o in opts if o.startswith("House") and own and own in o), par)
+                    except Exception as exc:
+                        log.warning("%s: could not pick the case's own House: %s", case.id, exc)
                 if not par:
                     res["message"] = f"no {under} parent in the viewer"
                     continue
