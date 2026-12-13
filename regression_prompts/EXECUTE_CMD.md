@@ -209,6 +209,19 @@ the field is found inside its own section box, outlined red and screenshotted wi
 (`runs/<tenant>/<date>/<case>/<doc>_field_<Section>_<Label>.png`, max 15 per panel); the bug candidate uses that file as its evidence.
 No second visit to Nexus for screenshots. Unresolved Documents rows are read one by one with their remark ('duplicate MBL', 'Duplicate' badge, 'Not yet linked ...').
 
+### Nanonets extraction validation through Verify (HITL) (13 Dec 2026)
+- Master and House only (MAWB, HAWB, MBL, HBL). After the field screenshots, every Master / House field still FAIL / REVIEW is
+  looked up on the viewer's **Verify (HITL)** page (Nanonets "Final Results") in the same browser pass, and classified:
+  **Nanonets issue** (Nanonets differs from the document), **Nexus issue** (Nanonets matches the document, the Nexus UI does not),
+  **Passed** (all three agree). Never for Invoice, Packing List, Manifest or other documents, and never for Quadance PROD.
+- Where: `nexus_agent/nanonets_hitl.py`, called from the Master, House and Sea (MBL/HBL) checks. Results go into the row's note and the
+  CSV columns `nanonets_field`, `nanonets_value`, `nanonets_class`; screenshots `<master|house|mbl|hbl>_hitl_*.png` in the case folder.
+  PASS/FAIL verdicts are not changed. Switch: `validation.nanonets_hitl` (default true).
+- Read-only: only the Verify (HITL) button is clicked (a page navigation). Inside the Nanonets page nothing is clicked or typed;
+  the page is left by URL. **Approve File, Exit, Close/Back and the "Mark this data as correct" ticks make Nexus resync = write: never.**
+- LIN auto-forwarding comparison: `Auto-forwarding_Pre-alerts_LIN_India_Tenant/runs/2026-11-29/fw_validation_2026-12-10/_tools/hitl_capture.py`
+  (pre-open check 100% and unchanged >= 10 min, post-check unchanged; report `hitl_2026-12-13/nanonets_hitl_report.html`).
+
 ### Parallel runs: all tenants at once (27 Nov 2026)
 `./run_parallel.sh india:air-daily "japan:JPN-AIR-001 JPN-AIR-002" "dubai:DXB-004 SEA-DXB-012"` (preview: `--dry-run` first).
 - One runner per tenant, started 1 minute apart; cases inside a tenant stay sequential. Air cases: sent + validated case by case;

@@ -131,6 +131,7 @@ class GmailForwarder:
             if dry_run:
                 log.info("[dry-run] would forward %s (%s, %d attachments)", m["id"], ref, len(attachments))
             else:
+                self.cfg.assert_tenant_allowed()          # tenant lock (config/safety.yaml): no forward to a locked tenant
                 fwd = build_forward(orig, self.g["forward_to"])
                 body = {"raw": base64.urlsafe_b64encode(fwd.as_bytes()).decode()}
                 users.messages().send(userId="me", body=body).execute()

@@ -314,6 +314,7 @@ class LocalSender:
     def _send_once(self, users, msg: EmailMessage, subject: str, attempts: int = 3) -> dict:
         """Send, retrying on timeouts. A timed-out send may still have gone out, so look in Sent
         for the subject before every retry to avoid a duplicate in Nexus."""
+        self.cfg.assert_tenant_allowed()                  # tenant lock (config/safety.yaml): no email to a locked tenant
         body = {"raw": base64.urlsafe_b64encode(msg.as_bytes()).decode()}
         for n in range(1, attempts + 1):
             try:

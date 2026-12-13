@@ -1,0 +1,329 @@
+"""Nanonets extraction validation through the HITL page (user spec 13-Dec-2026; trial 13-Dec, India UNI REG-002 IPA/3432: read-only).
+
+Applies only to Nexus Master and House documents (MAWB, HAWB, MBL, HBL). Never to Invoice, Packing List, Manifest or other documents,
+and never to Quadance PROD. Whenever a Master / House field is FAIL or REVIEW after the false-alarm guard, the viewer's
+"Verify (HITL)" button is clicked (nexus-app: a page navigation to /email/<id>/documents/<attachment>?mode=extract), the Nanonets
+"Final Results" fields are read from the embedded Nanonets page, and each mismatching row is classified:
+
+* Nanonets issue - the Nanonets value does not match the source document;
+* Nexus issue    - the Nanonets value matches the document, but the Nexus UI shows a wrong value;
+* Passed         - document, Nanonets and Nexus UI agree.
+
+SAFETY (nexus-app v.prod.1.0.7, page.tsx): inside the HITL page "Approve File", "Exit" and the header "Close"/"Back" make Nexus
+resync the extraction (POST .../resync-extraction) and overwrite the record. This module therefore never clicks or types anything
+inside the Nanonets frame; it only reads text, scrolls the fields list, outlines a field for the screenshot, and leaves by URL
+navigation. The session's write guard aborts every non-GET request in any case.
+"""
+from __future__ import annotations
+
+import logging
+import re
+from pathlib import Path
+
+log = logging.getLogger(__name__)
+
+DOC_TYPES = frozenset({"MAWB", "HAWB", "MBL", "HBL"})            # Master / House only
+CLASSES = ("Nanonets issue", "Nexus issue", "Passed")
+NOT_FOUND = "Nanonets value not found"
+HITL_BUTTON = re.compile(r"Verify \(HITL\)")
+MAX_ROWS = 25                                                    # per document: more means a checker / layout problem
+
+# Nanonets field name -> Nexus label keys (normalised). Generic matching handles the rest (section + label, label alone).
+SYNONYMS = {                       # keys = Nanonets field names seen on the HITL page (Air HAWB IPA/3432, Sea MBL IPA/2461), normalised
+    # air
+    "flightno": ["flightnumber", "flight", "flightno"], "flightdate": ["flightdate", "date"], "carriercode": ["carrier", "carriercode", "airline"],
+    "carriername": ["carrier", "carriername", "shippingline"], "departurecode": ["departure", "departurecode", "origin"],
+    "portofloading": ["airportofdeparture", "portofloading", "polname", "from", "pol"],
+    "portofdestination": ["airportofdestination", "destination", "podname", "to", "portofdischarge", "pod"],
+    "freightpayment": ["freightpayment", "freightterms", "freight"], "grossweight": ["grossweight", "weight"],
+    "chargeableweight": ["chargeableweight"], "noofpackages": ["pieces", "noofpieces", "packages", "noofpackages", "numberofpieces"],
+    "masternumber": ["airwaybillnumber", "masternumber", "mawb", "mawbnumber", "billno"], "housenumber": ["housenumber", "hawb", "hawbnumber", "billno"],
+    "natureandquantityofgoods": ["goodsdescription", "description", "natureofgoods", "natureandquantityofgoods"],
+    "volumeofgoods": ["volume", "volumeofgoods"], "incoterms": ["incoterm", "incoterms"], "ponumber": ["ponumber", "purchaseorder", "po"],
+    "purchaseordernumber": ["ponumber", "purchaseorder", "po"],
+    # sea
+    "waybillnumber": ["billno", "billofladingnumber", "masterbillofladingnumber", "housebillofladingnumber", "blnumber"],
+    "vesselname": ["vessel", "vesselname"], "voyagenumber": ["voyage", "voyageno", "voyagenumber"], "portofdischarge": ["portofdischarge", "pod"],
+    "placeofreceipt": ["placeofreceipt"], "placeofdelivery": ["placeofdelivery"], "finaldestination": ["finaldestination"],
+    "portoftransshipment": ["portoftransshipment", "transshipment"], "loadtype": ["loadtype", "loadterm", "containertype"],
+    "containerqty": ["containerqty", "noofcontainers"], "precarriageby": ["precarriageby", "precarriage"],
+    "dateofwaybill": ["dateofissue", "issuedate", "date"], "placeanddateofissue": ["placeofissue", "placeanddateofissue"],
+}
+PARTIES = ("shipper", "consignee", "notify", "freightforwarder", "agent")
+
+
+def key(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(s or "").lower())
+
+
+def _base(nn_label: str) -> tuple[str, str]:
+    """('Consignee_Name' -> ('consignee', 'name')), ('FlightNo1' -> ('', 'flightno')), ('ConsigneePostalCode' -> ('consignee', 'postalcode'))."""
+    k = key(re.sub(r"\d+$", "", nn_label))
+    for p in PARTIES:
+        if k.startswith(p) and len(k) > len(p):
+            return p, k[len(p):]
+    return "", k
+
+
+def find_value(nn: dict[str, str], section: str, label: str) -> tuple[str | None, str | None]:
+    """Nanonets (field, value) for a Nexus row (section + label), or (None, None). Segment fields: the first segment (…1)."""
+    sec, lab = key(section), key(label)
+    party = next((p for p in PARTIES if sec.startswith(p) or p in sec), "")
+    best, score = None, 0
+    for f in nn:
+        p, b = _base(f)
+        s = 0
+        if party and p == party and (b == lab or b in lab or lab in b) and b:
+            s = 10
+        elif party and p == party and lab in ("name", "address") and ("address" in b or "name" in b) and lab in b:
+            s = 9
+        elif not party and not p and (b == lab or b == sec + lab):
+            s = 8
+        elif not p and lab and lab in SYNONYMS.get(b, []):
+            s = 7
+        elif not party and not p and len(lab) >= 5 and (lab in b or b in lab):
+            s = 4
+        if s and re.search(r"[2-9]$", f):                   # later segments only when nothing else fits
+            s -= 3
+        if s > score:
+            best, score = f, s
+    return (best, nn[best]) if best else (None, None)
+
+
+# ---------------------------------------------------------------- value comparison (same tolerance as the checker's text rules)
+_LEGAL = [(r"\bPVT\b\.?", "PRIVATE"), (r"\bLTD\b\.?", "LIMITED"), (r"\bCORP\b\.?", "CORPORATION"), (r"\bCO\b\.?", "COMPANY")]
+ABSENT = re.compile(r"^\s*$|no value found|not printed|not in (the )?document|^-$|^\(empty\)$", re.I)
+
+
+def _fold(s: str) -> str:
+    s = " " + str(s or "").upper() + " "
+    for a, b in _LEGAL:
+        s = re.sub(a, b, s)
+    return s
+
+
+def _words(s: str) -> list[str]:
+    return re.findall(r"[A-Z0-9]+", _fold(s))
+
+
+def _nums(s: str) -> set[float]:
+    out = set()
+    for m in re.finditer(r"\d[\d.,]*", str(s or "")):
+        t = m.group(0).rstrip(".,")
+        for c in (t.replace(",", ""), t.replace(".", "").replace(",", ".")):
+            try:
+                out.add(round(float(c), 3))
+            except ValueError:
+                pass
+    return out
+
+
+def same(a: str | None, b: str | None) -> bool:
+    """True when two values agree: both absent; equal after folding (case, spaces, punctuation, PVT/LTD); one contained in the
+    other when it covers at least 60% of it (a box label or a line break around the value); word overlap >= 80% (Jaccard);
+    or, for a numeric value, the same number. One shared word is never enough (same party, not a word subset)."""
+    a_abs, b_abs = a is None or bool(ABSENT.search(str(a))), b is None or bool(ABSENT.search(str(b)))
+    if a_abs or b_abs:
+        return a_abs and b_abs
+    na, nb = key(_fold(a)), key(_fold(b))
+    if not na or not nb:
+        return na == nb
+    if na == nb:
+        return True
+    short, long_ = sorted((na, nb), key=len)
+    if len(short) >= 3 and short in long_ and len(short) >= 0.6 * len(long_):
+        return True
+    wa, wb = set(_words(a)), set(_words(b))
+    if wa and wb and len(wa & wb) / len(wa | wb) >= 0.8:
+        return True
+    if re.fullmatch(r"[\d.,\s]+[A-Z]*", str(a).upper().strip()) and re.fullmatch(r"[\d.,\s]+[A-Z]*", str(b).upper().strip()):
+        return bool(_nums(a) & _nums(b))
+    return False
+
+
+def on_page(v: str | None, page_text: str | None) -> bool:
+    """The whole value is printed on the page as one phrase of whole words (case, spaces and punctuation ignored; at least 4
+    characters), so a truncated value ('OGISTEED' for 'LOGISTEED') does not match.
+    Used when the checker's reading of the box may itself be wrong (scans, layout text)."""
+    if not page_text or v is None or ABSENT.search(str(v)):
+        return False
+    w = _words(v)
+    if len("".join(w)) < 4:
+        return False
+    rx = r"(?<![A-Z0-9])" + r"[^A-Z0-9]*".join(map(re.escape, w)) + r"(?![A-Z0-9])"      # whole words: 'OGISTEED' is not 'LOGISTEED'
+    return re.search(rx, _fold(page_text)) is not None
+
+
+def classify(document: str | None, nexus: str | None, nanonets: str | None, found: bool = True, page_text: str | None = None) -> str:
+    """Nanonets issue / Nexus issue / Passed (user spec 13-Dec). With page_text, a value printed on the page as one phrase also
+    counts as matching the document."""
+    if not found:
+        return NOT_FOUND
+    if not (same(nanonets, document) or on_page(nanonets, page_text)):
+        return "Nanonets issue"
+    if not (same(nexus, document) or on_page(nexus, page_text)):
+        return "Nexus issue"
+    return "Passed"
+
+
+# ---------------------------------------------------------------- reading the Nanonets HITL page (read-only)
+_READ_JS = """() => {
+  // Nanonets 'Final Results' rows (probe 13-Dec, IPA/3432): the value box carries data-testid="label_box_div_<FieldName>".
+  // The list is virtualised, so only rows near the viewport exist; the caller scrolls and reads repeatedly.
+  const res = {};
+  document.querySelectorAll('[data-testid^="label_box_div_"]').forEach(e => {
+    res[e.getAttribute('data-testid').slice('label_box_div_'.length)] = (e.innerText || '').trim();
+  });
+  return res;
+}"""
+
+_SCROLL_JS = """(step) => {
+  const box = document.querySelector('[data-testid^="label_box_div_"]');
+  let sc = box; while (sc && !(sc.scrollHeight > sc.clientHeight + 20 && getComputedStyle(sc).overflowY !== 'visible')) sc = sc.parentElement;
+  if (!sc) return -1;
+  if (step === 0) { sc.scrollTop = 0; return 0; }
+  const before = sc.scrollTop; sc.scrollTop = before + sc.clientHeight * 0.7; return sc.scrollTop > before ? 1 : 0;
+}"""
+
+_MARK_JS = """(name) => {
+  // outline only (a local style change for the screenshot); the row's 'Mark this data as correct' tick is never touched
+  document.querySelectorAll('[data-qa-hitl]').forEach(x => { x.style.outline = ''; x.removeAttribute('data-qa-hitl'); });
+  const box = document.querySelector('[data-testid="label_box_div_' + name + '"]');
+  if (!box) return false;
+  const row = box.closest('[data-index]') || box;
+  row.scrollIntoView({block: 'center'}); row.setAttribute('data-qa-hitl', '1'); row.style.outline = '3px solid #e11d48';
+  return true;
+}"""
+
+
+def _frame(page, wait_ms: int = 30000):
+    waited = 0
+    while waited <= wait_ms:
+        for f in page.frames:
+            if "nanonets.com" in (f.url or ""):
+                return f
+        page.wait_for_timeout(1000)
+        waited += 1000
+    return None
+
+
+def read_fields(frame) -> dict[str, str]:
+    """All Nanonets 'Final Results' fields (name -> value). Scrolls the fields list (scrolling only, nothing clicked or typed)."""
+    fields: dict[str, str] = {}
+    try:
+        frame.evaluate(_SCROLL_JS, 0)
+        for _ in range(30):
+            frame.page.wait_for_timeout(400)
+            for k, v in (frame.evaluate(_READ_JS) or {}).items():
+                if k not in fields or (not fields[k] and v):
+                    fields[k] = v
+            if frame.evaluate(_SCROLL_JS, 1) != 1:
+                frame.page.wait_for_timeout(400)
+                for k, v in (frame.evaluate(_READ_JS) or {}).items():
+                    fields.setdefault(k, v)
+                break
+        frame.evaluate(_SCROLL_JS, 0)
+    except Exception as exc:
+        log.warning("reading the Nanonets fields failed: %s", str(exc).splitlines()[0][:120])
+    return fields
+
+
+def open_hitl(page, button_wait_ms: int = 8000):
+    """Clicks the viewer's 'Verify (HITL)' button (the only click; a navigation) and returns the Nanonets frame, or (None, reason)."""
+    btn = page.get_by_role("button", name=HITL_BUTTON)
+    try:
+        btn.first.wait_for(state="visible", timeout=button_wait_ms)
+    except Exception:
+        return None, "no 'Verify (HITL)' button for this document (permission shipments.otherFeatures.verifyHitl or tenant setting)"
+    btn.first.click()
+    page.wait_for_timeout(3000)
+    if page.get_by_text("document verification (HITL)", exact=False).count():
+        return None, "no access to the HITL page for this account"
+    fr = _frame(page)
+    if fr is None:
+        return None, "the Nanonets page did not load"
+    page.wait_for_timeout(6000)                                   # fields render after the frame loads
+    return fr, ""
+
+
+def leave(page, url: str | None) -> None:
+    """Leaves the HITL page by URL navigation: never through Approve File / Exit / Close / Back (those resync = write)."""
+    try:
+        page.goto(url or "about:blank", wait_until="domcontentloaded", timeout=60000)
+    except Exception as exc:
+        log.warning("leaving the HITL page: %s", str(exc).splitlines()[0][:120])
+        page.goto("about:blank")
+
+
+def annotate(rows: list[dict], nn: dict[str, str], *, doc_key: str, nexus_key: str, result_key: str, frame=None, shot=None,
+             folder: Path | None = None, prefix: str = "", page_text: str | None = None) -> int:
+    """Adds nanonets_field / nanonets_value / defect_class (and a screenshot) to every FAIL / REVIEW row. Returns rows classified."""
+    n = 0
+    for r in rows:
+        if r.get(result_key) not in ("FAIL", "REVIEW") or n >= MAX_ROWS:
+            continue
+        label = (r.get("label") or str(r.get("field", "")).split("·")[-1]).strip()
+        f, v = find_value(nn, r.get("section", ""), label)
+        r["nanonets_field"], r["nanonets_value"] = f or "", v if v is not None else ""
+        r["defect_class"] = classify(r.get(doc_key), r.get(nexus_key), v, found=f is not None, page_text=page_text)
+        if frame is not None and shot is not None and folder is not None and f:
+            try:
+                frame.evaluate(_SCROLL_JS, 0)
+                for _ in range(30):
+                    if frame.evaluate(_MARK_JS, f) or frame.evaluate(_SCROLL_JS, 1) != 1:
+                        break
+                    frame.page.wait_for_timeout(300)
+                frame.page.wait_for_timeout(400)
+                p = folder / f"{prefix}_hitl_{re.sub(r'[^A-Za-z0-9]+', '_', f)[:50]}.png"
+                shot(p)
+                r["hitl_shot"] = str(p)
+            except Exception as exc:
+                log.warning("HITL screenshot of %s failed: %s", f, str(exc).splitlines()[0][:120])
+        n += 1
+    return n
+
+
+def note_text(r: dict) -> str:
+    if not r.get("defect_class"):
+        return ""
+    if r["defect_class"] == NOT_FOUND:
+        return " | Nanonets (HITL): field not found"
+    return f" | Nanonets (HITL) {r.get('nanonets_field')}='{str(r.get('nanonets_value', ''))[:80]}' -> {r['defect_class']}"
+
+
+def check(ui, rows: list[dict], folder: Path, prefix: str, doc_type: str, enabled: bool = True, page_text: str | None = None) -> dict:
+    """Regression step, called right after field_shots.capture() while the viewer shows this Master / House.
+    Never raises; returns {'status', 'classified', 'reason'} and writes the classification into the rows (and their note)."""
+    out = {"status": "skipped", "classified": 0, "reason": ""}
+    if not enabled or doc_type not in DOC_TYPES:
+        out["reason"] = "not a Master / House document" if enabled else "switched off (validation.nanonets_hitl)"
+        return out
+    todo = [r for r in rows if r.get("result") in ("FAIL", "REVIEW")]
+    if not todo:
+        out["reason"] = "no mismatch"
+        return out
+    page = ui.page
+    back = page.url
+    try:
+        frame, why = open_hitl(page)
+        if frame is None:
+            out.update(status="not available", reason=why)
+            for r in todo:
+                r["note"] = (r.get("note") or "") + f" | Nanonets (HITL): not checked ({why})"
+            return out
+        page.wait_for_timeout(1000)
+        ui.screenshot(folder / f"{prefix}_hitl_page.png")
+        nn = read_fields(frame)
+        out["fields_read"] = len(nn)
+        out["nanonets"] = nn
+        out["classified"] = annotate(rows, nn, doc_key="expected_from_document", nexus_key="shown_in_nexus", result_key="result",
+                                     frame=frame, shot=ui.screenshot, folder=folder, prefix=prefix, page_text=page_text)
+        for r in todo:
+            r["note"] = (r.get("note") or "") + note_text(r)
+        out["status"] = "done"
+    except Exception as exc:                                        # evidence must never break a check
+        log.warning("Nanonets HITL check failed: %s", str(exc).splitlines()[0][:160])
+        out.update(status="error", reason=f"{type(exc).__name__}: {str(exc).splitlines()[0][:120]}")
+    finally:
+        leave(page, back)
+    return out

@@ -581,7 +581,8 @@ def run(cfg: Config, names: list[str], dry_run: bool = False, headless: bool = F
     store = Store(cfg.state_dir / "agent.db")
     failed = False
     try:
-        with NexusSession(cfg, headless=headless) as sess:
+        # the only session allowed to delete: a commanded `./nx delete` (never a dry run, never preflight)
+        with NexusSession(cfg, headless=headless, allow_writes=frozenset() if dry_run else {"delete_job"}) as sess:
             sess.ensure_logged_in()
             ui = UatPages(sess.page, cfg)
             for case_id in [c for c in cases if IPA_ID.match(c)]:                       # an approved row, named by its IPA id

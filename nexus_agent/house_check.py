@@ -284,6 +284,8 @@ def check_house_one(cfg: Config, ui: UatPages, store: Store, case: Case, wait_se
     guard(res["rows"], doc.get("text") or "", v.get("location_codes"))
     from .field_shots import capture
     capture(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, "house")                  # field evidence in the run itself
+    from . import nanonets_hitl                        # Master / House mismatch -> Nanonets (HITL) value, read-only (spec 13-Dec)
+    res["hitl"] = nanonets_hitl.check(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, "house", "HAWB", v.get("nanonets_hitl", True), doc.get("text") or "")
     res["verdict"] = verdict(res["rows"])
     if rec is None:
         res["message"] = "the House row of the Shipment Details table was not found"

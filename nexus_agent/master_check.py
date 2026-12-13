@@ -512,6 +512,8 @@ def _check_one(cfg: Config, ui: UatPages, store: Store, case: Case, wait_seconds
     guard(res["rows"], doc.get("text") or "", cfg.settings["validation"].get("location_codes"))
     from .field_shots import capture
     capture(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, "master")                 # field evidence in the run itself
+    from . import nanonets_hitl                        # Master / House mismatch -> Nanonets (HITL) value, read-only (spec 13-Dec)
+    res["hitl"] = nanonets_hitl.check(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, "master", "MAWB", cfg.settings["validation"].get("nanonets_hitl", True), doc.get("text") or "")
     res["verdict"] = verdict(res["rows"])
     return res
 
@@ -546,11 +548,13 @@ def write_report(cfg: Config, results: list[dict], prefix: str = "master_data") 
     path = out / f"{prefix}_{datetime.now():%Y%m%d_%H%M%S}.csv"
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["case_id", "ipa", "source", "section", "field", "expected_from_document", "shown_in_nexus", "result", "note"])
+        w.writerow(["case_id", "ipa", "source", "section", "field", "expected_from_document", "shown_in_nexus", "result", "note",
+                    "nanonets_field", "nanonets_value", "nanonets_class"])                       # Nanonets (HITL) columns, spec 13-Dec
         for r in results:
             from .docextract import fill_blanks
             for x in fill_blanks(r["rows"] or [{"field": "", "expected_from_document": "", "shown_in_nexus": "",
                                                 "result": r["verdict"], "note": r["message"]}]):
                 w.writerow([r["case_id"], r["ipa"], r["source"], x.get("section", ""), x["field"], x["expected_from_document"],
-                            x["shown_in_nexus"], x["result"], x["note"]])
+                            x["shown_in_nexus"], x["result"], x["note"], x.get("nanonets_field", ""), x.get("nanonets_value", ""),
+                            x.get("defect_class", "")])
     return path

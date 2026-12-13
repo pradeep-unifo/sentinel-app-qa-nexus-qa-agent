@@ -388,6 +388,8 @@ def check_sea_one(cfg: Config, ui: UatPages, store: Store, case: Case, kind: str
     guard(res["rows"], src.get("text", ""), cfg.settings["validation"].get("location_codes"))
     from .field_shots import capture
     capture(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, title.lower())            # field evidence in the run itself
+    from . import nanonets_hitl                        # Master / House mismatch -> Nanonets (HITL) value, read-only (spec 13-Dec)
+    res["hitl"] = nanonets_hitl.check(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, title.lower(), kind, cfg.settings["validation"].get("nanonets_hitl", True), src.get("text", ""))
     res["verdict"] = verdict(res["rows"])
     return res
 

@@ -179,6 +179,7 @@ testsuite_sea:
     nexus_job: 'Last Known Nexus Job'
 
 validation:
+  nanonets_hitl: true            # Master/House FAIL/REVIEW -> read the Nanonets value on the Verify (HITL) page (read-only; spec 13-Dec)
   # How Nexus' own type labels / document names are normalised to the canonical types used by the test cases.
   type_aliases:
     MASTER: [MASTER, MAWB, MBL, MASTER AWB, MASTER AIR WAYBILL]
