@@ -68348,3 +68348,15 @@ Call log:
 12:15:53  Packing List Data report: /home/unifo/Downloads/nexus_agent/runs/_reports/packing_data_20261130_121553.csv
 12:15:53  Debit Note Data report: /home/unifo/Downloads/nexus_agent/runs/_reports/debitnote_data_20261130_121553.csv
 ===== finished =====
+
+===== delete IPA/3368/2026-27 · started 2026-12-10 16:01:06 =====
+16:01:06  live page: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_live/index.html
+16:01:08  INFO session: Reusing saved Nexus session /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/nexus_session.json
+16:01:27  IPA/3368/2026-27: Pre-Alerts deleted (confirmed in the 'Delete job' dialog)   IPA-712-2026-27
+===== finished =====
+
+===== delete IPA/3413/2026-27 · started 2026-12-14 19:19:37 =====
+19:19:37  live page: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_live/index.html
+19:19:37  INFO session: Reusing saved Nexus session /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/nexus_session.json
+19:19:59  IPA/3413/2026-27: Pre-Alerts deleted (confirmed in the 'Delete job' dialog)   Job Report automation | Pre-Alert SEA - Consolidate JR Doc | CONSOLIDA
+===== finished =====

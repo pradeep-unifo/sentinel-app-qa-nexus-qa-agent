@@ -916,3 +916,33 @@ Drive folder of 2026-11-29: https://drive.google.com/drive/folders/16aX8HSPAsAMH
 screenshots: 0 uploaded, 71 already there
 report: Automated test report 2026-11-28.pdf updated in '03 Report'
 Drive folder of 2026-11-28: https://drive.google.com/drive/folders/1kSFuGkutkS0Vr1DsOdstj5nbII0zUFn_
+
+--- 2026-12-10 16:01:27 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+2026-12-10: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-10: https://drive.google.com/drive/folders/1CJUdBZkaQraPq7J3iST8upiolXkY6qiH
+2026-12-07: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-07: https://drive.google.com/drive/folders/15QCX5Q76clpMkajEBfqhZgKvn7YOVR1j
+2026-11-20: 14 screenshot(s) in 1 case folder(s) to upload
+screenshots: 0 uploaded, 14 already there
+report: Automated test report 2026-11-20.pdf updated in '03 Report'
+Drive folder of 2026-11-20: https://drive.google.com/drive/folders/1reHGYw0flS2djhk2FeMBJ48mZnAeudR-
+
+--- 2026-12-14 19:19:59 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+2026-12-14: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-14: https://drive.google.com/drive/folders/1cxLbnXfuGYBMfbIsgIHKxlMsxEoke_R6
+2026-12-10: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-10: https://drive.google.com/drive/folders/1CJUdBZkaQraPq7J3iST8upiolXkY6qiH
+2026-12-07: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-07: https://drive.google.com/drive/folders/15QCX5Q76clpMkajEBfqhZgKvn7YOVR1j
