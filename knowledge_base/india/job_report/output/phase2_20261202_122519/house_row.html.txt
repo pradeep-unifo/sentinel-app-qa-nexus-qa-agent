@@ -1,0 +1,3 @@
+House Job Number 1 SSLJP0031382 SHIN-ETSU FILM CO., LTD. SHIETSCAU2 HITACHI ENERGY INDIA LIMITED HITENEBLR MAA New Job I
+
+<button type="button" aria-label="Job Number" aria-haspopup="listbox" aria-expanded="false" class="flex w-full items-center rounded px-2 py-1 text-left text-fs-13 transition-colors hover:bg-slate-50 dark:hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-primary-500/20" data-jr-target="House"><span class="truncate text-slate-400">Job Number</span></button>

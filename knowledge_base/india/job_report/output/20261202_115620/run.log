@@ -1,0 +1,9 @@
+11:56:20 Plan: send Cargowise-Job-report- Air_Logisteed_Single_.xlsx (10469 bytes) to uat.prealert.nexus@unifo.in
+11:56:20       subject: Automation - JR Upload- LIN Shipment Profile Report
+11:56:20       then wait 120s and look in the Others tab (up to 4 looks, 60s apart)
+11:56:22 Mail sent (Gmail message id 1a2356ec46e590b0)
+11:56:22 Mail timestamp: 02-12-2026 06:26:21 UTC = 02-12-2026 11:56:21 Asia/Kolkata on the Nexus clock
+11:56:22 Waiting 120s for Nexus to process the upload ...
+11:58:23 the saved Nexus login is for organisation '(unknown)', not 'UNI': nothing was read
+11:58:23 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+11:58:23 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261202_115620

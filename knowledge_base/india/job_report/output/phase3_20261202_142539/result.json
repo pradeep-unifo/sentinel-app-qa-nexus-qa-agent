@@ -1,0 +1,88 @@
+{
+  "phase": 3,
+  "started": "02-12-2026 14:25:39",
+  "status": "PASS",
+  "reason": "Job created: PASS. Job numbers on Master and House: PASS (line break after the job number declared by the tester)",
+  "mode": "Phase 3: upload pre-alert, job created + job number mapping",
+  "subject": "Job Report automation | Pre-Alert FJ-0002594 | CONSOLIDATED",
+  "file": "FJ-0002594 - JR_Single_Consolidated.pdf (1,469,859 bytes)",
+  "message_id": "1a235e2a5b32c945",
+  "mail_time_ui": "02-12-2026 14:02:55",
+  "prealert": {
+    "ipa": "IPA/3283/2026-27",
+    "subject": "Job Report automation | Pre-Alert FJ-0002594 | CONSOLIDATED",
+    "sender": "pradeep.e@unifo.in",
+    "received": "02-12-2026 02:02:55 PM",
+    "mot": "AIR",
+    "text": "IPA/3283/2026-27 Job Report automation | Pre-Alert FJ-0002594 | CONSOLIDATED 6 Air All present pradeep.e@unifo.in 02-12-2026 02:02:55 PM - 100% Pending"
+  },
+  "created": {
+    "status": "PASS",
+    "checks": [
+      {
+        "check": "Pre-alert row is in the Pre-Alerts tab",
+        "ok": true,
+        "detail": "IPA/3283/2026-27"
+      },
+      {
+        "check": "Job Progress is 100%",
+        "ok": true,
+        "detail": "100%"
+      },
+      {
+        "check": "Master row exists in Shipment Details",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "House row exists in Shipment Details",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "reason": "the job was created: row, 100% progress, Master and House rows"
+  },
+  "mapping": {
+    "status": "PASS",
+    "reason": "Master CALIN0001226 and House SALIN0001405&#10; are the Job Report's Consol ID and Shipment ID (Master and House bill numbers both match)",
+    "rows": [
+      {
+        "kind": "Master",
+        "bill": "157-30731164",
+        "shown": "CALIN0001226",
+        "expected": "CALIN0001226",
+        "ok": true,
+        "note": "matches the Job Report"
+      },
+      {
+        "kind": "House",
+        "bill": "S00088229",
+        "shown": "SALIN0001405&#10;",
+        "expected": "SALIN0001405",
+        "ok": true,
+        "note": "matches the Job Report (its cell ends with a line break, which Nexus shows as '&#10;'; declared by the tester: the saved file has no line break)"
+      }
+    ],
+    "matched_by": "Master and House bill numbers both match",
+    "report_row": {
+      "master_job": "CALIN0001226",
+      "house_job": "SALIN0001405",
+      "mot": "AIR",
+      "master_job_raw": "CALIN0001226",
+      "house_job_raw": "SALIN0001405",
+      "master": "157-30731164",
+      "house": "S00088229"
+    }
+  },
+  "preflight": {
+    "pre_alerts": [
+      "IPA/3283/2026-27"
+    ],
+    "others": []
+  },
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261202_142539",
+  "mail_time_utc": "02-12-2026 08:32:55",
+  "looks": 1,
+  "finished": "02-12-2026 14:26:08",
+  "seconds": 28
+}

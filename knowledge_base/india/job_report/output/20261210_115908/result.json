@@ -1,0 +1,125 @@
+{
+  "started": "10-12-2026 11:59:08",
+  "status": "FOUND",
+  "reason": "latest matching row is not older than the mail",
+  "mode": "Check only (nothing sent)",
+  "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+  "file": "",
+  "message_id": "1a25e9da3c71aa95",
+  "mail_time_utc": "10-12-2026 06:21:58",
+  "mail_time_ui": "10-12-2026 11:51:58",
+  "row": {
+    "ipa": "IPA/3397/2026-27",
+    "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+    "sender": "pradeep.e@unifo.in",
+    "received_text": "10-12-2026 11:51:58 AM",
+    "received": "2026-12-10 11:51:58"
+  },
+  "earlier_uploads_ignored": [
+    {
+      "ipa": "IPA/3386/2026-27",
+      "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "09-12-2026 11:41:25 AM",
+      "received": "2026-12-09 11:41:25"
+    },
+    {
+      "ipa": "IPA/3385/2026-27",
+      "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "09-12-2026 11:17:48 AM",
+      "received": "2026-12-09 11:17:48"
+    },
+    {
+      "ipa": "IPA/3383/2026-27",
+      "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "09-12-2026 11:00:07 AM",
+      "received": "2026-12-09 11:00:07"
+    },
+    {
+      "ipa": "IPA/3380/2026-27",
+      "subject": "LOGISTEED->INDIA->PRIVATE->LIMITED ->__ LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "08-12-2026 03:29:11 PM",
+      "received": "2026-12-08 15:29:11"
+    },
+    {
+      "ipa": "IPA/3372/2026-27",
+      "subject": "LOGISTEED->INDIA->PRIVATE->LIMITED ->__ LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "08-12-2026 01:12:14 PM",
+      "received": "2026-12-08 13:12:14"
+    },
+    {
+      "ipa": "IPA/3370/2026-27",
+      "subject": "FW: LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "08-12-2026 12:56:14 PM",
+      "received": "2026-12-08 12:56:14"
+    }
+  ],
+  "looks": [
+    {
+      "n": 1,
+      "at": "10-12-2026 11:59:21",
+      "rows": [
+        {
+          "ipa": "IPA/3397/2026-27",
+          "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "10-12-2026 11:51:58 AM",
+          "received": "2026-12-10 11:51:58"
+        },
+        {
+          "ipa": "IPA/3386/2026-27",
+          "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "09-12-2026 11:41:25 AM",
+          "received": "2026-12-09 11:41:25"
+        },
+        {
+          "ipa": "IPA/3385/2026-27",
+          "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "09-12-2026 11:17:48 AM",
+          "received": "2026-12-09 11:17:48"
+        },
+        {
+          "ipa": "IPA/3383/2026-27",
+          "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "09-12-2026 11:00:07 AM",
+          "received": "2026-12-09 11:00:07"
+        },
+        {
+          "ipa": "IPA/3380/2026-27",
+          "subject": "LOGISTEED->INDIA->PRIVATE->LIMITED ->__ LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "08-12-2026 03:29:11 PM",
+          "received": "2026-12-08 15:29:11"
+        },
+        {
+          "ipa": "IPA/3372/2026-27",
+          "subject": "LOGISTEED->INDIA->PRIVATE->LIMITED ->__ LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "08-12-2026 01:12:14 PM",
+          "received": "2026-12-08 13:12:14"
+        },
+        {
+          "ipa": "IPA/3370/2026-27",
+          "subject": "FW: LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "08-12-2026 12:56:14 PM",
+          "received": "2026-12-08 12:56:14"
+        }
+      ],
+      "found": true,
+      "reason": "latest matching row is not older than the mail",
+      "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261210_115908/others_tab_look1.png"
+    }
+  ],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261210_115908",
+  "finished": "10-12-2026 11:59:21",
+  "seconds": 12
+}

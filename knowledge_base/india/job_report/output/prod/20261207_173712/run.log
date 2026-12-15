@@ -1,0 +1,13 @@
+17:37:12 Plan: send Copy of Copy of LIN   - Copy (1).xlsx (18915 bytes) to prealert.nexus@unifo.in
+17:37:12       subject: Automation - JR Upload- LIN Shipment Profile Report
+17:37:12       then wait 120s and look in the Others tab (up to 4 looks, 60s apart)
+17:37:14 Mail sent (Gmail message id 1a25066a52f533e0)
+17:37:14 Mail timestamp: 07-12-2026 12:07:13 UTC = 07-12-2026 17:37:13 Asia/Kolkata on the Nexus clock
+17:37:14 Waiting 120s for Nexus to process the upload ...
+17:39:15 Looking in the Others tab (look 1 of 4)
+17:39:25   latest row IPA/908/2026-27 | Automation - JR Upload- LIN Shipment Profile Report | pradeep.e@unifo.in | received 07-12-2026 05:37:13 PM
+17:39:25   2 older Job Report row(s) ignored
+17:39:25   -> FOUND: latest matching row is not older than the mail
+17:39:25 RESULT: FOUND - IPA/908/2026-27 | Automation - JR Upload- LIN Shipment Profile Report | from pradeep.e@unifo.in | received 07-12-2026 05:37:13 PM (mail sent 07-12-2026 17:37)
+17:39:25 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT_PROD.html
+17:39:25 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod/20261207_173712

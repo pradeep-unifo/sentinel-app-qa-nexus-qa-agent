@@ -1,0 +1,13 @@
+12:46:39 Gate: Phase 1 FOUND at 02-12-2026 12:05:17: IPA/3279/2026-27
+12:46:39 Job Report: Cargowise-Job-report- Air_Logisteed_Single_.xlsx (1 job row(s), MOT AIR; columns used: {'house': 'House Ref', 'master_job': 'Consol ID', 'mot': 'Mode', 'master': 'Master', 'house_job': 'Shipment ID'})
+12:46:45 Pre-Alerts tab: 35 job(s) listed (35 with a readable MOT)
+12:46:45 Pick rule: only pre-alerts of the Job Report's MOT: AIR
+12:46:45 Picked IPA/3226/2026-27 | IPA/676/2026-27 - Retest | MOT AIR | expecting Master ['AUT1212121212'], House ['AUT32223232']
+12:46:48   skipped IPA/3226/2026-27: a job is already chosen on it (not offered to other pre-alerts), or it has no Master or no House row; trying another
+12:47:04 Picked IPA/3254/2026-27 | IPA/225/2026-27 | MOT AIR | expecting Master ['AUT1212121212'], House ['AUT32223232']
+12:47:07   skipped IPA/3254/2026-27: a job is already chosen on it (not offered to other pre-alerts), or it has no Master or no House row; trying another
+12:47:12 Picked IPA/3246/2026-27 | IPA/734/2026-27 | MOT AIR | expecting Master ['AUT1212121212'], House ['AUT32223232']
+12:47:22 MOT filter check: picked IPA/3278/2026-27 | push fail test | MOT SEA (the Job Report's job must NOT be listed)
+12:47:25 RESULT: REVIEW (Same MOT: Master NOT VERIFIABLE; House NOT VERIFIABLE | MOT filter (other MOT): REVIEW)
+12:47:25 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+12:47:25 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261202_124639

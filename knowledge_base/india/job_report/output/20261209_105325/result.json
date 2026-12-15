@@ -1,0 +1,17 @@
+{
+  "started": "09-12-2026 10:53:25",
+  "status": "ERROR",
+  "reason": "the saved Nexus login is for organisation '(unknown)', not 'UNI': nothing was read",
+  "mode": "Check only (nothing sent)",
+  "subject": "Automation - JR Upload- LIN Shipment Profile Report",
+  "file": "",
+  "message_id": "1a2593e6205a3ea9",
+  "mail_time_utc": "09-12-2026 05:19:50",
+  "mail_time_ui": "09-12-2026 10:49:50",
+  "row": null,
+  "earlier_uploads_ignored": [],
+  "looks": [],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261209_105325",
+  "finished": "09-12-2026 10:53:27",
+  "seconds": 1
+}

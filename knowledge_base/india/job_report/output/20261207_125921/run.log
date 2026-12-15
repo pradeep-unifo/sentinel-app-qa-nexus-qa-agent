@@ -1,0 +1,27 @@
+12:59:21 Plan: send JR_with_pushed_job_numbers_IPA-3343 (as given).xlsx (16227 bytes) to uat.prealert.nexus@unifo.in
+12:59:21       subject: Automation - JR Upload- LIN Shipment Profile Report
+12:59:21       then wait 120s and look in the Others tab (up to 4 looks, 60s apart)
+12:59:23 Mail sent (Gmail message id 1a24f6845ab67ed3)
+12:59:24 Mail timestamp: 07-12-2026 07:29:23 UTC = 07-12-2026 12:59:23 Asia/Kolkata on the Nexus clock
+12:59:24 Waiting 120s for Nexus to process the upload ...
+13:01:24 Looking in the Others tab (look 1 of 4)
+13:01:36   35 older Job Report row(s) ignored
+13:01:36   -> not found yet: newest matching row (03-12-2026 18:11) is older than the mail (07-12-2026 12:59)
+13:01:36   waiting 60s before the next look
+13:02:36 Looking in the Others tab (look 2 of 4)
+13:02:46   35 older Job Report row(s) ignored
+13:02:46   -> not found yet: newest matching row (03-12-2026 18:11) is older than the mail (07-12-2026 12:59)
+13:02:46   waiting 60s before the next look
+13:03:46 Looking in the Others tab (look 3 of 4)
+13:03:56   35 older Job Report row(s) ignored
+13:03:56   -> not found yet: newest matching row (03-12-2026 18:11) is older than the mail (07-12-2026 12:59)
+13:03:56   waiting 60s before the next look
+13:04:56 Looking in the Others tab (look 4 of 4)
+13:05:05   35 older Job Report row(s) ignored
+13:05:05   -> not found yet: newest matching row (03-12-2026 18:11) is older than the mail (07-12-2026 12:59)
+13:05:05 RESULT: NOT FOUND - newest matching row (03-12-2026 18:11) is older than the mail (07-12-2026 12:59)
+13:05:05 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+13:05:05 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261207_125921
+13:05:05 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+13:05:05 RESULT: NOT FOUND (the fresh Job Report was not found in the Others tab)
+13:05:05 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261207_125839

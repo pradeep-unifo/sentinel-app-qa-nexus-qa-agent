@@ -1,0 +1,9 @@
+12:25:19 Gate: Phase 1 FOUND at 02-12-2026 12:05:17: IPA/3279/2026-27
+12:25:19 Job Report: Cargowise-Job-report- Air_Logisteed_Single_.xlsx (1 job row(s), MOT not in the file; columns used: {'house': 'House Ref', 'master_job': 'Consol ID', 'mot': 'Mode', 'master': 'Master', 'house_job': 'Shipment ID'})
+12:25:26 Pre-Alerts tab: 35 job(s) listed (35 with a readable MOT)
+12:25:26 Picked IPA/3240/2026-27 | IPA/363/2026-27 | MOT SEA | expecting Master ['AUT1212121212'], House ['AUT32223232']
+12:25:31   Master: NOT VERIFIABLE (0 options) the dropdown opened but no options could be read
+12:25:34   House: NOT VERIFIABLE (0 options) the dropdown opened but no options could be read
+12:25:34 RESULT: REVIEW (Master: NOT VERIFIABLE; House: NOT VERIFIABLE)
+12:25:34 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+12:25:34 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261202_122519

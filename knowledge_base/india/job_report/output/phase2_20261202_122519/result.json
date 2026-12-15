@@ -1,0 +1,53 @@
+{
+  "phase": 2,
+  "started": "02-12-2026 12:25:19",
+  "status": "REVIEW",
+  "reason": "Master: NOT VERIFIABLE; House: NOT VERIFIABLE",
+  "mode": "Phase 2: Job Number dropdown",
+  "file": "Cargowise-Job-report- Air_Logisteed_Single_.xlsx (1 job row(s), MOT not in the file; columns used: {'house': 'House Ref', 'master_job': 'Consol ID', 'mot': 'Mode', 'master': 'Master', 'house_job': 'Shipment ID'})",
+  "picked": {
+    "ipa": "IPA/3240/2026-27",
+    "subject": "IPA/363/2026-27",
+    "sender": "pradeep.e@unifo.in",
+    "received": "01-12-2026 02:47:25 PM",
+    "mot": "SEA",
+    "text": "IPA/3240/2026-27 IPA/363/2026-27 27 Sea Invoice pradeep.e@unifo.in 01-12-2026 02:47:25 PM - 100% Pending"
+  },
+  "expected_jobs": [
+    "Master (Consol ID): AUT1212121212",
+    "House (Shipment ID): AUT32223232"
+  ],
+  "other_mot_jobs": [
+    "Master: none",
+    "House: none"
+  ],
+  "records": [
+    {
+      "kind": "Master",
+      "verdict": "NOT VERIFIABLE",
+      "reason": "the dropdown opened but no options could be read",
+      "options_count": 0,
+      "options": [],
+      "present": [],
+      "missing": [
+        "AUT1212121212"
+      ],
+      "other_mot_seen": []
+    },
+    {
+      "kind": "House",
+      "verdict": "NOT VERIFIABLE",
+      "reason": "the dropdown opened but no options could be read",
+      "options_count": 0,
+      "options": [],
+      "present": [],
+      "missing": [
+        "AUT32223232"
+      ],
+      "other_mot_seen": []
+    }
+  ],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261202_122519",
+  "finished": "02-12-2026 12:25:34",
+  "seconds": 14
+}

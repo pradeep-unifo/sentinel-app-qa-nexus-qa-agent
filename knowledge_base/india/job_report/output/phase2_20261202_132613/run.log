@@ -1,0 +1,25 @@
+13:26:13 Gate: Phase 1 FOUND at 02-12-2026 12:05:17: IPA/3279/2026-27
+13:26:13 Job Report: Cargowise-Job-report- Air_Logisteed_Single_.xlsx (1 job row(s), MOT AIR; columns used: {'house': 'House Ref', 'master_job': 'Consol ID', 'mot': 'Mode', 'master': 'Master', 'house_job': 'Shipment ID'})
+13:26:19 Pre-Alerts tab: 35 job(s) listed (35 with a readable MOT)
+13:26:19 Pick rule: only pre-alerts of the Job Report's MOT: AIR
+13:26:19 Picked IPA/3271/2026-27 | test | MOT AIR | expecting Master ['AUT1212121212'], House ['AUT32223232']
+13:26:22   screening IPA/3271/2026-27: Master no Job Number control | House free -> not used
+13:26:22   skipped IPA/3271/2026-27 (see the screening line above); trying another
+13:26:27 Picked IPA/3276/2026-27 | FJ-0000455 -Master Draft | MOT AIR | expecting Master ['AUT1212121212'], House ['AUT32223232']
+13:26:30   screening IPA/3276/2026-27: Master already has Job Number CALIN0001265 | House already has Job Number SALIN0001442 -> not used
+13:26:30   skipped IPA/3276/2026-27 (see the screening line above); trying another
+13:26:35 Picked IPA/3242/2026-27 | IPA/250/2026-27 | MOT AIR | expecting Master ['AUT1212121212'], House ['AUT32223232']
+13:26:38   screening IPA/3242/2026-27: Master free | House free -> usable
+13:26:41     Master search 'AUT1212121212': 1 row(s)
+13:26:42   Master: PASS (2 options) all 1 expected job number(s) are listed
+13:26:46     House search 'AUT32223232': 1 row(s)
+13:26:47   House: PASS (6 options) all 1 expected job number(s) are listed
+13:26:52 MOT filter check: trying IPA/3241/2026-27 | IPA/238/2026-27 | MOT SEA (the Job Report's job must NOT be listed)
+13:26:59   screening IPA/3241/2026-27: Master free | House free -> usable
+13:27:02     Master search 'AUT1212121212': 0 row(s)
+13:27:04   Master: PASS (1 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+13:27:07     House search 'AUT32223232': 0 row(s)
+13:27:08   House: PASS (1 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+13:27:08 RESULT: PASS (Same MOT: Master PASS; House PASS | MOT filter (other MOT): PASS)
+13:27:08 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+13:27:08 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261202_132613

@@ -1,0 +1,143 @@
+{
+  "phase": 2,
+  "started": "14-12-2026 19:22:42",
+  "status": "REVIEW",
+  "reason": "Same MOT: Master PASS; House PASS | MOT filter (other MOT): REVIEW",
+  "mode": "Phase 2: Job Number dropdown",
+  "file": "JR_Report_SEA_IPA-3413_with_pushed_numbers.xlsx (3 job row(s), MOT SEA; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})",
+  "picked": {
+    "ipa": "IPA/3569/2026-27",
+    "subject": "IPA-2871-2026-27",
+    "sender": "pradeep.e@unifo.in",
+    "received": "14-12-2026 05:55:28 PM",
+    "mot": "SEA",
+    "text": "IPA/3569/2026-27 IPA-2871-2026-27 12 Sea Invoice pradeep.e@unifo.in 14-12-2026 05:55:28 PM - 100% Pending"
+  },
+  "expected_jobs": [
+    "Master (Consol ID): CSLIN0000637",
+    "House (Shipment ID): SSLIN0001065, SSLIN0001066, SSLIN0001067"
+  ],
+  "other_mot_jobs": [
+    "Master: none",
+    "House: none"
+  ],
+  "records": [
+    {
+      "kind": "Master",
+      "verdict": "PASS",
+      "reason": "all 1 expected job number(s) are listed",
+      "options_count": 3,
+      "options": [
+        "CSLIN0000637 | SSLIN0001065 | - | CARINDROM | CAREL INDUSTRIES SPA | SCHELEBLR9 | SCHNEIDER ELECTRIC IT BUSINESS (I) P LTD | - | - | - | Import | ITGOA | INMAA | INMAA | - | - | LCL | - | - | ITGOA | - | - | 10050 | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CSEIN0007001 | SSEIN0007101 | - | CARINDROM | CAREL INDUSTRIES SPA | SCHELEBLR9 | SCHNEIDER ELECTRIC IT BUSINESS (I) P LTD | - | - | - | Import | ITGOA | INMAA | INMAA | - | - | LCL | - | - | ITGOA | - | - | 10050 | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALIN0001242 | SALIN0001426 | BCDEF636362 | NINSIMNGB | NINGBO SIMPLE INTERNATIONAL TRADE CO. LTD | SUNOPOCHT | SUNNY OPOTECH INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | CNCTU | INMAA | INMAA | SA26110012A | FC2 | - | - | MAA | 1000 | 876-44401604 | 2001 | - | SEA | 2026-07-02T00:00:00.000Z | - | - | - | - | - | - | - | - | - | - | - | -"
+      ],
+      "present": [
+        "CSLIN0000637"
+      ],
+      "missing": [],
+      "other_mot_seen": [],
+      "assigned_value": ""
+    },
+    {
+      "kind": "House",
+      "verdict": "PASS",
+      "reason": "all 3 expected job number(s) are listed",
+      "options_count": 7,
+      "options": [
+        "CSLIN0000637 | SSLIN0001065 | - | CARINDROM | CAREL INDUSTRIES SPA | SCHELEBLR9 | SCHNEIDER ELECTRIC IT BUSINESS (I) P LTD | - | - | - | Import | ITGOA | INMAA | INMAA | - | - | LCL | - | - | ITGOA | - | - | 10050 | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CSLIN0000637 | SSLIN0001066 | - | - | MERHAV ALUMOT LTD | TAMFLEBLR | TAMNOON FLEX INDUSTRIES PRIVATE LIMITED | - | - | - | Import | ITMIL | INMAA | INMAA | - | - | LCL | - | - | ITMIL | - | - | - | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CSLIN0000637 | SSLIN0001067 | - | - | MERHAV ALUMOT LTD . | TAMFLEBLR | TAMNOON FLEX INDUSTRIES PRIVATE LIMITED | - | - | - | Import | - | INMAA | INMAA | - | - | LCL | - | - | - | - | - | - | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CSEIN0007001 | SSEIN0007101 | - | CARINDROM | CAREL INDUSTRIES SPA | SCHELEBLR9 | SCHNEIDER ELECTRIC IT BUSINESS (I) P LTD | - | - | - | Import | ITGOA | INMAA | INMAA | - | - | LCL | - | - | ITGOA | - | - | 10050 | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CSEIN0007001 | SSEIN0007102 | - | - | MERHAV ALUMOT LTD | TAMFLEBLR | TAMNOON FLEX INDUSTRIES PRIVATE LIMITED | - | - | - | Import | ITMIL | INMAA | INMAA | - | - | LCL | - | - | ITMIL | - | - | - | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CSEIN0007001 | SSEIN0007103 | - | - | MERHAV ALUMOT LTD . | TAMFLEBLR | TAMNOON FLEX INDUSTRIES PRIVATE LIMITED | - | - | - | Import | - | INMAA | INMAA | - | - | LCL | - | - | - | - | - | - | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALIN0001242 | SALIN0001426 | BCDEF636362 | NINSIMNGB | NINGBO SIMPLE INTERNATIONAL TRADE CO. LTD | SUNOPOCHT | SUNNY OPOTECH INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | CNCTU | INMAA | INMAA | SA26110012A | FC2 | - | - | MAA | 1000 | 876-44401604 | 2001 | - | SEA | 2026-07-02T00:00:00.000Z | - | - | - | - | - | - | - | - | - | - | - | -"
+      ],
+      "present": [
+        "SSLIN0001065",
+        "SSLIN0001066",
+        "SSLIN0001067"
+      ],
+      "missing": [],
+      "other_mot_seen": [],
+      "assigned_value": ""
+    }
+  ],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261214_192242",
+  "pick_rule": "only pre-alerts of MOT SEA (--mot)",
+  "skipped_assigned": [
+    "IPA/3567/2026-27",
+    "IPA/3562/2026-27"
+  ],
+  "screening": [
+    {
+      "ipa": "IPA/3567/2026-27",
+      "mot": "SEA",
+      "master": "no Master row",
+      "house": "free",
+      "usable": false,
+      "why": "Master: no Master row"
+    },
+    {
+      "ipa": "IPA/3562/2026-27",
+      "mot": "SEA",
+      "master": "free",
+      "house": "no House row",
+      "usable": false,
+      "why": "House: no House row"
+    },
+    {
+      "ipa": "IPA/3569/2026-27",
+      "mot": "SEA",
+      "master": "free",
+      "house": "free",
+      "usable": true,
+      "why": "both Master and House exist and have no Job Number"
+    }
+  ],
+  "mot_filter": {
+    "status": "REVIEW",
+    "reason": "Master: PASS; House: NOT VERIFIABLE",
+    "records": [
+      {
+        "kind": "Master",
+        "verdict": "PASS",
+        "reason": "the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)",
+        "options_count": 5,
+        "options": [
+          "CALCN9436100 | SALCN9436102 | - | TOFSCISHA | SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+          "CALIN9436101 | SALIN9436107 | - | SEVALROM | SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "CALIN9109001 | SALIN9109007 | - | SEVALROM | SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "CALCN9109000 | SALCN9109002 | - | TOFSCISHA | SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+          "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      },
+      {
+        "kind": "House",
+        "verdict": "NOT VERIFIABLE",
+        "reason": "the dropdown's search box was not found, so only the rows shown on opening were read; the dropdown opened but no rows could be read",
+        "options_count": 0,
+        "options": [],
+        "present": [],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      }
+    ],
+    "picked": {
+      "ipa": "IPA/3559/2026-27",
+      "subject": "IPA-2532-2026-27",
+      "sender": "pradeep.e@unifo.in",
+      "received": "14-12-2026 05:50:43 PM",
+      "mot": "AIR",
+      "text": "IPA/3559/2026-27 IPA-2532-2026-27 3 Air Invoice pradeep.e@unifo.in 14-12-2026 05:50:43 PM - 100% Pending"
+    },
+    "skipped": []
+  },
+  "finished": "14-12-2026 19:23:49",
+  "seconds": 67
+}

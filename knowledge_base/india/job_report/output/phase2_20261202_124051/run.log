@@ -1,0 +1,16 @@
+12:40:51 Gate: Phase 1 FOUND at 02-12-2026 12:05:17: IPA/3279/2026-27
+12:40:51 Job Report: Cargowise-Job-report- Air_Logisteed_Single_.xlsx (1 job row(s), MOT AIR; columns used: {'house': 'House Ref', 'master_job': 'Consol ID', 'mot': 'Mode', 'master': 'Master', 'house_job': 'Shipment ID'})
+12:40:57 Pre-Alerts tab: 35 job(s) listed (35 with a readable MOT)
+12:40:57 Pick rule: only pre-alerts of the Job Report's MOT: AIR
+12:40:57 Picked IPA/3251/2026-27 | IPA/464/2026-27 | MOT AIR | expecting Master ['AUT1212121212'], House ['AUT32223232']
+12:41:04     Master search 'AUT1212121212': 0 row(s)
+12:41:05   Master: FAIL (1 options) none of the 1 expected job number(s) is listed
+12:41:12   House: NOT VERIFIABLE (0 options) the dropdown's search box was not found, so only the rows shown on opening were read; the dropdown opened but no rows could be read
+12:41:17 MOT filter check: picked IPA/3217/2026-27 | IPA/334/2026-27 -Retest | MOT SEA (the Job Report's job must NOT be listed)
+12:41:24     Master search 'AUT1212121212': 0 row(s)
+12:41:25   Master: PASS (1 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+12:41:28     House search 'AUT32223232': 0 row(s)
+12:41:29   House: PASS (1 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+12:41:30 RESULT: FAIL (Same MOT: Master FAIL; House NOT VERIFIABLE | MOT filter (other MOT): PASS)
+12:41:30 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+12:41:30 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261202_124051

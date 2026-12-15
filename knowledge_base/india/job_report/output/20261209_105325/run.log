@@ -1,0 +1,7 @@
+10:53:25 Plan: CHECK ONLY (nothing is sent)
+10:53:25       subject: Automation - JR Upload- LIN Shipment Profile Report
+10:53:25       then wait 0s and look in the Others tab (up to 1 looks, 60s apart)
+10:53:26 Mail timestamp: 09-12-2026 05:19:50 UTC = 09-12-2026 10:49:50 Asia/Kolkata on the Nexus clock
+10:53:27 the saved Nexus login is for organisation '(unknown)', not 'UNI': nothing was read
+10:53:27 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+10:53:27 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261209_105325

@@ -1,0 +1,26 @@
+19:22:42 Gate: Phase 1 FOUND at 14-12-2026 18:52:18: IPA/3574/2026-27
+19:22:42 Job Report: JR_Report_SEA_IPA-3413_with_pushed_numbers.xlsx (3 job row(s), MOT SEA; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})
+19:22:49 Pre-Alerts tab: 35 job(s) listed (35 with a readable MOT)
+19:22:49 Pick rule: only pre-alerts of MOT SEA (--mot)
+19:22:49 Picked IPA/3567/2026-27 | IPA-2798-2026-27 | MOT SEA | expecting Master ['CSLIN0000637'], House ['SSLIN0001065', 'SSLIN0001066', 'SSLIN0001067']
+19:22:52   screening IPA/3567/2026-27: Master no Master row | House free -> not used
+19:22:52   skipped IPA/3567/2026-27 (see the screening line above); trying another
+19:22:57 Picked IPA/3562/2026-27 | IPA-2661-2026-27 | MOT SEA | expecting Master ['CSLIN0000637'], House ['SSLIN0001065', 'SSLIN0001066', 'SSLIN0001067']
+19:23:04   screening IPA/3562/2026-27: Master free | House no House row -> not used
+19:23:04   skipped IPA/3562/2026-27 (see the screening line above); trying another
+19:23:10 Picked IPA/3569/2026-27 | IPA-2871-2026-27 | MOT SEA | expecting Master ['CSLIN0000637'], House ['SSLIN0001065', 'SSLIN0001066', 'SSLIN0001067']
+19:23:13   screening IPA/3569/2026-27: Master free | House free -> usable
+19:23:16     Master search 'CSLIN0000637': 1 row(s)
+19:23:17   Master: PASS (3 options) all 1 expected job number(s) are listed
+19:23:21     House search 'SSLIN0001065': 1 row(s)
+19:23:23     House search 'SSLIN0001066': 1 row(s)
+19:23:24     House search 'SSLIN0001067': 1 row(s)
+19:23:25   House: PASS (7 options) all 3 expected job number(s) are listed
+19:23:30 MOT filter check: trying IPA/3559/2026-27 | IPA-2532-2026-27 | MOT AIR (the Job Report's job must NOT be listed)
+19:23:37   screening IPA/3559/2026-27: Master free | House free -> usable
+19:23:41     Master search 'CSLIN0000637': 0 row(s)
+19:23:42   Master: PASS (5 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+19:23:49   House: NOT VERIFIABLE (0 options) the dropdown's search box was not found, so only the rows shown on opening were read; the dropdown opened but no rows could be read
+19:23:49 RESULT: REVIEW (Same MOT: Master PASS; House PASS | MOT filter (other MOT): REVIEW)
+19:23:49 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+19:23:49 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261214_192242

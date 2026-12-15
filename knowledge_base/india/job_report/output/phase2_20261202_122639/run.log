@@ -1,0 +1,11 @@
+12:26:39 Gate: Phase 1 FOUND at 02-12-2026 12:05:17: IPA/3279/2026-27
+12:26:39 Job Report: Cargowise-Job-report- Air_Logisteed_Single_.xlsx (1 job row(s), MOT AIR; columns used: {'house': 'House Ref', 'master_job': 'Consol ID', 'mot': 'Mode', 'master': 'Master', 'house_job': 'Shipment ID'})
+12:26:46 Pre-Alerts tab: 35 job(s) listed (35 with a readable MOT)
+12:26:46 Picked IPA/3273/2026-27 | Fwd: IPA/288/2026-27 -Retest | MOT AIR | expecting Master ['AUT1212121212'], House ['AUT32223232']
+12:26:52     Master search 'AUT1212121212': 1 row(s)
+12:26:53   Master: PASS (2 options) all 1 expected job number(s) are listed
+12:26:57     House search 'AUT32223232': 1 row(s)
+12:26:58   House: PASS (1 options) all 1 expected job number(s) are listed
+12:26:58 RESULT: PASS (Master: PASS; House: PASS)
+12:26:58 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+12:26:58 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261202_122639

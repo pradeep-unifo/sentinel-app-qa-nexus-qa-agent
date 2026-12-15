@@ -1,0 +1,26 @@
+18:54:33 Gate: Phase 1 FOUND at 14-12-2026 18:52:18: IPA/3574/2026-27
+18:54:33 Job Report: JR_Report_SEA_IPA-3413_with_pushed_numbers.xlsx (3 job row(s), MOT SEA; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})
+18:54:46 Pre-Alerts tab: 35 job(s) listed (35 with a readable MOT)
+18:54:46 Pick rule: only pre-alerts of MOT SEA (--mot)
+18:54:46 Picked IPA/3558/2026-27 | IPA-2461-2026-27 | MOT SEA | expecting Master ['CSLIN0000637'], House ['SSLIN0001065', 'SSLIN0001066', 'SSLIN0001067']
+18:54:49   screening IPA/3558/2026-27: Master free | House free -> usable
+18:54:52     Master search 'CSLIN0000637': 0 row(s)
+18:54:54   Master: REVIEW (2 options) none of the 1 expected job number(s) is listed: it may already be assigned to another pre-alert (a job that is chosen is not offered to any other pre-alert)
+18:54:57     House search 'SSLIN0001065': 0 row(s)
+18:54:59     House search 'SSLIN0001066': 0 row(s)
+18:55:00     House search 'SSLIN0001067': 0 row(s)
+18:55:01   House: REVIEW (4 options) none of the 3 expected job number(s) is listed: it may already be assigned to another pre-alert (a job that is chosen is not offered to any other pre-alert)
+18:55:07 MOT filter check: trying IPA/3550/2026-27 | AMF-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert S00005958 | INDIVIDUAL | MANIFEST | MOT AIR (the Job Report's job must NOT be listed)
+18:55:14   screening IPA/3550/2026-27: Master free | House no House row -> not used
+18:55:14   skipped IPA/3550/2026-27: no Master and House row to test
+18:55:19 MOT filter check: trying IPA/3543/2026-27 | REG-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert ONAE26049373 | CONSOLIDATED (MASTER+MANIFEST+HOUSE+INVOICE+PACKING LIST) | MOT AIR (the Job Report's job must NOT be listed)
+18:55:26   screening IPA/3543/2026-27: Master free | House free -> usable
+18:55:30     Master search 'CSLIN0000637': 0 row(s)
+18:55:31   Master: PASS (5 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+18:55:34     House search 'SSLIN0001065': 0 row(s)
+18:55:36     House search 'SSLIN0001066': 0 row(s)
+18:55:37     House search 'SSLIN0001067': 0 row(s)
+18:55:39   House: PASS (20 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+18:55:39 RESULT: REVIEW (Same MOT: Master REVIEW; House REVIEW | MOT filter (other MOT): PASS)
+18:55:39 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+18:55:39 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261214_185433

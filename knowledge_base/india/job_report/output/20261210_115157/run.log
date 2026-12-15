@@ -1,0 +1,9 @@
+11:51:57 Plan: send JR_Report_SEA_IPA-3368.xlsx (14713 bytes) to uat.prealert.nexus@unifo.in
+11:51:57       subject: LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report
+11:51:57       then wait 120s and look in the Others tab (up to 4 looks, 60s apart)
+11:51:59 Mail sent (Gmail message id 1a25e9da3c71aa95)
+11:51:59 Mail timestamp: 10-12-2026 06:21:58 UTC = 10-12-2026 11:51:58 Asia/Kolkata on the Nexus clock
+11:51:59 Waiting 120s for Nexus to process the upload ...
+11:54:00 the saved Nexus login is for organisation '(unknown)', not 'UNI': nothing was read
+11:54:00 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+11:54:00 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261210_115157

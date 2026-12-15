@@ -1,0 +1,7 @@
+14:02:30 Plan: send FJ-0002594 - JR_Single_Consolidated.pdf to test.prealert.nexus@unifo.in | subject: Job Report automation | Pre-Alert FJ-0002594 | CONSOLIDATED | body first line: Org:UNI
+14:02:30       then wait for the pre-alert in the Pre-Alerts tab (up to 12 min), check the job is created and the Job Report's job numbers are on Master and House
+14:02:30 Gate: Phase 2 PASS at 02-12-2026 14:01:51
+14:02:52 Preflight: 0 pre-alert(s) and 0 Others row(s) already have 'FJ-0002594'
+14:02:55 Mail sent (Gmail message id 1a235e2a5b32c945)
+14:02:56 Mail timestamp: 02-12-2026 14:02:55 on the Nexus clock
+14:04:31 Look 1: 35 pre-alert(s) listed, IPA/3283/2026-27 at 100%

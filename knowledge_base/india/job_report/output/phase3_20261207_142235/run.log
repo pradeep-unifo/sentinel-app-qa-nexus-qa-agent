@@ -1,0 +1,3 @@
+14:22:35 Plan: new numbers for 0 job number(s) of 8 row(s) in JR_with_pushed_job_numbers_IPA-3343.xlsx; look for earlier pre-alerts of 'doc10926720261113153240' and delete them; send the copy; check the dropdown
+14:22:35 Copy: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261207_142235/JR_with_pushed_job_numbers_IPA-3343 (as given).xlsx (identical copy, job numbers as given)
+14:22:59 Earlier pre-alerts of 'doc10926720261113153240': none

@@ -1,0 +1,145 @@
+{
+  "phase": 2,
+  "started": "09-12-2026 11:05:24",
+  "status": "PASS",
+  "reason": "Same MOT: Master PASS; House PASS | MOT filter (other MOT): PASS",
+  "mode": "Phase 2: Job Number dropdown",
+  "file": "Copy of Copy of LIN   - Copy (1).xlsx (8 job row(s), MOT AIR; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})",
+  "picked": {
+    "ipa": "IPA/3351/2026-27",
+    "subject": "dbl checking japan",
+    "sender": "sarathkumar.saravanan@unifo.in",
+    "received": "05-12-2026 09:54:14 AM",
+    "mot": "AIR",
+    "text": "IPA/3351/2026-27 dbl checking japan 1 Air Invoice sarathkumar.saravanan@unifo.in 05-12-2026 09:54:14 AM - 100% Pending"
+  },
+  "expected_jobs": [
+    "Master (Consol ID): CALCN0001083, CALIN0001246",
+    "House (Shipment ID): SALCN0001116, SALIN0001391, SALIN0001392, SALIN0001393, SALIN0001394, SALIN0001406, SALIN0001427, SALIN0001429"
+  ],
+  "other_mot_jobs": [
+    "Master: none",
+    "House: none"
+  ],
+  "records": [
+    {
+      "kind": "Master",
+      "verdict": "PASS",
+      "reason": "all 2 expected job number(s) are listed",
+      "options_count": 7,
+      "options": [
+        "CALIN0001246 | SALIN0001406 | - | SEVALROM | SEVAL SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+        "CALIN9109001 | SALIN9109007 | - | SEVALROM | SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALCN9109000 | SALCN9109002 | - | TOFSCISHA | SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+        "CALCN9436100 | SALCN9436102 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:14:59.999Z | - | - | - | - | - | - | - | - | - | - | -",
+        "CALIN9436101 | SALIN9436107 | - | SEVALROM | SEVAL SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "AUT1212121212 | AUT32223232 | HYT552523223 | VELANYOW | VELAN INC | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | - | INMAA | - | - | EXW | - | - | MAA | 1000 | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -"
+      ],
+      "present": [
+        "CALCN0001083",
+        "CALIN0001246"
+      ],
+      "missing": [],
+      "other_mot_seen": [],
+      "assigned_value": ""
+    },
+    {
+      "kind": "House",
+      "verdict": "PASS",
+      "reason": "all 8 expected job number(s) are listed",
+      "options_count": 20,
+      "options": [
+        "CALIN0001246 | SALIN0001406 | - | SEVALROM | SEVAL SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN0001429 | - | TECINTROM | TECNOGOMMA INTERNATIONAL SPA | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | - | RD 261-01284 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALIN0001246 | SALIN0001427 | - | COGITAROM | COGEME ITALIA SRL | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | 58000.0_0389 | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN0001391 | - | YANGLOHOG1 | YANMAR GLOBAL CS CO.,LTD. | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | - | - | JPHOG | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN0001392 | - | YIKEMUKIX | Y.IKEMURA & COMPANY LTD. | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | - | - | JPKIX | INBLR | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN0001393 | - | MESCUTMUC1 | MESSER CUTTING SYSTEMS GMBH | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | - | - | DEMUC | INRA7 | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN0001394 | - | VALQINDNG | VALVINE QINGDAO INTERNATIONAL BUSINESS CO., LTD | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | - | - | CNTFU | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALCN9109000 | SALCN9109002 | - | TOFSCISHA | SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN9109003 | - | YANGLOHOG1 | GLOBAL CS CO.,LTD. | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | - | - | JPHOG | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN9109004 | - | YIKEMUKIX | & COMPANY LTD. | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | - | - | JPKIX | INBLR | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN9109005 | - | MESCUTMUC1 | CUTTING SYSTEMS GMBH | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | - | - | DEMUC | INRA7 | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN9109006 | - | VALQINDNG | QINGDAO INTERNATIONAL BUSINESS CO., LTD | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | - | - | CNTFU | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALIN9109001 | SALIN9109007 | - | SEVALROM | SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN9109008 | - | TECINTROM | INTERNATIONAL SPA | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | - | RD 261-01284 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALIN9109001 | SALIN9109009 | - | COGITAROM | ITALIA SRL | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | 58000.0_0389 | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALCN9436100 | SALCN9436102 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:14:59.999Z | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN9436103 | - | YANGLOHOG1 | YANMAR GLOBAL CS CO.,LTD. | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | - | - | JPHOG | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN9436104 | - | YIKEMUKIX | Y.IKEMURA & COMPANY LTD. | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | - | - | JPKIX | INBLR | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN9436105 | - | MESCUTMUC1 | MESSER CUTTING SYSTEMS GMBH | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | - | - | DEMUC | INRA7 | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -"
+      ],
+      "present": [
+        "SALCN0001116",
+        "SALIN0001391",
+        "SALIN0001392",
+        "SALIN0001393",
+        "SALIN0001394",
+        "SALIN0001406",
+        "SALIN0001427",
+        "SALIN0001429"
+      ],
+      "missing": [],
+      "other_mot_seen": [],
+      "assigned_value": ""
+    }
+  ],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261209_110524",
+  "pick_rule": "only pre-alerts of the Job Report's MOT: AIR",
+  "skipped_assigned": [],
+  "screening": [
+    {
+      "ipa": "IPA/3351/2026-27",
+      "mot": "AIR",
+      "master": "free",
+      "house": "free",
+      "usable": true,
+      "why": "both Master and House exist and have no Job Number"
+    }
+  ],
+  "mot_filter": {
+    "status": "PASS",
+    "reason": "Master: PASS; House: PASS",
+    "records": [
+      {
+        "kind": "Master",
+        "verdict": "PASS",
+        "reason": "the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)",
+        "options_count": 1,
+        "options": [
+          "CALIN0001242 | SALIN0001426 | BCDEF636362 | NINSIMNGB | NINGBO SIMPLE INTERNATIONAL TRADE CO. LTD | SUNOPOCHT | SUNNY OPOTECH INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | CNCTU | INMAA | INMAA | SA26110012A | FC2 | - | - | MAA | 1000 | 876-44401604 | 2001 | - | SEA | 2026-07-02T00:00:00.000Z | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      },
+      {
+        "kind": "House",
+        "verdict": "PASS",
+        "reason": "the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)",
+        "options_count": 1,
+        "options": [
+          "CALIN0001242 | SALIN0001426 | BCDEF636362 | NINSIMNGB | NINGBO SIMPLE INTERNATIONAL TRADE CO. LTD | SUNOPOCHT | SUNNY OPOTECH INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | CNCTU | INMAA | INMAA | SA26110012A | FC2 | - | - | MAA | 1000 | 876-44401604 | 2001 | - | SEA | 2026-07-02T00:00:00.000Z | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      }
+    ],
+    "picked": {
+      "ipa": "IPA/3337/2026-27",
+      "subject": "carrier code issue",
+      "sender": "sarathkumar.saravanan@unifo.in",
+      "received": "03-12-2026 03:28:19 PM",
+      "mot": "SEA",
+      "text": "IPA/3337/2026-27 carrier code issue 5 Sea All present sarathkumar.saravanan@unifo.in 03-12-2026 03:28:19 PM - 100% Pending"
+    },
+    "skipped": []
+  },
+  "finished": "09-12-2026 11:06:38",
+  "seconds": 73
+}

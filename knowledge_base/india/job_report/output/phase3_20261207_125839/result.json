@@ -1,0 +1,26 @@
+{
+  "phase": 3,
+  "started": "07-12-2026 12:58:39",
+  "status": "NOT FOUND",
+  "reason": "the fresh Job Report was not found in the Others tab",
+  "mode": "Phase 3: fresh job numbers, re-upload, dropdown check",
+  "subject": "",
+  "file": "JR_with_pushed_job_numbers_IPA-3343.xlsx",
+  "message_id": "",
+  "steps": [
+    "kept the job numbers as given: copy written (0 cells): identical copy, job numbers as given",
+    "earlier pre-alerts of doc10926720261113153240: IPA/3343/2026-27 (Pre-Alerts)",
+    "upload: not confirmed (exit 1)"
+  ],
+  "existing": [
+    "IPA/3343/2026-27 (Pre-Alerts)"
+  ],
+  "deleted": [
+    "IPA/3343/2026-27"
+  ],
+  "id_map": [],
+  "fresh_file": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261207_125839/JR_with_pushed_job_numbers_IPA-3343 (as given).xlsx",
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261207_125839",
+  "finished": "07-12-2026 13:05:05",
+  "seconds": 385
+}

@@ -1,0 +1,13 @@
+18:11:33 Plan: new numbers for 10 job number(s) of 8 row(s) in Copy of Copy of LIN   - Copy (1).xlsx; look for earlier pre-alerts of 'doc10926720261113153240' (list only); send the copy; check the dropdown
+18:11:33   Master (Consol ID)   CALCN0001083 -> CALCN9436100
+18:11:33   Master (Consol ID)   CALIN0001246 -> CALIN9436101
+18:11:33   House (Shipment ID)  SALCN0001116 -> SALCN9436102
+18:11:33   House (Shipment ID)  SALIN0001391 -> SALIN9436103
+18:11:33   House (Shipment ID)  SALIN0001392 -> SALIN9436104
+18:11:33   House (Shipment ID)  SALIN0001393 -> SALIN9436105
+18:11:33   House (Shipment ID)  SALIN0001394 -> SALIN9436106
+18:11:33   House (Shipment ID)  SALIN0001406 -> SALIN9436107
+18:11:33   House (Shipment ID)  SALIN0001429 -> SALIN9436108
+18:11:33   House (Shipment ID)  SALIN0001427 -> SALIN9436109
+18:11:33 Copy: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261203_181133/Copy of Copy of LIN   - Copy (1) (fresh IDs).xlsx (8 rows, 10 job numbers replaced, nothing else changed)
+18:11:56 Earlier pre-alerts of 'doc10926720261113153240': none

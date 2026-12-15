@@ -1,0 +1,88 @@
+{
+  "phase": 2,
+  "started": "02-12-2026 12:46:39",
+  "status": "REVIEW",
+  "reason": "Same MOT: Master NOT VERIFIABLE; House NOT VERIFIABLE | MOT filter (other MOT): REVIEW",
+  "mode": "Phase 2: Job Number dropdown",
+  "file": "Cargowise-Job-report- Air_Logisteed_Single_.xlsx (1 job row(s), MOT AIR; columns used: {'house': 'House Ref', 'master_job': 'Consol ID', 'mot': 'Mode', 'master': 'Master', 'house_job': 'Shipment ID'})",
+  "picked": {
+    "ipa": "IPA/3246/2026-27",
+    "subject": "IPA/734/2026-27",
+    "sender": "pradeep.e@unifo.in",
+    "received": "01-12-2026 03:01:13 PM",
+    "mot": "AIR",
+    "text": "IPA/3246/2026-27 IPA/734/2026-27 11 Air Invoice pradeep.e@unifo.in 01-12-2026 03:01:13 PM - 100% Pending"
+  },
+  "expected_jobs": [
+    "Master (Consol ID): AUT1212121212",
+    "House (Shipment ID): AUT32223232"
+  ],
+  "other_mot_jobs": [
+    "Master: none",
+    "House: none"
+  ],
+  "records": [
+    {
+      "kind": "Master",
+      "verdict": "NOT VERIFIABLE",
+      "reason": "no Shipment Details table (Record Type header) under this row",
+      "options_count": 0,
+      "options": [],
+      "present": [],
+      "missing": [],
+      "other_mot_seen": []
+    },
+    {
+      "kind": "House",
+      "verdict": "NOT VERIFIABLE",
+      "reason": "no Shipment Details table (Record Type header) under this row",
+      "options_count": 0,
+      "options": [],
+      "present": [],
+      "missing": [],
+      "other_mot_seen": []
+    }
+  ],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261202_124639",
+  "pick_rule": "only pre-alerts of the Job Report's MOT: AIR",
+  "skipped_assigned": [
+    "IPA/3226/2026-27",
+    "IPA/3254/2026-27"
+  ],
+  "mot_filter": {
+    "status": "REVIEW",
+    "reason": "Master: NOT VERIFIABLE; House: NOT VERIFIABLE",
+    "records": [
+      {
+        "kind": "Master",
+        "verdict": "NOT VERIFIABLE",
+        "reason": "no Job Number control on this row",
+        "options_count": 0,
+        "options": [],
+        "present": [],
+        "missing": [],
+        "other_mot_seen": []
+      },
+      {
+        "kind": "House",
+        "verdict": "NOT VERIFIABLE",
+        "reason": "no Job Number control on this row",
+        "options_count": 0,
+        "options": [],
+        "present": [],
+        "missing": [],
+        "other_mot_seen": []
+      }
+    ],
+    "picked": {
+      "ipa": "IPA/3278/2026-27",
+      "subject": "push fail test",
+      "sender": "sarathkumar.saravanan@unifo.in",
+      "received": "02-12-2026 10:49:50 AM",
+      "mot": "SEA",
+      "text": "IPA/3278/2026-27 push fail test 4 Sea Invoice sarathkumar.saravanan@unifo.in 02-12-2026 10:49:50 AM - 100% Failed"
+    }
+  },
+  "finished": "02-12-2026 12:47:25",
+  "seconds": 46
+}

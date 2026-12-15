@@ -1,0 +1,517 @@
+{
+  "started": "02-12-2026 13:59:37",
+  "status": "FOUND",
+  "reason": "latest matching row is not older than the mail",
+  "mode": "Send + check",
+  "subject": "Automation - JR Upload- LIN Shipment Profile Report",
+  "file": "Cargowise-Job-report- Air_Logisteed_Single_.xlsx (10,511 bytes)",
+  "message_id": "1a235dfa3d3f649f",
+  "mail_time_utc": "02-12-2026 08:29:38",
+  "mail_time_ui": "02-12-2026 13:59:38",
+  "row": {
+    "ipa": "IPA/3282/2026-27",
+    "subject": "Automation - JR Upload- LIN Shipment Profile Report",
+    "sender": "pradeep.e@unifo.in",
+    "received_text": "02-12-2026 01:59:38 PM",
+    "received": "2026-12-02 13:59:38"
+  },
+  "earlier_uploads_ignored": [
+    {
+      "ipa": "IPA/3279/2026-27",
+      "subject": "Automation - JR Upload- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "02-12-2026 11:56:21 AM",
+      "received": "2026-12-02 11:56:21"
+    },
+    {
+      "ipa": "IPA/3269/2026-27",
+      "subject": "Automation - JR Upload- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "01-12-2026 04:14:48 PM",
+      "received": "2026-12-01 16:14:48"
+    },
+    {
+      "ipa": "IPA/3202/2026-27",
+      "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "30-11-2026 05:39:48 PM",
+      "received": "2026-11-30 17:39:48"
+    },
+    {
+      "ipa": "IPA/3199/2026-27",
+      "subject": "Job Report TEST- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "30-11-2026 05:24:46 PM",
+      "received": "2026-11-30 17:24:46"
+    },
+    {
+      "ipa": "IPA/3197/2026-27",
+      "subject": "Job Report TEST- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "30-11-2026 05:16:22 PM",
+      "received": "2026-11-30 17:16:22"
+    },
+    {
+      "ipa": "IPA/3195/2026-27",
+      "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "30-11-2026 04:47:20 PM",
+      "received": "2026-11-30 16:47:20"
+    },
+    {
+      "ipa": "IPA/3193/2026-27",
+      "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "30-11-2026 03:43:01 PM",
+      "received": "2026-11-30 15:43:01"
+    },
+    {
+      "ipa": "IPA/3192/2026-27",
+      "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "30-11-2026 03:38:27 PM",
+      "received": "2026-11-30 15:38:27"
+    },
+    {
+      "ipa": "IPA/3140/2026-27",
+      "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "27-11-2026 05:25:35 PM",
+      "received": "2026-11-27 17:25:35"
+    },
+    {
+      "ipa": "IPA/3139/2026-27",
+      "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "27-11-2026 05:18:15 PM",
+      "received": "2026-11-27 17:18:15"
+    },
+    {
+      "ipa": "IPA/3137/2026-27",
+      "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "27-11-2026 04:54:29 PM",
+      "received": "2026-11-27 16:54:29"
+    },
+    {
+      "ipa": "IPA/3134/2026-27",
+      "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "27-11-2026 04:25:35 PM",
+      "received": "2026-11-27 16:25:35"
+    },
+    {
+      "ipa": "IPA/3132/2026-27",
+      "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "27-11-2026 04:16:06 PM",
+      "received": "2026-11-27 16:16:06"
+    },
+    {
+      "ipa": "IPA/3131/2026-27",
+      "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "27-11-2026 04:04:36 PM",
+      "received": "2026-11-27 16:04:36"
+    },
+    {
+      "ipa": "IPA/2982/2026-27",
+      "subject": "Job Report-BUG- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "20-11-2026 11:49:10 AM",
+      "received": "2026-11-20 11:49:10"
+    },
+    {
+      "ipa": "IPA/2979/2026-27",
+      "subject": "Job Report-BUG- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "19-11-2026 05:33:02 PM",
+      "received": "2026-11-19 17:33:02"
+    },
+    {
+      "ipa": "IPA/2978/2026-27",
+      "subject": "Job Report-BUG- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "19-11-2026 04:01:18 PM",
+      "received": "2026-11-19 16:01:18"
+    },
+    {
+      "ipa": "IPA/2976/2026-27",
+      "subject": "Job Report-BUG- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "19-11-2026 03:54:48 PM",
+      "received": "2026-11-19 15:54:48"
+    },
+    {
+      "ipa": "IPA/2975/2026-27",
+      "subject": "Job Report-BUG- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "19-11-2026 03:50:25 PM",
+      "received": "2026-11-19 15:50:25"
+    },
+    {
+      "ipa": "IPA/2973/2026-27",
+      "subject": "Job Report-BUG- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "19-11-2026 03:43:52 PM",
+      "received": "2026-11-19 15:43:52"
+    },
+    {
+      "ipa": "IPA/2960/2026-27",
+      "subject": "Job Report-BUG- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "19-11-2026 03:04:17 PM",
+      "received": "2026-11-19 15:04:17"
+    },
+    {
+      "ipa": "IPA/2958/2026-27",
+      "subject": "Job Report-BUG- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "19-11-2026 02:57:27 PM",
+      "received": "2026-11-19 14:57:27"
+    },
+    {
+      "ipa": "IPA/2957/2026-27",
+      "subject": "Job Report-BUG- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "19-11-2026 02:53:29 PM",
+      "received": "2026-11-19 14:53:29"
+    },
+    {
+      "ipa": "IPA/2955/2026-27",
+      "subject": "Job Report-BUG- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "19-11-2026 02:46:28 PM",
+      "received": "2026-11-19 14:46:28"
+    },
+    {
+      "ipa": "IPA/2953/2026-27",
+      "subject": "Job Report-BUG- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "19-11-2026 02:37:32 PM",
+      "received": "2026-11-19 14:37:32"
+    },
+    {
+      "ipa": "IPA/2926/2026-27",
+      "subject": "Job Report-BUG- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "19-11-2026 01:55:21 PM",
+      "received": "2026-11-19 13:55:21"
+    },
+    {
+      "ipa": "IPA/2902/2026-27",
+      "subject": "Job Report-BUG- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "18-11-2026 06:15:26 PM",
+      "received": "2026-11-18 18:15:26"
+    },
+    {
+      "ipa": "IPA/2901/2026-27",
+      "subject": "Job Report Log-10- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "18-11-2026 05:57:21 PM",
+      "received": "2026-11-18 17:57:21"
+    },
+    {
+      "ipa": "IPA/2898/2026-27",
+      "subject": "Job Report Log-8- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "18-11-2026 05:45:08 PM",
+      "received": "2026-11-18 17:45:08"
+    },
+    {
+      "ipa": "IPA/2897/2026-27",
+      "subject": "Job Report Log-7- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "18-11-2026 05:42:48 PM",
+      "received": "2026-11-18 17:42:48"
+    },
+    {
+      "ipa": "IPA/2896/2026-27",
+      "subject": "Job Report Log-7- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "18-11-2026 05:39:25 PM",
+      "received": "2026-11-18 17:39:25"
+    },
+    {
+      "ipa": "IPA/2891/2026-27",
+      "subject": "Job Report Log-5- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "18-11-2026 05:15:03 PM",
+      "received": "2026-11-18 17:15:03"
+    },
+    {
+      "ipa": "IPA/2890/2026-27",
+      "subject": "Job Report Log-4- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "18-11-2026 05:12:53 PM",
+      "received": "2026-11-18 17:12:53"
+    },
+    {
+      "ipa": "IPA/2886/2026-27",
+      "subject": "Job Report Log-3- LIN Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "18-11-2026 04:51:06 PM",
+      "received": "2026-11-18 16:51:06"
+    }
+  ],
+  "looks": [
+    {
+      "n": 1,
+      "at": "02-12-2026 14:01:51",
+      "rows": [
+        {
+          "ipa": "IPA/3282/2026-27",
+          "subject": "Automation - JR Upload- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "02-12-2026 01:59:38 PM",
+          "received": "2026-12-02 13:59:38"
+        },
+        {
+          "ipa": "IPA/3279/2026-27",
+          "subject": "Automation - JR Upload- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "02-12-2026 11:56:21 AM",
+          "received": "2026-12-02 11:56:21"
+        },
+        {
+          "ipa": "IPA/3269/2026-27",
+          "subject": "Automation - JR Upload- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "01-12-2026 04:14:48 PM",
+          "received": "2026-12-01 16:14:48"
+        },
+        {
+          "ipa": "IPA/3202/2026-27",
+          "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "30-11-2026 05:39:48 PM",
+          "received": "2026-11-30 17:39:48"
+        },
+        {
+          "ipa": "IPA/3199/2026-27",
+          "subject": "Job Report TEST- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "30-11-2026 05:24:46 PM",
+          "received": "2026-11-30 17:24:46"
+        },
+        {
+          "ipa": "IPA/3197/2026-27",
+          "subject": "Job Report TEST- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "30-11-2026 05:16:22 PM",
+          "received": "2026-11-30 17:16:22"
+        },
+        {
+          "ipa": "IPA/3195/2026-27",
+          "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "30-11-2026 04:47:20 PM",
+          "received": "2026-11-30 16:47:20"
+        },
+        {
+          "ipa": "IPA/3193/2026-27",
+          "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "30-11-2026 03:43:01 PM",
+          "received": "2026-11-30 15:43:01"
+        },
+        {
+          "ipa": "IPA/3192/2026-27",
+          "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "30-11-2026 03:38:27 PM",
+          "received": "2026-11-30 15:38:27"
+        },
+        {
+          "ipa": "IPA/3140/2026-27",
+          "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "27-11-2026 05:25:35 PM",
+          "received": "2026-11-27 17:25:35"
+        },
+        {
+          "ipa": "IPA/3139/2026-27",
+          "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "27-11-2026 05:18:15 PM",
+          "received": "2026-11-27 17:18:15"
+        },
+        {
+          "ipa": "IPA/3137/2026-27",
+          "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "27-11-2026 04:54:29 PM",
+          "received": "2026-11-27 16:54:29"
+        },
+        {
+          "ipa": "IPA/3134/2026-27",
+          "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "27-11-2026 04:25:35 PM",
+          "received": "2026-11-27 16:25:35"
+        },
+        {
+          "ipa": "IPA/3132/2026-27",
+          "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "27-11-2026 04:16:06 PM",
+          "received": "2026-11-27 16:16:06"
+        },
+        {
+          "ipa": "IPA/3131/2026-27",
+          "subject": "Job Report-MOT TEST- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "27-11-2026 04:04:36 PM",
+          "received": "2026-11-27 16:04:36"
+        },
+        {
+          "ipa": "IPA/2982/2026-27",
+          "subject": "Job Report-BUG- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "20-11-2026 11:49:10 AM",
+          "received": "2026-11-20 11:49:10"
+        },
+        {
+          "ipa": "IPA/2979/2026-27",
+          "subject": "Job Report-BUG- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "19-11-2026 05:33:02 PM",
+          "received": "2026-11-19 17:33:02"
+        },
+        {
+          "ipa": "IPA/2978/2026-27",
+          "subject": "Job Report-BUG- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "19-11-2026 04:01:18 PM",
+          "received": "2026-11-19 16:01:18"
+        },
+        {
+          "ipa": "IPA/2976/2026-27",
+          "subject": "Job Report-BUG- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "19-11-2026 03:54:48 PM",
+          "received": "2026-11-19 15:54:48"
+        },
+        {
+          "ipa": "IPA/2975/2026-27",
+          "subject": "Job Report-BUG- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "19-11-2026 03:50:25 PM",
+          "received": "2026-11-19 15:50:25"
+        },
+        {
+          "ipa": "IPA/2973/2026-27",
+          "subject": "Job Report-BUG- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "19-11-2026 03:43:52 PM",
+          "received": "2026-11-19 15:43:52"
+        },
+        {
+          "ipa": "IPA/2960/2026-27",
+          "subject": "Job Report-BUG- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "19-11-2026 03:04:17 PM",
+          "received": "2026-11-19 15:04:17"
+        },
+        {
+          "ipa": "IPA/2958/2026-27",
+          "subject": "Job Report-BUG- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "19-11-2026 02:57:27 PM",
+          "received": "2026-11-19 14:57:27"
+        },
+        {
+          "ipa": "IPA/2957/2026-27",
+          "subject": "Job Report-BUG- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "19-11-2026 02:53:29 PM",
+          "received": "2026-11-19 14:53:29"
+        },
+        {
+          "ipa": "IPA/2955/2026-27",
+          "subject": "Job Report-BUG- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "19-11-2026 02:46:28 PM",
+          "received": "2026-11-19 14:46:28"
+        },
+        {
+          "ipa": "IPA/2953/2026-27",
+          "subject": "Job Report-BUG- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "19-11-2026 02:37:32 PM",
+          "received": "2026-11-19 14:37:32"
+        },
+        {
+          "ipa": "IPA/2926/2026-27",
+          "subject": "Job Report-BUG- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "19-11-2026 01:55:21 PM",
+          "received": "2026-11-19 13:55:21"
+        },
+        {
+          "ipa": "IPA/2902/2026-27",
+          "subject": "Job Report-BUG- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "18-11-2026 06:15:26 PM",
+          "received": "2026-11-18 18:15:26"
+        },
+        {
+          "ipa": "IPA/2901/2026-27",
+          "subject": "Job Report Log-10- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "18-11-2026 05:57:21 PM",
+          "received": "2026-11-18 17:57:21"
+        },
+        {
+          "ipa": "IPA/2898/2026-27",
+          "subject": "Job Report Log-8- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "18-11-2026 05:45:08 PM",
+          "received": "2026-11-18 17:45:08"
+        },
+        {
+          "ipa": "IPA/2897/2026-27",
+          "subject": "Job Report Log-7- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "18-11-2026 05:42:48 PM",
+          "received": "2026-11-18 17:42:48"
+        },
+        {
+          "ipa": "IPA/2896/2026-27",
+          "subject": "Job Report Log-7- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "18-11-2026 05:39:25 PM",
+          "received": "2026-11-18 17:39:25"
+        },
+        {
+          "ipa": "IPA/2891/2026-27",
+          "subject": "Job Report Log-5- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "18-11-2026 05:15:03 PM",
+          "received": "2026-11-18 17:15:03"
+        },
+        {
+          "ipa": "IPA/2890/2026-27",
+          "subject": "Job Report Log-4- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "18-11-2026 05:12:53 PM",
+          "received": "2026-11-18 17:12:53"
+        },
+        {
+          "ipa": "IPA/2886/2026-27",
+          "subject": "Job Report Log-3- LIN Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "18-11-2026 04:51:06 PM",
+          "received": "2026-11-18 16:51:06"
+        }
+      ],
+      "found": true,
+      "reason": "latest matching row is not older than the mail",
+      "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261202_135937/others_tab_look1.png"
+    }
+  ],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261202_135937",
+  "finished": "02-12-2026 14:01:51",
+  "seconds": 133
+}

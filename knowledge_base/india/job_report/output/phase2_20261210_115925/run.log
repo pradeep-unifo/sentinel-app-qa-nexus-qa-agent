@@ -1,0 +1,15 @@
+11:59:25 Gate: Phase 1 FOUND at 10-12-2026 11:59:08: IPA/3397/2026-27
+11:59:25 Job Report: JR_Report_SEA_IPA-3368.xlsx (3 job row(s), MOT SEA; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})
+11:59:32 Pre-Alerts tab: 35 job(s) listed (35 with a readable MOT)
+11:59:32 Pick rule: only pre-alerts of the Job Report's MOT: SEA
+11:59:32 Picked IPA/3368/2026-27 | IPA-712-2026-27 | MOT SEA | expecting Master ['CSEIN0007001'], House ['SSEIN0007101', 'SSEIN0007102', 'SSEIN0007103']
+11:59:35   screening IPA/3368/2026-27: Master free | House free -> usable
+11:59:39     Master search 'CSEIN0007001': 1 row(s)
+11:59:40   Master: PASS (2 options) all 1 expected job number(s) are listed
+11:59:44     House search 'SSEIN0007101': 1 row(s)
+11:59:45     House search 'SSEIN0007102': 1 row(s)
+11:59:47     House search 'SSEIN0007103': 1 row(s)
+11:59:48   House: PASS (4 options) all 3 expected job number(s) are listed
+11:59:48 RESULT: PASS (Same MOT: Master PASS; House PASS)
+11:59:48 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+11:59:48 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261210_115925

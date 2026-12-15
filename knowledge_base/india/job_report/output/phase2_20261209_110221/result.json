@@ -1,0 +1,51 @@
+{
+  "phase": 2,
+  "started": "09-12-2026 11:02:21",
+  "status": "ERROR",
+  "reason": "unexpected error: TimeoutError: Locator.scroll_into_view_if_needed: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\"span.truncate\").nth(192)\n",
+  "mode": "Phase 2: Job Number dropdown",
+  "file": "Copy of Copy of LIN   - Copy (1).xlsx (8 job row(s), MOT AIR; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})",
+  "picked": {
+    "ipa": "IPA/3308/2026-27",
+    "subject": "IPA-277-2026-27",
+    "sender": "pradeep.e@unifo.in",
+    "received": "03-12-2026 12:44:24 PM",
+    "mot": "AIR",
+    "text": "IPA/3308/2026-27 IPA-277-2026-27 23 Air All present pradeep.e@unifo.in 03-12-2026 12:44:24 PM - 100% Pending"
+  },
+  "expected_jobs": [
+    "Master (Consol ID): CALCN0001083, CALIN0001246",
+    "House (Shipment ID): SALCN0001116, SALIN0001391, SALIN0001392, SALIN0001393, SALIN0001394, SALIN0001406, SALIN0001427, SALIN0001429"
+  ],
+  "other_mot_jobs": [
+    "Master: none",
+    "House: none"
+  ],
+  "records": [],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261209_110221",
+  "pick_rule": "only pre-alerts of the Job Report's MOT: AIR",
+  "skipped_assigned": [
+    "IPA/3327/2026-27",
+    "IPA/3358/2026-27"
+  ],
+  "screening": [
+    {
+      "ipa": "IPA/3327/2026-27",
+      "mot": "AIR",
+      "master": "free",
+      "house": "no House row",
+      "usable": false,
+      "why": "House: no House row"
+    },
+    {
+      "ipa": "IPA/3358/2026-27",
+      "mot": "AIR",
+      "master": "already has Job Number -",
+      "house": "free",
+      "usable": false,
+      "why": "Master: already has Job Number -"
+    }
+  ],
+  "finished": "09-12-2026 11:03:02",
+  "seconds": 41
+}

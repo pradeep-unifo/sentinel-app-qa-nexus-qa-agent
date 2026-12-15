@@ -1,0 +1,51 @@
+{
+  "phase": 2,
+  "started": "02-12-2026 12:55:54",
+  "status": "ERROR",
+  "reason": "unexpected error: TimeoutError: Locator.scroll_into_view_if_needed: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\"span.truncate\").nth(215)\n",
+  "mode": "Phase 2: Job Number dropdown",
+  "file": "Cargowise-Job-report- Air_Logisteed_Single_.xlsx (1 job row(s), MOT AIR; columns used: {'house': 'House Ref', 'master_job': 'Consol ID', 'mot': 'Mode', 'master': 'Master', 'house_job': 'Shipment ID'})",
+  "picked": {
+    "ipa": "IPA/3228/2026-27",
+    "subject": "IPA/650/2026-27 -Retest",
+    "sender": "pradeep.e@unifo.in",
+    "received": "01-12-2026 12:49:20 PM",
+    "mot": "AIR",
+    "text": "IPA/3228/2026-27 IPA/650/2026-27 -Retest 10 Air House pradeep.e@unifo.in 01-12-2026 12:49:20 PM - 100% Pending"
+  },
+  "expected_jobs": [
+    "Master (Consol ID): AUT1212121212",
+    "House (Shipment ID): AUT32223232"
+  ],
+  "other_mot_jobs": [
+    "Master: none",
+    "House: none"
+  ],
+  "records": [],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261202_125554",
+  "pick_rule": "only pre-alerts of the Job Report's MOT: AIR",
+  "skipped_assigned": [
+    "IPA/3254/2026-27",
+    "IPA/3271/2026-27"
+  ],
+  "screening": [
+    {
+      "ipa": "IPA/3254/2026-27",
+      "mot": "AIR",
+      "master": "no Master row",
+      "house": "free",
+      "usable": false,
+      "why": "Master: no Master row"
+    },
+    {
+      "ipa": "IPA/3271/2026-27",
+      "mot": "AIR",
+      "master": "no Job Number control",
+      "house": "free",
+      "usable": false,
+      "why": "Master: no Job Number control"
+    }
+  ],
+  "finished": "02-12-2026 12:56:25",
+  "seconds": 31
+}

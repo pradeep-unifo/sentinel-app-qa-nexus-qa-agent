@@ -1,0 +1,128 @@
+{
+  "phase": 2,
+  "started": "03-12-2026 17:37:27",
+  "status": "REVIEW",
+  "reason": "Same MOT: Master REVIEW; House REVIEW | MOT filter (other MOT): PASS",
+  "mode": "Phase 2: Job Number dropdown",
+  "file": "Copy of Copy of LIN   - Copy (1).xlsx (8 job row(s), MOT AIR; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})",
+  "picked": {
+    "ipa": "IPA/3273/2026-27",
+    "subject": "Fwd: IPA/288/2026-27 -Retest",
+    "sender": "pradeep.e@unifo.in",
+    "received": "01-12-2026 05:24:30 PM",
+    "mot": "AIR",
+    "text": "IPA/3273/2026-27 Fwd: IPA/288/2026-27 -Retest 4 Air Invoice pradeep.e@unifo.in 01-12-2026 05:24:30 PM - 100% Pending"
+  },
+  "expected_jobs": [
+    "Master (Consol ID): CALCN0001083, CALIN0001246",
+    "House (Shipment ID): SALCN0001116, SALIN0001391, SALIN0001392, SALIN0001393, SALIN0001394, SALIN0001406, SALIN0001427, SALIN0001429"
+  ],
+  "other_mot_jobs": [
+    "Master: none",
+    "House: none"
+  ],
+  "records": [
+    {
+      "kind": "Master",
+      "verdict": "REVIEW",
+      "reason": "1 of 2 expected job number(s) listed; missing: CALIN0001246",
+      "options_count": 2,
+      "options": [
+        "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+        "AUT1212121212 | AUT32223232 | HYT552523223 | VELANYOW | VELAN INC | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | - | INMAA | - | - | EXW | - | - | MAA | 1000 | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -"
+      ],
+      "present": [
+        "CALCN0001083"
+      ],
+      "missing": [
+        "CALIN0001246"
+      ],
+      "other_mot_seen": [],
+      "assigned_value": ""
+    },
+    {
+      "kind": "House",
+      "verdict": "REVIEW",
+      "reason": "5 of 8 expected job number(s) listed; missing: SALIN0001406, SALIN0001427, SALIN0001429",
+      "options_count": 6,
+      "options": [
+        "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN0001391 | - | YANGLOHOG1 | YANMAR GLOBAL CS CO.,LTD. | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | - | - | JPHOG | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN0001392 | - | YIKEMUKIX | Y.IKEMURA & COMPANY LTD. | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | - | - | JPKIX | INBLR | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN0001393 | - | MESCUTMUC1 | MESSER CUTTING SYSTEMS GMBH | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | - | - | DEMUC | INRA7 | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN0001394 | - | VALQINDNG | VALVINE QINGDAO INTERNATIONAL BUSINESS CO., LTD | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | - | - | CNTFU | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "AUT1212121212 | AUT32223232 | HYT552523223 | VELANYOW | VELAN INC | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | - | INMAA | - | - | EXW | - | - | MAA | 1000 | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -"
+      ],
+      "present": [
+        "SALCN0001116",
+        "SALIN0001391",
+        "SALIN0001392",
+        "SALIN0001393",
+        "SALIN0001394"
+      ],
+      "missing": [
+        "SALIN0001406",
+        "SALIN0001427",
+        "SALIN0001429"
+      ],
+      "other_mot_seen": [],
+      "assigned_value": ""
+    }
+  ],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261203_173727",
+  "pick_rule": "only pre-alerts of the Job Report's MOT: AIR",
+  "skipped_assigned": [],
+  "screening": [
+    {
+      "ipa": "IPA/3273/2026-27",
+      "mot": "AIR",
+      "master": "free",
+      "house": "free",
+      "usable": true,
+      "why": "both Master and House exist and have no Job Number"
+    }
+  ],
+  "mot_filter": {
+    "status": "PASS",
+    "reason": "Master: PASS; House: PASS",
+    "records": [
+      {
+        "kind": "Master",
+        "verdict": "PASS",
+        "reason": "the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)",
+        "options_count": 1,
+        "options": [
+          "CALIN0001242 | SALIN0001426 | BCDEF636362 | NINSIMNGB | NINGBO SIMPLE INTERNATIONAL TRADE CO. LTD | SUNOPOCHT | SUNNY OPOTECH INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | CNCTU | INMAA | INMAA | SA26110012A | FC2 | - | - | MAA | 1000 | 876-44401604 | 2001 | - | SEA | 2026-07-02T00:00:00.000Z | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      },
+      {
+        "kind": "House",
+        "verdict": "PASS",
+        "reason": "the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)",
+        "options_count": 1,
+        "options": [
+          "CALIN0001242 | SALIN0001426 | BCDEF636362 | NINSIMNGB | NINGBO SIMPLE INTERNATIONAL TRADE CO. LTD | SUNOPOCHT | SUNNY OPOTECH INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | CNCTU | INMAA | INMAA | SA26110012A | FC2 | - | - | MAA | 1000 | 876-44401604 | 2001 | - | SEA | 2026-07-02T00:00:00.000Z | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      }
+    ],
+    "picked": {
+      "ipa": "IPA/3337/2026-27",
+      "subject": "carrier code issue",
+      "sender": "sarathkumar.saravanan@unifo.in",
+      "received": "03-12-2026 03:28:19 PM",
+      "mot": "SEA",
+      "text": "IPA/3337/2026-27 carrier code issue 5 Sea All present sarathkumar.saravanan@unifo.in 03-12-2026 03:28:19 PM - 100% Pending"
+    },
+    "skipped": []
+  },
+  "finished": "03-12-2026 17:38:27",
+  "seconds": 60
+}

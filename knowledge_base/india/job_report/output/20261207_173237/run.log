@@ -1,0 +1,7 @@
+17:32:37 Plan: send Copy of Copy of LIN   - Copy (1).xlsx (18915 bytes) to uat.prealert.nexus@unifo.in
+17:32:37       subject: Automation - JR Upload- LIN Shipment Profile Report
+17:32:37       then wait 120s and look in the Others tab (up to 4 looks, 60s apart)
+17:32:40 Mail sent (Gmail message id 1a2506274051cc2d)
+17:32:40 Mail timestamp: 07-12-2026 12:02:39 UTC = 07-12-2026 17:32:39 Asia/Kolkata on the Nexus clock
+17:32:40 Waiting 120s for Nexus to process the upload ...
+17:34:41 Looking in the Others tab (look 1 of 4)

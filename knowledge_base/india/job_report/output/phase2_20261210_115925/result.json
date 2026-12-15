@@ -1,0 +1,77 @@
+{
+  "phase": 2,
+  "started": "10-12-2026 11:59:25",
+  "status": "PASS",
+  "reason": "Same MOT: Master PASS; House PASS",
+  "mode": "Phase 2: Job Number dropdown",
+  "file": "JR_Report_SEA_IPA-3368.xlsx (3 job row(s), MOT SEA; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})",
+  "picked": {
+    "ipa": "IPA/3368/2026-27",
+    "subject": "IPA-712-2026-27",
+    "sender": "pradeep.e@unifo.in",
+    "received": "08-12-2026 12:09:41 PM",
+    "mot": "SEA",
+    "text": "IPA/3368/2026-27 IPA-712-2026-27 16 Sea Invoice pradeep.e@unifo.in 08-12-2026 12:09:41 PM - 100% Pending"
+  },
+  "expected_jobs": [
+    "Master (Consol ID): CSEIN0007001",
+    "House (Shipment ID): SSEIN0007101, SSEIN0007102, SSEIN0007103"
+  ],
+  "other_mot_jobs": [
+    "Master: none",
+    "House: none"
+  ],
+  "records": [
+    {
+      "kind": "Master",
+      "verdict": "PASS",
+      "reason": "all 1 expected job number(s) are listed",
+      "options_count": 2,
+      "options": [
+        "CSEIN0007001 | SSEIN0007101 | - | CARINDROM | CAREL INDUSTRIES SPA | SCHELEBLR9 | SCHNEIDER ELECTRIC IT BUSINESS (I) P LTD | - | - | - | Import | ITGOA | INMAA | INMAA | - | - | LCL | - | - | ITGOA | - | - | 10050 | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALIN0001242 | SALIN0001426 | BCDEF636362 | NINSIMNGB | NINGBO SIMPLE INTERNATIONAL TRADE CO. LTD | SUNOPOCHT | SUNNY OPOTECH INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | CNCTU | INMAA | INMAA | SA26110012A | FC2 | - | - | MAA | 1000 | 876-44401604 | 2001 | - | SEA | 2026-07-02T00:00:00.000Z | - | - | - | - | - | - | - | - | - | - | - | -"
+      ],
+      "present": [
+        "CSEIN0007001"
+      ],
+      "missing": [],
+      "other_mot_seen": [],
+      "assigned_value": ""
+    },
+    {
+      "kind": "House",
+      "verdict": "PASS",
+      "reason": "all 3 expected job number(s) are listed",
+      "options_count": 4,
+      "options": [
+        "CSEIN0007001 | SSEIN0007101 | - | CARINDROM | CAREL INDUSTRIES SPA | SCHELEBLR9 | SCHNEIDER ELECTRIC IT BUSINESS (I) P LTD | - | - | - | Import | ITGOA | INMAA | INMAA | - | - | LCL | - | - | ITGOA | - | - | 10050 | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CSEIN0007001 | SSEIN0007102 | - | - | MERHAV ALUMOT LTD | TAMFLEBLR | TAMNOON FLEX INDUSTRIES PRIVATE LIMITED | - | - | - | Import | ITMIL | INMAA | INMAA | - | - | LCL | - | - | ITMIL | - | - | - | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CSEIN0007001 | SSEIN0007103 | - | - | MERHAV ALUMOT LTD . | TAMFLEBLR | TAMNOON FLEX INDUSTRIES PRIVATE LIMITED | - | - | - | Import | - | INMAA | INMAA | - | - | LCL | - | - | - | - | - | - | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALIN0001242 | SALIN0001426 | BCDEF636362 | NINSIMNGB | NINGBO SIMPLE INTERNATIONAL TRADE CO. LTD | SUNOPOCHT | SUNNY OPOTECH INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | CNCTU | INMAA | INMAA | SA26110012A | FC2 | - | - | MAA | 1000 | 876-44401604 | 2001 | - | SEA | 2026-07-02T00:00:00.000Z | - | - | - | - | - | - | - | - | - | - | - | -"
+      ],
+      "present": [
+        "SSEIN0007101",
+        "SSEIN0007102",
+        "SSEIN0007103"
+      ],
+      "missing": [],
+      "other_mot_seen": [],
+      "assigned_value": ""
+    }
+  ],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261210_115925",
+  "pick_rule": "only pre-alerts of the Job Report's MOT: SEA",
+  "skipped_assigned": [],
+  "screening": [
+    {
+      "ipa": "IPA/3368/2026-27",
+      "mot": "SEA",
+      "master": "free",
+      "house": "free",
+      "usable": true,
+      "why": "both Master and House exist and have no Job Number"
+    }
+  ],
+  "finished": "10-12-2026 11:59:48",
+  "seconds": 22
+}

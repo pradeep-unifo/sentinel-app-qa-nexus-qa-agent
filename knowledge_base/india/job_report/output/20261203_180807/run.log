@@ -1,0 +1,6 @@
+18:08:07 Plan: send Copy of Copy of LIN   - Copy (1).xlsx (18915 bytes) to uat.prealert.nexus@unifo.in
+18:08:07       subject: Automation - JR Upload- LIN Shipment Profile Report
+18:08:07       then wait 120s and look in the Others tab (up to 4 looks, 60s apart)
+18:08:07 not a terminal: add --yes to send without asking
+18:08:07 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+18:08:07 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261203_180807

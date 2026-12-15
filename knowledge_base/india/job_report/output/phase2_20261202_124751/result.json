@@ -1,0 +1,126 @@
+{
+  "phase": 2,
+  "started": "02-12-2026 12:47:51",
+  "status": "REVIEW",
+  "reason": "Same MOT: Master PASS; House NOT VERIFIABLE | MOT filter (other MOT): PASS",
+  "mode": "Phase 2: Job Number dropdown",
+  "file": "Cargowise-Job-report- Air_Logisteed_Single_.xlsx (1 job row(s), MOT AIR; columns used: {'house': 'House Ref', 'master_job': 'Consol ID', 'mot': 'Mode', 'master': 'Master', 'house_job': 'Shipment ID'})",
+  "picked": {
+    "ipa": "IPA/3227/2026-27",
+    "subject": "IPA/610/2026-27 - Retest",
+    "sender": "pradeep.e@unifo.in",
+    "received": "01-12-2026 12:47:22 PM",
+    "mot": "AIR",
+    "text": "IPA/3227/2026-27 IPA/610/2026-27 - Retest 0 Air House, Invoice pradeep.e@unifo.in 01-12-2026 12:47:22 PM - 92% Pending"
+  },
+  "expected_jobs": [
+    "Master (Consol ID): AUT1212121212",
+    "House (Shipment ID): AUT32223232"
+  ],
+  "other_mot_jobs": [
+    "Master: none",
+    "House: none"
+  ],
+  "records": [
+    {
+      "kind": "Master",
+      "verdict": "PASS",
+      "reason": "all 1 expected job number(s) are listed",
+      "options_count": 2,
+      "options": [
+        "AUT1212121212 | AUT32223232 | HYT552523223 | VELANYOW | VELAN INC | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | - | INMAA | - | - | EXW | - | - | MAA | 1000 | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -"
+      ],
+      "present": [
+        "AUT1212121212"
+      ],
+      "missing": [],
+      "other_mot_seen": [],
+      "assigned_value": ""
+    },
+    {
+      "kind": "House",
+      "verdict": "NOT VERIFIABLE",
+      "reason": "no Job Number control on this row",
+      "options_count": 0,
+      "options": [],
+      "present": [],
+      "missing": [],
+      "other_mot_seen": []
+    }
+  ],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261202_124751",
+  "pick_rule": "only pre-alerts of the Job Report's MOT: AIR",
+  "skipped_assigned": [],
+  "mot_filter": {
+    "status": "PASS",
+    "reason": "Master: PASS; House: PASS; House: PASS; House: PASS",
+    "records": [
+      {
+        "kind": "Master",
+        "verdict": "PASS",
+        "reason": "the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)",
+        "options_count": 1,
+        "options": [
+          "CALIN0001242 | SALIN0001426 | BCDEF636362 | NINSIMNGB | NINGBO SIMPLE INTERNATIONAL TRADE CO. LTD | SUNOPOCHT | SUNNY OPOTECH INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | CNCTU | INMAA | INMAA | SA26110012A | FC2 | - | - | MAA | 1000 | 876-44401604 | 2001 | - | SEA | 2026-07-02T00:00:00.000Z | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      },
+      {
+        "kind": "House",
+        "verdict": "PASS",
+        "reason": "the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)",
+        "options_count": 1,
+        "options": [
+          "CALIN0001242 | SALIN0001426 | BCDEF636362 | NINSIMNGB | NINGBO SIMPLE INTERNATIONAL TRADE CO. LTD | SUNOPOCHT | SUNNY OPOTECH INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | CNCTU | INMAA | INMAA | SA26110012A | FC2 | - | - | MAA | 1000 | 876-44401604 | 2001 | - | SEA | 2026-07-02T00:00:00.000Z | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      },
+      {
+        "kind": "House",
+        "verdict": "PASS",
+        "reason": "the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)",
+        "options_count": 1,
+        "options": [
+          "CALIN0001242 | SALIN0001426 | BCDEF636362 | NINSIMNGB | NINGBO SIMPLE INTERNATIONAL TRADE CO. LTD | SUNOPOCHT | SUNNY OPOTECH INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | CNCTU | INMAA | INMAA | SA26110012A | FC2 | - | - | MAA | 1000 | 876-44401604 | 2001 | - | SEA | 2026-07-02T00:00:00.000Z | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      },
+      {
+        "kind": "House",
+        "verdict": "PASS",
+        "reason": "the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)",
+        "options_count": 1,
+        "options": [
+          "CALIN0001242 | SALIN0001426 | BCDEF636362 | NINSIMNGB | NINGBO SIMPLE INTERNATIONAL TRADE CO. LTD | SUNOPOCHT | SUNNY OPOTECH INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | CNCTU | INMAA | INMAA | SA26110012A | FC2 | - | - | MAA | 1000 | 876-44401604 | 2001 | - | SEA | 2026-07-02T00:00:00.000Z | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      }
+    ],
+    "picked": {
+      "ipa": "IPA/3253/2026-27",
+      "subject": "IPA/712/2026-27",
+      "sender": "pradeep.e@unifo.in",
+      "received": "01-12-2026 03:45:46 PM",
+      "mot": "SEA",
+      "text": "IPA/3253/2026-27 IPA/712/2026-27 16 Sea Invoice pradeep.e@unifo.in 01-12-2026 03:45:46 PM - 100% Pending"
+    },
+    "skipped": [
+      "IPA/3270/2026-27"
+    ]
+  },
+  "finished": "02-12-2026 12:48:49",
+  "seconds": 57
+}

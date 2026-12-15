@@ -1,0 +1,10 @@
+14:22:59 Plan: send JR_with_pushed_job_numbers_IPA-3343 (as given).xlsx (16228 bytes) to uat.prealert.nexus@unifo.in
+14:22:59       subject: Automation - JR Upload- LIN Shipment Profile Report
+14:22:59       then wait 120s and look in the Others tab (up to 4 looks, 60s apart)
+14:23:00 Mail sent (Gmail message id 1a24fb4d47ff9c75)
+14:23:01 Mail timestamp: 07-12-2026 08:53:00 UTC = 07-12-2026 14:23:00 Asia/Kolkata on the Nexus clock
+14:23:01 Waiting 120s for Nexus to process the upload ...
+14:25:02 Looking in the Others tab (look 1 of 4)
+14:25:14   35 older Job Report row(s) ignored
+14:25:14   -> not found yet: newest matching row (03-12-2026 18:11) is older than the mail (07-12-2026 14:23)
+14:25:14   waiting 60s before the next look

@@ -1,0 +1,44 @@
+18:14:10 Gate: Phase 1 FOUND at 03-12-2026 18:11:56: IPA/3341/2026-27
+18:14:10 Job Report: Copy of Copy of LIN   - Copy (1) (fresh IDs).xlsx (8 job row(s), MOT AIR; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})
+18:14:16 Pre-Alerts tab: 35 job(s) listed (35 with a readable MOT)
+18:14:16 Pick rule: only pre-alerts of the Job Report's MOT: AIR
+18:14:16 Picked IPA/3283/2026-27 | Job Report automation | Pre-Alert FJ-0002594 | CONSOLIDATED | MOT AIR | expecting Master ['CALCN9436100', 'CALIN9436101'], House ['SALCN9436102', 'SALIN9436103', 'SALIN9436104', 'SALIN9436105', 'SALIN9436106', 'SALIN9436107', 'SALIN9436108', 'SALIN9436109']
+18:14:20   screening IPA/3283/2026-27: Master already has Job Number CALIN0001226 | House already has Job Number SALIN0001405&#10; -> not used
+18:14:20   skipped IPA/3283/2026-27 (see the screening line above); trying another
+18:14:24 Picked IPA/3311/2026-27 | IPA-300-2026-27 | MOT AIR | expecting Master ['CALCN9436100', 'CALIN9436101'], House ['SALCN9436102', 'SALIN9436103', 'SALIN9436104', 'SALIN9436105', 'SALIN9436106', 'SALIN9436107', 'SALIN9436108', 'SALIN9436109']
+18:14:27   screening IPA/3311/2026-27: Master free | House free -> usable
+18:14:31     Master search 'CALCN9436100': 1 row(s)
+18:14:33     Master search 'CALIN9436101': 1 row(s)
+18:14:34   Master: PASS (4 options) all 2 expected job number(s) are listed
+18:14:37     House search 'SALCN9436102': 1 row(s)
+18:14:39     House search 'SALIN9436103': 1 row(s)
+18:14:41     House search 'SALIN9436104': 1 row(s)
+18:14:42     House search 'SALIN9436105': 1 row(s)
+18:14:44     House search 'SALIN9436106': 1 row(s)
+18:14:45     House search 'SALIN9436107': 1 row(s)
+18:14:47     House search 'SALIN9436108': 1 row(s)
+18:14:48     House search 'SALIN9436109': 1 row(s)
+18:14:50   House: PASS (14 options) all 8 expected job number(s) are listed
+18:15:05 MOT filter check: trying IPA/3287/2026-27 | Org:uni | MOT SEA (the Job Report's job must NOT be listed)
+18:15:13   screening IPA/3287/2026-27: Master no Master row | House free -> not used
+18:15:13   skipped IPA/3287/2026-27: no Master and House row to test
+18:15:18 MOT filter check: trying IPA/3338/2026-27 | dubai mapping issue | MOT SEA (the Job Report's job must NOT be listed)
+18:15:21   screening IPA/3338/2026-27: Master free | House free -> usable
+18:15:24     Master search 'CALCN9436100': 0 row(s)
+18:15:26     Master search 'CALIN9436101': 0 row(s)
+18:15:27   Master: PASS (1 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+18:15:31     House search 'SALCN9436102': 0 row(s)
+18:15:32     House search 'SALIN9436103': 0 row(s)
+18:15:34     House search 'SALIN9436104': 0 row(s)
+18:15:35     House search 'SALIN9436105': 0 row(s)
+18:15:37     House search 'SALIN9436106': 0 row(s)
+18:15:38     House search 'SALIN9436107': 0 row(s)
+18:15:40     House search 'SALIN9436108': 0 row(s)
+18:15:42     House search 'SALIN9436109': 0 row(s)
+18:15:43   House: PASS (1 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+18:15:43 RESULT: PASS (Same MOT: Master PASS; House PASS | MOT filter (other MOT): PASS)
+18:15:43 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+18:15:43 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261203_181410
+18:15:43 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+18:15:43 RESULT: PASS (fresh job numbers uploaded and listed in the Job Number dropdown)
+18:15:43 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261203_181133

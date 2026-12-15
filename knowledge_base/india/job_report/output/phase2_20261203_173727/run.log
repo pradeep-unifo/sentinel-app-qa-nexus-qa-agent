@@ -1,0 +1,35 @@
+17:37:27 Gate: Phase 1 FOUND at 03-12-2026 17:37:09: IPA/3340/2026-27
+17:37:27 Job Report: Copy of Copy of LIN   - Copy (1).xlsx (8 job row(s), MOT AIR; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})
+17:37:32 Pre-Alerts tab: 35 job(s) listed (35 with a readable MOT)
+17:37:32 Pick rule: only pre-alerts of the Job Report's MOT: AIR
+17:37:32 Picked IPA/3273/2026-27 | Fwd: IPA/288/2026-27 -Retest | MOT AIR | expecting Master ['CALCN0001083', 'CALIN0001246'], House ['SALCN0001116', 'SALIN0001391', 'SALIN0001392', 'SALIN0001393', 'SALIN0001394', 'SALIN0001406', 'SALIN0001427', 'SALIN0001429']
+17:37:36   screening IPA/3273/2026-27: Master free | House free -> usable
+17:37:39     Master search 'CALCN0001083': 1 row(s)
+17:37:41     Master search 'CALIN0001246': 0 row(s)
+17:37:42   Master: REVIEW (2 options) 1 of 2 expected job number(s) listed; missing: CALIN0001246
+17:37:46     House search 'SALCN0001116': 1 row(s)
+17:37:47     House search 'SALIN0001391': 1 row(s)
+17:37:49     House search 'SALIN0001392': 1 row(s)
+17:37:51     House search 'SALIN0001393': 1 row(s)
+17:37:52     House search 'SALIN0001394': 1 row(s)
+17:37:54     House search 'SALIN0001406': 0 row(s)
+17:37:55     House search 'SALIN0001427': 0 row(s)
+17:37:57     House search 'SALIN0001429': 0 row(s)
+17:37:58   House: REVIEW (6 options) 5 of 8 expected job number(s) listed; missing: SALIN0001406, SALIN0001427, SALIN0001429
+17:38:02 MOT filter check: trying IPA/3337/2026-27 | carrier code issue | MOT SEA (the Job Report's job must NOT be listed)
+17:38:05   screening IPA/3337/2026-27: Master free | House free -> usable
+17:38:08     Master search 'CALCN0001083': 0 row(s)
+17:38:10     Master search 'CALIN0001246': 0 row(s)
+17:38:11   Master: PASS (1 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+17:38:15     House search 'SALCN0001116': 0 row(s)
+17:38:17     House search 'SALIN0001391': 0 row(s)
+17:38:18     House search 'SALIN0001392': 0 row(s)
+17:38:20     House search 'SALIN0001393': 0 row(s)
+17:38:21     House search 'SALIN0001394': 0 row(s)
+17:38:23     House search 'SALIN0001406': 0 row(s)
+17:38:24     House search 'SALIN0001427': 0 row(s)
+17:38:26     House search 'SALIN0001429': 0 row(s)
+17:38:27   House: PASS (1 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+17:38:27 RESULT: REVIEW (Same MOT: Master REVIEW; House REVIEW | MOT filter (other MOT): PASS)
+17:38:27 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+17:38:27 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261203_173727

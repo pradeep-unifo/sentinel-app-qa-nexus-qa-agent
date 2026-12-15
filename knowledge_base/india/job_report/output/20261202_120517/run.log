@@ -1,0 +1,44 @@
+12:05:17 Plan: CHECK ONLY (nothing is sent)
+12:05:17       subject: Automation - JR Upload- LIN Shipment Profile Report
+12:05:17       then wait 120s and look in the Others tab (up to 4 looks, 60s apart)
+12:05:18 Mail timestamp: 02-12-2026 06:26:21 UTC = 02-12-2026 11:56:21 Asia/Kolkata on the Nexus clock
+12:05:19 Looking in the Others tab (look 1 of 4)
+12:05:29   row IPA/3279/2026-27 | Automation - JR Upload- LIN Shipment Profile Report | pradeep.e@unifo.in | received 02-12-2026 11:56:21 AM
+12:05:29   row IPA/3269/2026-27 | Automation - JR Upload- LIN Shipment Profile Report | pradeep.e@unifo.in | received 01-12-2026 04:14:48 PM
+12:05:29   row IPA/3202/2026-27 | Job Report-MOT TEST- LIN Shipment Profile Report | pradeep.e@unifo.in | received 30-11-2026 05:39:48 PM
+12:05:29   row IPA/3199/2026-27 | Job Report TEST- LIN Shipment Profile Report | pradeep.e@unifo.in | received 30-11-2026 05:24:46 PM
+12:05:29   row IPA/3197/2026-27 | Job Report TEST- LIN Shipment Profile Report | pradeep.e@unifo.in | received 30-11-2026 05:16:22 PM
+12:05:29   row IPA/3195/2026-27 | Job Report-MOT TEST- LIN Shipment Profile Report | pradeep.e@unifo.in | received 30-11-2026 04:47:20 PM
+12:05:29   row IPA/3193/2026-27 | Job Report-MOT TEST- LIN Shipment Profile Report | pradeep.e@unifo.in | received 30-11-2026 03:43:01 PM
+12:05:29   row IPA/3192/2026-27 | Job Report-MOT TEST- LIN Shipment Profile Report | pradeep.e@unifo.in | received 30-11-2026 03:38:27 PM
+12:05:29   row IPA/3140/2026-27 | Job Report-MOT TEST- LIN Shipment Profile Report | pradeep.e@unifo.in | received 27-11-2026 05:25:35 PM
+12:05:29   row IPA/3139/2026-27 | Job Report-MOT TEST- LIN Shipment Profile Report | pradeep.e@unifo.in | received 27-11-2026 05:18:15 PM
+12:05:29   row IPA/3137/2026-27 | Job Report-MOT TEST- LIN Shipment Profile Report | pradeep.e@unifo.in | received 27-11-2026 04:54:29 PM
+12:05:29   row IPA/3134/2026-27 | Job Report-MOT TEST- LIN Shipment Profile Report | pradeep.e@unifo.in | received 27-11-2026 04:25:35 PM
+12:05:29   row IPA/3132/2026-27 | Job Report-MOT TEST- LIN Shipment Profile Report | pradeep.e@unifo.in | received 27-11-2026 04:16:06 PM
+12:05:29   row IPA/3131/2026-27 | Job Report-MOT TEST- LIN Shipment Profile Report | pradeep.e@unifo.in | received 27-11-2026 04:04:36 PM
+12:05:29   row IPA/2982/2026-27 | Job Report-BUG- LIN Shipment Profile Report | pradeep.e@unifo.in | received 20-11-2026 11:49:10 AM
+12:05:29   row IPA/2979/2026-27 | Job Report-BUG- LIN Shipment Profile Report | pradeep.e@unifo.in | received 19-11-2026 05:33:02 PM
+12:05:29   row IPA/2978/2026-27 | Job Report-BUG- LIN Shipment Profile Report | pradeep.e@unifo.in | received 19-11-2026 04:01:18 PM
+12:05:29   row IPA/2976/2026-27 | Job Report-BUG- LIN Shipment Profile Report | pradeep.e@unifo.in | received 19-11-2026 03:54:48 PM
+12:05:29   row IPA/2975/2026-27 | Job Report-BUG- LIN Shipment Profile Report | pradeep.e@unifo.in | received 19-11-2026 03:50:25 PM
+12:05:29   row IPA/2973/2026-27 | Job Report-BUG- LIN Shipment Profile Report | pradeep.e@unifo.in | received 19-11-2026 03:43:52 PM
+12:05:29   row IPA/2960/2026-27 | Job Report-BUG- LIN Shipment Profile Report | pradeep.e@unifo.in | received 19-11-2026 03:04:17 PM
+12:05:29   row IPA/2958/2026-27 | Job Report-BUG- LIN Shipment Profile Report | pradeep.e@unifo.in | received 19-11-2026 02:57:27 PM
+12:05:29   row IPA/2957/2026-27 | Job Report-BUG- LIN Shipment Profile Report | pradeep.e@unifo.in | received 19-11-2026 02:53:29 PM
+12:05:29   row IPA/2955/2026-27 | Job Report-BUG- LIN Shipment Profile Report | pradeep.e@unifo.in | received 19-11-2026 02:46:28 PM
+12:05:29   row IPA/2953/2026-27 | Job Report-BUG- LIN Shipment Profile Report | pradeep.e@unifo.in | received 19-11-2026 02:37:32 PM
+12:05:29   row IPA/2926/2026-27 | Job Report-BUG- LIN Shipment Profile Report | pradeep.e@unifo.in | received 19-11-2026 01:55:21 PM
+12:05:29   row IPA/2902/2026-27 | Job Report-BUG- LIN Shipment Profile Report | pradeep.e@unifo.in | received 18-11-2026 06:15:26 PM
+12:05:29   row IPA/2901/2026-27 | Job Report Log-10- LIN Shipment Profile Report | pradeep.e@unifo.in | received 18-11-2026 05:57:21 PM
+12:05:29   row IPA/2898/2026-27 | Job Report Log-8- LIN Shipment Profile Report | pradeep.e@unifo.in | received 18-11-2026 05:45:08 PM
+12:05:29   row IPA/2897/2026-27 | Job Report Log-7- LIN Shipment Profile Report | pradeep.e@unifo.in | received 18-11-2026 05:42:48 PM
+12:05:29   row IPA/2896/2026-27 | Job Report Log-7- LIN Shipment Profile Report | pradeep.e@unifo.in | received 18-11-2026 05:39:25 PM
+12:05:29   row IPA/2891/2026-27 | Job Report Log-5- LIN Shipment Profile Report | pradeep.e@unifo.in | received 18-11-2026 05:15:03 PM
+12:05:29   row IPA/2890/2026-27 | Job Report Log-4- LIN Shipment Profile Report | pradeep.e@unifo.in | received 18-11-2026 05:12:53 PM
+12:05:29   row IPA/2886/2026-27 | Job Report Log-3- LIN Shipment Profile Report | pradeep.e@unifo.in | received 18-11-2026 04:51:06 PM
+12:05:29   row IPA/2883/2026-27 | Job Report Log-2- LIN Shipment Profile Report | pradeep.e@unifo.in | received 18-11-2026 04:05:28 PM
+12:05:29   -> FOUND: latest matching row is not older than the mail
+12:05:29 RESULT: FOUND - IPA/3279/2026-27 | Automation - JR Upload- LIN Shipment Profile Report | from pradeep.e@unifo.in | received 02-12-2026 11:56:21 AM (mail sent 02-12-2026 11:56)
+12:05:29 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+12:05:29 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261202_120517

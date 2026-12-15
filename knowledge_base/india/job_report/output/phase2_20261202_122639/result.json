@@ -1,0 +1,58 @@
+{
+  "phase": 2,
+  "started": "02-12-2026 12:26:39",
+  "status": "PASS",
+  "reason": "Master: PASS; House: PASS",
+  "mode": "Phase 2: Job Number dropdown",
+  "file": "Cargowise-Job-report- Air_Logisteed_Single_.xlsx (1 job row(s), MOT AIR; columns used: {'house': 'House Ref', 'master_job': 'Consol ID', 'mot': 'Mode', 'master': 'Master', 'house_job': 'Shipment ID'})",
+  "picked": {
+    "ipa": "IPA/3273/2026-27",
+    "subject": "Fwd: IPA/288/2026-27 -Retest",
+    "sender": "pradeep.e@unifo.in",
+    "received": "01-12-2026 05:24:30 PM",
+    "mot": "AIR",
+    "text": "IPA/3273/2026-27 Fwd: IPA/288/2026-27 -Retest 4 Air Invoice pradeep.e@unifo.in 01-12-2026 05:24:30 PM - 100% Pending"
+  },
+  "expected_jobs": [
+    "Master (Consol ID): AUT1212121212",
+    "House (Shipment ID): AUT32223232"
+  ],
+  "other_mot_jobs": [
+    "Master: none",
+    "House: none"
+  ],
+  "records": [
+    {
+      "kind": "Master",
+      "verdict": "PASS",
+      "reason": "all 1 expected job number(s) are listed",
+      "options_count": 2,
+      "options": [
+        "AUT1212121212 | AUT32223232 | HYT552523223 | VELANYOW | VELAN INC | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | - | INMAA | - | - | EXW | - | - | MAA | 1000 | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -"
+      ],
+      "present": [
+        "AUT1212121212"
+      ],
+      "missing": [],
+      "other_mot_seen": []
+    },
+    {
+      "kind": "House",
+      "verdict": "PASS",
+      "reason": "all 1 expected job number(s) are listed",
+      "options_count": 1,
+      "options": [
+        "AUT1212121212 | AUT32223232 | HYT552523223 | VELANYOW | VELAN INC | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | LIN_INMAA | LOGISTEED INDIA PVT. LTD. | NAP | Import | - | INMAA | - | - | EXW | - | - | MAA | 1000 | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -"
+      ],
+      "present": [
+        "AUT32223232"
+      ],
+      "missing": [],
+      "other_mot_seen": []
+    }
+  ],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261202_122639",
+  "finished": "02-12-2026 12:26:58",
+  "seconds": 19
+}

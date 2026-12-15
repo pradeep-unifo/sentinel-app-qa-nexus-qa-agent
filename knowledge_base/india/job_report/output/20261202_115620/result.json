@@ -1,0 +1,17 @@
+{
+  "started": "02-12-2026 11:56:20",
+  "status": "ERROR",
+  "reason": "the saved Nexus login is for organisation '(unknown)', not 'UNI': nothing was read",
+  "mode": "Send + check",
+  "subject": "Automation - JR Upload- LIN Shipment Profile Report",
+  "file": "Cargowise-Job-report- Air_Logisteed_Single_.xlsx (10,469 bytes)",
+  "message_id": "1a2356ec46e590b0",
+  "mail_time_utc": "02-12-2026 06:26:21",
+  "mail_time_ui": "02-12-2026 11:56:21",
+  "row": null,
+  "earlier_uploads_ignored": [],
+  "looks": [],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261202_115620",
+  "finished": "02-12-2026 11:58:23",
+  "seconds": 123
+}

@@ -1,0 +1,6 @@
+11:09:28 Plan: send doc10926720261113153240.pdf to uat.prealert.nexus@unifo.in | subject: Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED | body first line: Org:UNI
+11:09:28       then wait for the pre-alert in the Pre-Alerts tab (up to 12 min), check the job is created and the Job Report's job numbers are on Master and House
+11:09:28 Job Report used for the expected job numbers: air/JR_Report_Doc_AIR_Mutiple PO number/Copy of Copy of LIN   - Copy (1).xlsx
+11:09:28 cannot read the Job Report file: [Errno 2] No such file or directory: 'air/JR_Report_Doc_AIR_Mutiple PO number/Copy of Copy of LIN   - Copy (1).xlsx'
+11:09:28 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+11:09:28 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase4_20261209_110928

@@ -1,0 +1,11 @@
+17:37:09 Plan: CHECK ONLY (nothing is sent)
+17:37:09       subject: Automation - JR Upload- LIN Shipment Profile Report
+17:37:09       then wait 0s and look in the Others tab (up to 4 looks, 60s apart)
+17:37:10 Mail timestamp: 03-12-2026 11:33:49 UTC = 03-12-2026 17:03:49 Asia/Kolkata on the Nexus clock
+17:37:11 Looking in the Others tab (look 1 of 4)
+17:37:21   latest row IPA/3340/2026-27 | Automation - JR Upload- LIN Shipment Profile Report | pradeep.e@unifo.in | received 03-12-2026 05:03:49 PM
+17:37:21   34 older Job Report row(s) ignored
+17:37:21   -> FOUND: latest matching row is not older than the mail
+17:37:21 RESULT: FOUND - IPA/3340/2026-27 | Automation - JR Upload- LIN Shipment Profile Report | from pradeep.e@unifo.in | received 03-12-2026 05:03:49 PM (mail sent 03-12-2026 17:03)
+17:37:21 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+17:37:21 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261203_173709

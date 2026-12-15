@@ -1,0 +1,74 @@
+{
+  "phase": 3,
+  "started": "03-12-2026 18:11:33",
+  "status": "PASS",
+  "reason": "fresh job numbers uploaded and listed in the Job Number dropdown",
+  "mode": "Phase 3: fresh job numbers, re-upload, dropdown check",
+  "subject": "",
+  "file": "Copy of Copy of LIN   - Copy (1).xlsx",
+  "message_id": "",
+  "steps": [
+    "copy written (11 cells): 8 rows, 10 job numbers replaced, nothing else changed",
+    "earlier pre-alerts of doc10926720261113153240: none",
+    "upload: FOUND in the Others tab",
+    "dropdown: the fresh jobs are listed"
+  ],
+  "existing": [],
+  "deleted": [],
+  "id_map": [
+    [
+      "Master (Consol ID)",
+      "CALCN0001083",
+      "CALCN9436100"
+    ],
+    [
+      "Master (Consol ID)",
+      "CALIN0001246",
+      "CALIN9436101"
+    ],
+    [
+      "House (Shipment ID)",
+      "SALCN0001116",
+      "SALCN9436102"
+    ],
+    [
+      "House (Shipment ID)",
+      "SALIN0001391",
+      "SALIN9436103"
+    ],
+    [
+      "House (Shipment ID)",
+      "SALIN0001392",
+      "SALIN9436104"
+    ],
+    [
+      "House (Shipment ID)",
+      "SALIN0001393",
+      "SALIN9436105"
+    ],
+    [
+      "House (Shipment ID)",
+      "SALIN0001394",
+      "SALIN9436106"
+    ],
+    [
+      "House (Shipment ID)",
+      "SALIN0001406",
+      "SALIN9436107"
+    ],
+    [
+      "House (Shipment ID)",
+      "SALIN0001429",
+      "SALIN9436108"
+    ],
+    [
+      "House (Shipment ID)",
+      "SALIN0001427",
+      "SALIN9436109"
+    ]
+  ],
+  "fresh_file": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261203_181133/Copy of Copy of LIN   - Copy (1) (fresh IDs).xlsx",
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261203_181133",
+  "finished": "03-12-2026 18:15:43",
+  "seconds": 249
+}

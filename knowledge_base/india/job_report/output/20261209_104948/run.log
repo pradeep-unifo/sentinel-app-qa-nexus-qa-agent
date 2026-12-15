@@ -1,0 +1,9 @@
+10:49:48 Plan: send Copy of Copy of LIN   - Copy (1).xlsx (18915 bytes) to uat.prealert.nexus@unifo.in
+10:49:48       subject: Automation - JR Upload- LIN Shipment Profile Report
+10:49:48       then wait 120s and look in the Others tab (up to 4 looks, 60s apart)
+10:49:50 Mail sent (Gmail message id 1a2593e6205a3ea9)
+10:49:51 Mail timestamp: 09-12-2026 05:19:50 UTC = 09-12-2026 10:49:50 Asia/Kolkata on the Nexus clock
+10:49:51 Waiting 120s for Nexus to process the upload ...
+10:51:51 the saved Nexus login is for organisation '(unknown)', not 'UNI': nothing was read
+10:51:51 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+10:51:51 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261209_104948

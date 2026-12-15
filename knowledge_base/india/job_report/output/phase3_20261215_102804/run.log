@@ -1,0 +1,6 @@
+10:28:04 Plan: new numbers for 0 job number(s) of 3 row(s) in JR_Report_SEA_IPA-3413_with_pushed_numbers.xlsx; look for earlier pre-alerts of 'SEA - Consolidate JR Doc' and delete them; send the copy; check the dropdown
+10:28:04 Copy: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261215_102804/JR_Report_SEA_IPA-3413_with_pushed_numbers (as given).xlsx (identical copy, job numbers as given)
+10:28:26 Earlier pre-alerts of 'SEA - Consolidate JR Doc': none
+10:28:26 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+10:28:26 RESULT: REVIEW (the copy was built; nothing was uploaded (--skip-upload))
+10:28:26 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261215_102804

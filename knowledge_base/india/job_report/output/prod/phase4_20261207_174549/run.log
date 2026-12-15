@@ -1,0 +1,26 @@
+17:45:49 Plan: send doc10926720261113153240.pdf to prealert.nexus@unifo.in | subject: Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED | body first line: Org:UNI
+17:45:49       then wait for the pre-alert in the Pre-Alerts tab (up to 12 min), check the job is created and the Job Report's job numbers are on Master and House
+17:45:49 Job Report used for the expected job numbers: knowledge_base/india/job_report/air/JR_Report_Doc_AIR_Mutiple PO number/Copy of Copy of LIN   - Copy (1).xlsx
+17:46:08 Preflight: 0 pre-alert(s) and 0 Others row(s) already have 'doc10926720261113153240'
+17:46:13 Mail sent (Gmail message id 1a2506ee0e3d9eff)
+17:46:14 Mail timestamp: 07-12-2026 17:46:13 on the Nexus clock
+17:47:48 Look 1: 29 pre-alert(s) listed, IPA/910/2026-27 at 91%
+17:48:38 Look 2: 29 pre-alert(s) listed, IPA/910/2026-27 at 91%
+17:49:29 Look 3: 29 pre-alert(s) listed, IPA/910/2026-27 at 91%
+17:50:19 Look 4: 29 pre-alert(s) listed, IPA/910/2026-27 at 91%
+17:51:10 Look 5: 29 pre-alert(s) listed, IPA/910/2026-27 at 100%
+17:51:13   created? Pre-alert row is in the Pre-Alerts tab: yes IPA/910/2026-27
+17:51:13   created? Job Progress is 100%: yes 100%
+17:51:13   created? Master row exists in Shipment Details: yes 
+17:51:13   created? House row exists in Shipment Details: yes 
+17:51:13   Master: bill 157-39465392 | Job Number shown none | expected none -> the Master's expected job number depends on a House that could not be verified
+17:51:13   House: bill 262580992 | Job Number shown none | expected SALIN0001427 -> unverified: rule C: Consignor + Consignee match; PO Number could not be read from Nexus
+17:51:13   House: bill 262580993 | Job Number shown none | expected SALIN0001429 -> unverified: rule C: Consignor + Consignee match; Shipper Invoice Number could not be read from Nexus
+17:51:13   House: bill 262580994 | Job Number shown none | expected SALIN0001429 -> unverified: rule C: Consignor + Consignee match; Shipper Invoice Number could not be read from Nexus
+17:51:13   House: bill 262580995 | Job Number shown none | expected SALIN0001406 -> unverified: rule C: Consignor + Consignee match; Origin + Destination, Shipper Invoice Number could not be read from Nexus
+17:51:13   House: bill 262580996 | Job Number shown none | expected none -> OK
+17:51:13   House: bill 262580997 | Job Number shown none | expected none -> OK
+17:51:13   mapping: REVIEW (Master 157-39465392: the Master's expected job number depends on a House that could not be verified; House 262580992: unverified: rule C: Consignor + Consignee match; PO Number could not be read from Nexus; House 262580993: unverified: rule C: Consignor + Consignee match; Shipper Invoice Number could not be read from Nexus; House 262580994: unverified: rule C: Consignor + Consignee match; Shipper Invoice Number could not be read from Nexus; House 262580995: unverified: rule C: Consignor + Consignee match; Origin + Destination, Shipper Invoice Number could not be read from Nexus)
+17:51:13 RESULT: REVIEW (Job created: PASS. Job numbers on Master and House: REVIEW)
+17:51:13 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT_PROD.html
+17:51:13 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod/phase4_20261207_174549

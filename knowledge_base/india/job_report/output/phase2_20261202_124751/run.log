@@ -1,0 +1,21 @@
+12:47:51 Gate: Phase 1 FOUND at 02-12-2026 12:05:17: IPA/3279/2026-27
+12:47:51 Job Report: Cargowise-Job-report- Air_Logisteed_Single_.xlsx (1 job row(s), MOT AIR; columns used: {'house': 'House Ref', 'master_job': 'Consol ID', 'mot': 'Mode', 'master': 'Master', 'house_job': 'Shipment ID'})
+12:47:59 Pre-Alerts tab: 35 job(s) listed (35 with a readable MOT)
+12:47:59 Pick rule: only pre-alerts of the Job Report's MOT: AIR
+12:47:59 Picked IPA/3227/2026-27 | IPA/610/2026-27 - Retest | MOT AIR | expecting Master ['AUT1212121212'], House ['AUT32223232']
+12:48:05     Master search 'AUT1212121212': 1 row(s)
+12:48:07   Master: PASS (2 options) all 1 expected job number(s) are listed
+12:48:11 MOT filter check: trying IPA/3270/2026-27 | IPA/697/2026-27 | MOT SEA (the Job Report's job must NOT be listed)
+12:48:18   skipped IPA/3270/2026-27: no Master and House row to test
+12:48:23 MOT filter check: trying IPA/3253/2026-27 | IPA/712/2026-27 | MOT SEA (the Job Report's job must NOT be listed)
+12:48:34     Master search 'AUT1212121212': 0 row(s)
+12:48:35   Master: PASS (1 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+12:48:38     House search 'AUT32223232': 0 row(s)
+12:48:39   House: PASS (1 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+12:48:43     House search 'AUT32223232': 0 row(s)
+12:48:44   House: PASS (1 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+12:48:47     House search 'AUT32223232': 0 row(s)
+12:48:49   House: PASS (1 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+12:48:49 RESULT: REVIEW (Same MOT: Master PASS; House NOT VERIFIABLE | MOT filter (other MOT): PASS)
+12:48:49 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+12:48:49 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261202_124751

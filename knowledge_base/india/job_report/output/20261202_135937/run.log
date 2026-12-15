@@ -1,0 +1,13 @@
+13:59:37 Plan: send Cargowise-Job-report- Air_Logisteed_Single_.xlsx (10511 bytes) to uat.prealert.nexus@unifo.in
+13:59:37       subject: Automation - JR Upload- LIN Shipment Profile Report
+13:59:37       then wait 120s and look in the Others tab (up to 4 looks, 60s apart)
+13:59:39 Mail sent (Gmail message id 1a235dfa3d3f649f)
+13:59:39 Mail timestamp: 02-12-2026 08:29:38 UTC = 02-12-2026 13:59:38 Asia/Kolkata on the Nexus clock
+13:59:39 Waiting 120s for Nexus to process the upload ...
+14:01:39 Looking in the Others tab (look 1 of 4)
+14:01:51   latest row IPA/3282/2026-27 | Automation - JR Upload- LIN Shipment Profile Report | pradeep.e@unifo.in | received 02-12-2026 01:59:38 PM
+14:01:51   34 older Job Report row(s) ignored
+14:01:51   -> FOUND: latest matching row is not older than the mail
+14:01:51 RESULT: FOUND - IPA/3282/2026-27 | Automation - JR Upload- LIN Shipment Profile Report | from pradeep.e@unifo.in | received 02-12-2026 01:59:38 PM (mail sent 02-12-2026 13:59)
+14:01:51 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+14:01:51 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261202_135937
