@@ -1,0 +1,20 @@
+[    6107ms] ReferenceError: logoutRedirectTo is not defined
+    at https://uat.sentinel.unifo.in/_next/static/chunks/637-820c9fc748d52402.js:1:51574
+    at Generator.<anonymous> (https://uat.sentinel.unifo.in/_next/static/chunks/637-820c9fc748d52402.js:1:4566)
+    at Generator.next (https://uat.sentinel.unifo.in/_next/static/chunks/637-820c9fc748d52402.js:1:5393)
+    at f (https://uat.sentinel.unifo.in/_next/static/chunks/637-820c9fc748d52402.js:1:1628)
+    at a (https://uat.sentinel.unifo.in/_next/static/chunks/637-820c9fc748d52402.js:1:1830)
+[   10691ms] [WARNING] The resource https://uat.sentinel.unifo.in/_next/static/media/GeistVF-s.p.0e569l9b0bre8.woff was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://uat.sentinel.unifo.in/auth/logIn?redirect=%2Fsentinel-nexus%2Femail%3Ftab%3Dprealerts:1
+[   10691ms] [WARNING] The resource https://uat.sentinel.unifo.in/_next/static/media/GeistMonoVF-s.p.1lv5tp2fpjxdz.woff was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://uat.sentinel.unifo.in/auth/logIn?redirect=%2Fsentinel-nexus%2Femail%3Ftab%3Dprealerts:1
+[   19215ms] [WARNING] The resource https://uat.sentinel.unifo.in/_next/static/media/GeistVF-s.p.0e569l9b0bre8.woff was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://uat.sentinel.unifo.in/auth/logIn?redirect=%2Fsentinel-nexus%2Femail%3Ftab%3Dprealerts:1
+[   19215ms] [WARNING] The resource https://uat.sentinel.unifo.in/_next/static/media/GeistMonoVF-s.p.1lv5tp2fpjxdz.woff was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://uat.sentinel.unifo.in/auth/logIn?redirect=%2Fsentinel-nexus%2Femail%3Ftab%3Dprealerts:1
+[   24216ms] [WARNING] The resource https://uat.sentinel.unifo.in/_next/static/media/GeistVF-s.p.0e569l9b0bre8.woff was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://uat.sentinel.unifo.in/auth/logIn?redirect=%2Fsentinel-nexus%2Femail%3Ftab%3Dprealerts:1
+[   24216ms] [WARNING] The resource https://uat.sentinel.unifo.in/_next/static/media/GeistMonoVF-s.p.1lv5tp2fpjxdz.woff was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://uat.sentinel.unifo.in/auth/logIn?redirect=%2Fsentinel-nexus%2Femail%3Ftab%3Dprealerts:1
+[   24778ms] [ERROR] Failed to fetch RSC payload for https://uat.sentinel.unifo.in/sentinel-nexus/email?tab=prealerts. Falling back to browser navigation. Error: can't infer type of chunk from URL 1471
+    at H (https://uat.sentinel.unifo.in/_next/static/chunks/turbopack-3q_ynd-rvu5ba.js:1:9024)
+    at Object.loadChunkCached (https://uat.sentinel.unifo.in/_next/static/chunks/turbopack-3q_ynd-rvu5ba.js:1:9669)
+    at A (https://uat.sentinel.unifo.in/_next/static/chunks/turbopack-3q_ynd-rvu5ba.js:1:4757)
+    at R.L (https://uat.sentinel.unifo.in/_next/static/chunks/turbopack-3q_ynd-rvu5ba.js:1:5246)
+    at f (https://uat.sentinel.unifo.in/_next/static/chunks/3h-gpyihl-tu2.js:2:75096)
+    at https://uat.sentinel.unifo.in/_next/static/chunks/3h-gpyihl-tu2.js:2:90267
+    at t (https://uat.sentinel.unifo.in/_next/static/chunks/3h-gpyihl-tu2.js:2:91543) @ https://uat.sentinel.unifo.in/_next/static/chunks/3h-gpyihl-tu2.js:1

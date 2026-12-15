@@ -1,0 +1,55 @@
+- generic [active] [ref=f7e1]:
+  - alert [ref=f7e2]
+  - generic [ref=f7e3]:
+    - generic [ref=f7e7]:
+      - img "Unifo — Unifying Information" [ref=f7e9]
+      - generic [ref=f7e10]:
+        - heading "One platform. Every EXIM stakeholder." [level=1] [ref=f7e11]
+        - paragraph [ref=f7e12]: Unifo One is an AI-powered EXIM Operations & Compliance Platform. Sentinel is our flagship customs clearance solution — proven in live operations and available to the wider industry. Unifo Connect and Unifo Nexus extend the platform across the EXIM ecosystem.
+        - list [ref=f7e14]:
+          - listitem [ref=f7e15]:
+            - generic [ref=f7e17]:
+              - generic [ref=f7e18]: Sentinel
+              - generic [ref=f7e19]: Customs Clearance & Compliance
+          - listitem [ref=f7e20]:
+            - generic [ref=f7e22]:
+              - generic [ref=f7e23]: Connect
+              - generic [ref=f7e24]: Customer Collaboration Portal
+          - listitem [ref=f7e25]:
+            - generic [ref=f7e27]:
+              - generic [ref=f7e28]: Nexus
+              - generic [ref=f7e29]: Global Freight Partner Network
+          - listitem [aria-hidden] [ref=f7e30]:
+            - generic [ref=f7e32]:
+              - generic [ref=f7e33]: Sentinel
+              - generic [ref=f7e34]: Customs Clearance & Compliance
+          - listitem [aria-hidden] [ref=f7e35]:
+            - generic [ref=f7e37]:
+              - generic [ref=f7e38]: Connect
+              - generic [ref=f7e39]: Customer Collaboration Portal
+          - listitem [aria-hidden] [ref=f7e40]:
+            - generic [ref=f7e42]:
+              - generic [ref=f7e43]: Nexus
+              - generic [ref=f7e44]: Global Freight Partner Network
+    - generic [ref=f7e46]:
+      - img "unifo one" [ref=f7e47]
+      - heading "Sign in to your account" [level=2] [ref=f7e48]
+      - paragraph [ref=f7e49]: Access your workspace across the Unifo One platform.
+      - generic [ref=f7e50]:
+        - generic [ref=f7e51]:
+          - generic [ref=f7e52]:
+            - generic [ref=f7e53]: Org Code
+            - textbox "Org Code" [ref=f7e55]
+          - generic [ref=f7e56]:
+            - generic [ref=f7e57]: Username
+            - textbox "Username" [ref=f7e59]:
+              - /placeholder: Enter Username
+          - generic [ref=f7e60]:
+            - generic [ref=f7e61]: Password
+            - generic [ref=f7e62]:
+              - textbox "Password" [ref=f7e63]:
+                - /placeholder: Enter Password
+              - button "Show password" [ref=f7e64] [cursor=pointer]
+        - button "Forgot Password ?" [ref=f7e69] [cursor=pointer]
+        - button "Sign In" [disabled] [ref=f7e70]
+    - paragraph [ref=f7e71]: Copyright © Unifo Pvt. Ltd. All Rights Reserved

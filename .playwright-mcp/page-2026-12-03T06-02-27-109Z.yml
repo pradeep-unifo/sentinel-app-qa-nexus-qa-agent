@@ -1,0 +1,164 @@
+- generic [active] [ref=f2e1]:
+  - alert [ref=f2e2]
+  - generic [ref=f2e1426]:
+    - generic [ref=f2e1427]:
+      - banner [ref=f2e1429]:
+        - generic [ref=f2e1430]:
+          - button "Switch product" [ref=f2e1431] [cursor=pointer]
+          - button "Open module navigation" [ref=f2e1439] [cursor=pointer]:
+            - generic [ref=f2e1440]: Pre Alert Documents
+        - generic [ref=f2e1443]:
+          - generic [ref=f2e1445]:
+            - 'button "Change color theme (current: Light)" [ref=f2e1446] [cursor=pointer]'
+            - button "Campaign" [ref=f2e1453] [cursor=pointer]
+            - button "Help" [ref=f2e1458] [cursor=pointer]
+            - button "Notifications" [ref=f2e1463] [cursor=pointer]
+            - button "Search" [ref=f2e1467] [cursor=pointer]
+          - button "User profile menu" [ref=f2e1472] [cursor=pointer]:
+            - generic [ref=f2e1474]: BA
+      - navigation:
+        - generic [ref=f2e1475]:
+          - link "Dashboard" [ref=f2e1476] [cursor=pointer]:
+            - /url: /sentinel-nexus/dashboard
+          - link "Emails" [ref=f2e1478] [cursor=pointer]:
+            - /url: /sentinel-nexus/email?fresh=1
+    - generic [ref=f2e1481]:
+      - generic [ref=f2e1484]:
+        - generic [ref=f2e1485]:
+          - button "Pre-Alerts (1)" [ref=f2e1486] [cursor=pointer]
+          - button "Others (351)" [ref=f2e1489] [cursor=pointer]
+          - button "Internal (0)" [ref=f2e1491] [cursor=pointer]
+        - generic [ref=f2e1494]:
+          - button "Branch Filter" [ref=f2e1496] [cursor=pointer]
+          - generic [ref=f2e1502]:
+            - button "ID" [ref=f2e1503] [cursor=pointer]
+            - textbox "Search by ID" [ref=f2e1507]:
+              - /placeholder: Search
+              - text: IPA/3273/2026-27
+            - button "Clear search" [ref=f2e1508] [cursor=pointer]
+            - button "Search" [ref=f2e1512] [cursor=pointer]
+      - generic [ref=f2e1520]:
+        - generic [ref=f2e1521]:
+          - generic [ref=f2e1523]:
+            - generic "Select all" [ref=f2e1526]:
+              - checkbox "Select all" [ref=f2e1527] [cursor=pointer]
+            - generic [ref=f2e1530]:
+              - paragraph [ref=f2e1531]: ID
+              - button [ref=f2e1532] [cursor=pointer]
+              - button [ref=f2e1536] [cursor=pointer]
+            - generic [ref=f2e1543]:
+              - paragraph [ref=f2e1544]: Email Subject
+              - button [ref=f2e1545] [cursor=pointer]
+              - button [ref=f2e1549] [cursor=pointer]
+          - generic [ref=f2e1554]:
+            - paragraph [ref=f2e1558]: Pages
+            - generic [ref=f2e1563]:
+              - paragraph [ref=f2e1564]: Mode of Transport
+              - button [ref=f2e1566] [cursor=pointer]
+            - paragraph [ref=f2e1574]: Missing Docs
+            - generic [ref=f2e1579]:
+              - paragraph [ref=f2e1580]: From Mail ID
+              - button [ref=f2e1581] [cursor=pointer]
+              - button [ref=f2e1585] [cursor=pointer]
+            - generic [ref=f2e1592]:
+              - paragraph [ref=f2e1593]: Email Received Date & Time
+              - button [ref=f2e1594] [cursor=pointer]
+              - button [ref=f2e1598] [cursor=pointer]
+          - generic [ref=f2e1603]:
+            - generic [ref=f2e1606]:
+              - paragraph [ref=f2e1607]: ETA
+              - button [ref=f2e1609] [cursor=pointer]
+            - paragraph [ref=f2e1617]: Job Progress
+            - generic [ref=f2e1622]:
+              - paragraph [ref=f2e1623]: CW Status
+              - button [ref=f2e1625] [cursor=pointer]
+            - button "Customize Table View" [ref=f2e1632] [cursor=pointer]:
+              - img "Customize View" [ref=f2e1633]
+        - generic [ref=f2e1635]:
+          - generic [ref=f2e1636] [cursor=pointer]:
+            - generic [ref=f2e1638]:
+              - generic "Select 6b0eb594138a2972e3fed720" [ref=f2e1642]:
+                - checkbox "Select 6b0eb594138a2972e3fed720" [ref=f2e1643]
+              - generic [ref=f2e1644]: IPA/3273/2026-27
+              - generic [ref=f2e1648]: "Fwd: IPA/288/2026-27 -Retest"
+            - generic [ref=f2e1653]:
+              - generic [ref=f2e1654]: "4"
+              - generic [ref=f2e1662]:
+                - 'img "Transport mode: Air" [ref=f2e1663]'
+                - generic [ref=f2e1666]: Air
+              - generic [ref=f2e1669]: Invoice
+              - generic [ref=f2e1676]: pradeep.e@unifo.in
+              - generic [ref=f2e1679]: 01-12-2026 05:24:30 PM
+            - generic [ref=f2e1682]:
+              - generic [ref=f2e1683]: "-"
+              - generic [ref=f2e1688]: 100%
+              - generic [ref=f2e1695]: Pending
+          - generic [ref=f2e1716]:
+            - heading "Shipment Details" [level=3] [ref=f2e1717]
+            - generic [ref=f2e1721]:
+              - generic [ref=f2e1722]:
+                - generic [ref=f2e1724]:
+                  - paragraph [ref=f2e1728]: Record Type
+                  - paragraph [ref=f2e1734]: Job Number
+                - generic [ref=f2e1737]:
+                  - paragraph [ref=f2e1741]: Page Nos.
+                  - paragraph [ref=f2e1747]: Bill No.
+                  - generic [ref=f2e1752]:
+                    - paragraph [ref=f2e1753]: Shipper
+                    - button [ref=f2e1755] [cursor=pointer]
+                  - paragraph [ref=f2e1763]: Shipper ID
+                  - generic [ref=f2e1768]:
+                    - paragraph [ref=f2e1769]: Consignee
+                    - button [ref=f2e1771] [cursor=pointer]
+                  - paragraph [ref=f2e1779]: Consignee ID
+                  - paragraph [ref=f2e1785]: Branch
+                  - paragraph [ref=f2e1791]: Job Type
+                - generic [ref=f2e1794]:
+                  - paragraph [ref=f2e1798]: Status
+                  - paragraph [ref=f2e1804]: Actions
+                  - button "Customize Table View" [ref=f2e1809] [cursor=pointer]:
+                    - img "Customize View" [ref=f2e1810]
+              - generic [ref=f2e1812]:
+                - generic [ref=f2e1814]:
+                  - generic [ref=f2e1815]: Master
+                  - button "Job Number" [ref=f2e1823] [cursor=pointer]
+                - generic [ref=f2e1825]:
+                  - generic [ref=f2e1826]: "1"
+                  - generic [ref=f2e1831]: 160-21064341
+                  - generic [ref=f2e1836]: SUZHOU HONYA SUPPLY CHAIN MAN CO. LTD
+                  - button "Shipper ID" [ref=f2e1845] [cursor=pointer]:
+                    - generic [ref=f2e1846]: SUZHONSUH
+                  - generic [ref=f2e1849]: LOGISTEED INDIA PRIVATE LIMITED
+                  - button "Consignee ID" [ref=f2e1858] [cursor=pointer]:
+                    - generic [ref=f2e1859]: LIN_INDEL
+                  - generic [ref=f2e1862]: DEL
+                  - generic [ref=f2e1870]: New Job
+                - generic [ref=f2e1877]:
+                  - button "CW Sync Pending" [ref=f2e1881] [cursor=pointer]
+                  - generic [ref=f2e1889]:
+                    - button "View documents" [ref=f2e1890] [cursor=pointer]
+                    - button "Push consol + 1 document to CargoWise" [ref=f2e1898] [cursor=pointer]
+                    - button "Approve leg" [ref=f2e1903] [cursor=pointer]
+                  - generic [ref=f2e1908] [cursor=pointer]
+              - generic [ref=f2e1915]:
+                - generic [ref=f2e1917]:
+                  - generic [ref=f2e1918]: House
+                  - button "Job Number" [ref=f2e1926] [cursor=pointer]
+                - generic [ref=f2e1928]:
+                  - generic [ref=f2e1929]: "1"
+                  - generic [ref=f2e1934]: HY202611043
+                  - generic [ref=f2e1939]: SHENZHEN KKELLY ELECTRONICS CO., LTD
+                  - button "Shipper ID" [ref=f2e1948] [cursor=pointer]:
+                    - generic [ref=f2e1949]: SHEKKEBJS1
+                  - generic [ref=f2e1952]: 20 MICRONS LTD
+                  - button "Consignee ID" [ref=f2e1961] [cursor=pointer]:
+                    - generic [ref=f2e1962]: 20MICRUMG
+                  - generic [ref=f2e1965]: DEL
+                  - generic [ref=f2e1973]: New Job
+                - generic [ref=f2e1982]:
+                  - button "Invoice Mapping Pending" [ref=f2e1986] [cursor=pointer]
+                  - generic [ref=f2e1994]:
+                    - button "View documents" [ref=f2e1995] [cursor=pointer]
+                    - button "Push house to CargoWise (creates the consol job first)" [ref=f2e2003] [cursor=pointer]
+                    - button "Approve leg" [disabled] [ref=f2e2008]
+                  - generic [ref=f2e2013] [cursor=pointer]

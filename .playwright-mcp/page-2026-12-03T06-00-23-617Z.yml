@@ -1,0 +1,179 @@
+- generic [active] [ref=e1]:
+  - alert [ref=e2]
+  - generic [ref=e2950]:
+    - banner [ref=e2951]:
+      - generic [ref=e2952]:
+        - button "Back":
+          - img [aria-hidden] [ref=e2953] [cursor=pointer]
+        - button "Air Waybill" [ref=e2956] [cursor=pointer]
+        - button "Previous linked document" [disabled] [ref=e2960]
+        - button "Select Parent" [ref=e2964] [cursor=pointer]
+        - button "Next linked document" [disabled] [ref=e2968]
+      - generic [ref=e2971]:
+        - button "Verify (HITL)" [ref=e2972] [cursor=pointer]
+        - button "Re-classify" [disabled] [ref=e2977]
+        - button "Save" [disabled] [ref=e2986]
+        - button "Close" [ref=e2991] [cursor=pointer]
+        - generic [ref=e2995]:
+          - img [aria-hidden] [ref=e2996] [cursor=pointer]
+          - img [aria-hidden] [ref=e3000] [cursor=pointer]
+          - img [aria-hidden] [ref=e3003] [cursor=pointer]
+        - generic [ref=e3006]: unifo
+        - generic [ref=e3008]: BA
+    - generic [ref=e3009]:
+      - generic [ref=e3010]:
+        - generic [ref=e3011]:
+          - generic [ref=e3012]: 1/1
+          - generic [ref=e3013]: Original page
+        - generic [ref=e3014]:
+          - button "Download" [disabled] [ref=e3016]
+          - generic [ref=e3021]:
+            - button "Zoom out" [ref=e3022] [cursor=pointer]
+            - button "Reset zoom" [ref=e3026] [cursor=pointer]: 100%
+            - button "Zoom in" [ref=e3027] [cursor=pointer]
+            - button "Fit width" [ref=e3031] [cursor=pointer]
+          - generic [ref=e3038]:
+            - button "Rotate counter-clockwise" [ref=e3039] [cursor=pointer]
+            - button "Rotate clockwise" [ref=e3043] [cursor=pointer]
+          - generic [ref=e3048]:
+            - button "Previous page" [disabled] [ref=e3049]
+            - button "Next page" [disabled] [ref=e3052]
+      - generic [ref=e3055]:
+        - generic [ref=e3056]:
+          - button "Collapse sidebar" [ref=e3058] [cursor=pointer]
+          - generic [ref=e3061]:
+            - button "Linked Documents" [expanded] [ref=e3062] [cursor=pointer]
+            - generic [ref=e3068]:
+              - button "MAWB" [ref=e3070] [cursor=pointer]
+              - generic [ref=e3072]:
+                - button "MAWB page 1" [ref=e3074] [cursor=pointer]:
+                  - generic: AWB
+                - checkbox "Select MAWB page 1 to re-classify" [ref=e3075] [cursor=pointer]
+          - button "Unmatched Documents" [ref=e3079] [cursor=pointer]
+          - button "Unclassified Documents" [ref=e3085] [cursor=pointer]
+        - generic [ref=e3090]: Loading PDF…
+        - generic [ref=e3097]:
+          - heading "Shipment Data" [level=2] [ref=e3099]
+          - generic [ref=e3101]:
+            - generic [ref=e3102]:
+              - generic [ref=e3103]: Air Waybill Number
+              - textbox [ref=e3107]: 921-64091860
+            - generic [ref=e3108]:
+              - generic [ref=e3109]:
+                - generic [ref=e3110]: Shippers Name And Address
+                - button "Shippers Name And Address — Party ID" [ref=e3111] [cursor=pointer]:
+                  - generic [ref=e3112]: "Party ID:"
+                  - text: Select
+              - generic [ref=e3113]:
+                - generic [ref=e3114]:
+                  - generic [ref=e3115]: Name
+                  - textbox [ref=e3116]: UNITEX LOGISTICS LIMITED
+                - generic [ref=e3117]:
+                  - generic [ref=e3118]: Address
+                  - textbox [ref=e3119]: UNIT A, 21/F, BLOCK A, HONGLONG CENTURY PLAZA, NO.4002, EAST SHENNAN RD, LUOHU DISTRICT, SHENZHEN, CHINA USCI:914403006188810303 TEL:86-755-25154335
+                - generic [ref=e3120]:
+                  - generic [ref=e3121]: Postal Code
+                  - textbox [ref=e3122]
+            - generic [ref=e3123]:
+              - generic [ref=e3124]:
+                - generic [ref=e3125]: Consignee Name And Address
+                - button "Consignee Name And Address — Party ID" [ref=e3126] [cursor=pointer]:
+                  - generic [ref=e3127]: "Party ID:"
+                  - text: Select
+              - generic [ref=e3128]:
+                - generic [ref=e3129]:
+                  - generic [ref=e3130]: Name
+                  - textbox [ref=e3131]: LOGISTEED INDIA PVT. LTD.
+                - generic [ref=e3132]:
+                  - generic [ref=e3133]: Address
+                  - textbox [ref=e3134]: "25-32, READYMADE GARMENT COMPLEX SIDCO INDUSTRIAL ESTATE, GUINDY, CHENNAI - 600032 E-MAIL: THUFAIL.MAA@LOGISTEED.COM TEL: +91-8939874227 MR.THUFAIL AHMED.K"
+                - generic [ref=e3135]:
+                  - generic [ref=e3136]: Postal Code
+                  - textbox [ref=e3137]: "600032"
+            - generic [ref=e3138]:
+              - generic [ref=e3139]: Flight Route
+              - generic [ref=e3141]:
+                - generic [ref=e3142]:
+                  - generic [ref=e3143]: Type
+                  - textbox [ref=e3144]: direct
+                - generic [ref=e3145]: Segments
+                - generic [ref=e3146]:
+                  - generic [ref=e3147]: Segments 1
+                  - generic [ref=e3148]:
+                    - generic [ref=e3149]: From
+                    - textbox [ref=e3150]: SZX
+                  - generic [ref=e3151]:
+                    - generic [ref=e3152]: To
+                    - textbox [ref=e3153]: MAA
+                  - generic [ref=e3154]:
+                    - generic [ref=e3155]: Polname
+                    - textbox [ref=e3156]: Shenzhen
+                  - generic [ref=e3157]:
+                    - generic [ref=e3158]: Polctry
+                    - textbox [ref=e3159]: CN
+                  - generic [ref=e3160]:
+                    - generic [ref=e3161]: Podname
+                    - textbox [ref=e3162]: Madras
+                  - generic [ref=e3163]:
+                    - generic [ref=e3164]: Podctry
+                    - textbox [ref=e3165]: IN
+                  - generic [ref=e3166]:
+                    - generic [ref=e3167]: Carrier Name
+                    - textbox [ref=e3168]: SF Airlines
+                  - generic [ref=e3169]:
+                    - generic [ref=e3170]: Carrier Code
+                    - textbox [ref=e3171]: CSS_WW
+                  - generic [ref=e3172]:
+                    - generic [ref=e3173]: Flight Number
+                    - textbox [ref=e3174]: O3335
+                  - generic [ref=e3175]:
+                    - generic [ref=e3176]: Flight Date
+                    - textbox [ref=e3177]: 28/11/2026
+                - generic [ref=e3178]:
+                  - generic [ref=e3179]: Airport Of Departure
+                  - textbox [ref=e3180]: SHENZHEN,CHINA
+                - generic [ref=e3181]:
+                  - generic [ref=e3182]: Final Destination Airport
+                  - textbox [ref=e3183]: CHENNAI
+            - generic [ref=e3184]:
+              - generic [ref=e3185]: Freight Payment
+              - generic [ref=e3188]:
+                - generic [ref=e3189]: Freight Payment
+                - combobox "Freight Payment" [ref=e3190] [cursor=pointer]:
+                  - option "Select option"
+                  - option "FREIGHT PREPAID" [selected]
+                  - option "FREIGHT COLLECT"
+                  - option "FREIGHT NOT FOUND"
+            - generic [ref=e3191]:
+              - generic [ref=e3192]: No Of Pieces Rcp
+              - textbox [ref=e3196]: "1"
+            - generic [ref=e3197]:
+              - generic [ref=e3198]: No Of Pieces Rcp Unit
+              - textbox [ref=e3202]: PCS
+            - generic [ref=e3203]:
+              - generic [ref=e3204]: Gross Weight
+              - textbox [ref=e3208]: "5930"
+            - generic [ref=e3209]:
+              - generic [ref=e3210]: Gross Weight Unit
+              - textbox [ref=e3214]: KGS
+            - generic [ref=e3215]:
+              - generic [ref=e3216]: Chargeable Weight
+              - textbox [ref=e3220]: "6000"
+            - generic [ref=e3221]:
+              - generic [ref=e3222]: Chargeable Weight Unit
+              - textbox [ref=e3226]: KGS
+            - generic [ref=e3227]:
+              - generic [ref=e3228]: Nature And Quantity Of Goods
+              - textbox [ref=e3232]: "CONSOLIDATION SHIPMENT AS PER ATTACHED MANIFEST NOT RESTRICTED DIMS: 427*226*250/1 VOL: 24.13 CBM"
+            - generic [ref=e3233]:
+              - generic [ref=e3234]: Volume Of Goods
+              - textbox [ref=e3238]: "24.13"
+            - generic [ref=e3239]:
+              - generic [ref=e3240]: Volume Of Goods Unit
+              - textbox [ref=e3244]: CBM
+            - generic [ref=e3245]:
+              - generic [ref=e3246]: Shipment Date
+              - textbox [ref=e3250]: 25/11/2026
+            - generic [ref=e3251]:
+              - generic [ref=e3252]: Bank Name
+              - textbox [ref=e3256]

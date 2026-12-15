@@ -1,0 +1,72 @@
+- generic [active] [ref=e1]:
+  - alert [ref=e2]
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - banner [ref=e6]:
+        - generic [ref=e7]:
+          - button "Switch product" [ref=e8] [cursor=pointer]
+          - button "Open module navigation" [ref=e16] [cursor=pointer]:
+            - generic [ref=e17]: Pre Alert Documents
+        - generic [ref=e20]:
+          - generic [ref=e22]:
+            - 'button "Change color theme (current: Light)" [ref=e23] [cursor=pointer]'
+            - button "Campaign" [ref=e30] [cursor=pointer]
+            - button "Help" [ref=e35] [cursor=pointer]
+            - button "Notifications" [ref=e40] [cursor=pointer]
+            - button "Search" [ref=e44] [cursor=pointer]
+          - button "User profile menu" [ref=e49] [cursor=pointer]
+      - navigation:
+        - generic [ref=e52]:
+          - link "Dashboard" [ref=e53] [cursor=pointer]:
+            - /url: /sentinel-nexus/dashboard
+          - link "Emails" [ref=e55] [cursor=pointer]:
+            - /url: /sentinel-nexus/email?fresh=1
+    - generic [ref=e58]:
+      - paragraph [ref=e62]: Loading emails…
+      - generic [ref=e65]:
+        - generic [ref=e66]:
+          - button "Pre-Alerts (0)" [ref=e67] [cursor=pointer]
+          - button "Others (0)" [ref=e70] [cursor=pointer]
+        - generic [ref=e73]:
+          - button "Branch Filter" [ref=e75] [cursor=pointer]
+          - generic [ref=e81]:
+            - button "ID" [ref=e82] [cursor=pointer]
+            - textbox "Search by ID" [ref=e86]:
+              - /placeholder: Search
+            - button "Search" [ref=e87] [cursor=pointer]
+      - generic [ref=e96]:
+        - generic [ref=e98]:
+          - generic "Select all" [ref=e101]:
+            - checkbox "Select all" [disabled] [ref=e102]
+          - generic [ref=e105]:
+            - paragraph [ref=e106]: ID
+            - button [ref=e107] [cursor=pointer]
+            - button [ref=e111] [cursor=pointer]
+          - generic [ref=e118]:
+            - paragraph [ref=e119]: Email Subject
+            - button [ref=e120] [cursor=pointer]
+            - button [ref=e124] [cursor=pointer]
+        - generic [ref=e129]:
+          - paragraph [ref=e133]: Pages
+          - generic [ref=e138]:
+            - paragraph [ref=e139]: Mode of Transport
+            - button [ref=e141] [cursor=pointer]
+          - paragraph [ref=e149]: Missing Docs
+          - generic [ref=e154]:
+            - paragraph [ref=e155]: From Mail ID
+            - button [ref=e156] [cursor=pointer]
+            - button [ref=e160] [cursor=pointer]
+          - generic [ref=e167]:
+            - paragraph [ref=e168]: Email Received Date & Time
+            - button [ref=e169] [cursor=pointer]
+            - button [ref=e173] [cursor=pointer]
+        - generic [ref=e178]:
+          - generic [ref=e181]:
+            - paragraph [ref=e182]: ETA
+            - button [ref=e184] [cursor=pointer]
+          - paragraph [ref=e192]: Job Progress
+          - generic [ref=e197]:
+            - paragraph [ref=e198]: TMS Status
+            - button [ref=e200] [cursor=pointer]
+          - button "Customize Table View" [ref=e207] [cursor=pointer]:
+            - img "Customize View" [ref=e208]

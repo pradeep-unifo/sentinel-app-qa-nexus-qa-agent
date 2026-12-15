@@ -1,0 +1,144 @@
+- generic [ref=f3e1]:
+  - alert [ref=f3e2]: AiRis Nexus — Pre-Alert Documents
+  - generic [ref=f3e2800]:
+    - banner [ref=f3e2801]:
+      - generic [ref=f3e2802]:
+        - button "Back":
+          - img [aria-hidden] [ref=f3e2803] [cursor=pointer]
+        - button "Packing List" [ref=f3e3200] [cursor=pointer]
+        - button "Previous linked document" [ref=f3e2810] [cursor=pointer]
+        - button "House (EVLHR038639)" [ref=f3e2814] [cursor=pointer]
+        - button "Next linked document" [disabled] [ref=f3e2818]
+      - generic [ref=f3e2821]:
+        - button "Re-classify" [disabled] [ref=f3e2827]
+        - button "Save" [disabled] [ref=f3e2836]
+        - button "Close" [ref=f3e2841] [cursor=pointer]
+        - generic [ref=f3e2845]:
+          - img [aria-hidden] [ref=f3e2846] [cursor=pointer]
+          - img [aria-hidden] [ref=f3e2850] [cursor=pointer]
+          - img [aria-hidden] [ref=f3e2853] [cursor=pointer]
+        - generic [ref=f3e2856]: unifo
+        - generic [ref=f3e2858]: BA
+    - generic [ref=f3e2859]:
+      - generic [ref=f3e2860]:
+        - generic [ref=f3e2861]:
+          - generic [ref=f3e2862]: 1/1
+          - generic [ref=f3e2863]: Original page
+        - generic [ref=f3e2864]:
+          - button "Download" [ref=f3e2866] [cursor=pointer]
+          - generic [ref=f3e2871]:
+            - button "Zoom out" [ref=f3e2872] [cursor=pointer]
+            - button "Reset zoom" [ref=f3e2876] [cursor=pointer]: 100%
+            - button "Zoom in" [ref=f3e2877] [cursor=pointer]
+            - button "Fit width" [ref=f3e2881] [cursor=pointer]
+          - generic [ref=f3e2888]:
+            - button "Rotate counter-clockwise" [ref=f3e2889] [cursor=pointer]
+            - button "Rotate clockwise" [ref=f3e2893] [cursor=pointer]
+          - generic [ref=f3e2898]:
+            - button "Previous page" [disabled] [ref=f3e2899]
+            - button "Next page" [disabled] [ref=f3e2902]
+          - generic [ref=f3e2905]:
+            - button "Submit EVLHR038639 (house) + its linked documents to CW" [ref=f3e2908] [cursor=pointer]: Submit to CW
+            - button "Approve leg" [disabled] [ref=f3e2913]: Approve
+      - generic [ref=f3e2917]:
+        - generic [ref=f3e2918]:
+          - button "Collapse sidebar" [ref=f3e2920] [cursor=pointer]
+          - generic [ref=f3e2923]:
+            - button "Linked Documents" [expanded] [ref=f3e2924] [cursor=pointer]
+            - generic [ref=f3e2929]:
+              - generic [ref=f3e2930]:
+                - button "HAWB" [ref=f3e2932] [cursor=pointer]
+                - generic [ref=f3e2934]:
+                  - button "HAWB page 1" [ref=f3e2936] [cursor=pointer]:
+                    - generic: AWB
+                  - checkbox "Select HAWB page 1 to re-classify" [ref=f3e2937] [cursor=pointer]
+              - generic [ref=f3e2940]:
+                - button "Invoice" [ref=f3e2942] [cursor=pointer]
+                - generic [ref=f3e2944]:
+                  - button "Invoice page 1" [ref=f3e2946] [cursor=pointer]:
+                    - generic: INV
+                  - checkbox "Select Invoice page 1 to re-classify" [ref=f3e2947] [cursor=pointer]
+              - generic [ref=f3e2950]:
+                - button "PackingList" [active] [ref=f3e2952] [cursor=pointer]
+                - generic [ref=f3e2954]:
+                  - button "PackingList page 1" [ref=f3e2956] [cursor=pointer]:
+                    - generic: PKG
+                  - checkbox "Select PackingList page 1 to re-classify" [ref=f3e2957] [cursor=pointer]
+          - button "Unmatched Documents" [ref=f3e2961] [cursor=pointer]
+          - button "Unclassified Documents" [ref=f3e2967] [cursor=pointer]
+        - generic [ref=f3e2978]:
+          - heading "Shipment Data" [level=2] [ref=f3e2980]
+          - generic [ref=f3e3205]:
+            - generic [ref=f3e3206]:
+              - generic [ref=f3e3207]: Packing List No
+              - textbox [ref=f3e3211]: "631546"
+            - generic [ref=f3e3212]:
+              - generic [ref=f3e3213]: Date
+              - textbox [ref=f3e3217]: 18/11/2026
+            - generic [ref=f3e3218]:
+              - generic [ref=f3e3219]: Invoice No
+              - textbox [ref=f3e3223]
+            - generic [ref=f3e3224]:
+              - generic [ref=f3e3225]: Gross Weight
+              - textbox [ref=f3e3229]: "697"
+            - generic [ref=f3e3230]:
+              - generic [ref=f3e3231]: Supplier No
+              - textbox [ref=f3e3235]
+            - generic [ref=f3e3236]:
+              - generic [ref=f3e3237]: Account No
+              - textbox [ref=f3e3241]: "04"
+            - generic [ref=f3e3242]:
+              - generic [ref=f3e3243]: Customer No
+              - textbox [ref=f3e3247]
+            - generic [ref=f3e3248]:
+              - generic [ref=f3e3249]: Order No
+              - textbox [ref=f3e3253]: "5800000379"
+            - generic [ref=f3e3254]:
+              - generic [ref=f3e3255]: Po Number
+              - textbox [ref=f3e3259]: "5800000379"
+            - generic [ref=f3e3260]:
+              - generic [ref=f3e3261]: Incoterm
+              - combobox "Incoterm" [ref=f3e3265] [cursor=pointer]:
+                - option "Select option" [selected]
+                - option "C&F – Cost And Freight"
+                - option "CIF – Cost, Insurance And Freight"
+                - option "CIP – Carriage and Insurance Paid To"
+                - option "CPT – Carriage Paid To"
+                - option "DAF – Delivered At Frontier"
+                - option "DAP – Delivered At Place"
+                - option "DAT – Delivered At Terminal"
+                - option "DDP – Delivered Duty Paid"
+                - option "DDU – Delivered Duty Unpaid"
+                - option "DEQ – Delivered Ex Quay"
+                - option "DES – Delivered Ex Ship"
+                - option "DPU – Delivered at Place Unloaded"
+                - option "EXW – Ex Works"
+                - option "FAS – Free Alongside Ship"
+                - option "FC1 – FCA - Free Carrier (seller is responsible for origin and loading)"
+                - option "FC2 – FCA - Free Carrier (buyer is responsible for origin and loading)"
+                - option "FCA – FCA - Free Carrier (seller is responsible for origin, buyer for loading)"
+                - option "FOB – Free On Board"
+            - generic [ref=f3e3266]:
+              - generic [ref=f3e3267]: Shippers Name And Address
+              - generic [ref=f3e3269]:
+                - generic [ref=f3e3270]:
+                  - generic [ref=f3e3271]: Name
+                  - textbox [ref=f3e3272]: Teconnex Limited
+                - generic [ref=f3e3273]:
+                  - generic [ref=f3e3274]: Address
+                  - textbox [ref=f3e3275]: Bronte Works Chesham Street Keighley West Yorkshire BD21LG United Kingdom
+                - generic [ref=f3e3276]:
+                  - generic [ref=f3e3277]: Postal Code
+                  - textbox [ref=f3e3278]: BD21LG
+            - generic [ref=f3e3279]:
+              - generic [ref=f3e3280]: Consignee Name And Address
+              - generic [ref=f3e3282]:
+                - generic [ref=f3e3283]:
+                  - generic [ref=f3e3284]: Name
+                  - textbox [ref=f3e3285]: TURBO ENERGY PRIVATE LIMITED
+                - generic [ref=f3e3286]:
+                  - generic [ref=f3e3287]: Address
+                  - textbox [ref=f3e3288]: PULIVALAM, BANAVARAM ( POST ), RANIPET ( VIA VELLORE DIST . - 632505 India
+                - generic [ref=f3e3289]:
+                  - generic [ref=f3e3290]: Postal Code
+                  - textbox [ref=f3e3291]: "632505"

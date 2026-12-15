@@ -1,0 +1,87 @@
+- generic [ref=f6e1]:
+  - alert [ref=f6e2]
+  - generic [ref=f6e3]:
+    - generic [ref=f6e4]:
+      - banner [ref=f6e6]:
+        - generic [ref=f6e7]:
+          - button "Switch product" [ref=f6e8] [cursor=pointer]
+          - button "Open module navigation" [ref=f6e16] [cursor=pointer]:
+            - generic [ref=f6e17]: Pre Alert Documents
+        - generic [ref=f6e20]:
+          - generic [ref=f6e22]:
+            - 'button "Change color theme (current: Light)" [ref=f6e23] [cursor=pointer]'
+            - button "Campaign" [ref=f6e30] [cursor=pointer]
+            - button "Help" [ref=f6e35] [cursor=pointer]
+            - button "Notifications" [ref=f6e40] [cursor=pointer]
+            - button "Search" [ref=f6e44] [cursor=pointer]
+          - generic [ref=f6e48]:
+            - button "User profile menu" [expanded] [active] [ref=f6e49] [cursor=pointer]:
+              - generic [ref=f6e51]: BA
+            - generic [ref=f6e133]:
+              - button "Logout" [ref=f6e134] [cursor=pointer]
+              - button "Sign out from all devices" [ref=f6e135] [cursor=pointer]
+      - navigation:
+        - generic [ref=f6e52]:
+          - link "Dashboard" [ref=f6e53] [cursor=pointer]:
+            - /url: /sentinel-nexus/dashboard
+          - link "Emails" [ref=f6e56] [cursor=pointer]:
+            - /url: /sentinel-nexus/email?fresh=1
+    - generic [ref=f6e58]:
+      - generic [ref=f6e59]: Dashboard Overview
+      - generic [ref=f6e60]: Last Refreshed on 12:08 pm
+    - generic [ref=f6e61]:
+      - generic [ref=f6e62]: Apply Filter
+      - 'button "Branch : All" [ref=f6e65] [cursor=pointer]'
+      - 'button "Mode of Transport : All" [ref=f6e69] [cursor=pointer]'
+    - generic [ref=f6e72]:
+      - generic [ref=f6e73]:
+        - generic [ref=f6e74]:
+          - heading "Overview" [level=2] [ref=f6e75]
+          - generic [ref=f6e76]:
+            - button "Layout" [ref=f6e77] [cursor=pointer]
+            - button "Refresh" [ref=f6e83] [cursor=pointer]
+            - button "Last 90 days" [ref=f6e90] [cursor=pointer]
+        - generic [ref=f6e93]:
+          - generic [ref=f6e94]:
+            - generic [ref=f6e136]:
+              - button "Download Total Mails Received as Excel" [ref=f6e137] [cursor=pointer]
+              - generic [ref=f6e141]: Total Mails Received
+              - generic [ref=f6e146]: "553"
+            - button "Download Pre-Alerts Received as Excel Pre-Alerts Received 226" [ref=f6e147] [cursor=pointer]:
+              - button "Download Pre-Alerts Received as Excel" [ref=f6e148]
+              - generic [ref=f6e152]: Pre-Alerts Received
+              - generic [ref=f6e158]: "226"
+            - generic [ref=f6e159]:
+              - generic [ref=f6e160]: Extracted Pages
+              - generic [ref=f6e165]: "763"
+          - generic [ref=f6e166]:
+            - button "Download Approval Pending as Excel Approval Pending 219" [ref=f6e167] [cursor=pointer]:
+              - button "Download Approval Pending as Excel" [ref=f6e168]
+              - generic [ref=f6e172]: Approval Pending
+              - generic [ref=f6e177]: "219"
+            - button "Download Approved as Excel Approved 7" [ref=f6e178] [cursor=pointer]:
+              - button "Download Approved as Excel" [ref=f6e179]
+              - generic [ref=f6e183]: Approved
+              - generic [ref=f6e188]: "7"
+      - generic [ref=f6e95]:
+        - generic [ref=f6e96]:
+          - heading "Shipments" [level=2] [ref=f6e97]
+          - generic [ref=f6e98]: 226 total
+        - generic [ref=f6e100]:
+          - generic [ref=f6e101]:
+            - button "Download Total Shipments as Excel Total Shipments 226" [ref=f6e189] [cursor=pointer]:
+              - button "Download Total Shipments as Excel" [ref=f6e190]
+              - generic [ref=f6e103]: Total Shipments
+              - generic [ref=f6e109]: "226"
+            - button "Download Air Shipments as Excel Air Shipments 121" [ref=f6e194] [cursor=pointer]:
+              - button "Download Air Shipments as Excel" [ref=f6e195]
+              - generic [ref=f6e111]: Air Shipments
+              - generic [ref=f6e115]: "121"
+            - button "Download Sea Shipments as Excel Sea Shipments 98" [ref=f6e199] [cursor=pointer]:
+              - button "Download Sea Shipments as Excel" [ref=f6e200]
+              - generic [ref=f6e117]: Sea Shipments
+              - generic [ref=f6e123]: "98"
+          - button "Download Unknown Shipments as Excel Unknown Shipments 7" [ref=f6e204] [cursor=pointer]:
+            - button "Download Unknown Shipments as Excel" [ref=f6e205]
+            - generic [ref=f6e126]: Unknown Shipments
+            - generic [ref=f6e131]: "7"

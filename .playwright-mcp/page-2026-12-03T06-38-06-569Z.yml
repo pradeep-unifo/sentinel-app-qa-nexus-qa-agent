@@ -1,0 +1,56 @@
+- generic [active] [ref=f6e1]:
+  - alert [ref=f6e2]
+  - generic [ref=f6e3]:
+    - generic [ref=f6e4]:
+      - banner [ref=f6e6]:
+        - generic [ref=f6e7]:
+          - button "Switch product" [ref=f6e8] [cursor=pointer]
+          - button "Open module navigation" [ref=f6e16] [cursor=pointer]:
+            - generic [ref=f6e17]: Pre Alert Documents
+        - generic [ref=f6e20]:
+          - generic [ref=f6e22]:
+            - 'button "Change color theme (current: Light)" [ref=f6e23] [cursor=pointer]'
+            - button "Campaign" [ref=f6e30] [cursor=pointer]
+            - button "Help" [ref=f6e35] [cursor=pointer]
+            - button "Notifications" [ref=f6e40] [cursor=pointer]
+            - button "Search" [ref=f6e44] [cursor=pointer]
+          - button "User profile menu" [ref=f6e49] [cursor=pointer]:
+            - generic [ref=f6e51]: BA
+      - navigation:
+        - generic [ref=f6e52]:
+          - link "Dashboard" [ref=f6e53] [cursor=pointer]:
+            - /url: /sentinel-nexus/dashboard
+          - link "Emails" [ref=f6e56] [cursor=pointer]:
+            - /url: /sentinel-nexus/email?fresh=1
+    - generic [ref=f6e58]:
+      - generic [ref=f6e59]: Dashboard Overview
+      - generic [ref=f6e60]: Last Refreshed on 12:08 pm
+    - generic [ref=f6e61]:
+      - generic [ref=f6e62]: Apply Filter
+      - 'button "Branch : All" [ref=f6e65] [cursor=pointer]'
+      - 'button "Mode of Transport : All" [ref=f6e69] [cursor=pointer]'
+    - generic [ref=f6e72]:
+      - generic [ref=f6e74]:
+        - heading "Overview" [level=2] [ref=f6e75]
+        - generic [ref=f6e76]:
+          - button "Layout" [ref=f6e77] [cursor=pointer]
+          - button "Refresh" [ref=f6e83] [cursor=pointer]
+          - button "Last 90 days" [ref=f6e90] [cursor=pointer]
+      - generic [ref=f6e95]:
+        - generic [ref=f6e96]:
+          - heading "Shipments" [level=2] [ref=f6e97]
+          - generic [ref=f6e98]: — total
+        - generic [ref=f6e100]:
+          - generic [ref=f6e101]:
+            - button "Total Shipments —" [ref=f6e102] [cursor=pointer]:
+              - generic [ref=f6e103]: Total Shipments
+              - generic [ref=f6e109]: —
+            - button "Air Shipments —" [ref=f6e110] [cursor=pointer]:
+              - generic [ref=f6e111]: Air Shipments
+              - generic [ref=f6e115]: —
+            - button "Sea Shipments —" [ref=f6e116] [cursor=pointer]:
+              - generic [ref=f6e117]: Sea Shipments
+              - generic [ref=f6e123]: —
+          - button "Unknown Shipments —" [ref=f6e125] [cursor=pointer]:
+            - generic [ref=f6e126]: Unknown Shipments
+            - generic [ref=f6e131]: —

@@ -1,0 +1,188 @@
+- generic [active] [ref=f2e1]:
+  - alert [ref=f2e2]
+  - generic [ref=f2e1098]:
+    - banner [ref=f2e1099]:
+      - generic [ref=f2e1100]:
+        - button "Back":
+          - img [aria-hidden] [ref=f2e1101] [cursor=pointer]
+        - button "Air Waybill" [ref=f2e1104] [cursor=pointer]
+        - button "Previous linked document" [disabled] [ref=f2e1108]
+        - button "Master (160-21064341)" [ref=f2e1112] [cursor=pointer]
+        - button "Next linked document" [ref=f2e1116] [cursor=pointer]
+      - generic [ref=f2e1119]:
+        - button "Verify (HITL)" [ref=f2e1120] [cursor=pointer]
+        - button "Re-classify" [disabled] [ref=f2e1125]
+        - button "Save" [disabled] [ref=f2e1134]
+        - button "Close" [ref=f2e1139] [cursor=pointer]
+        - generic [ref=f2e1143]:
+          - img [aria-hidden] [ref=f2e1144] [cursor=pointer]
+          - img [aria-hidden] [ref=f2e1148] [cursor=pointer]
+          - img [aria-hidden] [ref=f2e1151] [cursor=pointer]
+        - generic [ref=f2e1154]: unifo
+        - generic [ref=f2e1156]: BA
+    - generic [ref=f2e1157]:
+      - generic [ref=f2e1158]:
+        - generic [ref=f2e1159]:
+          - generic [ref=f2e1160]: 1/1
+          - generic [ref=f2e1161]: Original page
+        - generic [ref=f2e1162]:
+          - button "Download" [ref=f2e1164] [cursor=pointer]
+          - generic [ref=f2e1169]:
+            - button "Zoom out" [ref=f2e1170] [cursor=pointer]
+            - button "Reset zoom" [ref=f2e1174] [cursor=pointer]: 100%
+            - button "Zoom in" [ref=f2e1175] [cursor=pointer]
+            - button "Fit width" [ref=f2e1179] [cursor=pointer]
+          - generic [ref=f2e1186]:
+            - button "Rotate counter-clockwise" [ref=f2e1187] [cursor=pointer]
+            - button "Rotate clockwise" [ref=f2e1191] [cursor=pointer]
+          - generic [ref=f2e1196]:
+            - button "Previous page" [disabled] [ref=f2e1197]
+            - button "Next page" [disabled] [ref=f2e1200]
+          - generic [ref=f2e1203]:
+            - button "Submit 160-21064341 (consol) + its linked documents to CW" [ref=f2e1206] [cursor=pointer]: Submit to CW
+            - button "Approve leg" [ref=f2e1211] [cursor=pointer]: Approve
+      - generic [ref=f2e1215]:
+        - generic [ref=f2e1216]:
+          - button "Collapse sidebar" [ref=f2e1218] [cursor=pointer]
+          - generic [ref=f2e1221]:
+            - button "Linked Documents" [expanded] [ref=f2e1222] [cursor=pointer]
+            - generic [ref=f2e1227]:
+              - generic [ref=f2e1228]:
+                - button "MAWB" [ref=f2e1230] [cursor=pointer]
+                - generic [ref=f2e1232]:
+                  - button "MAWB page 1" [ref=f2e1234] [cursor=pointer]:
+                    - generic: AWB
+                  - checkbox "Select MAWB page 1 to re-classify" [ref=f2e1235] [cursor=pointer]
+              - generic [ref=f2e1238]:
+                - button "DebitNote" [ref=f2e1240] [cursor=pointer]
+                - generic [ref=f2e1242]:
+                  - button "DebitNote page 1" [ref=f2e1244] [cursor=pointer]:
+                    - generic: DBN
+                  - checkbox "Select DebitNote page 1 to re-classify" [ref=f2e1245] [cursor=pointer]
+          - button "Unmatched Documents" [ref=f2e1249] [cursor=pointer]
+          - button "Unclassified Documents" [ref=f2e1255] [cursor=pointer]
+        - generic [ref=f2e1266]:
+          - heading "Shipment Data" [level=2] [ref=f2e1268]
+          - generic [ref=f2e1270]:
+            - generic [ref=f2e1271]:
+              - generic [ref=f2e1272]: Air Waybill Number
+              - textbox [ref=f2e1276]: 160-21064341
+            - generic [ref=f2e1277]:
+              - generic [ref=f2e1278]:
+                - generic [ref=f2e1279]: Shippers Name And Address
+                - button "Shippers Name And Address — Party ID" [ref=f2e1280] [cursor=pointer]:
+                  - generic [ref=f2e1281]: "Party ID:"
+                  - text: SUZHONSUH
+              - generic [ref=f2e1282]:
+                - generic [ref=f2e1283]:
+                  - generic [ref=f2e1284]: Name
+                  - textbox [ref=f2e1285]: SUZHOU HONYA SUPPLY CHAIN MAN CO. LTD
+                - generic [ref=f2e1286]:
+                  - generic [ref=f2e1287]: Address
+                  - textbox [ref=f2e1288]: RM403, HAIHONG MANSION,, NO.2718 XIHUAN ROAD,, SUZHOU, CN
+                - generic [ref=f2e1289]:
+                  - generic [ref=f2e1290]: Postal Code
+                  - textbox [ref=f2e1291]: "215000"
+            - generic [ref=f2e1292]:
+              - generic [ref=f2e1293]:
+                - generic [ref=f2e1294]: Consignee Name And Address
+                - button "Consignee Name And Address — Party ID" [ref=f2e1295] [cursor=pointer]:
+                  - generic [ref=f2e1296]: "Party ID:"
+                  - text: LIN_INDEL
+              - generic [ref=f2e1297]:
+                - generic [ref=f2e1298]:
+                  - generic [ref=f2e1299]: Name
+                  - textbox [ref=f2e1300]: LOGISTEED INDIA PRIVATE LIMITED
+                - generic [ref=f2e1301]:
+                  - generic [ref=f2e1302]: Address
+                  - textbox [ref=f2e1303]: New Delhi, IN
+                - generic [ref=f2e1304]:
+                  - generic [ref=f2e1305]: Postal Code
+                  - textbox [ref=f2e1306]
+            - generic [ref=f2e1307]:
+              - generic [ref=f2e1308]: Flight Route
+              - generic [ref=f2e1310]:
+                - generic [ref=f2e1311]:
+                  - generic [ref=f2e1312]: Type
+                  - textbox [ref=f2e1313]: direct
+                - generic [ref=f2e1314]: Segments
+                - generic [ref=f2e1315]:
+                  - generic [ref=f2e1316]: Segments 1
+                  - generic [ref=f2e1317]:
+                    - generic [ref=f2e1318]: From
+                    - textbox [ref=f2e1319]: MAA
+                  - generic [ref=f2e1320]:
+                    - generic [ref=f2e1321]: To
+                    - textbox [ref=f2e1322]: HKG
+                  - generic [ref=f2e1323]:
+                    - generic [ref=f2e1324]: Polname
+                    - 'textbox "This: Madras House (HY202611043): HONGKONG" [ref=f2e1325]': Madras
+                  - generic [ref=f2e1326]:
+                    - generic [ref=f2e1327]: Polctry
+                    - 'textbox "This: IN House (HY202611043): CN" [ref=f2e1328]': IN
+                  - generic [ref=f2e1329]:
+                    - generic [ref=f2e1330]: Podname
+                    - 'textbox "This: HONG KONG House (HY202611043): Madras" [ref=f2e1331]': HONG KONG
+                  - generic [ref=f2e1332]:
+                    - generic [ref=f2e1333]: Podctry
+                    - 'textbox "This: HK House (HY202611043): IN" [ref=f2e1334]': HK
+                  - generic [ref=f2e1335]:
+                    - generic [ref=f2e1336]: Carrier Name
+                    - 'textbox "This: CATHAY PACIFIC AIRWAYS LTD House (HY202611043): Cathay Pacific" [ref=f2e1337]': CATHAY PACIFIC AIRWAYS LTD
+                  - generic [ref=f2e1338]:
+                    - generic [ref=f2e1339]: Carrier Code
+                    - textbox [ref=f2e1340]: CPA_WW
+                  - generic [ref=f2e1341]:
+                    - generic [ref=f2e1342]: Flight Number
+                    - textbox [ref=f2e1343]: CX2033
+                  - generic [ref=f2e1344]:
+                    - generic [ref=f2e1345]: Flight Date
+                    - textbox [ref=f2e1346]: 26/11/2026
+                - generic [ref=f2e1347]:
+                  - generic [ref=f2e1348]: Airport Of Departure
+                  - textbox [ref=f2e1349]: CHENNAI
+                - generic [ref=f2e1350]:
+                  - generic [ref=f2e1351]: Final Destination Airport
+                  - textbox [ref=f2e1352]: HONG KONG
+            - generic [ref=f2e1353]:
+              - generic [ref=f2e1354]: Freight Payment
+              - generic [ref=f2e1357]:
+                - generic [ref=f2e1358]: Freight Payment
+                - combobox "Freight Payment" [ref=f2e1359] [cursor=pointer]:
+                  - option "Select option"
+                  - option "FREIGHT PREPAID" [selected]
+                  - option "FREIGHT COLLECT"
+                  - option "FREIGHT NOT FOUND"
+            - generic [ref=f2e1360]:
+              - generic [ref=f2e1361]: No Of Pieces Rcp
+              - textbox [ref=f2e1365]: "1"
+            - generic [ref=f2e1366]:
+              - generic [ref=f2e1367]: No Of Pieces Rcp Unit
+              - textbox [ref=f2e1371]: PCS
+            - generic [ref=f2e1372]:
+              - generic [ref=f2e1373]: Gross Weight
+              - textbox [ref=f2e1377]: "366"
+            - generic [ref=f2e1378]:
+              - generic [ref=f2e1379]: Gross Weight Unit
+              - textbox [ref=f2e1383]: KGS
+            - generic [ref=f2e1384]:
+              - generic [ref=f2e1385]: Chargeable Weight
+              - textbox [ref=f2e1389]: "366"
+            - generic [ref=f2e1390]:
+              - generic [ref=f2e1391]: Chargeable Weight Unit
+              - textbox [ref=f2e1395]: KGS
+            - generic [ref=f2e1396]:
+              - generic [ref=f2e1397]: Nature And Quantity Of Goods
+              - textbox [ref=f2e1401]: CONSOLIDATION AS PER ATTACHED MANIFEST DIMS85X85X112CMT / 1
+            - generic [ref=f2e1402]:
+              - generic [ref=f2e1403]: Volume Of Goods
+              - textbox [ref=f2e1407]
+            - generic [ref=f2e1408]:
+              - generic [ref=f2e1409]: Volume Of Goods Unit
+              - textbox [ref=f2e1413]: CBM
+            - generic [ref=f2e1414]:
+              - generic [ref=f2e1415]: Shipment Date
+              - textbox [ref=f2e1419]: 26/11/2026
+            - generic [ref=f2e1420]:
+              - generic [ref=f2e1421]: Bank Name
+              - textbox [ref=f2e1425]

@@ -1,0 +1,96 @@
+- generic [ref=f2e1]:
+  - alert [ref=f2e2]
+  - generic [ref=f2e3]:
+    - generic [ref=f2e4]:
+      - banner [ref=f2e6]:
+        - generic [ref=f2e7]:
+          - button "Switch product" [ref=f2e8] [cursor=pointer]
+          - button "Open module navigation" [ref=f2e16] [cursor=pointer]:
+            - generic [ref=f2e17]: Pre Alert Documents
+        - generic [ref=f2e20]:
+          - generic [ref=f2e22]:
+            - 'button "Change color theme (current: Light)" [ref=f2e23] [cursor=pointer]'
+            - button "Campaign" [ref=f2e30] [cursor=pointer]
+            - button "Help" [ref=f2e35] [cursor=pointer]
+            - button "Notifications" [ref=f2e40] [cursor=pointer]
+            - button "Search" [ref=f2e44] [cursor=pointer]
+          - button "User profile menu" [ref=f2e49] [cursor=pointer]:
+            - generic [ref=f2e51]: BA
+      - navigation:
+        - generic [ref=f2e52]:
+          - link "Dashboard" [ref=f2e53] [cursor=pointer]:
+            - /url: /sentinel-nexus/dashboard
+          - link "Emails" [ref=f2e55] [cursor=pointer]:
+            - /url: /sentinel-nexus/email?fresh=1
+    - generic [ref=f2e58]:
+      - generic [ref=f2e65]:
+        - generic [ref=f2e66]:
+          - button "Pre-Alerts (1)" [ref=f2e209] [cursor=pointer]
+          - button "Others (351)" [ref=f2e210] [cursor=pointer]
+          - button "Internal (0)" [ref=f2e211] [cursor=pointer]
+        - generic [ref=f2e73]:
+          - button "Branch Filter" [ref=f2e75] [cursor=pointer]
+          - generic [ref=f2e213]:
+            - button "ID" [ref=f2e214] [cursor=pointer]
+            - textbox "Search by ID" [active] [ref=f2e218]:
+              - /placeholder: Search
+              - text: IPA/3273/2026-27
+            - button "Clear search" [ref=f2e219] [cursor=pointer]
+            - button "Search" [ref=f2e223] [cursor=pointer]
+      - generic [ref=f2e95]:
+        - generic [ref=f2e96]:
+          - generic [ref=f2e98]:
+            - generic "Select all" [ref=f2e101]:
+              - checkbox "Select all" [ref=f2e102] [cursor=pointer]
+            - generic [ref=f2e105]:
+              - paragraph [ref=f2e106]: ID
+              - button [ref=f2e107] [cursor=pointer]
+              - button [ref=f2e111] [cursor=pointer]
+            - generic [ref=f2e118]:
+              - paragraph [ref=f2e119]: Email Subject
+              - button [ref=f2e120] [cursor=pointer]
+              - button [ref=f2e124] [cursor=pointer]
+          - generic [ref=f2e129]:
+            - paragraph [ref=f2e133]: Pages
+            - generic [ref=f2e138]:
+              - paragraph [ref=f2e139]: Mode of Transport
+              - button [ref=f2e141] [cursor=pointer]
+            - paragraph [ref=f2e149]: Missing Docs
+            - generic [ref=f2e154]:
+              - paragraph [ref=f2e155]: From Mail ID
+              - button [ref=f2e156] [cursor=pointer]
+              - button [ref=f2e160] [cursor=pointer]
+            - generic [ref=f2e167]:
+              - paragraph [ref=f2e168]: Email Received Date & Time
+              - button [ref=f2e169] [cursor=pointer]
+              - button [ref=f2e173] [cursor=pointer]
+          - generic [ref=f2e178]:
+            - generic [ref=f2e181]:
+              - paragraph [ref=f2e182]: ETA
+              - button [ref=f2e184] [cursor=pointer]
+            - paragraph [ref=f2e192]: Job Progress
+            - generic [ref=f2e197]:
+              - paragraph [ref=f2e198]: CW Status
+              - button [ref=f2e200] [cursor=pointer]
+            - button "Customize Table View" [ref=f2e207] [cursor=pointer]:
+              - img "Customize View" [ref=f2e208]
+        - generic [ref=f2e714]:
+          - generic [ref=f2e715] [cursor=pointer]:
+            - generic [ref=f2e717]:
+              - generic "Select 6b0eb594138a2972e3fed720" [ref=f2e721]:
+                - checkbox "Select 6b0eb594138a2972e3fed720" [ref=f2e722]
+              - generic [ref=f2e723]: IPA/3273/2026-27
+              - generic [ref=f2e727]: "Fwd: IPA/288/2026-27 -Retest"
+            - generic [ref=f2e732]:
+              - generic [ref=f2e733]: "4"
+              - generic [ref=f2e741]:
+                - 'img "Transport mode: Air" [ref=f2e742]'
+                - generic [ref=f2e745]: Air
+              - generic [ref=f2e748]: Invoice
+              - generic [ref=f2e755]: pradeep.e@unifo.in
+              - generic [ref=f2e758]: 01-12-2026 05:24:30 PM
+            - generic [ref=f2e761]:
+              - generic [ref=f2e762]: "-"
+              - generic [ref=f2e767]: 100%
+              - generic [ref=f2e774]: Pending
+          - status [ref=f2e791]: Analysing your shipment…

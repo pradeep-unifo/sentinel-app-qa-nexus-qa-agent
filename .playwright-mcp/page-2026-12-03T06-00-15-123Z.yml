@@ -1,0 +1,182 @@
+- generic [active] [ref=e1]:
+  - alert [ref=e2]
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - banner [ref=e6]:
+        - generic [ref=e7]:
+          - button "Switch product" [ref=e8] [cursor=pointer]
+          - button "Open module navigation" [ref=e16] [cursor=pointer]:
+            - generic [ref=e17]: Pre Alert Documents
+        - generic [ref=e20]:
+          - generic [ref=e22]:
+            - 'button "Change color theme (current: Light)" [ref=e23] [cursor=pointer]'
+            - button "Campaign" [ref=e30] [cursor=pointer]
+            - button "Help" [ref=e35] [cursor=pointer]
+            - button "Notifications" [ref=e40] [cursor=pointer]
+            - button "Search" [ref=e44] [cursor=pointer]
+          - button "User profile menu" [ref=e49] [cursor=pointer]:
+            - generic [ref=e51]: BA
+      - navigation:
+        - generic [ref=e52]:
+          - link "Dashboard" [ref=e53] [cursor=pointer]:
+            - /url: /sentinel-nexus/dashboard
+          - link "Emails" [ref=e55] [cursor=pointer]:
+            - /url: /sentinel-nexus/email?fresh=1
+    - generic [ref=e58]:
+      - generic [ref=e65]:
+        - generic [ref=e66]:
+          - button "Pre-Alerts (1)" [ref=e2453] [cursor=pointer]
+          - button "Others (353)" [ref=e210] [cursor=pointer]
+          - button "Internal (0)" [ref=e211] [cursor=pointer]
+        - generic [ref=e73]:
+          - button "Branch Filter" [ref=e75] [cursor=pointer]
+          - generic [ref=e213]:
+            - button "ID" [ref=e214] [cursor=pointer]
+            - textbox "Search by ID" [ref=e218]:
+              - /placeholder: Search
+              - text: IPA/3292/2026-27
+            - button "Clear search" [ref=e2454] [cursor=pointer]
+            - button "Search" [ref=e219] [cursor=pointer]
+      - generic [ref=e95]:
+        - generic [ref=e96]:
+          - generic [ref=e98]:
+            - generic "Select all" [ref=e101]:
+              - checkbox "Select all" [ref=e102] [cursor=pointer]
+            - generic [ref=e105]:
+              - paragraph [ref=e106]: ID
+              - button [ref=e107] [cursor=pointer]
+              - button [ref=e111] [cursor=pointer]
+            - generic [ref=e118]:
+              - paragraph [ref=e119]: Email Subject
+              - button [ref=e120] [cursor=pointer]
+              - button [ref=e124] [cursor=pointer]
+          - generic [ref=e129]:
+            - paragraph [ref=e133]: Pages
+            - generic [ref=e138]:
+              - paragraph [ref=e139]: Mode of Transport
+              - button [ref=e141] [cursor=pointer]
+            - paragraph [ref=e149]: Missing Docs
+            - generic [ref=e154]:
+              - paragraph [ref=e155]: From Mail ID
+              - button [ref=e156] [cursor=pointer]
+              - button [ref=e160] [cursor=pointer]
+            - generic [ref=e167]:
+              - paragraph [ref=e168]: Email Received Date & Time
+              - button [ref=e169] [cursor=pointer]
+              - button [ref=e173] [cursor=pointer]
+          - generic [ref=e178]:
+            - generic [ref=e181]:
+              - paragraph [ref=e182]: ETA
+              - button [ref=e184] [cursor=pointer]
+            - paragraph [ref=e192]: Job Progress
+            - generic [ref=e197]:
+              - paragraph [ref=e198]: CW Status
+              - button [ref=e200] [cursor=pointer]
+            - button "Customize Table View" [ref=e207] [cursor=pointer]:
+              - img "Customize View" [ref=e208]
+        - generic [ref=e2458]:
+          - generic [ref=e2459] [cursor=pointer]:
+            - generic [ref=e2461]:
+              - generic "Select 6b1013bd138a2972e3ff1493" [ref=e2465]:
+                - checkbox "Select 6b1013bd138a2972e3ff1493" [ref=e2466]
+              - generic [ref=e2467]: IPA/3292/2026-27
+              - generic [ref=e2471]: IPA/437/2026-27
+            - generic [ref=e2476]:
+              - generic [ref=e2477]: "5"
+              - generic [ref=e2485]:
+                - 'img "Transport mode: Air" [ref=e2486]'
+                - generic [ref=e2489]: Air
+              - generic [ref=e2492]: House
+              - generic [ref=e2499]: pradeep.e@unifo.in
+              - generic [ref=e2502]: 02-12-2026 06:17:42 PM
+            - generic [ref=e2505]:
+              - generic [ref=e2506]: "-"
+              - generic [ref=e2511]: 100%
+              - generic [ref=e2518]: Pending
+          - generic [ref=e2539]:
+            - heading "Shipment Details" [level=3] [ref=e2540]
+            - generic [ref=e2544]:
+              - generic [ref=e2545]:
+                - generic [ref=e2547]:
+                  - paragraph [ref=e2551]: Record Type
+                  - paragraph [ref=e2557]: Job Number
+                - generic [ref=e2560]:
+                  - paragraph [ref=e2564]: Page Nos.
+                  - paragraph [ref=e2570]: Bill No.
+                  - generic [ref=e2575]:
+                    - paragraph [ref=e2576]: Shipper
+                    - button [ref=e2578] [cursor=pointer]
+                  - paragraph [ref=e2586]: Shipper ID
+                  - generic [ref=e2591]:
+                    - paragraph [ref=e2592]: Consignee
+                    - button [ref=e2594] [cursor=pointer]
+                  - paragraph [ref=e2602]: Consignee ID
+                  - paragraph [ref=e2608]: Branch
+                  - paragraph [ref=e2614]: Job Type
+                - generic [ref=e2617]:
+                  - paragraph [ref=e2621]: Status
+                  - paragraph [ref=e2627]: Actions
+                  - button "Customize Table View" [ref=e2632] [cursor=pointer]:
+                    - img "Customize View" [ref=e2633]
+              - generic [ref=e2635]:
+                - generic [ref=e2637]:
+                  - generic [ref=e2638]: Master
+                  - button "Job Number" [ref=e2646] [cursor=pointer]
+                - generic [ref=e2648]:
+                  - generic [ref=e2649]: "1"
+                  - generic [ref=e2654]: 921-64091860
+                  - generic [ref=e2659]: UNITEX LOGISTICS LTD
+                  - button "Shipper ID" [ref=e2668] [cursor=pointer]:
+                    - generic [ref=e2669]: UNILOGSHA2
+                  - generic [ref=e2672]: LOGISTEED INDIA PVT. LTD.
+                  - generic [ref=e2678]: LIN_INMAA
+                  - generic [ref=e2686]: MAA
+                  - generic [ref=e2694]: New Job
+                - generic [ref=e2701]:
+                  - button "CW Sync Pending" [ref=e2705] [cursor=pointer]
+                  - generic [ref=e2713]:
+                    - button "View documents" [ref=e2714] [cursor=pointer]
+                    - button "Push consol + 1 document to CargoWise" [ref=e2722] [cursor=pointer]
+                    - button "Approve leg" [ref=e2727] [cursor=pointer]
+                  - generic [ref=e2732] [cursor=pointer]
+              - generic [ref=e2739]:
+                - generic [ref=e2741]:
+                  - generic [ref=e2742]: House
+                  - button "Job Number" [ref=e2750] [cursor=pointer]
+                - generic [ref=e2752]:
+                  - generic [ref=e2753]: "1"
+                  - generic [ref=e2758]: KMAA26110852
+                  - generic [ref=e2763]: SANHE KEXIN CERAMICS TECHNOLOGY CO.
+                  - button "Shipper ID" [ref=e2772] [cursor=pointer]
+                  - generic [ref=e2776]: CARBORUNDUM UNIVERSAL LIMITED
+                  - button "Consignee ID" [ref=e2785] [cursor=pointer]:
+                    - generic [ref=e2786]: CARUNIHSR
+                  - generic [ref=e2789]: MAA
+                  - generic [ref=e2797]: New Job
+                - generic [ref=e2806]:
+                  - button "Shipper Mapping Pending" [ref=e2810] [cursor=pointer]
+                  - generic [ref=e2818]:
+                    - button "View documents" [ref=e2819] [cursor=pointer]
+                    - button "Push house + 2 documents to CargoWise (creates the consol job first)" [ref=e2827] [cursor=pointer]
+                    - button "Approve leg" [disabled] [ref=e2832]
+                  - generic [ref=e2837] [cursor=pointer]
+              - generic [ref=e2844]:
+                - generic [ref=e2846]:
+                  - generic [ref=e2847]: House draft
+                  - generic [ref=e2852]: "-"
+                - generic [ref=e2859]:
+                  - generic [ref=e2860]: Pages
+                  - generic [ref=e2865]: KMAA26110852-065201
+                  - generic [ref=e2870]: Shipper
+                  - button "Shipper ID" [ref=e2879] [cursor=pointer]
+                  - generic [ref=e2883]: Consignee
+                  - button "Consignee ID" [ref=e2892] [cursor=pointer]
+                  - generic [ref=e2896]: Select Branch
+                  - generic [ref=e2904]: New Job
+                - generic [ref=e2913]:
+                  - button "From manifest — requires confirmation" [ref=e2917] [cursor=pointer]
+                  - generic [ref=e2925]:
+                    - button "View synthesized record details" [ref=e2926] [cursor=pointer]
+                    - button "Push house to CargoWise (creates the consol job first)" [ref=e2934] [cursor=pointer]
+                    - button "Approve leg" [disabled] [ref=e2939]
+                  - generic [ref=e2944] [cursor=pointer]

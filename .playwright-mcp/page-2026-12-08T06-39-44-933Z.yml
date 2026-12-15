@@ -1,0 +1,72 @@
+- generic [active] [ref=f4e1]:
+  - alert [ref=f4e2]
+  - generic [ref=f4e3]:
+    - generic [ref=f4e4]:
+      - banner [ref=f4e6]:
+        - generic [ref=f4e7]:
+          - button "Switch product" [ref=f4e8] [cursor=pointer]
+          - button "Open module navigation" [ref=f4e16] [cursor=pointer]:
+            - generic [ref=f4e17]: Pre Alert Documents
+        - generic [ref=f4e20]:
+          - generic [ref=f4e22]:
+            - 'button "Change color theme (current: Light)" [ref=f4e23] [cursor=pointer]'
+            - button "Campaign" [ref=f4e30] [cursor=pointer]
+            - button "Help" [ref=f4e35] [cursor=pointer]
+            - button "Notifications" [ref=f4e40] [cursor=pointer]
+            - button "Search" [ref=f4e44] [cursor=pointer]
+          - button "User profile menu" [ref=f4e49] [cursor=pointer]
+      - navigation:
+        - generic [ref=f4e52]:
+          - link "Dashboard" [ref=f4e53] [cursor=pointer]:
+            - /url: /sentinel-nexus/dashboard
+          - link "Emails" [ref=f4e55] [cursor=pointer]:
+            - /url: /sentinel-nexus/email?fresh=1
+    - generic [ref=f4e58]:
+      - paragraph [ref=f4e62]: Loading emails…
+      - generic [ref=f4e65]:
+        - generic [ref=f4e66]:
+          - button "Pre-Alerts (0)" [ref=f4e67] [cursor=pointer]
+          - button "Others (0)" [ref=f4e70] [cursor=pointer]
+        - generic [ref=f4e73]:
+          - button "Branch Filter" [ref=f4e75] [cursor=pointer]
+          - generic [ref=f4e81]:
+            - button "ID" [ref=f4e82] [cursor=pointer]
+            - textbox "Search by ID" [ref=f4e86]:
+              - /placeholder: Search
+            - button "Search" [ref=f4e87] [cursor=pointer]
+      - generic [ref=f4e96]:
+        - generic [ref=f4e98]:
+          - generic "Select all" [ref=f4e101]:
+            - checkbox "Select all" [disabled] [ref=f4e102]
+          - generic [ref=f4e105]:
+            - paragraph [ref=f4e106]: ID
+            - button [ref=f4e107] [cursor=pointer]
+            - button [ref=f4e111] [cursor=pointer]
+          - generic [ref=f4e118]:
+            - paragraph [ref=f4e119]: Email Subject
+            - button [ref=f4e120] [cursor=pointer]
+            - button [ref=f4e124] [cursor=pointer]
+        - generic [ref=f4e129]:
+          - paragraph [ref=f4e133]: Pages
+          - generic [ref=f4e138]:
+            - paragraph [ref=f4e139]: Mode of Transport
+            - button [ref=f4e141] [cursor=pointer]
+          - paragraph [ref=f4e149]: Missing Docs
+          - generic [ref=f4e154]:
+            - paragraph [ref=f4e155]: From Mail ID
+            - button [ref=f4e156] [cursor=pointer]
+            - button [ref=f4e160] [cursor=pointer]
+          - generic [ref=f4e167]:
+            - paragraph [ref=f4e168]: Email Received Date & Time
+            - button [ref=f4e169] [cursor=pointer]
+            - button [ref=f4e173] [cursor=pointer]
+        - generic [ref=f4e178]:
+          - generic [ref=f4e181]:
+            - paragraph [ref=f4e182]: ETA
+            - button [ref=f4e184] [cursor=pointer]
+          - paragraph [ref=f4e192]: Job Progress
+          - generic [ref=f4e197]:
+            - paragraph [ref=f4e198]: TMS Status
+            - button [ref=f4e200] [cursor=pointer]
+          - button "Customize Table View" [ref=f4e207] [cursor=pointer]:
+            - img "Customize View" [ref=f4e208]

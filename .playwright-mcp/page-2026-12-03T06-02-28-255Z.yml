@@ -1,0 +1,231 @@
+- generic [active] [ref=f2e1]:
+  - alert [ref=f2e2]: AiRis Nexus — Pre-Alert Documents
+  - generic [ref=f2e2019]:
+    - banner [ref=f2e2020]:
+      - generic [ref=f2e2021]:
+        - button "Back":
+          - img [aria-hidden] [ref=f2e2022] [cursor=pointer]
+        - button "Air Waybill" [ref=f2e2025] [cursor=pointer]
+        - button "Previous linked document" [disabled] [ref=f2e2029]
+        - button "House (HY202611043)" [ref=f2e2033] [cursor=pointer]
+        - button "Next linked document" [disabled] [ref=f2e2037]
+      - generic [ref=f2e2040]:
+        - button "Verify (HITL)" [ref=f2e2041] [cursor=pointer]
+        - button "Re-classify" [disabled] [ref=f2e2046]
+        - button "Save" [disabled] [ref=f2e2055]
+        - button "Close" [ref=f2e2060] [cursor=pointer]
+        - generic [ref=f2e2064]:
+          - img [aria-hidden] [ref=f2e2065] [cursor=pointer]
+          - img [aria-hidden] [ref=f2e2069] [cursor=pointer]
+          - img [aria-hidden] [ref=f2e2072] [cursor=pointer]
+        - generic [ref=f2e2075]: unifo
+        - generic [ref=f2e2077]: BA
+    - generic [ref=f2e2078]:
+      - generic [ref=f2e2079]:
+        - generic [ref=f2e2080]:
+          - generic [ref=f2e2081]: 1/1
+          - generic [ref=f2e2082]: Original page
+        - generic [ref=f2e2083]:
+          - button "Download" [ref=f2e2085] [cursor=pointer]
+          - generic [ref=f2e2090]:
+            - button "Zoom out" [ref=f2e2091] [cursor=pointer]
+            - button "Reset zoom" [ref=f2e2095] [cursor=pointer]: 100%
+            - button "Zoom in" [ref=f2e2096] [cursor=pointer]
+            - button "Fit width" [ref=f2e2100] [cursor=pointer]
+          - generic [ref=f2e2107]:
+            - button "Rotate counter-clockwise" [ref=f2e2108] [cursor=pointer]
+            - button "Rotate clockwise" [ref=f2e2112] [cursor=pointer]
+          - generic [ref=f2e2117]:
+            - button "Previous page" [disabled] [ref=f2e2118]
+            - button "Next page" [disabled] [ref=f2e2121]
+          - generic [ref=f2e2124]:
+            - button "Submit HY202611043 (house) + its linked documents to CW" [ref=f2e2127] [cursor=pointer]: Submit to CW
+            - button "Approve leg" [disabled] [ref=f2e2132]: Approve
+      - generic [ref=f2e2136]:
+        - generic [ref=f2e2137]:
+          - button "Collapse sidebar" [ref=f2e2139] [cursor=pointer]
+          - generic [ref=f2e2142]:
+            - button "Linked Documents" [expanded] [ref=f2e2143] [cursor=pointer]
+            - generic [ref=f2e2149]:
+              - button "HAWB" [ref=f2e2151] [cursor=pointer]
+              - generic [ref=f2e2153]:
+                - button "HAWB page 1" [ref=f2e2155] [cursor=pointer]:
+                  - generic: AWB
+                - checkbox "Select HAWB page 1 to re-classify" [ref=f2e2156] [cursor=pointer]
+          - button "Unmatched Documents" [ref=f2e2160] [cursor=pointer]
+          - button "Unclassified Documents" [ref=f2e2166] [cursor=pointer]
+        - generic [ref=f2e2177]:
+          - heading "Shipment Data" [level=2] [ref=f2e2179]
+          - generic [ref=f2e2181]:
+            - generic [ref=f2e2182]:
+              - generic [ref=f2e2183]: House Airway Bill Number
+              - generic [ref=f2e2185]:
+                - generic [ref=f2e2186]:
+                  - generic [ref=f2e2187]: Top Right
+                  - textbox [ref=f2e2188]: HY202611043
+                - generic [ref=f2e2189]:
+                  - generic [ref=f2e2190]: Bottom Right
+                  - textbox [ref=f2e2191]: HY202611043
+            - generic [ref=f2e2192]:
+              - generic [ref=f2e2193]: Master Airway Bill Number
+              - textbox [ref=f2e2197]: 160-21064341
+            - generic [ref=f2e2198]:
+              - generic [ref=f2e2199]:
+                - generic [ref=f2e2200]: Shippers Name And Address
+                - button "Shippers Name And Address — Party ID" [ref=f2e2201] [cursor=pointer]:
+                  - generic [ref=f2e2202]: "Party ID:"
+                  - text: SHEKKEBJS1
+              - generic [ref=f2e2203]:
+                - generic [ref=f2e2204]:
+                  - generic [ref=f2e2205]: Name
+                  - textbox [ref=f2e2206]: SHENZHEN KKELLY ELECTRONICS CO., LTD
+                - generic [ref=f2e2207]:
+                  - generic [ref=f2e2208]: Address
+                  - textbox [ref=f2e2209]: 803, UNIT A, BUILDING 1, BOGANG SHENGFANGYUAN, NORTH DISTRICT, CN
+                - generic [ref=f2e2210]:
+                  - generic [ref=f2e2211]: Postal Code
+                  - textbox [ref=f2e2212]: "803201"
+            - generic [ref=f2e2213]:
+              - generic [ref=f2e2214]:
+                - generic [ref=f2e2215]: Consignee Name And Address
+                - button "Consignee Name And Address — Party ID" [ref=f2e2216] [cursor=pointer]:
+                  - generic [ref=f2e2217]: "Party ID:"
+                  - text: 20MICRUMG
+              - generic [ref=f2e2218]:
+                - generic [ref=f2e2219]:
+                  - generic [ref=f2e2220]: Name
+                  - textbox [ref=f2e2221]: 20 MICRONS LTD
+                - generic [ref=f2e2222]:
+                  - generic [ref=f2e2223]: Address
+                  - textbox [ref=f2e2224]: PLOT NO.B1,C.T.S.NO.239/P1,, SUPERTECH INDUSTRIAL PARK,, UMBERGAON, GJ, IN
+                - generic [ref=f2e2225]:
+                  - generic [ref=f2e2226]: Postal Code
+                  - textbox [ref=f2e2227]: "396150"
+            - generic [ref=f2e2228]:
+              - generic [ref=f2e2229]: Freight Forwarder Name And Address
+              - textbox [ref=f2e2233]
+            - generic [ref=f2e2234]:
+              - generic [ref=f2e2235]: Freight Payment
+              - generic [ref=f2e2238]:
+                - generic [ref=f2e2239]: Freight Payment
+                - combobox "Freight Payment" [ref=f2e2240] [cursor=pointer]:
+                  - option "Select option"
+                  - option "FREIGHT PREPAID"
+                  - option "FREIGHT COLLECT" [selected]
+                  - option "FREIGHT NOT FOUND"
+            - generic [ref=f2e2241]:
+              - generic [ref=f2e2242]: Flight Route
+              - generic [ref=f2e2244]:
+                - generic [ref=f2e2245]:
+                  - generic [ref=f2e2246]: Airport Of Departure
+                  - textbox [ref=f2e2247]: HONGKONG
+                - generic [ref=f2e2248]:
+                  - generic [ref=f2e2249]: Final Destination Airport
+                  - textbox [ref=f2e2250]: CHENNAI
+                - generic [ref=f2e2251]:
+                  - generic [ref=f2e2252]: Type
+                  - textbox [ref=f2e2253]: direct
+                - generic [ref=f2e2254]: Segments
+                - generic [ref=f2e2255]:
+                  - generic [ref=f2e2256]: Segments 1
+                  - generic [ref=f2e2257]:
+                    - generic [ref=f2e2258]: From
+                    - textbox [ref=f2e2259]: HKG
+                  - generic [ref=f2e2260]:
+                    - generic [ref=f2e2261]: To
+                    - textbox [ref=f2e2262]: MAA
+                  - generic [ref=f2e2263]:
+                    - generic [ref=f2e2264]: Polname
+                    - 'textbox "This: HONGKONG Master (160-21064341): Madras" [ref=f2e2265]': HONGKONG
+                  - generic [ref=f2e2266]:
+                    - generic [ref=f2e2267]: Polctry
+                    - 'textbox "This: CN Master (160-21064341): IN" [ref=f2e2268]': CN
+                  - generic [ref=f2e2269]:
+                    - generic [ref=f2e2270]: Podname
+                    - 'textbox "This: Madras Master (160-21064341): HONG KONG" [ref=f2e2271]': Madras
+                  - generic [ref=f2e2272]:
+                    - generic [ref=f2e2273]: Podctry
+                    - 'textbox "This: IN Master (160-21064341): HK" [ref=f2e2274]': IN
+                  - generic [ref=f2e2275]:
+                    - generic [ref=f2e2276]: Carrier Name
+                    - 'textbox "This: Cathay Pacific Master (160-21064341): CATHAY PACIFIC AIRWAYS LTD" [ref=f2e2277]': Cathay Pacific
+                  - generic [ref=f2e2278]:
+                    - generic [ref=f2e2279]: Carrier Code
+                    - textbox [ref=f2e2280]: CPA_WW
+                  - generic [ref=f2e2281]:
+                    - generic [ref=f2e2282]: Flight Number
+                    - textbox [ref=f2e2283]: CX2033
+                  - generic [ref=f2e2284]:
+                    - generic [ref=f2e2285]: Flight Date
+                    - textbox [ref=f2e2286]: 26/11/2026
+            - generic [ref=f2e2287]:
+              - generic [ref=f2e2288]: No Of Pieces Rcp
+              - generic [ref=f2e2290]:
+                - generic [ref=f2e2291]:
+                  - generic [ref=f2e2292]: Value
+                  - textbox [ref=f2e2293]: "1"
+                - generic [ref=f2e2294]:
+                  - generic [ref=f2e2295]: Unit
+                  - textbox [ref=f2e2296]: PCS
+            - generic [ref=f2e2297]:
+              - generic [ref=f2e2298]: Gross Weight
+              - textbox [ref=f2e2302]: "366"
+            - generic [ref=f2e2303]:
+              - generic [ref=f2e2304]: Gross Weight Unit
+              - textbox [ref=f2e2308]: KGS
+            - generic [ref=f2e2309]:
+              - generic [ref=f2e2310]: Chargeable Weight
+              - textbox [ref=f2e2314]: "366"
+            - generic [ref=f2e2315]:
+              - generic [ref=f2e2316]: Chargeable Weight Unit
+              - textbox [ref=f2e2320]: KGS
+            - generic [ref=f2e2321]:
+              - generic [ref=f2e2322]: Nature And Quantity Of Goods
+              - textbox [ref=f2e2326]: "GLUE DIM:S85X85X112CMT/1 VOL: 0.81CBM"
+            - generic [ref=f2e2327]:
+              - generic [ref=f2e2328]: Volume Of Goods
+              - generic [ref=f2e2330]:
+                - generic [ref=f2e2331]:
+                  - generic [ref=f2e2332]: Value
+                  - textbox [ref=f2e2333]: "0.81"
+                - generic [ref=f2e2334]:
+                  - generic [ref=f2e2335]: Unit
+                  - textbox [ref=f2e2336]: CBM
+            - generic [ref=f2e2337]:
+              - generic [ref=f2e2338]: Shipper And Consignee Reference
+              - generic [ref=f2e2340]:
+                - generic [ref=f2e2341]:
+                  - generic [ref=f2e2342]: Shippers Reference
+                  - textbox [ref=f2e2343]: 137 2556 6273 XIANGJIANHUA
+                - generic [ref=f2e2344]: Consignee Reference
+                - generic [ref=f2e2345]:
+                  - generic [ref=f2e2346]: Consignee Reference 1
+                  - textbox [ref=f2e2348]
+            - generic [ref=f2e2349]:
+              - generic [ref=f2e2350]: Shipment Date
+              - textbox [ref=f2e2354]: 26/11/2026
+            - generic [ref=f2e2355]:
+              - generic [ref=f2e2356]: Bank Name
+              - textbox [ref=f2e2360]
+            - generic [ref=f2e2361]:
+              - generic [ref=f2e2362]: Incoterm
+              - combobox "Incoterm" [ref=f2e2366] [cursor=pointer]:
+                - option "Select option" [selected]
+                - option "C&F – Cost And Freight"
+                - option "CIF – Cost, Insurance And Freight"
+                - option "CIP – Carriage and Insurance Paid To"
+                - option "CPT – Carriage Paid To"
+                - option "DAF – Delivered At Frontier"
+                - option "DAP – Delivered At Place"
+                - option "DAT – Delivered At Terminal"
+                - option "DDP – Delivered Duty Paid"
+                - option "DDU – Delivered Duty Unpaid"
+                - option "DEQ – Delivered Ex Quay"
+                - option "DES – Delivered Ex Ship"
+                - option "DPU – Delivered at Place Unloaded"
+                - option "EXW – Ex Works"
+                - option "FAS – Free Alongside Ship"
+                - option "FC1 – FCA - Free Carrier (seller is responsible for origin and loading)"
+                - option "FC2 – FCA - Free Carrier (buyer is responsible for origin and loading)"
+                - option "FCA – FCA - Free Carrier (seller is responsible for origin, buyer for loading)"
+                - option "FOB – Free On Board"

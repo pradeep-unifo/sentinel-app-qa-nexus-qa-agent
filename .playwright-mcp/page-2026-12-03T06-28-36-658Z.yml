@@ -1,0 +1,75 @@
+- generic [active] [ref=f4e1]:
+  - alert [ref=f4e2]: AiRis Nexus — Pre-Alert Documents
+  - generic [ref=f4e209]:
+    - generic [ref=f4e210]:
+      - banner [ref=f4e212]:
+        - generic [ref=f4e213]:
+          - button "Switch product" [ref=f4e214] [cursor=pointer]
+          - button "Open module navigation" [ref=f4e222] [cursor=pointer]:
+            - generic [ref=f4e223]: Pre Alert Documents
+        - generic [ref=f4e226]:
+          - generic [ref=f4e228]:
+            - 'button "Change color theme (current: Light)" [ref=f4e229] [cursor=pointer]'
+            - button "Campaign" [ref=f4e236] [cursor=pointer]
+            - button "Help" [ref=f4e241] [cursor=pointer]
+            - button "Notifications" [ref=f4e246] [cursor=pointer]
+            - button "Search" [ref=f4e250] [cursor=pointer]
+          - button "User profile menu" [ref=f4e255] [cursor=pointer]:
+            - generic [ref=f4e257]: BA
+      - navigation:
+        - generic [ref=f4e258]:
+          - link "Dashboard" [ref=f4e259] [cursor=pointer]:
+            - /url: /sentinel-nexus/dashboard
+          - link "Emails" [ref=f4e261] [cursor=pointer]:
+            - /url: /sentinel-nexus/email?fresh=1
+    - generic [ref=f4e264]:
+      - generic [ref=f4e267]:
+        - generic [ref=f4e268]:
+          - button "Pre-Alerts (0)" [ref=f4e1151] [cursor=pointer]
+          - button "Others (351)" [ref=f4e272] [cursor=pointer]
+          - button "Internal (0)" [ref=f4e274] [cursor=pointer]
+        - generic [ref=f4e277]:
+          - button "Branch Filter" [ref=f4e279] [cursor=pointer]
+          - generic [ref=f4e285]:
+            - button "Bill No" [ref=f4e1152] [cursor=pointer]
+            - textbox "Search by Bill No" [ref=f4e1153]:
+              - /placeholder: Search
+              - text: IPA/3253/2026-27
+            - button "Clear search" [ref=f4e296] [cursor=pointer]
+            - button "Search" [ref=f4e300] [cursor=pointer]
+      - generic [ref=f4e309]:
+        - generic [ref=f4e311]:
+          - generic "Select all" [ref=f4e314]:
+            - checkbox "Select all" [disabled] [ref=f4e315]
+          - generic [ref=f4e318]:
+            - paragraph [ref=f4e319]: ID
+            - button [ref=f4e320] [cursor=pointer]
+            - button [ref=f4e324] [cursor=pointer]
+          - generic [ref=f4e331]:
+            - paragraph [ref=f4e332]: Email Subject
+            - button [ref=f4e333] [cursor=pointer]
+            - button [ref=f4e337] [cursor=pointer]
+        - generic [ref=f4e342]:
+          - paragraph [ref=f4e346]: Pages
+          - generic [ref=f4e351]:
+            - paragraph [ref=f4e352]: Mode of Transport
+            - button [ref=f4e354] [cursor=pointer]
+          - paragraph [ref=f4e362]: Missing Docs
+          - generic [ref=f4e367]:
+            - paragraph [ref=f4e368]: From Mail ID
+            - button [ref=f4e369] [cursor=pointer]
+            - button [ref=f4e373] [cursor=pointer]
+          - generic [ref=f4e380]:
+            - paragraph [ref=f4e381]: Email Received Date & Time
+            - button [ref=f4e382] [cursor=pointer]
+            - button [ref=f4e386] [cursor=pointer]
+        - generic [ref=f4e391]:
+          - generic [ref=f4e394]:
+            - paragraph [ref=f4e395]: ETA
+            - button [ref=f4e397] [cursor=pointer]
+          - paragraph [ref=f4e405]: Job Progress
+          - generic [ref=f4e410]:
+            - paragraph [ref=f4e411]: CW Status
+            - button [ref=f4e413] [cursor=pointer]
+          - button "Customize Table View" [ref=f4e420] [cursor=pointer]:
+            - img "Customize View" [ref=f4e421]

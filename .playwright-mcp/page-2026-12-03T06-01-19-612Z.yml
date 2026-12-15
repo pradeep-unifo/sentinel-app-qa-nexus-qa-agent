@@ -1,0 +1,200 @@
+- generic [active] [ref=f1e1]:
+  - alert [ref=f1e2]
+  - generic [ref=f1e1126]:
+    - banner [ref=f1e1127]:
+      - generic [ref=f1e1128]:
+        - button "Download documents" [ref=f1e1131] [cursor=pointer]
+        - button "Back":
+          - img [aria-hidden] [ref=f1e1138] [cursor=pointer]
+        - button "Documents in shipment" [ref=f1e1141] [cursor=pointer]
+      - generic [ref=f1e1145]:
+        - button "Verify (HITL)" [disabled] [ref=f1e1146]
+        - button "Re-classify" [disabled] [ref=f1e1151]
+        - button "Save" [disabled] [ref=f1e1158]
+        - button "Close" [ref=f1e1163] [cursor=pointer]
+        - generic [ref=f1e1167]:
+          - img [aria-hidden] [ref=f1e1168] [cursor=pointer]
+          - img [aria-hidden] [ref=f1e1172] [cursor=pointer]
+          - img [aria-hidden] [ref=f1e1175] [cursor=pointer]
+        - generic [ref=f1e1178]: unifo
+        - generic [ref=f1e1180]: BA
+    - generic [ref=f1e1181]:
+      - paragraph [ref=f1e1183]: No linked documents — this record is synthesized and has no scanned document of its own.
+      - generic [ref=f1e1184]:
+        - paragraph [ref=f1e1190]: This is a House data synthesized from Manifest
+        - paragraph [ref=f1e1191]: This House record was derived from the consol Manifest roster. The individual House bill hasn't arrived yet, so the shipment data below is whatever the manifest carried for this house; it updates automatically once the real house document is extracted.
+      - generic [ref=f1e1192]:
+        - heading "Shipment Data" [level=2] [ref=f1e1194]
+        - generic [ref=f1e1196]:
+          - generic [ref=f1e1197]:
+            - generic [ref=f1e1198]: House Airway Bill Number
+            - generic [ref=f1e1200]:
+              - generic [ref=f1e1201]:
+                - generic [ref=f1e1202]: Top Right
+                - textbox [ref=f1e1203]: KMAA26110852-065201
+              - generic [ref=f1e1204]:
+                - generic [ref=f1e1205]: Bottom Right
+                - textbox [ref=f1e1206]: KMAA26110852-065201
+          - generic [ref=f1e1207]:
+            - generic [ref=f1e1208]: Master Airway Bill Number
+            - textbox [ref=f1e1212]
+          - generic [ref=f1e1213]:
+            - generic [ref=f1e1214]:
+              - generic [ref=f1e1215]: Shippers Name And Address
+              - button "Shippers Name And Address — Party ID" [ref=f1e1216] [cursor=pointer]:
+                - generic [ref=f1e1217]: "Party ID:"
+                - text: Select
+            - generic [ref=f1e1218]:
+              - generic [ref=f1e1219]:
+                - generic [ref=f1e1220]: Name
+                - textbox [ref=f1e1221]
+              - generic [ref=f1e1222]:
+                - generic [ref=f1e1223]: Address
+                - textbox [ref=f1e1224]
+              - generic [ref=f1e1225]:
+                - generic [ref=f1e1226]: Postal Code
+                - textbox [ref=f1e1227]
+          - generic [ref=f1e1228]:
+            - generic [ref=f1e1229]:
+              - generic [ref=f1e1230]: Consignee Name And Address
+              - button "Consignee Name And Address — Party ID" [ref=f1e1231] [cursor=pointer]:
+                - generic [ref=f1e1232]: "Party ID:"
+                - text: Select
+            - generic [ref=f1e1233]:
+              - generic [ref=f1e1234]:
+                - generic [ref=f1e1235]: Name
+                - textbox [ref=f1e1236]
+              - generic [ref=f1e1237]:
+                - generic [ref=f1e1238]: Address
+                - textbox [ref=f1e1239]
+              - generic [ref=f1e1240]:
+                - generic [ref=f1e1241]: Postal Code
+                - textbox [ref=f1e1242]
+          - generic [ref=f1e1243]:
+            - generic [ref=f1e1244]: Freight Forwarder Name And Address
+            - textbox [ref=f1e1248]
+          - generic [ref=f1e1249]:
+            - generic [ref=f1e1250]: Freight Payment
+            - generic [ref=f1e1253]:
+              - generic [ref=f1e1254]: Freight Payment
+              - combobox "Freight Payment" [ref=f1e1255] [cursor=pointer]:
+                - option "Select option" [selected]
+                - option "FREIGHT PREPAID"
+                - option "FREIGHT COLLECT"
+                - option "FREIGHT NOT FOUND"
+          - generic [ref=f1e1256]:
+            - generic [ref=f1e1257]: Flight Route
+            - generic [ref=f1e1259]:
+              - generic [ref=f1e1260]:
+                - generic [ref=f1e1261]: Airport Of Departure
+                - textbox [ref=f1e1262]
+              - generic [ref=f1e1263]:
+                - generic [ref=f1e1264]: Final Destination Airport
+                - textbox [ref=f1e1265]
+              - generic [ref=f1e1266]:
+                - generic [ref=f1e1267]: Type
+                - textbox [ref=f1e1268]
+              - generic [ref=f1e1269]: Segments
+              - generic [ref=f1e1270]:
+                - generic [ref=f1e1271]: Segments 1
+                - generic [ref=f1e1272]:
+                  - generic [ref=f1e1273]: From
+                  - textbox [ref=f1e1274]
+                - generic [ref=f1e1275]:
+                  - generic [ref=f1e1276]: To
+                  - textbox [ref=f1e1277]
+                - generic [ref=f1e1278]:
+                  - generic [ref=f1e1279]: Polname
+                  - textbox [ref=f1e1280]
+                - generic [ref=f1e1281]:
+                  - generic [ref=f1e1282]: Polctry
+                  - textbox [ref=f1e1283]
+                - generic [ref=f1e1284]:
+                  - generic [ref=f1e1285]: Podname
+                  - textbox [ref=f1e1286]
+                - generic [ref=f1e1287]:
+                  - generic [ref=f1e1288]: Podctry
+                  - textbox [ref=f1e1289]
+                - generic [ref=f1e1290]:
+                  - generic [ref=f1e1291]: Carrier Name
+                  - textbox [ref=f1e1292]
+                - generic [ref=f1e1293]:
+                  - generic [ref=f1e1294]: Carrier Code
+                  - textbox [ref=f1e1295]
+                - generic [ref=f1e1296]:
+                  - generic [ref=f1e1297]: Flight Number
+                  - textbox [ref=f1e1298]
+                - generic [ref=f1e1299]:
+                  - generic [ref=f1e1300]: Flight Date
+                  - textbox [ref=f1e1301]
+          - generic [ref=f1e1302]:
+            - generic [ref=f1e1303]: No Of Pieces Rcp
+            - generic [ref=f1e1305]:
+              - generic [ref=f1e1306]:
+                - generic [ref=f1e1307]: Value
+                - textbox [ref=f1e1308]: "1"
+              - generic [ref=f1e1309]:
+                - generic [ref=f1e1310]: Unit
+                - textbox [ref=f1e1311]: PCS
+          - generic [ref=f1e1312]:
+            - generic [ref=f1e1313]: Gross Weight
+            - textbox [ref=f1e1317]: "5930"
+          - generic [ref=f1e1318]:
+            - generic [ref=f1e1319]: Gross Weight Unit
+            - textbox [ref=f1e1323]: KGS
+          - generic [ref=f1e1324]:
+            - generic [ref=f1e1325]: Chargeable Weight
+            - textbox [ref=f1e1329]
+          - generic [ref=f1e1330]:
+            - generic [ref=f1e1331]: Chargeable Weight Unit
+            - textbox [ref=f1e1335]
+          - generic [ref=f1e1336]:
+            - generic [ref=f1e1337]: Nature And Quantity Of Goods
+            - textbox [ref=f1e1341]
+          - generic [ref=f1e1342]:
+            - generic [ref=f1e1343]: Volume Of Goods
+            - generic [ref=f1e1345]:
+              - generic [ref=f1e1346]:
+                - generic [ref=f1e1347]: Value
+                - textbox [ref=f1e1348]
+              - generic [ref=f1e1349]:
+                - generic [ref=f1e1350]: Unit
+                - textbox [ref=f1e1351]
+          - generic [ref=f1e1352]:
+            - generic [ref=f1e1353]: Shipper And Consignee Reference
+            - generic [ref=f1e1355]:
+              - generic [ref=f1e1356]:
+                - generic [ref=f1e1357]: Shippers Reference
+                - textbox [ref=f1e1358]
+              - generic [ref=f1e1359]: Consignee Reference
+              - generic [ref=f1e1360]:
+                - generic [ref=f1e1361]: Consignee Reference 1
+                - textbox [ref=f1e1363]
+          - generic [ref=f1e1364]:
+            - generic [ref=f1e1365]: Shipment Date
+            - textbox [ref=f1e1369]
+          - generic [ref=f1e1370]:
+            - generic [ref=f1e1371]: Bank Name
+            - textbox [ref=f1e1375]
+          - generic [ref=f1e1376]:
+            - generic [ref=f1e1377]: Incoterm
+            - combobox "Incoterm" [ref=f1e1381] [cursor=pointer]:
+              - option "Select option" [selected]
+              - option "C&F – Cost And Freight"
+              - option "CIF – Cost, Insurance And Freight"
+              - option "CIP – Carriage and Insurance Paid To"
+              - option "CPT – Carriage Paid To"
+              - option "DAF – Delivered At Frontier"
+              - option "DAP – Delivered At Place"
+              - option "DAT – Delivered At Terminal"
+              - option "DDP – Delivered Duty Paid"
+              - option "DDU – Delivered Duty Unpaid"
+              - option "DEQ – Delivered Ex Quay"
+              - option "DES – Delivered Ex Ship"
+              - option "DPU – Delivered at Place Unloaded"
+              - option "EXW – Ex Works"
+              - option "FAS – Free Alongside Ship"
+              - option "FC1 – FCA - Free Carrier (seller is responsible for origin and loading)"
+              - option "FC2 – FCA - Free Carrier (buyer is responsible for origin and loading)"
+              - option "FCA – FCA - Free Carrier (seller is responsible for origin, buyer for loading)"
+              - option "FOB – Free On Board"

@@ -1,0 +1,279 @@
+- generic [active] [ref=f3e1]:
+  - alert [ref=f3e2]
+  - generic [ref=f3e209]:
+    - banner [ref=f3e210]:
+      - generic [ref=f3e211]:
+        - button "Back":
+          - img [aria-hidden] [ref=f3e212] [cursor=pointer]
+        - button "Air Waybill" [ref=f3e215] [cursor=pointer]
+        - button "Previous linked document" [disabled] [ref=f3e219]
+        - button "House (EVLHR038638)" [ref=f3e223] [cursor=pointer]
+        - button "Next linked document" [ref=f3e227] [cursor=pointer]
+      - generic [ref=f3e230]:
+        - button "Verify (HITL)" [ref=f3e231] [cursor=pointer]
+        - button "Re-classify" [disabled] [ref=f3e236]
+        - button "Save" [disabled] [ref=f3e245]
+        - button "Close" [ref=f3e250] [cursor=pointer]
+        - generic [ref=f3e254]:
+          - img [aria-hidden] [ref=f3e255] [cursor=pointer]
+          - img [aria-hidden] [ref=f3e259] [cursor=pointer]
+          - img [aria-hidden] [ref=f3e262] [cursor=pointer]
+        - generic [ref=f3e265]: unifo
+        - generic [ref=f3e267]: BA
+    - generic [ref=f3e268]:
+      - generic [ref=f3e269]:
+        - generic [ref=f3e270]:
+          - generic [ref=f3e271]: 1/1
+          - generic [ref=f3e272]: Original page
+        - generic [ref=f3e273]:
+          - button "Download" [ref=f3e275] [cursor=pointer]
+          - generic [ref=f3e280]:
+            - button "Zoom out" [ref=f3e281] [cursor=pointer]
+            - button "Reset zoom" [ref=f3e285] [cursor=pointer]: 100%
+            - button "Zoom in" [ref=f3e286] [cursor=pointer]
+            - button "Fit width" [ref=f3e290] [cursor=pointer]
+          - generic [ref=f3e297]:
+            - button "Rotate counter-clockwise" [ref=f3e298] [cursor=pointer]
+            - button "Rotate clockwise" [ref=f3e302] [cursor=pointer]
+          - generic [ref=f3e307]:
+            - button "Previous page" [disabled] [ref=f3e308]
+            - button "Next page" [disabled] [ref=f3e311]
+          - generic [ref=f3e314]:
+            - button "Submit EVLHR038638 (house) + its linked documents to CW" [ref=f3e317] [cursor=pointer]: Submit to CW
+            - button "Approve leg" [disabled] [ref=f3e322]: Approve
+      - generic [ref=f3e326]:
+        - generic [ref=f3e327]:
+          - button "Collapse sidebar" [ref=f3e329] [cursor=pointer]
+          - generic [ref=f3e332]:
+            - button "Linked Documents" [expanded] [ref=f3e333] [cursor=pointer]
+            - generic [ref=f3e338]:
+              - generic [ref=f3e339]:
+                - button "HAWB" [ref=f3e341] [cursor=pointer]
+                - generic [ref=f3e343]:
+                  - button "HAWB page 1" [ref=f3e345] [cursor=pointer]:
+                    - generic: AWB
+                  - checkbox "Select HAWB page 1 to re-classify" [ref=f3e346] [cursor=pointer]
+              - generic [ref=f3e349]:
+                - button "Invoice" [ref=f3e351] [cursor=pointer]
+                - generic [ref=f3e353]:
+                  - button "Invoice page 1" [ref=f3e355] [cursor=pointer]:
+                    - generic: INV
+                  - checkbox "Select Invoice page 1 to re-classify" [ref=f3e356] [cursor=pointer]
+              - generic [ref=f3e359]:
+                - button "PackingList" [ref=f3e361] [cursor=pointer]
+                - generic [ref=f3e363]:
+                  - button "PackingList page 1" [ref=f3e365] [cursor=pointer]:
+                    - generic: PKG
+                  - checkbox "Select PackingList page 1 to re-classify" [ref=f3e366] [cursor=pointer]
+          - button "Unmatched Documents" [ref=f3e370] [cursor=pointer]
+          - button "Unclassified Documents" [ref=f3e376] [cursor=pointer]
+        - generic [ref=f3e387]:
+          - heading "Shipment Data" [level=2] [ref=f3e389]
+          - generic [ref=f3e391]:
+            - generic [ref=f3e392]:
+              - generic [ref=f3e393]: House Airway Bill Number
+              - generic [ref=f3e395]:
+                - generic [ref=f3e396]:
+                  - generic [ref=f3e397]: Top Right
+                  - textbox [ref=f3e398]: EVLHR038638
+                - generic [ref=f3e399]:
+                  - generic [ref=f3e400]: Bottom Right
+                  - textbox [ref=f3e401]: EVLHR038638
+            - generic [ref=f3e402]:
+              - generic [ref=f3e403]: Master Airway Bill Number
+              - textbox [ref=f3e407]: 603-70821111
+            - generic [ref=f3e408]:
+              - generic [ref=f3e409]:
+                - generic [ref=f3e410]: Shippers Name And Address
+                - button "Shippers Name And Address — Party ID" [ref=f3e411] [cursor=pointer]:
+                  - generic [ref=f3e412]: "Party ID:"
+                  - text: TECONNLON
+              - generic [ref=f3e413]:
+                - generic [ref=f3e414]:
+                  - generic [ref=f3e415]: Name
+                  - textbox [ref=f3e416]: TECONNEX LTD
+                - generic [ref=f3e417]:
+                  - generic [ref=f3e418]: Address
+                  - textbox [ref=f3e419]: BRONTE WORKS CHESHAN STREET BRONTE WORKS CHESHAN, STREET, GB
+                - generic [ref=f3e420]:
+                  - generic [ref=f3e421]: Postal Code
+                  - textbox [ref=f3e422]
+            - generic [ref=f3e423]:
+              - generic [ref=f3e424]:
+                - generic [ref=f3e425]: Consignee Name And Address
+                - button "Consignee Name And Address — Party ID" [ref=f3e426] [cursor=pointer]:
+                  - generic [ref=f3e427]: "Party ID:"
+                  - text: TURENEKCP
+              - generic [ref=f3e428]:
+                - generic [ref=f3e429]:
+                  - generic [ref=f3e430]: Name
+                  - textbox [ref=f3e431]: TURBO ENERGY PRIVATE LIMITED
+                - generic [ref=f3e432]:
+                  - generic [ref=f3e433]: Address
+                  - textbox [ref=f3e434]: OLD MAHABALIPURAM ROAD, PAIYANOOR ROAD, KANCHEEPURAM, TN, IN
+                - generic [ref=f3e435]:
+                  - generic [ref=f3e436]: Postal Code
+                  - textbox [ref=f3e437]: "603104"
+            - generic [ref=f3e438]:
+              - generic [ref=f3e439]: Freight Forwarder Name And Address
+              - textbox [ref=f3e443]: EV Cargo Global Forwarding Limited EmergeVest House , 13 Hayes Road Southall , UB2 5ND United Kingdom
+            - generic [ref=f3e444]:
+              - generic [ref=f3e445]: Freight Payment
+              - generic [ref=f3e448]:
+                - generic [ref=f3e449]: Freight Payment
+                - combobox "Freight Payment" [ref=f3e450] [cursor=pointer]:
+                  - option "Select option"
+                  - option "FREIGHT PREPAID"
+                  - option "FREIGHT COLLECT" [selected]
+                  - option "FREIGHT NOT FOUND"
+            - generic [ref=f3e451]:
+              - generic [ref=f3e452]: Flight Route
+              - generic [ref=f3e454]:
+                - generic [ref=f3e455]:
+                  - generic [ref=f3e456]: Airport Of Departure
+                  - textbox [ref=f3e457]: HEATHROW APT/LONDON
+                - generic [ref=f3e458]:
+                  - generic [ref=f3e459]: Final Destination Airport
+                  - textbox [ref=f3e460]: CHENNAI (EX MADRAS)
+                - generic [ref=f3e461]:
+                  - generic [ref=f3e462]: Type
+                  - textbox [ref=f3e463]: connecting
+                - generic [ref=f3e464]: Segments
+                - generic [ref=f3e465]:
+                  - generic [ref=f3e466]: Segments 1
+                  - generic [ref=f3e467]:
+                    - generic [ref=f3e468]: From
+                    - textbox [ref=f3e469]: LHR
+                  - generic [ref=f3e470]:
+                    - generic [ref=f3e471]: To
+                    - textbox [ref=f3e472]: CMB
+                  - generic [ref=f3e473]:
+                    - generic [ref=f3e474]: Polname
+                    - textbox [ref=f3e475]: London
+                  - generic [ref=f3e476]:
+                    - generic [ref=f3e477]: Polctry
+                    - textbox [ref=f3e478]: GB
+                  - generic [ref=f3e479]:
+                    - generic [ref=f3e480]: Podname
+                    - textbox [ref=f3e481]: Colombo
+                  - generic [ref=f3e482]:
+                    - generic [ref=f3e483]: Podctry
+                    - textbox [ref=f3e484]: LK
+                  - generic [ref=f3e485]:
+                    - generic [ref=f3e486]: Carrier Name
+                    - textbox [ref=f3e487]: SRILANKAN AIRLINES LTD
+                  - generic [ref=f3e488]:
+                    - generic [ref=f3e489]: Carrier Code
+                    - textbox [ref=f3e490]: ALK_WW
+                  - generic [ref=f3e491]:
+                    - generic [ref=f3e492]: Flight Number
+                    - textbox [ref=f3e493]: UL504
+                  - generic [ref=f3e494]:
+                    - generic [ref=f3e495]: Flight Date
+                    - textbox [ref=f3e496]: 24/11/2026
+                - generic [ref=f3e497]:
+                  - generic [ref=f3e498]: Segments 2
+                  - generic [ref=f3e499]:
+                    - generic [ref=f3e500]: From
+                    - textbox [ref=f3e501]: CMB
+                  - generic [ref=f3e502]:
+                    - generic [ref=f3e503]: To
+                    - textbox [ref=f3e504]: MAA
+                  - generic [ref=f3e505]:
+                    - generic [ref=f3e506]: Polname
+                    - textbox [ref=f3e507]: Colombo
+                  - generic [ref=f3e508]:
+                    - generic [ref=f3e509]: Polctry
+                    - textbox [ref=f3e510]: LK
+                  - generic [ref=f3e511]:
+                    - generic [ref=f3e512]: Podname
+                    - textbox [ref=f3e513]: Madras
+                  - generic [ref=f3e514]:
+                    - generic [ref=f3e515]: Podctry
+                    - textbox [ref=f3e516]: IN
+                  - generic [ref=f3e517]:
+                    - generic [ref=f3e518]: Carrier Name
+                    - textbox [ref=f3e519]: SRILANKAN AIRLINES LTD
+                  - generic [ref=f3e520]:
+                    - generic [ref=f3e521]: Carrier Code
+                    - textbox [ref=f3e522]: ALK_WW
+                  - generic [ref=f3e523]:
+                    - generic [ref=f3e524]: Flight Number
+                    - textbox [ref=f3e525]: UL121
+                  - generic [ref=f3e526]:
+                    - generic [ref=f3e527]: Flight Date
+                    - textbox [ref=f3e528]: 26/11/2026
+            - generic [ref=f3e529]:
+              - generic [ref=f3e530]: No Of Pieces Rcp
+              - generic [ref=f3e532]:
+                - generic [ref=f3e533]:
+                  - generic [ref=f3e534]: Value
+                  - textbox [ref=f3e535]: "2"
+                - generic [ref=f3e536]:
+                  - generic [ref=f3e537]: Unit
+                  - textbox [ref=f3e538]: PCS
+            - generic [ref=f3e539]:
+              - generic [ref=f3e540]: Gross Weight
+              - textbox [ref=f3e544]: "794"
+            - generic [ref=f3e545]:
+              - generic [ref=f3e546]: Gross Weight Unit
+              - textbox [ref=f3e550]: KGS
+            - generic [ref=f3e551]:
+              - generic [ref=f3e552]: Chargeable Weight
+              - textbox [ref=f3e556]: "794"
+            - generic [ref=f3e557]:
+              - generic [ref=f3e558]: Chargeable Weight Unit
+              - textbox [ref=f3e562]: KGS
+            - generic [ref=f3e563]:
+              - generic [ref=f3e564]: Nature And Quantity Of Goods
+              - textbox [ref=f3e568]: G-CLAMP , HINGED , 2 SEGMENTS , WASHER DIMS 120x82x63 CM x 1 DIMS 120x80x86 CM x 1 VOL 1.446 M3
+            - generic [ref=f3e569]:
+              - generic [ref=f3e570]: Volume Of Goods
+              - generic [ref=f3e572]:
+                - generic [ref=f3e573]:
+                  - generic [ref=f3e574]: Value
+                  - textbox [ref=f3e575]: "1.446"
+                - generic [ref=f3e576]:
+                  - generic [ref=f3e577]: Unit
+                  - textbox [ref=f3e578]: CBM
+            - generic [ref=f3e579]:
+              - generic [ref=f3e580]: Shipper And Consignee Reference
+              - generic [ref=f3e582]:
+                - generic [ref=f3e583]:
+                  - generic [ref=f3e584]: Shippers Reference
+                  - textbox [ref=f3e585]: CAE00706012
+                - generic [ref=f3e586]: Consignee Reference
+                - generic [ref=f3e587]:
+                  - generic [ref=f3e588]: Consignee Reference 1
+                  - textbox [ref=f3e590]
+            - generic [ref=f3e591]:
+              - generic [ref=f3e592]: Shipment Date
+              - textbox [ref=f3e596]: 21/11/2026
+            - generic [ref=f3e597]:
+              - generic [ref=f3e598]: Bank Name
+              - textbox [ref=f3e602]
+            - generic [ref=f3e603]:
+              - generic [ref=f3e604]: Incoterm
+              - generic [ref=f3e607]:
+                - combobox "Incoterm" [ref=f3e608] [cursor=pointer]:
+                  - option "Select option"
+                  - option "C&F – Cost And Freight"
+                  - option "CIF – Cost, Insurance And Freight"
+                  - option "CIP – Carriage and Insurance Paid To"
+                  - option "CPT – Carriage Paid To"
+                  - option "DAF – Delivered At Frontier"
+                  - option "DAP – Delivered At Place"
+                  - option "DAT – Delivered At Terminal"
+                  - option "DDP – Delivered Duty Paid"
+                  - option "DDU – Delivered Duty Unpaid"
+                  - option "DEQ – Delivered Ex Quay"
+                  - option "DES – Delivered Ex Ship"
+                  - option "DPU – Delivered at Place Unloaded"
+                  - option "EXW – Ex Works" [selected]
+                  - option "FAS – Free Alongside Ship"
+                  - option "FC1 – FCA - Free Carrier (seller is responsible for origin and loading)"
+                  - option "FC2 – FCA - Free Carrier (buyer is responsible for origin and loading)"
+                  - option "FCA – FCA - Free Carrier (seller is responsible for origin, buyer for loading)"
+                  - option "FOB – Free On Board"
+                - generic [aria-hidden]:
+                  - generic: EXW

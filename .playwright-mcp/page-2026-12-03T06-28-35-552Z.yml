@@ -1,0 +1,273 @@
+- generic [ref=f4e1]:
+  - alert [ref=f4e2]: AiRis Nexus — Pre-Alert Documents
+  - generic [ref=f4e209]:
+    - generic [ref=f4e210]:
+      - banner [ref=f4e212]:
+        - generic [ref=f4e213]:
+          - button "Switch product" [ref=f4e214] [cursor=pointer]
+          - button "Open module navigation" [ref=f4e222] [cursor=pointer]:
+            - generic [ref=f4e223]: Pre Alert Documents
+        - generic [ref=f4e226]:
+          - generic [ref=f4e228]:
+            - 'button "Change color theme (current: Light)" [ref=f4e229] [cursor=pointer]'
+            - button "Campaign" [ref=f4e236] [cursor=pointer]
+            - button "Help" [ref=f4e241] [cursor=pointer]
+            - button "Notifications" [ref=f4e246] [cursor=pointer]
+            - button "Search" [ref=f4e250] [cursor=pointer]
+          - button "User profile menu" [ref=f4e255] [cursor=pointer]:
+            - generic [ref=f4e257]: BA
+      - navigation:
+        - generic [ref=f4e258]:
+          - link "Dashboard" [ref=f4e259] [cursor=pointer]:
+            - /url: /sentinel-nexus/dashboard
+          - link "Emails" [ref=f4e261] [cursor=pointer]:
+            - /url: /sentinel-nexus/email?fresh=1
+    - generic [ref=f4e264]:
+      - generic [ref=f4e267]:
+        - generic [ref=f4e268]:
+          - button "Pre-Alerts (1)" [ref=f4e269] [cursor=pointer]
+          - button "Others (351)" [ref=f4e272] [cursor=pointer]
+          - button "Internal (0)" [ref=f4e274] [cursor=pointer]
+        - generic [ref=f4e277]:
+          - button "Branch Filter" [ref=f4e279] [cursor=pointer]
+          - generic [ref=f4e285]:
+            - button "ID" [active] [ref=f4e286] [cursor=pointer]
+            - generic [ref=f4e290]:
+              - button "ID" [ref=f4e291] [cursor=pointer]
+              - button "Bill No" [ref=f4e292] [cursor=pointer]
+              - button "Email Subject" [ref=f4e293] [cursor=pointer]
+              - button "From Mail ID" [ref=f4e294] [cursor=pointer]
+            - textbox "Search by ID" [ref=f4e295]:
+              - /placeholder: Search
+              - text: IPA/3253/2026-27
+            - button "Clear search" [ref=f4e296] [cursor=pointer]
+            - button "Search" [ref=f4e300] [cursor=pointer]
+      - generic [ref=f4e308]:
+        - generic [ref=f4e309]:
+          - generic [ref=f4e311]:
+            - generic "Select all" [ref=f4e314]:
+              - checkbox "Select all" [ref=f4e315] [cursor=pointer]
+            - generic [ref=f4e318]:
+              - paragraph [ref=f4e319]: ID
+              - button [ref=f4e320] [cursor=pointer]
+              - button [ref=f4e324] [cursor=pointer]
+            - generic [ref=f4e331]:
+              - paragraph [ref=f4e332]: Email Subject
+              - button [ref=f4e333] [cursor=pointer]
+              - button [ref=f4e337] [cursor=pointer]
+          - generic [ref=f4e342]:
+            - paragraph [ref=f4e346]: Pages
+            - generic [ref=f4e351]:
+              - paragraph [ref=f4e352]: Mode of Transport
+              - button [ref=f4e354] [cursor=pointer]
+            - paragraph [ref=f4e362]: Missing Docs
+            - generic [ref=f4e367]:
+              - paragraph [ref=f4e368]: From Mail ID
+              - button [ref=f4e369] [cursor=pointer]
+              - button [ref=f4e373] [cursor=pointer]
+            - generic [ref=f4e380]:
+              - paragraph [ref=f4e381]: Email Received Date & Time
+              - button [ref=f4e382] [cursor=pointer]
+              - button [ref=f4e386] [cursor=pointer]
+          - generic [ref=f4e391]:
+            - generic [ref=f4e394]:
+              - paragraph [ref=f4e395]: ETA
+              - button [ref=f4e397] [cursor=pointer]
+            - paragraph [ref=f4e405]: Job Progress
+            - generic [ref=f4e410]:
+              - paragraph [ref=f4e411]: CW Status
+              - button [ref=f4e413] [cursor=pointer]
+            - button "Customize Table View" [ref=f4e420] [cursor=pointer]:
+              - img "Customize View" [ref=f4e421]
+        - generic [ref=f4e423]:
+          - generic [ref=f4e424] [cursor=pointer]:
+            - generic [ref=f4e426]:
+              - generic "Select 6b0e9e8c138a2972e3fed172" [ref=f4e430]:
+                - checkbox "Select 6b0e9e8c138a2972e3fed172" [ref=f4e431]
+              - generic [ref=f4e432]: IPA/3253/2026-27
+              - generic [ref=f4e436]: IPA/712/2026-27
+            - generic [ref=f4e441]:
+              - generic [ref=f4e442]: "16"
+              - generic [ref=f4e450]:
+                - 'img "Transport mode: Sea" [ref=f4e451]'
+                - generic [ref=f4e456]: Sea
+              - generic [ref=f4e459]: Invoice
+              - generic [ref=f4e466]: pradeep.e@unifo.in
+              - generic [ref=f4e469]: 01-12-2026 03:45:46 PM
+            - generic [ref=f4e472]:
+              - generic [ref=f4e473]: "-"
+              - generic [ref=f4e478]: 100%
+              - generic [ref=f4e485]: Pending
+          - generic [ref=f4e498]:
+            - generic [ref=f4e500]:
+              - heading "Shipment Details" [level=3] [ref=f4e501]
+              - generic [ref=f4e505]:
+                - generic [ref=f4e506]:
+                  - generic [ref=f4e508]:
+                    - paragraph [ref=f4e512]: Record Type
+                    - paragraph [ref=f4e518]: Job Number
+                  - generic [ref=f4e521]:
+                    - paragraph [ref=f4e525]: Page Nos.
+                    - paragraph [ref=f4e531]: Bill No.
+                    - generic [ref=f4e536]:
+                      - paragraph [ref=f4e537]: Shipper
+                      - button [ref=f4e539] [cursor=pointer]
+                    - paragraph [ref=f4e547]: Shipper ID
+                    - generic [ref=f4e552]:
+                      - paragraph [ref=f4e553]: Consignee
+                      - button [ref=f4e555] [cursor=pointer]
+                    - paragraph [ref=f4e563]: Consignee ID
+                    - paragraph [ref=f4e569]: Branch
+                    - paragraph [ref=f4e575]: Job Type
+                  - generic [ref=f4e578]:
+                    - paragraph [ref=f4e582]: Status
+                    - paragraph [ref=f4e588]: Actions
+                    - button "Customize Table View" [ref=f4e593] [cursor=pointer]:
+                      - img "Customize View" [ref=f4e594]
+                - generic [ref=f4e596]:
+                  - generic [ref=f4e598]:
+                    - generic [ref=f4e599]: Master
+                    - button "Job Number" [ref=f4e607] [cursor=pointer]
+                  - generic [ref=f4e609]:
+                    - generic [ref=f4e610]: "1"
+                    - generic [ref=f4e615]: 01/26/142252
+                    - generic [ref=f4e620]: O.T.E. SPEDIZ. INTERNAZ. SRL
+                    - button "Shipper ID" [ref=f4e629] [cursor=pointer]:
+                      - generic [ref=f4e630]: OTESPEMIL
+                    - generic [ref=f4e633]: LOGISTEED India Pvt . Ltd.
+                    - generic [ref=f4e639]: LIN_INBLR
+                    - generic [ref=f4e647]: BLR
+                    - generic [ref=f4e655]: New Job
+                  - generic [ref=f4e662]:
+                    - button "CW Sync Pending" [ref=f4e666] [cursor=pointer]
+                    - generic [ref=f4e674]:
+                      - button "View documents" [ref=f4e675] [cursor=pointer]
+                      - button "Push consol to CargoWise" [ref=f4e683] [cursor=pointer]
+                      - button "Approve leg" [ref=f4e688] [cursor=pointer]
+                    - generic [ref=f4e693] [cursor=pointer]
+                - generic [ref=f4e700]:
+                  - generic [ref=f4e702]:
+                    - generic [ref=f4e703]: House
+                    - button "Job Number" [ref=f4e711] [cursor=pointer]
+                  - generic [ref=f4e713]:
+                    - generic [ref=f4e714]: "1"
+                    - generic [ref=f4e719]: "303621"
+                    - generic [ref=f4e724]: MERHAV ALUMOT LTD .
+                    - button "Shipper ID" [ref=f4e733] [cursor=pointer]
+                    - generic [ref=f4e737]: TAMNOON FLEX INDUSTRIES PRIVATE LIMITED
+                    - button "Consignee ID" [ref=f4e746] [cursor=pointer]:
+                      - generic [ref=f4e747]: TAMFLEBLR
+                    - generic [ref=f4e750]: BLR
+                    - generic [ref=f4e758]: New Job
+                  - generic [ref=f4e767]:
+                    - button "Shipper Mapping Pending" [ref=f4e771] [cursor=pointer]
+                    - generic [ref=f4e779]:
+                      - button "View documents" [ref=f4e780] [cursor=pointer]
+                      - button "Push house to CargoWise (creates the consol job first)" [ref=f4e788] [cursor=pointer]
+                      - button "Approve leg" [disabled] [ref=f4e793]
+                    - generic [ref=f4e798] [cursor=pointer]
+                - generic [ref=f4e805]:
+                  - generic [ref=f4e807]:
+                    - generic [ref=f4e808]: House
+                    - button "Job Number" [ref=f4e816] [cursor=pointer]
+                  - generic [ref=f4e818]:
+                    - generic [ref=f4e819]: "1"
+                    - generic [ref=f4e824]: "264580261"
+                    - generic [ref=f4e829]: CAREL INDUSTRIES SPA
+                    - button "Shipper ID" [ref=f4e838] [cursor=pointer]:
+                      - generic [ref=f4e839]: CARINDROM
+                    - generic [ref=f4e842]: SCHNEIDER ELECTRIC IT BUSINESS (I) P LTD
+                    - button "Consignee ID" [ref=f4e851] [cursor=pointer]:
+                      - generic [ref=f4e852]: SCHELEBLR9
+                    - generic [ref=f4e855]: BLR
+                    - generic [ref=f4e863]: New Job
+                  - generic [ref=f4e872]:
+                    - button "Invoice Mapping Pending" [ref=f4e876] [cursor=pointer]
+                    - generic [ref=f4e884]:
+                      - button "View documents" [ref=f4e885] [cursor=pointer]
+                      - button "Push house + 1 document to CargoWise (creates the consol job first)" [ref=f4e893] [cursor=pointer]
+                      - button "Approve leg" [disabled] [ref=f4e898]
+                    - generic [ref=f4e903] [cursor=pointer]
+                - generic [ref=f4e910]:
+                  - generic [ref=f4e912]:
+                    - generic [ref=f4e913]: House
+                    - button "Job Number" [ref=f4e921] [cursor=pointer]
+                  - generic [ref=f4e923]:
+                    - generic [ref=f4e924]: "1"
+                    - generic [ref=f4e929]: IL303621
+                    - generic [ref=f4e934]: MERHAV ALUMOT LTD
+                    - button "Shipper ID" [ref=f4e943] [cursor=pointer]
+                    - generic [ref=f4e947]: TAMNOON FLEX INDUSTRIES PRIVATE LIMITED
+                    - button "Consignee ID" [ref=f4e956] [cursor=pointer]:
+                      - generic [ref=f4e957]: TAMFLEBLR
+                    - generic [ref=f4e960]: BLR
+                    - generic [ref=f4e968]: New Job
+                  - generic [ref=f4e977]:
+                    - button "Shipper Mapping Pending" [ref=f4e981] [cursor=pointer]
+                    - generic [ref=f4e989]:
+                      - button "View documents" [ref=f4e990] [cursor=pointer]
+                      - button "Push house + 2 documents to CargoWise (creates the consol job first)" [ref=f4e998] [cursor=pointer]
+                      - button "Approve leg" [disabled] [ref=f4e1003]
+                    - generic [ref=f4e1008] [cursor=pointer]
+            - generic [ref=f4e1014]:
+              - 'heading "Unresolved Documents : 4" [level=3] [ref=f4e1015]'
+              - table [ref=f4e1017]:
+                - rowgroup [ref=f4e1018]:
+                  - row [ref=f4e1019]:
+                    - columnheader "Document Type" [ref=f4e1020]
+                    - columnheader "Bill No." [ref=f4e1023]
+                    - columnheader "Shipper" [ref=f4e1026]
+                    - columnheader "Consignee" [ref=f4e1029]
+                    - columnheader "Pages" [ref=f4e1032]
+                    - columnheader "Remarks" [ref=f4e1035]
+                    - columnheader "Actions" [ref=f4e1038]
+                    - columnheader [ref=f4e1041]
+                - rowgroup [ref=f4e1042]:
+                  - row [ref=f4e1043]:
+                    - cell [ref=f4e1044]:
+                      - button "Expand MBL group" [ref=f4e1045] [cursor=pointer]:
+                        - generic [ref=f4e1048]: MBL
+                    - cell "8009/303621" [ref=f4e1049]
+                    - cell [ref=f4e1051]
+                    - cell [ref=f4e1053]
+                    - cell "1" [ref=f4e1055]
+                    - cell "Duplicate" [ref=f4e1057]
+                    - cell [ref=f4e1061]:
+                      - button "Open in shipment view" [ref=f4e1063] [cursor=pointer]
+                    - cell [ref=f4e1069]
+                  - row [ref=f4e1071]:
+                    - cell [ref=f4e1072]:
+                      - button "Expand HBL group" [ref=f4e1073] [cursor=pointer]:
+                        - generic [ref=f4e1076]: HBL
+                    - cell "303621" [ref=f4e1077]
+                    - cell "MERHAV ALUMOT LTD ." [ref=f4e1079]
+                    - cell "Tamnoon Flex Industries Privet Limited" [ref=f4e1081]
+                    - cell "1" [ref=f4e1083]
+                    - cell "duplicate HBL" [ref=f4e1085]
+                    - cell [ref=f4e1087]:
+                      - button "Open in shipment view" [ref=f4e1089] [cursor=pointer]
+                    - cell [ref=f4e1095]
+                  - row [ref=f4e1097]:
+                    - cell [ref=f4e1098]:
+                      - button "Expand ShipperDoc group" [ref=f4e1099] [cursor=pointer]:
+                        - generic [ref=f4e1102]: ShipperDoc
+                    - cell "-" [ref=f4e1103]
+                    - cell [ref=f4e1105]
+                    - cell [ref=f4e1107]
+                    - cell "2" [ref=f4e1109]
+                    - cell "Duplicate" [ref=f4e1111]
+                    - cell [ref=f4e1115]:
+                      - button "Open in shipment view" [ref=f4e1117] [cursor=pointer]
+                    - cell [ref=f4e1123]
+                  - row [ref=f4e1125]:
+                    - cell [ref=f4e1126]:
+                      - button "Expand DebitNote group" [ref=f4e1127] [cursor=pointer]:
+                        - generic [ref=f4e1130]: DebitNote
+                    - cell "-" [ref=f4e1131]
+                    - cell [ref=f4e1133]
+                    - cell [ref=f4e1135]
+                    - cell "6" [ref=f4e1137]
+                    - cell "3 documents" [ref=f4e1139]
+                    - cell [ref=f4e1141]:
+                      - button "Open in shipment view" [ref=f4e1143] [cursor=pointer]
+                    - cell [ref=f4e1149]

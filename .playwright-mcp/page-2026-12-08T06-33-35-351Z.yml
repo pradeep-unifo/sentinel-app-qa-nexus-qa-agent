@@ -1,0 +1,591 @@
+- generic [ref=f2e1]:
+  - alert [ref=f2e2]
+  - generic [ref=f2e3]:
+    - generic [ref=f2e4]:
+      - banner [ref=f2e6]:
+        - generic [ref=f2e7]:
+          - button "Switch product" [ref=f2e8] [cursor=pointer]
+          - button "Open module navigation" [ref=f2e16] [cursor=pointer]:
+            - generic [ref=f2e17]: Pre Alert Documents
+        - generic [ref=f2e20]:
+          - generic [ref=f2e22]:
+            - 'button "Change color theme (current: Light)" [ref=f2e23] [cursor=pointer]'
+            - button "Campaign" [ref=f2e30] [cursor=pointer]
+            - button "Help" [ref=f2e35] [cursor=pointer]
+            - button "Notifications, 2 unread" [ref=f2e209] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f2e210]: "2"
+            - button "Search" [ref=f2e44] [cursor=pointer]
+          - button "User profile menu" [ref=f2e49] [cursor=pointer]:
+            - generic [ref=f2e51]: BA
+      - navigation:
+        - generic [ref=f2e52]:
+          - link "Dashboard" [ref=f2e53] [cursor=pointer]:
+            - /url: /sentinel-nexus/dashboard
+          - link "Emails" [ref=f2e55] [cursor=pointer]:
+            - /url: /sentinel-nexus/email?fresh=1
+    - generic [ref=f2e58]:
+      - generic [ref=f2e65]:
+        - generic [ref=f2e66]:
+          - button "Pre-Alerts (275)" [ref=f2e211] [cursor=pointer]
+          - button "Others (365)" [active] [ref=f2e212] [cursor=pointer]
+          - button "Internal (0)" [ref=f2e214] [cursor=pointer]
+        - generic [ref=f2e73]:
+          - button "Branch Filter" [ref=f2e75] [cursor=pointer]
+          - generic [ref=f2e216]:
+            - button "ID" [ref=f2e217] [cursor=pointer]
+            - textbox "Search by ID" [ref=f2e221]:
+              - /placeholder: Search
+            - button "Search" [ref=f2e222] [cursor=pointer]
+      - generic [ref=f2e95]:
+        - generic [ref=f2e96]:
+          - generic [ref=f2e98]:
+            - generic "Select all" [ref=f2e101]:
+              - checkbox "Select all" [ref=f2e102] [cursor=pointer]
+            - generic [ref=f2e105]:
+              - paragraph [ref=f2e106]: ID
+              - button [ref=f2e111] [cursor=pointer]
+            - generic [ref=f2e118]:
+              - paragraph [ref=f2e119]: Email Subject
+              - button [ref=f2e124] [cursor=pointer]
+          - generic [ref=f2e129]:
+            - paragraph [ref=f2e133]: Pages
+            - generic [ref=f2e138]:
+              - paragraph [ref=f2e139]: Mode of Transport
+              - button [ref=f2e141] [cursor=pointer]
+            - generic [ref=f2e154]:
+              - paragraph [ref=f2e155]: From Mail ID
+              - button [ref=f2e156] [cursor=pointer]
+              - button [ref=f2e160] [cursor=pointer]
+            - generic [ref=f2e167]:
+              - paragraph [ref=f2e168]: Email Received Date & Time
+              - button [ref=f2e169] [cursor=pointer]
+              - button [ref=f2e173] [cursor=pointer]
+          - generic [ref=f2e178]:
+            - paragraph [ref=f2e229]: Related Email
+            - button "Customize Table View" [ref=f2e207] [cursor=pointer]:
+              - img "Customize View" [ref=f2e208]
+        - generic [ref=f2e232]:
+          - generic [ref=f2e233]:
+            - generic [ref=f2e234] [cursor=pointer]:
+              - generic [ref=f2e236]:
+                - generic "Select 6b17a0ae2a44aa5f2b5052f7" [ref=f2e240]:
+                  - checkbox "Select 6b17a0ae2a44aa5f2b5052f7" [ref=f2e241]
+                - generic [ref=f2e242]: IPA/3364/2026-27
+                - generic [ref=f2e246]: IPA-712-2026-27
+              - generic [ref=f2e251]:
+                - generic [ref=f2e252]: "16"
+                - generic [ref=f2e260]:
+                  - 'img "Transport mode: Sea" [ref=f2e261]'
+                  - generic [ref=f2e266]: Sea
+                - generic [ref=f2e269]: pradeep.e@unifo.in
+                - generic [ref=f2e272]: 08-12-2026 11:45:38 AM
+              - button "Follow up of IPA/3355/2026-27" [ref=f2e279]
+            - generic [ref=f2e287]:
+              - generic [ref=f2e288]: "Bill Details for Mail ID: IPA/3364/2026-27"
+              - paragraph [ref=f2e290]: This mail has been identified as a follow up of IPA/3355/2026-27
+          - generic [ref=f2e291]:
+            - generic [ref=f2e292] [cursor=pointer]:
+              - generic [ref=f2e294]:
+                - generic "Select 6b17a0912a44aa5f2b5052ed" [ref=f2e298]:
+                  - checkbox "Select 6b17a0912a44aa5f2b5052ed" [ref=f2e299]
+                - generic [ref=f2e300]: IPA/3363/2026-27
+                - generic [ref=f2e304]: IPA-650-2026-27
+              - generic [ref=f2e309]:
+                - generic [ref=f2e310]: "10"
+                - generic [ref=f2e318]:
+                  - 'img "Transport mode: Air" [ref=f2e319]'
+                  - generic [ref=f2e322]: Air
+                - generic [ref=f2e325]: pradeep.e@unifo.in
+                - generic [ref=f2e328]: 08-12-2026 11:45:06 AM
+              - button "Follow up of IPA/3354/2026-27" [ref=f2e335]
+            - generic [ref=f2e343]:
+              - generic [ref=f2e344]: "Bill Details for Mail ID: IPA/3363/2026-27"
+              - paragraph [ref=f2e346]: This mail has been identified as a follow up of IPA/3354/2026-27
+          - generic [ref=f2e347]:
+            - generic [ref=f2e348] [cursor=pointer]:
+              - generic [ref=f2e350]:
+                - generic "Select 6b17a0662a44aa5f2b5052db" [ref=f2e354]:
+                  - checkbox "Select 6b17a0662a44aa5f2b5052db" [ref=f2e355]
+                - generic [ref=f2e356]: IPA/3362/2026-27
+                - generic [ref=f2e360]: IPA-633-2026-27
+              - generic [ref=f2e365]:
+                - generic [ref=f2e366]: "10"
+                - generic [ref=f2e374]:
+                  - 'img "Transport mode: Air" [ref=f2e375]'
+                  - generic [ref=f2e378]: Air
+                - generic [ref=f2e381]: pradeep.e@unifo.in
+                - generic [ref=f2e384]: 08-12-2026 11:44:33 AM
+              - button "Follow up of IPA/3353/2026-27" [ref=f2e391]
+            - generic [ref=f2e399]:
+              - generic [ref=f2e400]: "Bill Details for Mail ID: IPA/3362/2026-27"
+              - paragraph [ref=f2e402]: This mail has been identified as a follow up of IPA/3353/2026-27
+          - generic [ref=f2e403]:
+            - generic [ref=f2e404] [cursor=pointer]:
+              - generic [ref=f2e406]:
+                - generic "Select 6b17a0482a44aa5f2b5052d1" [ref=f2e410]:
+                  - checkbox "Select 6b17a0482a44aa5f2b5052d1" [ref=f2e411]
+                - generic [ref=f2e412]: IPA/3361/2026-27
+                - generic [ref=f2e416]: IPA-590-2026-27
+              - generic [ref=f2e421]:
+                - generic [ref=f2e422]: "6"
+                - generic [ref=f2e430]:
+                  - 'img "Transport mode: Sea" [ref=f2e431]'
+                  - generic [ref=f2e436]: Sea
+                - generic [ref=f2e439]: pradeep.e@unifo.in
+                - generic [ref=f2e442]: 08-12-2026 11:44:02 AM
+              - button "Follow up of IPA/3287/2026-27" [ref=f2e449]
+            - generic [ref=f2e457]:
+              - generic [ref=f2e458]: "Bill Details for Mail ID: IPA/3361/2026-27"
+              - paragraph [ref=f2e460]: This mail has been identified as a follow up of IPA/3287/2026-27
+          - generic [ref=f2e461]:
+            - generic [ref=f2e462] [cursor=pointer]:
+              - generic [ref=f2e464]:
+                - generic "Select 6b179c4a2a44aa5f2b5051dd" [ref=f2e468]:
+                  - checkbox "Select 6b179c4a2a44aa5f2b5051dd" [ref=f2e469]
+                - generic [ref=f2e470]: IPA/3356/2026-27
+                - generic [ref=f2e474]: LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - Delta Party Created (Daily) Organization - Main Details
+              - generic [ref=f2e479]:
+                - generic [ref=f2e480]: "1"
+                - generic [ref=f2e488]:
+                  - 'img "Transport mode: Unknown" [ref=f2e489]'
+                  - generic [ref=f2e491]: Unknown
+                - generic [ref=f2e494]: pradeep.e@unifo.in
+                - generic [ref=f2e497]: 08-12-2026 11:26:45 AM
+              - generic [ref=f2e500]: "-"
+            - status [ref=f2e517]: Analysing your shipment…
+          - generic [ref=f2e518]:
+            - generic [ref=f2e519] [cursor=pointer]:
+              - generic [ref=f2e521]:
+                - generic "Select 6b1793e62a44aa5f2b505025" [ref=f2e525]:
+                  - checkbox "Select 6b1793e62a44aa5f2b505025" [ref=f2e526]
+                - generic [ref=f2e527]: IPA/3352/2026-27
+                - generic [ref=f2e531]: FW_ ★ CLR2664 ★ IP202613-QUANZHOU GESTER-ALAIN-GTM-M-26070-2
+              - generic [ref=f2e536]:
+                - generic [ref=f2e537]: "6"
+                - generic [ref=f2e545]:
+                  - 'img "Transport mode: Sea" [ref=f2e546]'
+                  - generic [ref=f2e551]: Sea
+                - generic [ref=f2e554]: pradeep.e@unifo.in
+                - generic [ref=f2e557]: 08-12-2026 10:50:52 AM
+              - button "Follow up of IPA/3348/2026-27" [ref=f2e564]
+            - generic [ref=f2e572]:
+              - generic [ref=f2e573]: "Bill Details for Mail ID: IPA/3352/2026-27"
+              - paragraph [ref=f2e575]: This mail has been identified as a follow up of IPA/3348/2026-27
+          - generic [ref=f2e576]:
+            - generic [ref=f2e577] [cursor=pointer]:
+              - generic [ref=f2e579]:
+                - generic "Select 6b1163b3138a2972e3ff57df" [ref=f2e583]:
+                  - checkbox "Select 6b1163b3138a2972e3ff57df" [ref=f2e584]
+                - generic [ref=f2e585]: IPA/3341/2026-27
+                - generic [ref=f2e589]: Automation - JR Upload- LIN Shipment Profile Report
+              - generic [ref=f2e594]:
+                - generic [ref=f2e595]: "0"
+                - generic [ref=f2e603]:
+                  - 'img "Transport mode: Unknown" [ref=f2e604]'
+                  - generic [ref=f2e606]: Unknown
+                - generic [ref=f2e609]: pradeep.e@unifo.in
+                - generic [ref=f2e612]: 03-12-2026 06:11:57 PM
+              - generic [ref=f2e615]: "-"
+            - status [ref=f2e632]: Analysing your shipment…
+          - generic [ref=f2e633]:
+            - generic [ref=f2e634] [cursor=pointer]:
+              - generic [ref=f2e636]:
+                - generic "Select 6b1153b5138a2972e3ff54e4" [ref=f2e640]:
+                  - checkbox "Select 6b1153b5138a2972e3ff54e4" [ref=f2e641]
+                - generic [ref=f2e642]: IPA/3340/2026-27
+                - generic [ref=f2e646]: Automation - JR Upload- LIN Shipment Profile Report
+              - generic [ref=f2e651]:
+                - generic [ref=f2e652]: "0"
+                - generic [ref=f2e660]:
+                  - 'img "Transport mode: Unknown" [ref=f2e661]'
+                  - generic [ref=f2e663]: Unknown
+                - generic [ref=f2e666]: pradeep.e@unifo.in
+                - generic [ref=f2e669]: 03-12-2026 05:03:49 PM
+              - generic [ref=f2e672]: "-"
+            - status [ref=f2e689]: Analysing your shipment…
+          - generic [ref=f2e690]:
+            - generic [ref=f2e691] [cursor=pointer]:
+              - generic [ref=f2e693]:
+                - generic "Select 6b1119aa138a2972e3ff489d" [ref=f2e697]:
+                  - checkbox "Select 6b1119aa138a2972e3ff489d" [ref=f2e698]
+                - generic [ref=f2e699]: IPA/3330/2026-27
+                - generic [ref=f2e703]: IPA-672-2026-27
+              - generic [ref=f2e708]:
+                - generic [ref=f2e709]: "1"
+                - generic [ref=f2e717]:
+                  - 'img "Transport mode: Sea" [ref=f2e718]'
+                  - generic [ref=f2e723]: Sea
+                - generic [ref=f2e726]: pradeep.e@unifo.in
+                - generic [ref=f2e729]: 03-12-2026 12:56:01 PM
+              - button "Follow up of IPA/3239/2026-27" [ref=f2e736]
+            - generic [ref=f2e744]:
+              - generic [ref=f2e745]: "Bill Details for Mail ID: IPA/3330/2026-27"
+              - paragraph [ref=f2e747]: This mail has been identified as a follow up of IPA/3239/2026-27
+          - generic [ref=f2e748]:
+            - generic [ref=f2e749] [cursor=pointer]:
+              - generic [ref=f2e751]:
+                - generic "Select 6b111922138a2972e3ff4868" [ref=f2e755]:
+                  - checkbox "Select 6b111922138a2972e3ff4868" [ref=f2e756]
+                - generic [ref=f2e757]: IPA/3325/2026-27
+                - generic [ref=f2e761]: IPA-610-2026-27
+              - generic [ref=f2e766]:
+                - generic [ref=f2e767]: "2"
+                - generic [ref=f2e775]:
+                  - 'img "Transport mode: Air" [ref=f2e776]'
+                  - generic [ref=f2e779]: Air
+                - generic [ref=f2e782]: pradeep.e@unifo.in
+                - generic [ref=f2e785]: 03-12-2026 12:53:53 PM
+              - button "Follow up of IPA/3227/2026-27" [ref=f2e792]
+            - generic [ref=f2e800]:
+              - generic [ref=f2e801]: "Bill Details for Mail ID: IPA/3325/2026-27"
+              - paragraph [ref=f2e803]: This mail has been identified as a follow up of IPA/3227/2026-27
+          - generic [ref=f2e804]:
+            - generic [ref=f2e805] [cursor=pointer]:
+              - generic [ref=f2e807]:
+                - generic "Select 6b1118f0138a2972e3ff4845" [ref=f2e811]:
+                  - checkbox "Select 6b1118f0138a2972e3ff4845" [ref=f2e812]
+                - generic [ref=f2e813]: IPA/3324/2026-27
+                - generic [ref=f2e817]: IPA-598-2026-27
+              - generic [ref=f2e822]:
+                - generic [ref=f2e823]: "7"
+                - generic [ref=f2e831]:
+                  - 'img "Transport mode: Air" [ref=f2e832]'
+                  - generic [ref=f2e835]: Air
+                - generic [ref=f2e838]: pradeep.e@unifo.in
+                - generic [ref=f2e841]: 03-12-2026 12:52:51 PM
+              - button "Follow up of IPA/3233/2026-27" [ref=f2e848]
+            - generic [ref=f2e856]:
+              - generic [ref=f2e857]: "Bill Details for Mail ID: IPA/3324/2026-27"
+              - paragraph [ref=f2e859]: This mail has been identified as a follow up of IPA/3233/2026-27
+          - generic [ref=f2e860]:
+            - generic [ref=f2e861] [cursor=pointer]:
+              - generic [ref=f2e863]:
+                - generic "Select 6b11185d138a2972e3ff4826" [ref=f2e867]:
+                  - checkbox "Select 6b11185d138a2972e3ff4826" [ref=f2e868]
+                - generic [ref=f2e869]: IPA/3320/2026-27
+                - generic [ref=f2e873]: IPA-420-2026-27
+              - generic [ref=f2e878]:
+                - generic [ref=f2e879]: "1"
+                - generic [ref=f2e887]:
+                  - 'img "Transport mode: Sea" [ref=f2e888]'
+                  - generic [ref=f2e893]: Sea
+                - generic [ref=f2e896]: pradeep.e@unifo.in
+                - generic [ref=f2e899]: 03-12-2026 12:50:45 PM
+              - button "Follow up of IPA/3265/2026-27" [ref=f2e906]
+            - generic [ref=f2e914]:
+              - generic [ref=f2e915]: "Bill Details for Mail ID: IPA/3320/2026-27"
+              - paragraph [ref=f2e917]: This mail has been identified as a follow up of IPA/3265/2026-27
+          - generic [ref=f2e918]:
+            - generic [ref=f2e919] [cursor=pointer]:
+              - generic [ref=f2e921]:
+                - generic "Select 6b11181c138a2972e3ff47f0" [ref=f2e925]:
+                  - checkbox "Select 6b11181c138a2972e3ff47f0" [ref=f2e926]
+                - generic [ref=f2e927]: IPA/3318/2026-27
+                - generic [ref=f2e931]: IPA-403-2026-27
+              - generic [ref=f2e936]:
+                - generic [ref=f2e937]: "4"
+                - generic [ref=f2e945]:
+                  - 'img "Transport mode: Sea" [ref=f2e946]'
+                  - generic [ref=f2e951]: Sea
+                - generic [ref=f2e954]: pradeep.e@unifo.in
+                - generic [ref=f2e957]: 03-12-2026 12:49:42 PM
+              - button "Follow up of IPA/3217/2026-27" [ref=f2e964]
+            - generic [ref=f2e972]:
+              - generic [ref=f2e973]: "Bill Details for Mail ID: IPA/3318/2026-27"
+              - paragraph [ref=f2e975]: This mail has been identified as a follow up of IPA/3217/2026-27
+          - generic [ref=f2e976]:
+            - generic [ref=f2e977] [cursor=pointer]:
+              - generic [ref=f2e979]:
+                - generic "Select 6b11180f138a2972e3ff47eb" [ref=f2e983]:
+                  - checkbox "Select 6b11180f138a2972e3ff47eb" [ref=f2e984]
+                - generic [ref=f2e985]: IPA/3316/2026-27
+                - generic [ref=f2e989]: IPA-363-2026-27
+              - generic [ref=f2e994]:
+                - generic [ref=f2e995]: "1"
+                - generic [ref=f2e1003]:
+                  - 'img "Transport mode: Sea" [ref=f2e1004]'
+                  - generic [ref=f2e1009]: Sea
+                - generic [ref=f2e1012]: pradeep.e@unifo.in
+                - generic [ref=f2e1015]: 03-12-2026 12:48:39 PM
+              - button "Follow up of IPA/3240/2026-27" [ref=f2e1022]
+            - generic [ref=f2e1030]:
+              - generic [ref=f2e1031]: "Bill Details for Mail ID: IPA/3316/2026-27"
+              - paragraph [ref=f2e1033]: This mail has been identified as a follow up of IPA/3240/2026-27
+          - generic [ref=f2e1034]:
+            - generic [ref=f2e1035] [cursor=pointer]:
+              - generic [ref=f2e1037]:
+                - generic "Select 6b111779138a2972e3ff47a9" [ref=f2e1041]:
+                  - checkbox "Select 6b111779138a2972e3ff47a9" [ref=f2e1042]
+                - generic [ref=f2e1043]: IPA/3312/2026-27
+                - generic [ref=f2e1047]: IPA-303-2026-27
+              - generic [ref=f2e1052]:
+                - generic [ref=f2e1053]: "5"
+                - generic [ref=f2e1061]:
+                  - 'img "Transport mode: Sea" [ref=f2e1062]'
+                  - generic [ref=f2e1067]: Sea
+                - generic [ref=f2e1070]: pradeep.e@unifo.in
+                - generic [ref=f2e1073]: 03-12-2026 12:46:31 PM
+              - button "Follow up of IPA/3243/2026-27" [ref=f2e1080]
+            - generic [ref=f2e1088]:
+              - generic [ref=f2e1089]: "Bill Details for Mail ID: IPA/3312/2026-27"
+              - paragraph [ref=f2e1091]: This mail has been identified as a follow up of IPA/3243/2026-27
+          - generic [ref=f2e1092]:
+            - generic [ref=f2e1093] [cursor=pointer]:
+              - generic [ref=f2e1095]:
+                - generic "Select 6b11171a138a2972e3ff475f" [ref=f2e1099]:
+                  - checkbox "Select 6b11171a138a2972e3ff475f" [ref=f2e1100]
+                - generic [ref=f2e1101]: IPA/3310/2026-27
+                - generic [ref=f2e1105]: IPA-281-2026-27
+              - generic [ref=f2e1110]:
+                - generic [ref=f2e1111]: "3"
+                - generic [ref=f2e1119]:
+                  - 'img "Transport mode: Air" [ref=f2e1120]'
+                  - generic [ref=f2e1123]: Air
+                - generic [ref=f2e1126]: pradeep.e@unifo.in
+                - generic [ref=f2e1129]: 03-12-2026 12:45:28 PM
+              - button "Follow up of IPA/3220/2026-27" [ref=f2e1136]
+            - generic [ref=f2e1144]:
+              - generic [ref=f2e1145]: "Bill Details for Mail ID: IPA/3310/2026-27"
+              - paragraph [ref=f2e1147]: This mail has been identified as a follow up of IPA/3220/2026-27
+          - generic [ref=f2e1148]:
+            - generic [ref=f2e1149] [cursor=pointer]:
+              - generic [ref=f2e1151]:
+                - generic "Select 6b0fd704138a2972e3ff081c" [ref=f2e1155]:
+                  - checkbox "Select 6b0fd704138a2972e3ff081c" [ref=f2e1156]
+                - generic [ref=f2e1157]: IPA/3282/2026-27
+                - generic [ref=f2e1161]: Automation - JR Upload- LIN Shipment Profile Report
+              - generic [ref=f2e1166]:
+                - generic [ref=f2e1167]: "0"
+                - generic [ref=f2e1175]:
+                  - 'img "Transport mode: Unknown" [ref=f2e1176]'
+                  - generic [ref=f2e1178]: Unknown
+                - generic [ref=f2e1181]: pradeep.e@unifo.in
+                - generic [ref=f2e1184]: 02-12-2026 01:59:38 PM
+              - generic [ref=f2e1187]: "-"
+            - status [ref=f2e1204]: Analysing your shipment…
+          - generic [ref=f2e1205]:
+            - generic [ref=f2e1206] [cursor=pointer]:
+              - generic [ref=f2e1208]:
+                - generic "Select 6b0fba34138a2972e3ff0296" [ref=f2e1212]:
+                  - checkbox "Select 6b0fba34138a2972e3ff0296" [ref=f2e1213]
+                - generic [ref=f2e1214]: IPA/3279/2026-27
+                - generic [ref=f2e1218]: Automation - JR Upload- LIN Shipment Profile Report
+              - generic [ref=f2e1223]:
+                - generic [ref=f2e1224]: "0"
+                - generic [ref=f2e1232]:
+                  - 'img "Transport mode: Unknown" [ref=f2e1233]'
+                  - generic [ref=f2e1235]: Unknown
+                - generic [ref=f2e1238]: pradeep.e@unifo.in
+                - generic [ref=f2e1241]: 02-12-2026 11:56:21 AM
+              - generic [ref=f2e1244]: "-"
+            - status [ref=f2e1261]: Analysing your shipment…
+          - generic [ref=f2e1262]:
+            - generic [ref=f2e1263] [cursor=pointer]:
+              - generic [ref=f2e1265]:
+                - generic "Select 6b0ebbe7138a2972e3fed840" [ref=f2e1269]:
+                  - checkbox "Select 6b0ebbe7138a2972e3fed840" [ref=f2e1270]
+                - generic [ref=f2e1271]: IPA/3274/2026-27
+                - generic [ref=f2e1275]: IPA/403/2026-27 - set -2
+              - generic [ref=f2e1280]:
+                - generic [ref=f2e1281]: "4"
+                - generic [ref=f2e1289]:
+                  - 'img "Transport mode: Sea" [ref=f2e1290]'
+                  - generic [ref=f2e1295]: Sea
+                - generic [ref=f2e1298]: pradeep.e@unifo.in
+                - generic [ref=f2e1301]: 01-12-2026 05:51:01 PM
+              - button "Merged with IPA/3217/2026-27" [ref=f2e1308]
+            - generic [ref=f2e1316]:
+              - generic [ref=f2e1317]: "Bill Details for Mail ID: IPA/3274/2026-27"
+              - paragraph [ref=f2e1319]: This mail has been identified as a follow up of IPA/3217/2026-27
+          - generic [ref=f2e1320]:
+            - generic [ref=f2e1321] [cursor=pointer]:
+              - generic [ref=f2e1323]:
+                - generic "Select 6b0ea527138a2972e3fed3dc" [ref=f2e1327]:
+                  - checkbox "Select 6b0ea527138a2972e3fed3dc" [ref=f2e1328]
+                - generic [ref=f2e1329]: IPA/3269/2026-27
+                - generic [ref=f2e1333]: Automation - JR Upload- LIN Shipment Profile Report
+              - generic [ref=f2e1338]:
+                - generic [ref=f2e1339]: "0"
+                - generic [ref=f2e1347]:
+                  - 'img "Transport mode: Unknown" [ref=f2e1348]'
+                  - generic [ref=f2e1350]: Unknown
+                - generic [ref=f2e1353]: pradeep.e@unifo.in
+                - generic [ref=f2e1356]: 01-12-2026 04:14:48 PM
+              - generic [ref=f2e1359]: "-"
+            - status [ref=f2e1376]: Analysing your shipment…
+          - generic [ref=f2e1377]:
+            - generic [ref=f2e1378] [cursor=pointer]:
+              - generic [ref=f2e1380]:
+                - generic "Select 6b0ea385138a2972e3fed339" [ref=f2e1384]:
+                  - checkbox "Select 6b0ea385138a2972e3fed339" [ref=f2e1385]
+                - generic [ref=f2e1386]: IPA/3262/2026-27
+                - generic [ref=f2e1390]: IPA/404/2026-27
+              - generic [ref=f2e1395]:
+                - generic [ref=f2e1396]: "3"
+                - generic [ref=f2e1404]:
+                  - 'img "Transport mode: Sea" [ref=f2e1405]'
+                  - generic [ref=f2e1410]: Sea
+                - generic [ref=f2e1413]: pradeep.e@unifo.in
+                - generic [ref=f2e1416]: 01-12-2026 04:07:17 PM
+              - button "Follow up of IPA/3222/2026-27" [ref=f2e1423]
+            - generic [ref=f2e1431]:
+              - generic [ref=f2e1432]: "Bill Details for Mail ID: IPA/3262/2026-27"
+              - paragraph [ref=f2e1434]: This mail has been identified as a follow up of IPA/3222/2026-27
+          - generic [ref=f2e1435]:
+            - generic [ref=f2e1436] [cursor=pointer]:
+              - generic [ref=f2e1438]:
+                - generic "Select 6b0ea318138a2972e3fed335" [ref=f2e1442]:
+                  - checkbox "Select 6b0ea318138a2972e3fed335" [ref=f2e1443]
+                - generic [ref=f2e1444]: IPA/3261/2026-27
+                - generic [ref=f2e1448]: IPA/403/2026-27
+              - generic [ref=f2e1453]:
+                - generic [ref=f2e1454]: "5"
+                - generic [ref=f2e1462]:
+                  - 'img "Transport mode: Sea" [ref=f2e1463]'
+                  - generic [ref=f2e1468]: Sea
+                - generic [ref=f2e1471]: pradeep.e@unifo.in
+                - generic [ref=f2e1474]: 01-12-2026 04:05:39 PM
+              - button "Follow up of IPA/3217/2026-27" [ref=f2e1481]
+            - generic [ref=f2e1489]:
+              - generic [ref=f2e1490]: "Bill Details for Mail ID: IPA/3261/2026-27"
+              - paragraph [ref=f2e1492]: This mail has been identified as a follow up of IPA/3217/2026-27
+          - generic [ref=f2e1493]:
+            - generic [ref=f2e1494] [cursor=pointer]:
+              - generic [ref=f2e1496]:
+                - generic "Select 6b0ea0dd138a2972e3fed28b" [ref=f2e1500]:
+                  - checkbox "Select 6b0ea0dd138a2972e3fed28b" [ref=f2e1501]
+                - generic [ref=f2e1502]: IPA/3259/2026-27
+                - generic [ref=f2e1506]: IPA/320/2026-27
+              - generic [ref=f2e1511]:
+                - generic [ref=f2e1512]: "17"
+                - generic [ref=f2e1520]:
+                  - 'img "Transport mode: Sea" [ref=f2e1521]'
+                  - generic [ref=f2e1526]: Sea
+                - generic [ref=f2e1529]: pradeep.e@unifo.in
+                - generic [ref=f2e1532]: 01-12-2026 03:55:45 PM
+              - button "Follow up of IPA/3225/2026-27" [ref=f2e1539]
+            - generic [ref=f2e1547]:
+              - generic [ref=f2e1548]: "Bill Details for Mail ID: IPA/3259/2026-27"
+              - paragraph [ref=f2e1550]: This mail has been identified as a follow up of IPA/3225/2026-27
+          - generic [ref=f2e1551]:
+            - generic [ref=f2e1552] [cursor=pointer]:
+              - generic [ref=f2e1554]:
+                - generic "Select 6b0ea03f138a2972e3fed254" [ref=f2e1558]:
+                  - checkbox "Select 6b0ea03f138a2972e3fed254" [ref=f2e1559]
+                - generic [ref=f2e1560]: IPA/3258/2026-27
+                - generic [ref=f2e1564]: IPA/303/2026-27
+              - generic [ref=f2e1569]:
+                - generic [ref=f2e1570]: "5"
+                - generic [ref=f2e1578]:
+                  - 'img "Transport mode: Sea" [ref=f2e1579]'
+                  - generic [ref=f2e1584]: Sea
+                - generic [ref=f2e1587]: pradeep.e@unifo.in
+                - generic [ref=f2e1590]: 01-12-2026 03:53:25 PM
+              - button "Follow up of IPA/3243/2026-27" [ref=f2e1597]
+            - generic [ref=f2e1605]:
+              - generic [ref=f2e1606]: "Bill Details for Mail ID: IPA/3258/2026-27"
+              - paragraph [ref=f2e1608]: This mail has been identified as a follow up of IPA/3243/2026-27
+          - generic [ref=f2e1609]:
+            - generic [ref=f2e1610] [cursor=pointer]:
+              - generic [ref=f2e1612]:
+                - generic "Select 6b0e9f22138a2972e3fed1e6" [ref=f2e1616]:
+                  - checkbox "Select 6b0e9f22138a2972e3fed1e6" [ref=f2e1617]
+                - generic [ref=f2e1618]: IPA/3255/2026-27
+                - generic [ref=f2e1622]: IPA/235/2026-27
+              - generic [ref=f2e1627]:
+                - generic [ref=f2e1628]: "4"
+                - generic [ref=f2e1636]:
+                  - 'img "Transport mode: Sea" [ref=f2e1637]'
+                  - generic [ref=f2e1642]: Sea
+                - generic [ref=f2e1645]: pradeep.e@unifo.in
+                - generic [ref=f2e1648]: 01-12-2026 03:48:21 PM
+              - button "Follow up of IPA/3230/2026-27" [ref=f2e1655]
+            - generic [ref=f2e1663]:
+              - generic [ref=f2e1664]: "Bill Details for Mail ID: IPA/3255/2026-27"
+              - paragraph [ref=f2e1666]: This mail has been identified as a follow up of IPA/3230/2026-27
+          - generic [ref=f2e1667]:
+            - generic [ref=f2e1668] [cursor=pointer]:
+              - generic [ref=f2e1670]:
+                - generic "Select 6b0e9e06138a2972e3fed12f" [ref=f2e1674]:
+                  - checkbox "Select 6b0e9e06138a2972e3fed12f" [ref=f2e1675]
+                - generic [ref=f2e1676]: IPA/3252/2026-27
+                - generic [ref=f2e1680]: IPA/626/2026-27
+              - generic [ref=f2e1685]:
+                - generic [ref=f2e1686]: "13"
+                - generic [ref=f2e1694]:
+                  - 'img "Transport mode: Sea" [ref=f2e1695]'
+                  - generic [ref=f2e1700]: Sea
+                - generic [ref=f2e1703]: pradeep.e@unifo.in
+                - generic [ref=f2e1706]: 01-12-2026 03:43:38 PM
+              - button "Follow up of IPA/3240/2026-27" [ref=f2e1713]
+            - generic [ref=f2e1721]:
+              - generic [ref=f2e1722]: "Bill Details for Mail ID: IPA/3252/2026-27"
+              - paragraph [ref=f2e1724]: This mail has been identified as a follow up of IPA/3240/2026-27
+          - generic [ref=f2e1725]:
+            - generic [ref=f2e1726] [cursor=pointer]:
+              - generic [ref=f2e1728]:
+                - generic "Select 6b0e9497138a2972e3fecea0" [ref=f2e1732]:
+                  - checkbox "Select 6b0e9497138a2972e3fecea0" [ref=f2e1733]
+                - generic [ref=f2e1734]: IPA/3248/2026-27
+                - generic [ref=f2e1738]: test id populate
+              - generic [ref=f2e1743]:
+                - generic [ref=f2e1744]: "3"
+                - generic [ref=f2e1752]:
+                  - 'img "Transport mode: Sea" [ref=f2e1753]'
+                  - generic [ref=f2e1758]: Sea
+                - generic [ref=f2e1761]: sarathkumar.saravanan@unifo.in
+                - generic [ref=f2e1764]: 01-12-2026 03:03:51 PM
+              - button "Follow up of IPA/3208/2026-27" [ref=f2e1771]
+            - generic [ref=f2e1779]:
+              - generic [ref=f2e1780]: "Bill Details for Mail ID: IPA/3248/2026-27"
+              - paragraph [ref=f2e1782]: This mail has been identified as a follow up of IPA/3208/2026-27
+          - generic [ref=f2e1783]:
+            - generic [ref=f2e1784] [cursor=pointer]:
+              - generic [ref=f2e1786]:
+                - generic "Select 6b0d87ed138a2972e3fe9c1d" [ref=f2e1790]:
+                  - checkbox "Select 6b0d87ed138a2972e3fe9c1d" [ref=f2e1791]
+                - generic [ref=f2e1792]: IPA/3209/2026-27
+                - generic [ref=f2e1796]: org:UNI multi leg testing 2
+              - generic [ref=f2e1801]:
+                - generic [ref=f2e1802]: "2"
+                - generic [ref=f2e1810]:
+                  - 'img "Transport mode: Sea" [ref=f2e1811]'
+                  - generic [ref=f2e1816]: Sea
+                - generic [ref=f2e1819]: kiransundhar.h@unifo.in
+                - generic [ref=f2e1822]: 30-11-2026 07:57:27 PM
+              - button "Follow up of IPA/3154/2026-27" [ref=f2e1829]
+            - generic [ref=f2e1837]:
+              - generic [ref=f2e1838]: "Bill Details for Mail ID: IPA/3209/2026-27"
+              - paragraph [ref=f2e1840]: This mail has been identified as a follow up of IPA/3154/2026-27
+          - generic [ref=f2e1841]:
+            - generic [ref=f2e1842] [cursor=pointer]:
+              - generic [ref=f2e1844]:
+                - generic "Select 6b0d67cf138a2972e3fe95d3" [ref=f2e1848]:
+                  - checkbox "Select 6b0d67cf138a2972e3fe95d3" [ref=f2e1849]
+                - generic [ref=f2e1850]: IPA/3202/2026-27
+                - generic [ref=f2e1854]: Job Report-MOT TEST- LIN Shipment Profile Report
+              - generic [ref=f2e1859]:
+                - generic [ref=f2e1860]: "0"
+                - generic [ref=f2e1868]:
+                  - 'img "Transport mode: Unknown" [ref=f2e1869]'
+                  - generic [ref=f2e1871]: Unknown
+                - generic [ref=f2e1874]: pradeep.e@unifo.in
+                - generic [ref=f2e1877]: 30-11-2026 05:39:48 PM
+              - generic [ref=f2e1880]: "-"
+            - status [ref=f2e1897]: Analysing your shipment…
+          - generic [ref=f2e1898]:
+            - generic [ref=f2e1899] [cursor=pointer]:
+              - generic [ref=f2e1901]:
+                - generic "Select 6b0d6432138a2972e3fe9513" [ref=f2e1905]:
+                  - checkbox "Select 6b0d6432138a2972e3fe9513" [ref=f2e1906]
+                - generic [ref=f2e1907]: IPA/3199/2026-27
+                - generic [ref=f2e1911]: Job Report TEST- LIN Shipment Profile Report
+              - generic [ref=f2e1916]:
+                - generic [ref=f2e1917]: "0"
+                - generic [ref=f2e1925]:
+                  - 'img "Transport mode: Unknown" [ref=f2e1926]'
+                  - generic [ref=f2e1928]: Unknown
+                - generic [ref=f2e1931]: pradeep.e@unifo.in
+                - generic [ref=f2e1934]: 30-11-2026 05:24:46 PM
+              - generic [ref=f2e1937]: "-"
+            - status [ref=f2e1954]: Analysing your shipment…

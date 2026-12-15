@@ -1,0 +1,208 @@
+- generic [active] [ref=f3e1]:
+  - alert [ref=f3e2]
+  - generic [ref=f3e701]:
+    - generic [ref=f3e702]:
+      - banner [ref=f3e704]:
+        - generic [ref=f3e705]:
+          - button "Switch product" [ref=f3e706] [cursor=pointer]
+          - button "Open module navigation" [ref=f3e714] [cursor=pointer]:
+            - generic [ref=f3e715]: Pre Alert Documents
+        - generic [ref=f3e718]:
+          - generic [ref=f3e720]:
+            - 'button "Change color theme (current: Light)" [ref=f3e721] [cursor=pointer]'
+            - button "Campaign" [ref=f3e728] [cursor=pointer]
+            - button "Help" [ref=f3e733] [cursor=pointer]
+            - button "Notifications" [ref=f3e738] [cursor=pointer]
+            - button "Search" [ref=f3e742] [cursor=pointer]
+          - button "User profile menu" [ref=f3e747] [cursor=pointer]:
+            - generic [ref=f3e749]: BA
+      - navigation:
+        - generic [ref=f3e750]:
+          - link "Dashboard" [ref=f3e751] [cursor=pointer]:
+            - /url: /sentinel-nexus/dashboard
+          - link "Emails" [ref=f3e753] [cursor=pointer]:
+            - /url: /sentinel-nexus/email?fresh=1
+    - generic [ref=f3e756]:
+      - generic [ref=f3e759]:
+        - generic [ref=f3e760]:
+          - button "Pre-Alerts (1)" [ref=f3e761] [cursor=pointer]
+          - button "Others (352)" [ref=f3e986] [cursor=pointer]
+          - button "Internal (0)" [ref=f3e766] [cursor=pointer]
+        - generic [ref=f3e769]:
+          - button "Branch Filter" [ref=f3e771] [cursor=pointer]
+          - generic [ref=f3e777]:
+            - button "ID" [ref=f3e778] [cursor=pointer]
+            - textbox "Search by ID" [ref=f3e782]:
+              - /placeholder: Search
+              - text: IPA/3216/2026-27
+            - button "Clear search" [ref=f3e783] [cursor=pointer]
+            - button "Search" [ref=f3e787] [cursor=pointer]
+      - generic [ref=f3e795]:
+        - generic [ref=f3e796]:
+          - generic [ref=f3e798]:
+            - generic "Select all" [ref=f3e801]:
+              - checkbox "Select all" [ref=f3e802] [cursor=pointer]
+            - generic [ref=f3e805]:
+              - paragraph [ref=f3e806]: ID
+              - button [ref=f3e807] [cursor=pointer]
+              - button [ref=f3e811] [cursor=pointer]
+            - generic [ref=f3e818]:
+              - paragraph [ref=f3e819]: Email Subject
+              - button [ref=f3e820] [cursor=pointer]
+              - button [ref=f3e824] [cursor=pointer]
+          - generic [ref=f3e829]:
+            - paragraph [ref=f3e833]: Pages
+            - generic [ref=f3e838]:
+              - paragraph [ref=f3e839]: Mode of Transport
+              - button [ref=f3e841] [cursor=pointer]
+            - paragraph [ref=f3e849]: Missing Docs
+            - generic [ref=f3e854]:
+              - paragraph [ref=f3e855]: From Mail ID
+              - button [ref=f3e856] [cursor=pointer]
+              - button [ref=f3e860] [cursor=pointer]
+            - generic [ref=f3e867]:
+              - paragraph [ref=f3e868]: Email Received Date & Time
+              - button [ref=f3e869] [cursor=pointer]
+              - button [ref=f3e873] [cursor=pointer]
+          - generic [ref=f3e878]:
+            - generic [ref=f3e881]:
+              - paragraph [ref=f3e882]: ETA
+              - button [ref=f3e884] [cursor=pointer]
+            - paragraph [ref=f3e892]: Job Progress
+            - generic [ref=f3e897]:
+              - paragraph [ref=f3e898]: CW Status
+              - button [ref=f3e900] [cursor=pointer]
+            - button "Customize Table View" [ref=f3e907] [cursor=pointer]:
+              - img "Customize View" [ref=f3e908]
+        - generic [ref=f3e910]:
+          - generic [ref=f3e911] [cursor=pointer]:
+            - generic [ref=f3e913]:
+              - generic "Select 6b0e6b2a138a2972e3fec3bf" [ref=f3e917]:
+                - checkbox "Select 6b0e6b2a138a2972e3fec3bf" [ref=f3e918]
+              - generic [ref=f3e919]: IPA/3216/2026-27
+              - generic [ref=f3e923]: IPA/247/2026-27 - Restest
+            - generic [ref=f3e928]:
+              - generic [ref=f3e929]: "13"
+              - generic [ref=f3e937]:
+                - 'img "Transport mode: Air" [ref=f3e938]'
+                - generic [ref=f3e941]: Air
+              - generic [ref=f3e944]: All present
+              - generic [ref=f3e948]: pradeep.e@unifo.in
+              - generic [ref=f3e951]: 01-12-2026 12:05:47 PM
+            - generic [ref=f3e954]:
+              - generic [ref=f3e955]: "-"
+              - generic [ref=f3e960]: 67%
+              - generic [ref=f3e967]: Pending
+          - generic [ref=f3e989]:
+            - heading "Shipment Details" [level=3] [ref=f3e990]
+            - generic [ref=f3e994]:
+              - generic [ref=f3e995]:
+                - generic [ref=f3e997]:
+                  - paragraph [ref=f3e1001]: Record Type
+                  - paragraph [ref=f3e1007]: Job Number
+                - generic [ref=f3e1010]:
+                  - paragraph [ref=f3e1014]: Page Nos.
+                  - paragraph [ref=f3e1020]: Bill No.
+                  - generic [ref=f3e1025]:
+                    - paragraph [ref=f3e1026]: Shipper
+                    - button [ref=f3e1028] [cursor=pointer]
+                  - paragraph [ref=f3e1036]: Shipper ID
+                  - generic [ref=f3e1041]:
+                    - paragraph [ref=f3e1042]: Consignee
+                    - button [ref=f3e1044] [cursor=pointer]
+                  - paragraph [ref=f3e1052]: Consignee ID
+                  - paragraph [ref=f3e1058]: Branch
+                  - paragraph [ref=f3e1064]: Job Type
+                - generic [ref=f3e1067]:
+                  - paragraph [ref=f3e1071]: Status
+                  - paragraph [ref=f3e1077]: Actions
+                  - button "Customize Table View" [ref=f3e1082] [cursor=pointer]:
+                    - img "Customize View" [ref=f3e1083]
+              - generic [ref=f3e1085]:
+                - generic [ref=f3e1087]:
+                  - generic [ref=f3e1088]: House
+                  - button "Job Number" [ref=f3e1096] [cursor=pointer]
+                - generic [ref=f3e1098]:
+                  - generic [ref=f3e1099]: "1"
+                  - generic [ref=f3e1104]: EVLHR038638
+                  - generic [ref=f3e1109]: TECONNEX LTD
+                  - button "Shipper ID" [ref=f3e1118] [cursor=pointer]:
+                    - generic [ref=f3e1119]: TECONNLON
+                  - generic [ref=f3e1122]: TURBO ENERGY PRIVATE LIMITED
+                  - button "Consignee ID" [ref=f3e1131] [cursor=pointer]:
+                    - generic [ref=f3e1132]: TURENEKCP
+                  - generic [ref=f3e1135]: MAA
+                  - generic [ref=f3e1143]: New Job
+                - generic [ref=f3e1152]:
+                  - button "Invoice Mapping Pending" [ref=f3e1156] [cursor=pointer]
+                  - generic [ref=f3e1164]:
+                    - button "View documents" [ref=f3e1165] [cursor=pointer]
+                    - button "Push house to CargoWise (creates the consol job first)" [disabled] [ref=f3e1172]
+                    - button "Approve leg" [disabled] [ref=f3e1177]
+                  - generic [ref=f3e1182] [cursor=pointer]
+              - generic [ref=f3e1189]:
+                - generic [ref=f3e1191]:
+                  - generic [ref=f3e1192]: House
+                  - button "Job Number" [ref=f3e1200] [cursor=pointer]
+                - generic [ref=f3e1202]:
+                  - generic [ref=f3e1203]: "1"
+                  - generic [ref=f3e1208]: EVLHR038505
+                  - generic [ref=f3e1213]: JET PRESS LTD
+                  - button "Shipper ID" [ref=f3e1222] [cursor=pointer]:
+                    - generic [ref=f3e1223]: JETPRELON
+                  - generic [ref=f3e1226]: TURBO ENERGY PRIVATE LIMITED
+                  - button "Consignee ID" [ref=f3e1235] [cursor=pointer]:
+                    - generic [ref=f3e1236]: TURENEKCP
+                  - generic [ref=f3e1239]: MAA
+                  - generic [ref=f3e1247]: New Job
+                - generic [ref=f3e1256]:
+                  - button "Invoice Mapping Pending" [ref=f3e1260] [cursor=pointer]
+                  - generic [ref=f3e1268]:
+                    - button "View documents" [ref=f3e1269] [cursor=pointer]
+                    - button "Push house to CargoWise (creates the consol job first)" [disabled] [ref=f3e1276]
+                    - button "Approve leg" [disabled] [ref=f3e1281]
+                  - generic [ref=f3e1286] [cursor=pointer]
+              - generic [ref=f3e1293]:
+                - generic [ref=f3e1295]:
+                  - generic [ref=f3e1296]: House
+                  - button "Job Number" [ref=f3e1304] [cursor=pointer]
+                - generic [ref=f3e1306]:
+                  - generic [ref=f3e1307]: "1"
+                  - generic [ref=f3e1312]: EVLHR038639
+                  - generic [ref=f3e1317]: TECONNEX LTD
+                  - button "Shipper ID" [ref=f3e1326] [cursor=pointer]:
+                    - generic [ref=f3e1327]: TECONNLON
+                  - generic [ref=f3e1330]: TURBO ENERGY PRIVATE LIMITED
+                  - button "Consignee ID" [ref=f3e1339] [cursor=pointer]:
+                    - generic [ref=f3e1340]: TURENEARK
+                  - generic [ref=f3e1343]: MAA
+                  - generic [ref=f3e1351]: New Job
+                - generic [ref=f3e1360]:
+                  - button "Invoice Mapping Pending" [ref=f3e1364] [cursor=pointer]
+                  - generic [ref=f3e1372]:
+                    - button "View documents" [ref=f3e1373] [cursor=pointer]
+                    - button "Push house to CargoWise (creates the consol job first)" [disabled] [ref=f3e1380]
+                    - button "Approve leg" [disabled] [ref=f3e1385]
+                  - generic [ref=f3e1390] [cursor=pointer]
+              - generic [ref=f3e1397]:
+                - generic [ref=f3e1399]:
+                  - generic [ref=f3e1400]: House
+                  - button "Job Number" [ref=f3e1408] [cursor=pointer]
+                - generic [ref=f3e1410]:
+                  - generic [ref=f3e1411]: "1"
+                  - generic [ref=f3e1416]: EVLHR038640
+                  - generic [ref=f3e1421]: JET PRESS LTD
+                  - button "Shipper ID" [ref=f3e1430] [cursor=pointer]:
+                    - generic [ref=f3e1431]: JETPRELON
+                  - generic [ref=f3e1434]: TURBO ENERGY PRIVATE LIMITED
+                  - button "Consignee ID" [ref=f3e1443] [cursor=pointer]:
+                    - generic [ref=f3e1444]: TURENEKCP
+                  - generic [ref=f3e1447]: MAA
+                  - generic [ref=f3e1455]: New Job
+                - generic [ref=f3e1464]:
+                  - button "Invoice Mapping Pending" [ref=f3e1468] [cursor=pointer]
+                  - generic [ref=f3e1476]:
+                    - button "View documents" [ref=f3e1477] [cursor=pointer]
+                    - button "Push house to CargoWise (creates the consol job first)" [disabled] [ref=f3e1484]
+                    - button "Approve leg" [disabled] [ref=f3e1489]
+                  - generic [ref=f3e1494] [cursor=pointer]

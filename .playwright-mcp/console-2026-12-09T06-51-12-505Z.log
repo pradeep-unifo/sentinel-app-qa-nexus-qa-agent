@@ -1,0 +1,11 @@
+[  417271ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://api.uat.nexus.sentinel.unifo.in/api/nexus/v1/shipments/6b18f0aa2524ad0b6b573d61/cargowise/pushed-xml?form=house&houseIndex=0:1
+[  424564ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://api.uat.nexus.sentinel.unifo.in/api/nexus/v1/shipments/6b18f0aa2524ad0b6b573d61/cargowise/pushed-xml?form=house&houseIndex=0:1
+[  489873ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://api.uat.nexus.sentinel.unifo.in/api/nexus/v1/shipments/6b18f0aa2524ad0b6b573d61/cargowise/pushed-xml?form=consol:1
+[  587019ms] [ERROR] Failed to load resource: the server responded with a status of 502 () @ https://api.uat.nexus.sentinel.unifo.in/api/nexus/v1/emails?limit=100&offset=0&excludeContinuations=true&relevancy=prealert&displayId=IPA%2F310%2F2026-27:1
+[  662837ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://api.uat.nexus.sentinel.unifo.in/api/nexus/v1/shipments/6b18f0aa2524ad0b6b573d61/cargowise/pushed-xml?form=house&houseIndex=0:1
+[  688561ms] [ERROR] Failed to load resource: the server responded with a status of 502 () @ https://api.uat.nexus.sentinel.unifo.in/api/nexus/v1/emails/6b18f07b9ce473fe83951fa3:1
+[172980943ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://api.uat.nexus.sentinel.unifo.in/api/nexus/v1/emails?limit=1&offset=0&includeContinuations=true&relevancy=non_prealert%2Cpending:1
+[172980943ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://api.uat.nexus.sentinel.unifo.in/api/nexus/v1/emails?limit=1&offset=0&relevancy=internal:1
+[172980946ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://api.uat.nexus.sentinel.unifo.in/api/nexus/v1/emails?limit=100&offset=0&excludeContinuations=true&relevancy=prealert&displayId=IPA%2F310%2F2026-27:1
+[172980952ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://api.uat.nexus.sentinel.unifo.in/api/nexus/v1/emails?limit=1&offset=0&excludeContinuations=true&relevancy=prealert&displayId=IPA%2F310%2F2026-27:1
+[172980952ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://api.uat.nexus.sentinel.unifo.in/api/nexus/v1/notifications?unread=true&limit=20:1
