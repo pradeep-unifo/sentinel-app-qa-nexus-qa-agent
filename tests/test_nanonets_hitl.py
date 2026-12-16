@@ -90,3 +90,19 @@ def test_real_field_names_air_and_sea():
     assert H.find_value(sea, "Routing", "Port Of Loading")[0] == "Port_of_Loading"
     assert H.find_value(sea, "Notify Party", "Name")[0] == "Notify_party_name"
     assert H.find_value(sea, "Shipment", "Load Term")[0] == "Load_Type"
+
+
+def test_delivery_party_and_empty_nanonets():
+    assert H.find_value({"DeliveryName": "ACME"}, "For Delivery Details", "Name")[0] == "DeliveryName"
+    rows = [{"section": "Shipment Route", "label": "Vessel Name", "doc": "X", "nexus": "Y", "verdict": "FAIL"}]
+    H.annotate(rows, {}, doc_key="doc", nexus_key="nexus", result_key="verdict")
+    assert rows[0]["defect_class"] == H.NO_FIELDS
+
+
+def test_segment_n_reads_its_own_nanonets_field():
+    """Sl 55 (IPA/3439, 14-Dec): Segment 2 Flight Number was compared with FlightNo1 and wrongly called a Nexus issue."""
+    nn = {"FlightNo1": "AI142", "FlightNo2": "Al441", "FlightDate1": "15", "FlightDate2": "17", "Transit1": "DEL", "Transit2": "BOM"}
+    assert H.find_value(nn, "Segment 2", "Flight Number") == ("FlightNo2", "Al441")
+    assert H.find_value(nn, "Segment 1", "Flight Number") == ("FlightNo1", "AI142")
+    assert H.find_value(nn, "Segment 2", "Flight Date") == ("FlightDate2", "17")
+    assert H.classify("AI441", "Al441", "Al441") == "Nanonets issue"

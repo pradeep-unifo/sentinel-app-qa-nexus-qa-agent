@@ -333,3 +333,24 @@ def test_viewer_guard_stops_when_another_job_is_open():
     guard(None, [], "Master (098-45997836)")                                           # nothing listed: nothing to compare against
     with pytest.raises(RuntimeError, match="another job is open"):
         guard(None, "SLLQDJAI611765", "Master (098-45997836)")
+
+
+def test_nexus_to_document_keeps_fail_when_document_value_is_printed():
+    """Sl 55 (14-Dec): HAWB prints AI441/17, Nexus shows 'Al441' (lowercase L). The document value is on the page, so the row stays
+    FAIL with both values; it must not become '(not available in the document)'."""
+    from nexus_agent.false_alarm import guard
+    page = "To DEL By First Carrier AI to BOM by AI Requested Flight/Date AI142/15 AI441/17 MUMBAI AIRPORT, INDIA"
+    rows = [{"field": "Segment 2 · Flight Number", "section": "Segment 2", "label": "Flight Number",
+             "expected_from_document": "AI441", "shown_in_nexus": "Al441", "result": "FAIL", "note": ""}]
+    MC.nexus_to_document(rows, page)
+    guard(rows, page, None)
+    assert rows[0]["result"] == "FAIL" and rows[0]["expected_from_document"] == "AI441"
+
+
+def test_nexus_to_document_still_reviews_a_misread_document_value():
+    """No new false alarm: when neither value is on the page (checker misread), the old REVIEW behaviour stays."""
+    page = "Requested Flight/Date AI142/15"
+    rows = [{"field": "Segment 2 · Flight Number", "section": "Segment 2", "label": "Flight Number",
+             "expected_from_document": "XX999", "shown_in_nexus": "Al441", "result": "FAIL", "note": ""}]
+    MC.nexus_to_document(rows, page)
+    assert rows[0]["result"] == "REVIEW" and rows[0]["expected_from_document"] == "(not available in the document)"

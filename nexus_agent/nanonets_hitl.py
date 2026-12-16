@@ -25,6 +25,7 @@ log = logging.getLogger(__name__)
 DOC_TYPES = frozenset({"MAWB", "HAWB", "MBL", "HBL"})            # Master / House only
 CLASSES = ("Nanonets issue", "Nexus issue", "Passed")
 NOT_FOUND = "Nanonets value not found"
+NO_FIELDS = "Nanonets returned no fields"          # the HITL page showed no extracted fields for this document
 HITL_BUTTON = re.compile(r"Verify \(HITL\)")
 MAX_ROWS = 25                                                    # per document: more means a checker / layout problem
 
@@ -49,7 +50,7 @@ SYNONYMS = {                       # keys = Nanonets field names seen on the HIT
     "containerqty": ["containerqty", "noofcontainers"], "precarriageby": ["precarriageby", "precarriage"],
     "dateofwaybill": ["dateofissue", "issuedate", "date"], "placeanddateofissue": ["placeofissue", "placeanddateofissue"],
 }
-PARTIES = ("shipper", "consignee", "notify", "freightforwarder", "agent")
+PARTIES = ("shipper", "consignee", "notify", "delivery", "freightforwarder", "agent")
 
 
 def key(s: str) -> str:
@@ -66,8 +67,11 @@ def _base(nn_label: str) -> tuple[str, str]:
 
 
 def find_value(nn: dict[str, str], section: str, label: str) -> tuple[str | None, str | None]:
-    """Nanonets (field, value) for a Nexus row (section + label), or (None, None). Segment fields: the first segment (…1)."""
+    """Nanonets (field, value) for a Nexus row (section + label), or (None, None). 'Segment N' rows -> the field ending in N
+    (Segment 2 Flight Number -> FlightNo2); any other section -> the first segment (…1)."""
     sec, lab = key(section), key(label)
+    m = re.search(r"segment\s*(\d)", str(section or ""), re.I)
+    want = m.group(1) if m else "1"
     party = next((p for p in PARTIES if sec.startswith(p) or p in sec), "")
     best, score = None, 0
     for f in nn:
@@ -83,7 +87,8 @@ def find_value(nn: dict[str, str], section: str, label: str) -> tuple[str | None
             s = 7
         elif not party and not p and len(lab) >= 5 and (lab in b or b in lab):
             s = 4
-        if s and re.search(r"[2-9]$", f):                   # later segments only when nothing else fits
+        n = re.search(r"([1-9])$", f)
+        if s and n and n.group(1) != want:                 # another segment's field only when nothing else fits
             s -= 3
         if s > score:
             best, score = f, s
@@ -265,7 +270,7 @@ def annotate(rows: list[dict], nn: dict[str, str], *, doc_key: str, nexus_key: s
         label = (r.get("label") or str(r.get("field", "")).split("·")[-1]).strip()
         f, v = find_value(nn, r.get("section", ""), label)
         r["nanonets_field"], r["nanonets_value"] = f or "", v if v is not None else ""
-        r["defect_class"] = classify(r.get(doc_key), r.get(nexus_key), v, found=f is not None, page_text=page_text)
+        r["defect_class"] = NO_FIELDS if not nn else classify(r.get(doc_key), r.get(nexus_key), v, found=f is not None, page_text=page_text)
         if frame is not None and shot is not None and folder is not None and f:
             try:
                 frame.evaluate(_SCROLL_JS, 0)

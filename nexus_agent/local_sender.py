@@ -11,6 +11,7 @@ import time
 from datetime import datetime
 from dataclasses import dataclass, field
 from email.message import EmailMessage
+from email.utils import make_msgid
 from pathlib import Path
 
 from .config import Config
@@ -52,6 +53,7 @@ def build_message(path, to_addr: str, subject: str, ref: str, priority: str = ""
     `path` is one file, or a list of files sent together in one email ('as received': a real pre-alert carries all its documents)."""
     paths = list(path) if isinstance(path, (list, tuple)) else [path]
     msg = EmailMessage()
+    msg["Message-ID"] = make_msgid()
     msg["To"] = to_addr
     msg["Subject"] = subject
     if priority.lower() == "high":
@@ -257,6 +259,8 @@ class LocalSender:
         if not dry_run and (self.cfg.unset(to) or "@" not in str(to)):
             raise RuntimeError(f"no recipient mailbox for tenant '{self.cfg.tenant}' (gmail.forward_to = '{to}'): nothing was sent")
         gap = int(self.ld.get("email_gap_seconds", 0))
+        reply_cases = {str(c).upper() for c in (self.ld.get("reply_cases") or [])}
+        first_of: dict[str, dict] = {}         # reply case -> its first email (subject, threadId, Message-ID): later emails reply to it
         sent_one = False                       # emails go strictly one by one: Nexus groups them wrongly when they arrive together
         for it in self.pending(refs, force or resend, only):
             sc = it.screening
@@ -275,10 +279,16 @@ class LocalSender:
                     log.warning("    SCREENING FAILED: %s not sent (fix the file or use --force)", it.path.name)
                     row["status"] = "SCREENING_FAILED"
                     continue
+            parent = first_of.get((it.case or "").upper()) if (it.case or "").upper() in reply_cases else None
+            if parent:                         # a true reply: 'Re: <first subject>', same Gmail thread, In-Reply-To / References set
+                it.subject = row["subject"] = "Re: " + parent["subject"]
             pa = PreAlert(ref=it.ref, subject=it.subject, attachment_count=len(it.paths or [it.path]))
             row["status"] = "DRY_RUN" if dry_run else "SENT"
             if dry_run:
-                log.info("[dry-run] would send '%s' (%s) to %s", it.subject, ", ".join(p.name for p in (it.paths or [it.path])), to)
+                log.info("[dry-run] would send '%s' (%s) to %s%s", it.subject, ", ".join(p.name for p in (it.paths or [it.path])), to,
+                         " as a REPLY in the thread of the case's first email" if parent else "")
+                if (it.case or "").upper() in reply_cases and not parent:
+                    first_of[(it.case or "").upper()] = {"subject": it.subject, "thread": "", "msgid": ""}
             else:
                 wait = int((self.ld.get("case_email_gap_seconds") or {}).get(it.case, gap))     # a case can need a longer gap than the default
                 if sent_one and wait:
@@ -287,15 +297,23 @@ class LocalSender:
                 self.fwd = self.fwd or GmailForwarder(self.cfg, self.store)
                 users = self.fwd.svc.users()
                 msg = build_message(it.paths or it.path, to, it.subject, it.ref, self.ld.get("priority", ""), self.org_line())
+                if parent and parent["msgid"]:
+                    msg["In-Reply-To"] = parent["msgid"]
+                    msg["References"] = parent["msgid"]
                 try:
                     with _SendGate(self.cfg, gap):
-                        resp = self._send_once(users, msg, it.subject)
+                        resp = self._send_once(users, msg, it.subject, thread_id=(parent or {}).get("thread") or None)
                 except Exception as exc:  # one failed email must not stop the other cases
                     log.error("SEND FAILED for '%s': %s", it.subject, exc)
                     row["status"] = "SEND_FAILED"
                     row["warnings"] = f"send failed: {exc}"
                     continue
                 pa.gmail_id = resp["id"]
+                if (it.case or "").upper() in reply_cases and not parent:
+                    first_of[(it.case or "").upper()] = {"subject": it.subject, "thread": resp.get("threadId", ""),
+                                                          "msgid": self._message_id(users, resp["id"]) or msg.get("Message-ID", "")}
+                elif parent:
+                    log.info("sent as a reply (thread %s, In-Reply-To %s)", resp.get("threadId", parent["thread"]), parent["msgid"])
                 try:
                     users.messages().modify(userId="me", id=resp["id"],
                                             body={"addLabelIds": [self.fwd._label_id()]}).execute()
@@ -311,11 +329,23 @@ class LocalSender:
             sent.append(pa)
         return sent
 
-    def _send_once(self, users, msg: EmailMessage, subject: str, attempts: int = 3) -> dict:
+    @staticmethod
+    def _message_id(users, gmail_id: str) -> str:
+        """The Message-ID header Gmail gave the sent email ('' when it cannot be read): a reply's In-Reply-To must name it."""
+        try:
+            got = users.messages().get(userId="me", id=gmail_id, format="metadata", metadataHeaders=["Message-ID"]).execute()
+            return next((h["value"] for h in got.get("payload", {}).get("headers", []) if h["name"].lower() == "message-id"), "")
+        except Exception as exc:
+            log.warning("could not read the Message-ID of %s: %s", gmail_id, exc)
+            return ""
+
+    def _send_once(self, users, msg: EmailMessage, subject: str, attempts: int = 3, thread_id: str | None = None) -> dict:
         """Send, retrying on timeouts. A timed-out send may still have gone out, so look in Sent
-        for the subject before every retry to avoid a duplicate in Nexus."""
+        for the subject before every retry to avoid a duplicate in Nexus. thread_id: send into that Gmail thread (a reply)."""
         self.cfg.assert_tenant_allowed()                  # tenant lock (config/safety.yaml): no email to a locked tenant
         body = {"raw": base64.urlsafe_b64encode(msg.as_bytes()).decode()}
+        if thread_id:
+            body["threadId"] = thread_id
         for n in range(1, attempts + 1):
             try:
                 return users.messages().send(userId="me", body=body).execute()

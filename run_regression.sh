@@ -20,7 +20,7 @@ while [ $# -gt 0 ]; do
     --no-wait) wait=(--interval 0) ;;
     --no-force) force=() ;;
     --no-preflight) nopf=(--no-preflight) ;;
-    REG-*|SEA-REG-*|SEA-JPN-*|JPN-AIR-*|SEA-DXB-*|DXB-*|AMF-*|MH-*|SEA-MH-*|SEA-RT-*|DBL-*|UNR-*) cases+=("$a") ;;
+    REG-*|SEA-REG-*|SEA-JPN-*|JPN-AIR-*|SEA-DXB-*|DXB-*|AMF-*|MH-*|SEA-MH-*|SEA-RT-*|DBL-*|UNR-*|RT-*) cases+=("$a") ;;
     *) echo "unknown argument: $a"; exit 2 ;;
   esac
 done

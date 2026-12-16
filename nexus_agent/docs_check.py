@@ -348,7 +348,7 @@ def check_docs_one(cfg: Config, ui: UatPages, store: Store, case: Case, wait_sec
                             from .false_alarm import guard
                             guard(rows, raw, v.get("location_codes"))
                             from .field_shots import capture
-                            capture(ui, rows, evidence, kind.lower())
+                            capture(ui, rows, evidence, kind.lower(), cfg=cfg)
                             res["verdict"] = "FAIL" if any(r["result"] == "FAIL" for r in rows) or gap == "FAIL" else "KNOWN"
                             continue
                     res["message"] = f"{kind.lower()} expected under {under} but Nexus has none linked"
@@ -369,7 +369,7 @@ def check_docs_one(cfg: Config, ui: UatPages, store: Store, case: Case, wait_sec
             from .false_alarm import guard
             guard(res["rows"], raw, v.get("location_codes"))
             from .field_shots import capture
-            capture(ui, res["rows"], evidence, kind.lower())    # field evidence in the run itself
+            capture(ui, res["rows"], evidence, kind.lower(), cfg=cfg)    # field evidence in the run itself
             res["verdict"] = "FAIL" if any(r["result"] == "FAIL" for r in res["rows"]) else "PASS"
         except SessionExpired:
             raise

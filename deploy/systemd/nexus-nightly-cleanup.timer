@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the Nexus QA nightly cleanup every evening (Mon-Sat 20:30 IST)
+
+[Timer]
+OnCalendar=Mon..Sat 20:30 Asia/Kolkata
+# a missed evening is NOT replayed next morning: it must never run into the morning regression
+Persistent=false
+Unit=nexus-nightly-cleanup.service
+
+[Install]
+WantedBy=timers.target

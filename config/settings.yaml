@@ -64,7 +64,8 @@ local_docs:
   subject_org_format: ' | org : {org}'   # how the Org Code is written at the end of the subject (user, 25 Nov 2026)
   body_org_code: true                      # first body line 'org : <Org Code>': one shared mailbox, Nexus routes by it
   body_org_format: 'Org:{org}'   # exactly as Logisteed's own pre-alerts write it (e.g. 'Org:LJP', reference IPA/7 in Japan)
-  same_subject_cases: {UNR-001: {ref: FJ-0003315, types: 'MASTER+MANIFEST+HOUSE'}}   # every email of these cases carries ONE identical subject
+  same_subject_cases: {UNR-001: {ref: FJ-0003315, types: 'MASTER+MANIFEST+HOUSE'}, RT-281: {ref: FJ-0002020, types: 'MASTER+HOUSE+INVOICE'}}   # every email of these cases carries ONE identical subject
+  reply_cases: [RT-281]               # 2nd+ email of these cases is a TRUE reply to the first: "Re: <subject>", same Gmail thread, In-Reply-To/References (UAT row 281, 15 Dec 2026)
   priority: high                      # sets X-Priority / Importance headers on every email
   # The same documents are used again and again for regression, so nothing is moved or hidden after sending.
   archive_after_send: false           # true = move each sent file to <root>/sent_dir/<REF>/ (sent_dir: sent)
@@ -144,6 +145,10 @@ testsuite:
     - {id: DBL-001, scenario: 'Air Direct BL (Master only, MAWB 406-91177402, SZX to DEL, consignee not FLYJAC/LOGISTEED): House must be auto-created from the Master', docs: 'Master only (no House document)', sample_ref: 406-91177402}
     - {id: SEA-MH-001, scenario: 'Sea multi-house consolidated (1 Master + 2 Houses, one House with an attachment page)', docs: 'Master + 2 House (multi-house, consolidated)', sample_ref: FJ-0001314}
     - {id: SEA-RT-270, scenario: 'Bug row 270 re-test: Sea MBL sent first, HBL sent separately afterwards (HBL must link to the existing Master)', docs: 'MBL then HBL (separate emails)', sample_ref: FJ-0002245}
+    - {id: RT-054, scenario: 'India Sl 54 re-test: Air HAWB printing the MAWB with letters (176 SFO 6651 5584); Nexus must store 176-66515584', docs: 'House only', sample_ref: AH26110041}
+    - {id: RT-263, mode: email, scenario: 'UAT bug row 263 re-test (as received): Sea HBL BCNMAA06983 + HBL 1605213872 + invoice + 61666 in ONE email; the invoice continuation page must be linked to the House invoice, not Duplicate', docs: 'HBL x2 + Invoice + document (one email)', sample_ref: BCNMAA06983}
+    - {id: RT-269, mode: consolidated, scenario: 'UAT bug row 269 re-test: Sea single consolidated document; only the right invoices under House 264580227, Packing List No filled', docs: 'Master + House + Invoice + Packing List (consolidated)', sample_ref: FJ-0002858}
+    - {id: RT-281, mode: individual, scenario: 'UAT bug row 281 re-test: second email with the SAME subject carries a different shipment; it must not become a job in both Pre-Alerts and Others', docs: 'consolidated FJ-0002020, then consolidated FJ-0002321 (same subject)', sample_ref: FJ-0002020}
     - {id: UNR-001, scenario: 'Valid multi-document PDF sent first, then an UNRELATED document in the same email subject (the unrelated one must not be mapped into the job)', docs: 'Master + Manifest + House, then an unrelated PDF (same subject)', sample_ref: FJ-0003315}
   sample_ref_overrides: {REG-011: FJ-0001012}     # REG-011's sample is split from the FJ-0001012 PDF (+ a dummy document), so the subject uses that FJ number
   samples_dir: samples/india                      # samples/india/_inbox/ (downloads) and samples/india/<CASE>/ (library); Dubai / Japan: samples/dubai, samples/japan
@@ -177,6 +182,13 @@ testsuite_sea:
     expected_result: 'Expected Result'
     quadance_job: 'Sample Files'
     nexus_job: 'Last Known Nexus Job'
+
+# Re-test evidence (15-Dec-2026): while a bug row waits for QA (dev Status Resolved / Development Completed, Re-test status blank or
+# 'Development Completed'), its fields below that PASS are outlined GREEN and screenshotted in the same pass (one picture per section).
+# check = master | house | invoice | packing | manifest | debitnote (the field_shots prefix); fields = 'Section · Label' patterns (* allowed).
+retest_watch:
+  - {bug: 'India Sl 55', sheet: 1hB7HAfvRMvMVPLBUIv-o5AYIeeMQ550qFGVaL2weiEI, tab: India Tenant Bug List, sl: '55',
+     cases: [REG-007, REG-003], check: house, fields: ['Flight Route · *', 'Segment 1 · *', 'Segment 2 · *']}
 
 validation:
   nanonets_hitl: true            # Master/House FAIL/REVIEW -> read the Nanonets value on the Verify (HITL) page (read-only; spec 13-Dec)
@@ -251,3 +263,16 @@ air_manifest_scenarios:
     AMF-006: {fj: FJ-0003221, master: 098-32197163, houses: [HY202611020]}
     AMF-007: {fj: 020-02468826, master: 020-02468826, houses: [TWW-00221556]}      # no FJ number given: reference = Master number
     AMF-008: {fj: 232-17354245, master: 232-17354245, houses: [CHJE262209]}
+
+nightly_cleanup:
+  # India UNI UAT only (approved 15-Dec-2026): every evening after the regression, delete developer/teammate copies of our regression
+  # samples and the agent's own rows of days whose evidence is in Drive. ./nx nightly-cleanup; logs in runs/_cleanup/<date>/.
+  enabled: true
+  mode: dry_run                 # dry_run = list only; switch to execute ONLY after the QA owner has confirmed a dry-run list
+  base_url: https://uat.sentinel.unifo.in
+  max_deletes: 40               # more qualifying jobs than this in one night = nothing is deleted (a wrong search must not delete too much)
+  protect_ipas: [IPA/3577/2026-27, IPA/3578/2026-27]   # jobs never to delete; 3577/3578 = RT-281 true-reply test of 15-Dec (held by the QA owner)
+  skip_cases: [REG-016]         # cases whose copies are not looked for
+  bug_tabs:                     # jobs named in an OPEN row of these tabs are kept (bug evidence a developer may still need)
+    - {spreadsheet_id: 1hB7HAfvRMvMVPLBUIv-o5AYIeeMQ550qFGVaL2weiEI, tab: India Tenant Bug List}
+    - {spreadsheet_id: 1jZoh-xbEiENFSZN1t2Bh9fRfMlztY3Oaf-tJX939uBE, tab: UAT Functionality Bugs}

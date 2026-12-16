@@ -241,6 +241,12 @@ def _main(argv: list[str] | None = None) -> int:
     dl.add_argument("--sender", default="", help="only rows sent from this mail id are deleted; others are listed for your confirmation")
     dl.add_argument("--bill", action="append", default=[], help="a bill number of the case to also look for (when it has no pre-alert of its own to read it from); repeatable")
     dl.add_argument("--headless", action="store_true", help="hide the browser (default: shown)")
+    nc = sub.add_parser("nightly-cleanup", help="India UNI only: delete developer copies of our regression samples and the agent's own rows of finished days "
+                                                 "(mode from settings nightly_cleanup.mode; logs in runs/_cleanup/<date>/)")
+    nc.add_argument("--dry-run", action="store_true", help="only list what would be deleted (always wins over the settings mode)")
+    nc.add_argument("--headless", action="store_true", help="hide the browser (default: shown)")
+    nc.add_argument("--execute", action="store_true", help="delete now even if the settings mode is dry_run (use after the QA owner confirmed the list)")
+    nc.add_argument("--only", default="", help="comma-separated confirmed jobs (IPA/n/yyyy-yy); every other job found is skipped")
     pu = sub.add_parser("post-update", help="draft today's update, show it, and post it to Zoho Cliq / Sprints after your answer")
     pu.add_argument("--date", help="yyyy-mm-dd (default: today)")
     pu.add_argument("--file", help="post this text file instead of the automatic draft (e.g. state/zoho_update.md)")
@@ -539,6 +545,11 @@ def _main(argv: list[str] | None = None) -> int:
             return CL.run(cfg, args.cases, dry_run=args.dry_run, headless=args.headless, bills=args.bill, sender=args.sender)
         except ValueError as exc:
             print(exc); return 2
+
+    if args.cmd == "nightly-cleanup":
+        from . import nightly_cleanup as NC
+        only = [x.strip() for x in args.only.split(",") if x.strip()] or None
+        return NC.run(cfg, dry_run=args.dry_run or None, headless=args.headless, execute=args.execute, only=only)
 
     if args.cmd == "post-update":
         from . import zoho_post as Z

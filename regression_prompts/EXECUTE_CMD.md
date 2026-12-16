@@ -272,3 +272,10 @@ No second visit to Nexus for screenshots. Unresolved Documents rows are read one
 - Output: `runs/consolidated/<date>/SET-<hash>/report/index.html` + data.json + evidence-index.json; the same selection is written once,
   a new selection gets a new folder. Days before run IDs show as 'day results (before run IDs)', rebuilt read-only from the CSVs.
 - `run_parallel.sh` ends with one dashboard of its tenants' runs.
+
+## Nightly cleanup (India UNI UAT only, approved 15-Dec-2026)
+- `./nx nightly-cleanup --dry-run` lists what would be deleted (read-only); `./nx nightly-cleanup` uses `nightly_cleanup.mode` in config/settings.yaml (`dry_run` until the QA owner confirms a list, then `execute`).
+- Deletes developer/teammate copies of our regression samples (found by the samples' bill numbers, FJ refs and earlier job ids) and the agent's own rows of days whose evidence is in Drive. Keeps: jobs named in open rows of the India / UAT Functionality bug tabs, `protect_ipas`, anything not matching a sample.
+- Refuses (exit 2) unless tenant india / org UNI / uat / the configured URL, safety.yaml locked to [india], no regression command running and no unfinished India run today. More than `max_deletes` qualifying jobs = nothing deleted (exit 3).
+- Logs: runs/_cleanup/<date>/<time>/cleanup.log, cleanup.csv, cleanup.json, screens/ (identified / deleted / skipped with reason / failed). Summary line in docs/PROGRESS_LOG.md.
+- Timer: `deploy/systemd/install_nightly_cleanup.sh` (Mon-Sat 20:30 IST, user systemd, headed; a missed evening is not replayed). Stop: `systemctl --user disable --now nexus-nightly-cleanup.timer`.
