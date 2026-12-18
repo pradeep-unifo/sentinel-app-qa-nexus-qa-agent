@@ -1,0 +1,30 @@
+13:44:24 Gate: Phase 1 FOUND at 17-12-2026 13:42:07: IPA/70/2026-27
+13:44:24 Job Report: JR_Report_SEA_IPA-69_RuleC.xlsx (1 job row(s), MOT SEA; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})
+13:44:30 Pre-Alerts tab: 34 job(s) listed (34 with a readable MOT)
+13:44:30 Pick rule: only pre-alerts of MOT SEA (--mot)
+13:44:30 Picked IPA/31/2026-27 | SEA-REG-009 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0002952 | CONSOLIDATED (MASTER+HOUSE) | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:44:34   screening IPA/31/2026-27: Master already has Job Number - | House already has Job Number - -> not used
+13:44:34   skipped IPA/31/2026-27 (see the screening line above); trying another
+13:44:38 Picked IPA/60/2026-27 | Re: Master Draft using House - SEA | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:44:42   screening IPA/60/2026-27: Master no Master row | House already has Job Number SSLIN0001068 -> not used
+13:44:42   skipped IPA/60/2026-27 (see the screening line above); trying another
+13:44:46 Picked IPA/28/2026-27 | SEA-REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0018972 | CONSOLIDATED (HOUSE+INVOICE+DEBIT NOTE) | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:44:56   screening IPA/28/2026-27: Master already has Job Number - | House already has Job Number - -> not used
+13:44:56   skipped IPA/28/2026-27 (see the screening line above); trying another
+13:45:00 Picked IPA/30/2026-27 | SEA-REG-008 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001498 | CONSOLIDATED (MASTER) | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:45:14   skipped IPA/30/2026-27 (see the screening line above); trying another
+13:45:18 Picked IPA/25/2026-27 | SEA-REG-003 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001318 | CONSOLIDATED (MASTER+HOUSE) | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:45:22   screening IPA/25/2026-27: Master already has Job Number - | House already has Job Number - -> not used
+13:45:22   skipped IPA/25/2026-27 (see the screening line above); trying another
+13:45:26 Picked IPA/62/2026-27 | Job Report automation | Pre-Alert SEA - Consolidate JR Doc | CONSOLIDATED | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:45:29   screening IPA/62/2026-27: Master already has Job Number CSEIN0007001 | House already has Job Number - -> not used
+13:45:29   skipped IPA/62/2026-27 (see the screening line above); trying another
+13:45:34 Picked IPA/29/2026-27 | SEA-REG-007 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001393 | CONSOLIDATED (MASTER+HOUSE) | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:45:38   screening IPA/29/2026-27: Master already has Job Number - | House already has Job Number - -> not used
+13:45:38   skipped IPA/29/2026-27 (see the screening line above); trying another
+13:45:42 Picked IPA/49/2026-27 | SEA-JRT-061A | QA agent trigger / Don't delete / Regression testing | Pre-Alert PASU6473325060 | INDIVIDUAL | MASTER | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:45:45   screening IPA/49/2026-27: Master already has Job Number CSLJP0002373 | House no House row -> not used
+13:45:45   skipped IPA/49/2026-27 (see the screening line above); trying another
+13:45:45 RESULT: REVIEW - every pre-alert tried (IPA/31/2026-27, IPA/60/2026-27, IPA/28/2026-27, IPA/30/2026-27, IPA/25/2026-27, IPA/62/2026-27, IPA/29/2026-27, IPA/49/2026-27) already had a job chosen or lacked a Master or House row; none was usable
+13:45:46 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT_PROD_LIN.html
+13:45:46 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261217_134424

@@ -1,0 +1,5 @@
+12:19:37 Plan: send doc10926720261113153240.pdf to uat.prealert.nexus@unifo.in | subject: Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED | body first line: Org:UNI
+12:19:37       then wait for the pre-alert in the Pre-Alerts tab (up to 12 min), check the job is created and the Job Report's job numbers are on Master and House
+12:19:37 Gate: the last Phase 3 run (16-12-2026 12:19:06) was REVIEW, not PASS
+12:19:37 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+12:19:37 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase4_20261216_121937

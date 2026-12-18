@@ -1,0 +1,6 @@
+12:15:31 Plan: new numbers for 0 job number(s) of 8 row(s) in Copy of Copy of LIN   - Copy (1).xlsx; look for earlier pre-alerts of 'doc10926720261113153240' (list only); send the copy; check the dropdown
+12:15:31 Copy: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261216_121531/Copy of Copy of LIN   - Copy (1) (as given).xlsx (identical copy, job numbers as given)
+12:15:54 Earlier pre-alerts of 'doc10926720261113153240': IPA/3389/2026-27 [Pre-Alerts] Job Report automation | Pre-Alert doc10926720261113153240 | 
+12:15:54 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+12:15:54 RESULT: REVIEW (the copy was built; nothing was uploaded (--skip-upload))
+12:15:54 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261216_121531

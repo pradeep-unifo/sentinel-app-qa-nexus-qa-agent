@@ -337,9 +337,9 @@ def read_dropdown(page, kind: str, out_dir: Path, explore: bool, terms: list[str
 
 
 def _shown(rec: dict) -> str:
-    """The job number a row's Job Number column shows ('' when empty: the placeholder text 'Job Number' counts as empty)."""
+    """The job number a row's Job Number column shows ('' when empty: the placeholder text 'Job Number' or a lone dash counts as empty)."""
     v = " ".join(str(rec.get("cell") or rec.get("value") or "").split())
-    return "" if v.lower() == "job number" else v
+    return "" if v.lower() == "job number" or v in ("-", "\u2013", "\u2014") else v
 
 
 FIND_ROW_JS = """(ipa) => {

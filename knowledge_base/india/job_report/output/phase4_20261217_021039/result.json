@@ -1,0 +1,23 @@
+{
+  "phase": 4,
+  "started": "17-12-2026 02:10:39",
+  "status": "BLOCKED",
+  "reason": "a pre-alert for FJ-0001380 already exists (IPA/3605/2026-27): a new mail would only become a duplicate. Delete it in Nexus or use --allow-existing",
+  "mode": "Phase 4: upload pre-alert, job created + job number mapping",
+  "subject": "Job Report automation | Pre-Alert FJ-0001380 | CONSOLIDATED",
+  "file": "SEA-REG-001 FJ-0001380.pdf (829,871 bytes)",
+  "message_id": "",
+  "mail_time_ui": "",
+  "prealert": null,
+  "created": null,
+  "mapping": null,
+  "preflight": {
+    "pre_alerts": [
+      "IPA/3605/2026-27"
+    ],
+    "others": []
+  },
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase4_20261217_021039",
+  "finished": "17-12-2026 02:11:06",
+  "seconds": 26
+}

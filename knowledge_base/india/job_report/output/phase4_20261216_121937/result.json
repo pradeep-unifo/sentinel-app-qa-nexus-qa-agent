@@ -1,0 +1,18 @@
+{
+  "phase": 4,
+  "started": "16-12-2026 12:19:37",
+  "status": "ERROR",
+  "reason": "the last Phase 3 run (16-12-2026 12:19:06) was REVIEW, not PASS",
+  "mode": "Phase 4: upload pre-alert, job created + job number mapping",
+  "subject": "Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED",
+  "file": "doc10926720261113153240.pdf (4,168,179 bytes)",
+  "message_id": "",
+  "mail_time_ui": "",
+  "prealert": null,
+  "created": null,
+  "mapping": null,
+  "preflight": null,
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase4_20261216_121937",
+  "finished": "16-12-2026 12:19:37",
+  "seconds": 0
+}

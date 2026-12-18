@@ -1,0 +1,15 @@
+12:12:38 Plan: CHECK ONLY (nothing is sent)
+12:12:38       subject: LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report
+12:12:38       then wait 120s and look in the Others tab (up to 4 looks, 60s apart)
+12:12:38 Mail timestamp: 16-12-2026 05:53:01 UTC = 16-12-2026 11:23:01 Asia/Kolkata on the Nexus clock
+12:12:39 Looking in the Others tab (look 1 of 4)
+12:12:52   0 older Job Report row(s) ignored
+12:12:52   -> not found yet: no row in the Others tab has the Job Report subject
+12:12:52   waiting 60s before the next look
+12:13:52 Looking in the Others tab (look 2 of 4)
+12:14:04   latest row IPA/3651/2026-27 | LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report | pradeep.e@unifo.in | received 16-12-2026 11:23:01 AM
+12:14:04   8 older Job Report row(s) ignored
+12:14:04   -> FOUND: latest matching row is not older than the mail
+12:14:04 RESULT: FOUND - IPA/3651/2026-27 | LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report | from pradeep.e@unifo.in | received 16-12-2026 11:23:01 AM (mail sent 16-12-2026 11:23)
+12:14:04 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+12:14:04 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261216_121238

@@ -1,0 +1,23 @@
+13:02:13 Plan: send doc10926720261113153240.pdf to prealert.nexus@unifo.in | subject: Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED | body first line: Org:LIN
+13:02:13       then wait for the pre-alert in the Pre-Alerts tab (up to 5 min), check the job is created and the Job Report's job numbers are on Master and House
+13:02:13 Job Report used for the expected job numbers: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/air/Phase5_JR_Rule_Reports/JR_Report_AIR_B-04.xlsx
+13:02:33 Preflight: 0 pre-alert(s) and 0 Others row(s) already have 'doc10926720261113153240'
+13:02:37 Mail sent (Gmail message id 1a288112f052acc7)
+13:02:37 Mail timestamp: 18-12-2026 13:02:36 on the Nexus clock
+13:04:11 Look 1: 35 pre-alert(s) listed, IPA/174/2026-27 at 100%
+13:04:11   pre-alert IPA/174/2026-27 is on the screen: waiting 150s before the job numbers are read
+13:06:49   created? Pre-alert row is in the Pre-Alerts tab: yes IPA/174/2026-27
+13:06:49   created? Job Progress is 100%: yes 100%
+13:06:49   created? Master row exists in Shipment Details: yes 
+13:06:49   created? House row exists in Shipment Details: yes 
+13:06:49   Master: bill 157-39465392 | Job Number shown CALIN0001246 | expected none -> the Master's expected job number depends on a House that could not be verified
+13:06:49   House: bill 262580992 | Job Number shown SALIN0001427 | expected none -> a job number is shown although no rule matches: no Job Report row satisfies rule A, B or C
+13:06:49   House: bill 262580993 | Job Number shown none | expected none -> OK
+13:06:49   House: bill 262580994 | Job Number shown SALIN0001429 | expected none -> a job number is shown although no rule matches: no Job Report row satisfies rule A, B or C
+13:06:49   House: bill 262580995 | Job Number shown SALIN0001406 | expected SALIN0001406 -> unverified: rule B: House No. + Consignor + Consignee match; Shipper Invoice Number could not be read from Nexus
+13:06:49   House: bill 262580996 | Job Number shown none | expected none -> OK
+13:06:49   House: bill 262580997 | Job Number shown none | expected none -> OK
+13:06:49   mapping: FAIL (House 262580992: a job number is shown although no rule matches: no Job Report row satisfies rule A, B or C; House 262580994: a job number is shown although no rule matches: no Job Report row satisfies rule A, B or C)
+13:06:49 RESULT: FAIL (Job created: PASS. Job numbers on Master and House: FAIL)
+13:06:49 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase5_air_prod_lin_20261218_122652/B-04/report.html
+13:06:49 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase5_air_prod_lin_20261218_122652/B-04/phase4_20261218_130213

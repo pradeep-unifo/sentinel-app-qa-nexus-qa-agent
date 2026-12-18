@@ -1,0 +1,177 @@
+{
+  "env": "prod_lin",
+  "report": "Logisteed- SEEDED-PARTY-REPORT-TEST .xlsx",
+  "prealert": "IPA/56/2026-27",
+  "verdict": "FAIL",
+  "results": [
+    {
+      "code": "AVIENTEK FZCO",
+      "dropdown": "Master Shipper ID",
+      "expected": "not listed",
+      "verdict": "PASS",
+      "reason": "not listed, as expected"
+    },
+    {
+      "code": "AVIENTEK FZCO",
+      "dropdown": "House Shipper ID",
+      "expected": "not listed",
+      "verdict": "PASS",
+      "reason": "not listed, as expected"
+    },
+    {
+      "code": "AVIENTEK FZCO",
+      "dropdown": "House Consignee ID",
+      "expected": "listed",
+      "verdict": "PASS",
+      "reason": "listed once with the report's details"
+    },
+    {
+      "code": "UNIINDTIR",
+      "dropdown": "Master Shipper ID",
+      "expected": "not listed",
+      "verdict": "PASS",
+      "reason": "not listed, as expected"
+    },
+    {
+      "code": "UNIINDTIR",
+      "dropdown": "House Shipper ID",
+      "expected": "not listed",
+      "verdict": "PASS",
+      "reason": "not listed, as expected"
+    },
+    {
+      "code": "UNIINDTIR",
+      "dropdown": "House Consignee ID",
+      "expected": "listed",
+      "verdict": "FAIL",
+      "reason": "not found: the party was not created in this dropdown"
+    },
+    {
+      "code": "DUMMY123",
+      "dropdown": "Master Shipper ID",
+      "expected": "listed",
+      "verdict": "PASS",
+      "reason": "listed once with the report's details"
+    },
+    {
+      "code": "DUMMY123",
+      "dropdown": "House Shipper ID",
+      "expected": "not listed",
+      "verdict": "PASS",
+      "reason": "not listed, as expected"
+    },
+    {
+      "code": "DUMMY123",
+      "dropdown": "House Consignee ID",
+      "expected": "not listed",
+      "verdict": "PASS",
+      "reason": "not listed, as expected"
+    },
+    {
+      "code": "NEGALLN01",
+      "dropdown": "Master Shipper ID",
+      "expected": "not listed",
+      "verdict": "PASS",
+      "reason": "not listed, as expected"
+    },
+    {
+      "code": "NEGALLN01",
+      "dropdown": "House Shipper ID",
+      "expected": "not listed",
+      "verdict": "PASS",
+      "reason": "not listed, as expected"
+    },
+    {
+      "code": "NEGALLN01",
+      "dropdown": "House Consignee ID",
+      "expected": "not listed",
+      "verdict": "PASS",
+      "reason": "not listed, as expected"
+    },
+    {
+      "code": "NEGBLANK1",
+      "dropdown": "Master Shipper ID",
+      "expected": "not listed",
+      "verdict": "PASS",
+      "reason": "not listed, as expected"
+    },
+    {
+      "code": "NEGBLANK1",
+      "dropdown": "House Shipper ID",
+      "expected": "not listed",
+      "verdict": "PASS",
+      "reason": "not listed, as expected"
+    },
+    {
+      "code": "NEGBLANK1",
+      "dropdown": "House Consignee ID",
+      "expected": "not listed",
+      "verdict": "PASS",
+      "reason": "not listed, as expected"
+    },
+    {
+      "code": "ASAKASBKK4",
+      "dropdown": "Master Shipper ID",
+      "expected": "not listed",
+      "verdict": "PASS",
+      "reason": "not listed, as expected"
+    },
+    {
+      "code": "ASAKASBKK4",
+      "dropdown": "House Shipper ID",
+      "expected": "listed",
+      "verdict": "FAIL",
+      "reason": "not found: the party was not created in this dropdown"
+    },
+    {
+      "code": "ASAKASBKK4",
+      "dropdown": "House Consignee ID",
+      "expected": "not listed",
+      "verdict": "PASS",
+      "reason": "not listed, as expected"
+    },
+    {
+      "code": "MULTICC01",
+      "dropdown": "Master Shipper ID",
+      "expected": "not listed",
+      "verdict": "PASS",
+      "reason": "not listed, as expected"
+    },
+    {
+      "code": "MULTICC01",
+      "dropdown": "House Shipper ID",
+      "expected": "listed",
+      "verdict": "FAIL",
+      "reason": "not found: the party was not created in this dropdown"
+    },
+    {
+      "code": "MULTICC01",
+      "dropdown": "House Consignee ID",
+      "expected": "listed",
+      "verdict": "PASS",
+      "reason": "listed once with the report's details"
+    },
+    {
+      "code": "MULTIALL1",
+      "dropdown": "Master Shipper ID",
+      "expected": "listed",
+      "verdict": "PASS",
+      "reason": "listed once with the report's details"
+    },
+    {
+      "code": "MULTIALL1",
+      "dropdown": "House Shipper ID",
+      "expected": "listed",
+      "verdict": "FAIL",
+      "reason": "not found: the party was not created in this dropdown"
+    },
+    {
+      "code": "MULTIALL1",
+      "dropdown": "House Consignee ID",
+      "expected": "listed",
+      "verdict": "PASS",
+      "reason": "listed once with the report's details"
+    }
+  ],
+  "at": "2026-12-17T00:56:47"
+}

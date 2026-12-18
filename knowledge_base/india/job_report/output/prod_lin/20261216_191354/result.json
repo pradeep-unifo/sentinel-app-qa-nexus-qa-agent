@@ -1,0 +1,50 @@
+{
+  "started": "16-12-2026 19:13:54",
+  "status": "NOT FOUND",
+  "reason": "no row in the Others tab has the Job Report subject",
+  "mode": "Send + check",
+  "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+  "file": "Copy of Copy of LIN   - Copy (1).xlsx (18,915 bytes)",
+  "message_id": "1a27f186782cea9c",
+  "mail_time_utc": "16-12-2026 13:43:55",
+  "mail_time_ui": "16-12-2026 19:13:55",
+  "row": null,
+  "earlier_uploads_ignored": [],
+  "looks": [
+    {
+      "n": 1,
+      "at": "16-12-2026 19:16:07",
+      "rows": [],
+      "found": false,
+      "reason": "no row in the Others tab has the Job Report subject",
+      "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_191354/others_tab_look1.png"
+    },
+    {
+      "n": 2,
+      "at": "16-12-2026 19:17:16",
+      "rows": [],
+      "found": false,
+      "reason": "no row in the Others tab has the Job Report subject",
+      "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_191354/others_tab_look2.png"
+    },
+    {
+      "n": 3,
+      "at": "16-12-2026 19:18:25",
+      "rows": [],
+      "found": false,
+      "reason": "no row in the Others tab has the Job Report subject",
+      "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_191354/others_tab_look3.png"
+    },
+    {
+      "n": 4,
+      "at": "16-12-2026 19:19:35",
+      "rows": [],
+      "found": false,
+      "reason": "no row in the Others tab has the Job Report subject",
+      "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_191354/others_tab_look4.png"
+    }
+  ],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_191354",
+  "finished": "16-12-2026 19:19:35",
+  "seconds": 341
+}

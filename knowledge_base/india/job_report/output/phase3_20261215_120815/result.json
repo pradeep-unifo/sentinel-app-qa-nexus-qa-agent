@@ -1,0 +1,21 @@
+{
+  "phase": 3,
+  "started": "15-12-2026 12:08:15",
+  "status": "REVIEW",
+  "reason": "the copy was built; nothing was uploaded (--skip-upload)",
+  "mode": "Phase 3: fresh job numbers, re-upload, dropdown check",
+  "subject": "",
+  "file": "JR_Report_SEA_IPA-3413_with_pushed_numbers.xlsx",
+  "message_id": "",
+  "steps": [
+    "kept the job numbers as given: copy written (0 cells): identical copy, job numbers as given",
+    "earlier pre-alerts of SEA - Consolidate JR Doc: none"
+  ],
+  "existing": [],
+  "deleted": [],
+  "id_map": [],
+  "fresh_file": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261215_120815/JR_Report_SEA_IPA-3413_with_pushed_numbers (as given).xlsx",
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261215_120815",
+  "finished": "15-12-2026 12:08:37",
+  "seconds": 21
+}

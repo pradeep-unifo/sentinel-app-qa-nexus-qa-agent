@@ -1,0 +1,98 @@
+{
+  "phase": 2,
+  "started": "17-12-2026 03:46:27",
+  "status": "REVIEW",
+  "reason": "every pre-alert tried (IPA/27/2026-27, IPA/60/2026-27, IPA/30/2026-27, IPA/32/2026-27, IPA/49/2026-27, IPA/26/2026-27, IPA/52/2026-27, IPA/24/2026-27) already had a job chosen or lacked a Master or House row; none was usable",
+  "mode": "Phase 2: Job Number dropdown",
+  "file": "JR_Report_SEA_REG-001_with_pushed_numbers.xlsx (1 job row(s), MOT SEA; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})",
+  "picked": null,
+  "expected_jobs": [
+    "Master (Consol ID): CSLIN0000585",
+    "House (Shipment ID): SSLIN0000988"
+  ],
+  "other_mot_jobs": [
+    "Master: none",
+    "House: none"
+  ],
+  "records": [],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261217_034627",
+  "pick_rule": "only pre-alerts of MOT SEA (--mot)",
+  "skipped_assigned": [
+    "IPA/27/2026-27",
+    "IPA/60/2026-27",
+    "IPA/30/2026-27",
+    "IPA/32/2026-27",
+    "IPA/49/2026-27",
+    "IPA/26/2026-27",
+    "IPA/52/2026-27",
+    "IPA/24/2026-27"
+  ],
+  "screening": [
+    {
+      "ipa": "IPA/27/2026-27",
+      "mot": "SEA",
+      "master": "already has Job Number -",
+      "house": "already has Job Number -",
+      "usable": false,
+      "why": "Master: already has Job Number -; House: already has Job Number -"
+    },
+    {
+      "ipa": "IPA/60/2026-27",
+      "mot": "SEA",
+      "master": "no Master row",
+      "house": "already has Job Number SSLIN0001068",
+      "usable": false,
+      "why": "Master: no Master row; House: already has Job Number SSLIN0001068"
+    },
+    {
+      "ipa": "IPA/30/2026-27",
+      "mot": "SEA",
+      "master": "already has Job Number -",
+      "house": "already has Job Number -",
+      "usable": false,
+      "why": "Master: already has Job Number -; House: already has Job Number -"
+    },
+    {
+      "ipa": "IPA/32/2026-27",
+      "mot": "SEA",
+      "master": "already has Job Number -",
+      "house": "already has Job Number -",
+      "usable": false,
+      "why": "Master: already has Job Number -; House: already has Job Number -"
+    },
+    {
+      "ipa": "IPA/49/2026-27",
+      "mot": "SEA",
+      "master": "already has Job Number -",
+      "house": "no House row",
+      "usable": false,
+      "why": "Master: already has Job Number -; House: no House row"
+    },
+    {
+      "ipa": "IPA/26/2026-27",
+      "mot": "SEA",
+      "master": "already has Job Number -",
+      "house": "already has Job Number -",
+      "usable": false,
+      "why": "Master: already has Job Number -; House: already has Job Number -"
+    },
+    {
+      "ipa": "IPA/52/2026-27",
+      "mot": "SEA",
+      "master": "already has Job Number CSLIN0000593",
+      "house": "already has Job Number -",
+      "usable": false,
+      "why": "Master: already has Job Number CSLIN0000593; House: already has Job Number -"
+    },
+    {
+      "ipa": "IPA/24/2026-27",
+      "mot": "SEA",
+      "master": "already has Job Number -",
+      "house": "already has Job Number -",
+      "usable": false,
+      "why": "Master: already has Job Number -; House: already has Job Number -"
+    }
+  ],
+  "finished": "17-12-2026 03:47:52",
+  "seconds": 85
+}

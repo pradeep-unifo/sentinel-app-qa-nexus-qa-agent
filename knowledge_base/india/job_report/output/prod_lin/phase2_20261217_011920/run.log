@@ -1,0 +1,35 @@
+01:19:20 Gate: Phase 1 FOUND at 16-12-2026 22:48:34: IPA/47/2026-27
+01:19:21 Job Report: JR_Report_SEA_IPA-3368.xlsx (3 job row(s), MOT SEA; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})
+01:19:30 Pre-Alerts tab: 35 job(s) listed (35 with a readable MOT)
+01:19:30 Pick rule: only pre-alerts of MOT SEA (--mot)
+01:19:30 Picked IPA/23/2026-27 | SEA-REG-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001380 | CONSOLIDATED (MASTER+HOUSE+INVOICE+PACKING LIST) | MOT SEA | expecting Master ['CSEIN0007001'], House ['SSEIN0007101', 'SSEIN0007102', 'SSEIN0007103']
+01:19:35   screening IPA/23/2026-27: Master free | House free -> usable
+01:19:41     Master search 'CSEIN0007001': 0 row(s)
+01:20:02   Master: NOT VERIFIABLE (0 options) the dropdown opened but no rows could be read
+01:20:09     House search 'SSEIN0007101': 0 row(s)
+01:20:12     House search 'SSEIN0007102': 0 row(s)
+01:20:14     House search 'SSEIN0007103': 0 row(s)
+01:20:15   House: NOT VERIFIABLE (0 options) the dropdown opened but no rows could be read
+01:20:22 MOT filter check: trying IPA/35/2026-27 | AMF-003 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0002945 | INDIVIDUAL | MANIFEST | MOT AIR (the Job Report's job must NOT be listed)
+01:20:32   screening IPA/35/2026-27: Master free | House no House row -> not used
+01:20:32   skipped IPA/35/2026-27: no Master and House row to test
+01:21:16 MOT filter check: trying IPA/33/2026-27 | AMF-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert S00005958 | INDIVIDUAL | MANIFEST | MOT AIR (the Job Report's job must NOT be listed)
+01:21:25   screening IPA/33/2026-27: Master free | House no House row -> not used
+01:21:25   skipped IPA/33/2026-27: no Master and House row to test
+01:21:30 MOT filter check: trying IPA/44/2026-27 | TC-002 | QA agent trigger / Don't delete / Regression testing | Pre-Alert DOC09412720260420153202 | CONSOLIDATED (UNCLASSIFIED) | MOT AIR (the Job Report's job must NOT be listed)
+01:21:34   screening IPA/44/2026-27: Master free | House no House row -> not used
+01:21:34   skipped IPA/44/2026-27: no Master and House row to test
+01:21:40 MOT filter check: trying IPA/36/2026-27 | AMF-004 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0003067 | INDIVIDUAL | MANIFEST | MOT AIR (the Job Report's job must NOT be listed)
+01:21:50   screening IPA/36/2026-27: Master free | House no House row -> not used
+01:21:50   skipped IPA/36/2026-27: no Master and House row to test
+01:22:07 MOT filter check: trying IPA/43/2026-27 | TC-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert PRE-ALERT | CONSOLIDATED (MASTER+HOUSE) | MOT AIR (the Job Report's job must NOT be listed)
+01:22:14   screening IPA/43/2026-27: Master free | House free -> usable
+01:22:21     Master search 'CSEIN0007001': 0 row(s)
+01:22:24   Master: PASS (3 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+01:22:29     House search 'SSEIN0007101': 0 row(s)
+01:22:33     House search 'SSEIN0007102': 0 row(s)
+01:22:35     House search 'SSEIN0007103': 0 row(s)
+01:22:37   House: PASS (13 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+01:22:37 RESULT: REVIEW (Same MOT: Master NOT VERIFIABLE; House NOT VERIFIABLE | MOT filter (other MOT): PASS)
+01:22:37 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT_PROD_LIN.html
+01:22:37 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261217_011920

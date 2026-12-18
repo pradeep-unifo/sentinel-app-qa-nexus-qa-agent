@@ -1,0 +1,92 @@
+[
+  {
+    "case": "A-01",
+    "title": "Master No. + House No. both match",
+    "rule": "A",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/159/2026-27",
+    "verdict": "PASS",
+    "why": "House SALIN0001406, Master CALIN0001272",
+    "delete": {
+      "ipa": "IPA/159/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "B-01",
+    "title": "Master No. + parties + Origin/Destination",
+    "rule": "B",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/162/2026-27",
+    "verdict": "PASS",
+    "why": "House SALIN0001406, Master CALIN0001272",
+    "delete": {
+      "ipa": "IPA/162/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "B-02",
+    "title": "Master No. + parties + Invoice",
+    "rule": "B",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/165/2026-27",
+    "verdict": "PASS",
+    "why": "House SALIN0001406, Master CALIN0001272",
+    "delete": {
+      "ipa": "IPA/165/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "B-03",
+    "title": "House No. + parties + Origin/Destination",
+    "rule": "B",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/171/2026-27",
+    "verdict": "FAIL",
+    "why": "expected House SALIN0001406 and Master CALIN0001272, Nexus shows House 'SALIN0001406' and Master 'CALIN0001246'",
+    "delete": {
+      "ipa": "IPA/171/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "B-04",
+    "title": "House No. + parties + Invoice",
+    "rule": "B",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/174/2026-27",
+    "verdict": "FAIL",
+    "why": "expected House SALIN0001406 and Master CALIN0001272, Nexus shows House 'SALIN0001406' and Master 'CALIN0001246'",
+    "delete": {
+      "ipa": "IPA/174/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "B-05",
+    "title": "Master No. + parties, Origin/Destination wrong but Invoice right (OR)",
+    "rule": "B",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/178/2026-27",
+    "verdict": "FAIL",
+    "why": "expected House SALIN0001406 and Master CALIN0001272, Nexus shows House 'none' and Master 'CALIN0001272'",
+    "delete": {
+      "ipa": "IPA/178/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED"
+    }
+  }
+]

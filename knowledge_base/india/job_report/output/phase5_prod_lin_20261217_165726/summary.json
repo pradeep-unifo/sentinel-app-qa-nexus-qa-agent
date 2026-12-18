@@ -1,0 +1,182 @@
+[
+  {
+    "case": "A-01",
+    "title": "Master No. + House No. both match",
+    "rule": "A",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/93/2026-27",
+    "verdict": "PASS",
+    "why": "House SSLIN0001070, Master CSLIN0000408",
+    "delete": {
+      "ipa": "IPA/93/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "B-01",
+    "title": "Master No. + parties + Origin/Destination",
+    "rule": "B",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/95/2026-27",
+    "verdict": "FAIL",
+    "why": "expected House SSLIN0001070 and Master CSLIN0000408, Nexus shows House 'none' and Master 'CSLIN0000408'",
+    "delete": {
+      "ipa": "IPA/95/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "B-02",
+    "title": "Master No. + parties + Invoice",
+    "rule": "B",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/97/2026-27",
+    "verdict": "PASS",
+    "why": "House SSLIN0001070, Master CSLIN0000408",
+    "delete": {
+      "ipa": "IPA/97/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "B-03",
+    "title": "House No. + parties + Origin/Destination",
+    "rule": "B",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/99/2026-27",
+    "verdict": "FAIL",
+    "why": "expected House SSLIN0001070 and Master CSLIN0000408, Nexus shows House 'none' and Master 'none'",
+    "delete": {
+      "ipa": "IPA/99/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "B-04",
+    "title": "House No. + parties + Invoice",
+    "rule": "B",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/101/2026-27",
+    "verdict": "PASS",
+    "why": "House SSLIN0001070, Master CSLIN0000408",
+    "delete": {
+      "ipa": "IPA/101/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "B-05",
+    "title": "Master No. + parties, Origin/Destination wrong but Invoice right (OR)",
+    "rule": "B",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/103/2026-27",
+    "verdict": "FAIL",
+    "why": "expected House SSLIN0001070 and Master CSLIN0000408, Nexus shows House 'none' and Master 'CSLIN0000408'",
+    "delete": {
+      "ipa": "IPA/103/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "B-06",
+    "title": "House No. + parties, Origin/Destination right but Invoice wrong (OR)",
+    "rule": "B",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/105/2026-27",
+    "verdict": "FAIL",
+    "why": "expected House SSLIN0001070 and Master CSLIN0000408, Nexus shows House 'none' and Master 'none'",
+    "delete": {
+      "ipa": "IPA/105/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "C-01",
+    "title": "no numbers: parties + Origin/Destination",
+    "rule": "C",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/107/2026-27",
+    "verdict": "FAIL",
+    "why": "expected House SSLIN0001070 and Master CSLIN0000408, Nexus shows House 'none' and Master 'none'",
+    "delete": {
+      "ipa": "IPA/107/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "C-02",
+    "title": "no numbers: parties + Invoice",
+    "rule": "C",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/109/2026-27",
+    "verdict": "PASS",
+    "why": "House SSLIN0001070, Master CSLIN0000408",
+    "delete": {
+      "ipa": "IPA/109/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "C-03",
+    "title": "no numbers: parties + Origin/Destination + Invoice",
+    "rule": "C",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/111/2026-27",
+    "verdict": "FAIL",
+    "why": "expected House SSLIN0001070 and Master CSLIN0000408, Nexus shows House 'none' and Master 'none'",
+    "delete": {
+      "ipa": "IPA/111/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "C-04",
+    "title": "no numbers: parties, Origin/Destination wrong but Invoice right (OR)",
+    "rule": "C",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/113/2026-27",
+    "verdict": "FAIL",
+    "why": "expected House SSLIN0001070 and Master CSLIN0000408, Nexus shows House 'none' and Master 'none'",
+    "delete": {
+      "ipa": "IPA/113/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED"
+    }
+  },
+  {
+    "case": "C-05",
+    "title": "no numbers: parties, Origin/Destination right but Invoice wrong (OR)",
+    "rule": "C",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "IPA/116/2026-27",
+    "verdict": "FAIL",
+    "why": "expected House SSLIN0001070 and Master CSLIN0000408, Nexus shows House 'none' and Master 'none'",
+    "delete": {
+      "ipa": "IPA/116/2026-27",
+      "result": "deleted",
+      "subject": "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED"
+    }
+  }
+]

@@ -1,0 +1,134 @@
+{
+  "phase": 2,
+  "started": "16-12-2026 22:50:49",
+  "status": "REVIEW",
+  "reason": "Same MOT: Master REVIEW; House REVIEW | MOT filter (other MOT): REVIEW",
+  "mode": "Phase 2: Job Number dropdown",
+  "file": "Copy of Copy of LIN   - Copy (1) (fresh IDs).xlsx (8 job row(s), MOT AIR; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})",
+  "picked": {
+    "ipa": "IPA/4/2026-27",
+    "subject": "REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | MANIFEST",
+    "sender": "vigneshwaran.s@unifo.in",
+    "received": "16-12-2026 06:18:54 PM",
+    "mot": "AIR",
+    "text": "IPA/4/2026-27 REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | MANIFEST 6 Air All present vigneshwaran.s@unifo.in 16-12-2026 06:18:54 PM - 100% Pending"
+  },
+  "expected_jobs": [
+    "Master (Consol ID): CALCN9535800, CALIN9535801",
+    "House (Shipment ID): SALCN9535802, SALIN9535803, SALIN9535804, SALIN9535805, SALIN9535806, SALIN9535807, SALIN9535808, SALIN9535809"
+  ],
+  "other_mot_jobs": [
+    "Master: none",
+    "House: none"
+  ],
+  "records": [
+    {
+      "kind": "Master",
+      "verdict": "REVIEW",
+      "reason": "none of the 2 expected job number(s) is listed: it may already be assigned to another pre-alert (a job that is chosen is not offered to any other pre-alert)",
+      "options_count": 2,
+      "options": [
+        "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+        "CALIN0001246 | SALIN0001406 | - | SEVALROM | SEVAL SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -"
+      ],
+      "present": [],
+      "missing": [
+        "CALCN9535800",
+        "CALIN9535801"
+      ],
+      "other_mot_seen": [],
+      "assigned_value": ""
+    },
+    {
+      "kind": "House",
+      "verdict": "REVIEW",
+      "reason": "none of the 8 expected job number(s) is listed: it may already be assigned to another pre-alert (a job that is chosen is not offered to any other pre-alert)",
+      "options_count": 8,
+      "options": [
+        "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN0001391 | - | YANGLOHOG1 | YANMAR GLOBAL CS CO.,LTD. | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | - | - | JPHOG | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN0001392 | - | YIKEMUKIX | Y.IKEMURA & COMPANY LTD. | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | - | - | JPKIX | INBLR | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN0001393 | - | MESCUTMUC1 | MESSER CUTTING SYSTEMS GMBH | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | - | - | DEMUC | INRA7 | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN0001394 | - | VALQINDNG | VALVINE QINGDAO INTERNATIONAL BUSINESS CO., LTD | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | - | - | CNTFU | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALIN0001246 | SALIN0001406 | - | SEVALROM | SEVAL SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "- | SALIN0001429 | - | TECINTROM | TECNOGOMMA INTERNATIONAL SPA | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | - | RD 261-01284 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+        "CALIN0001246 | SALIN0001427 | - | COGITAROM | COGEME ITALIA SRL | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | 58000.0_0389 | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -"
+      ],
+      "present": [],
+      "missing": [
+        "SALCN9535802",
+        "SALIN9535803",
+        "SALIN9535804",
+        "SALIN9535805",
+        "SALIN9535806",
+        "SALIN9535807",
+        "SALIN9535808",
+        "SALIN9535809"
+      ],
+      "other_mot_seen": [],
+      "assigned_value": ""
+    }
+  ],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261216_225049",
+  "pick_rule": "only pre-alerts of the Job Report's MOT: AIR",
+  "skipped_assigned": [
+    "IPA/42/2026-27"
+  ],
+  "screening": [
+    {
+      "ipa": "IPA/42/2026-27",
+      "mot": "AIR",
+      "master": "free",
+      "house": "no House row",
+      "usable": false,
+      "why": "House: no House row"
+    },
+    {
+      "ipa": "IPA/4/2026-27",
+      "mot": "AIR",
+      "master": "free",
+      "house": "free",
+      "usable": true,
+      "why": "both Master and House exist and have no Job Number"
+    }
+  ],
+  "mot_filter": {
+    "status": "REVIEW",
+    "reason": "Master: NOT VERIFIABLE; House: NOT VERIFIABLE",
+    "records": [
+      {
+        "kind": "Master",
+        "verdict": "NOT VERIFIABLE",
+        "reason": "the dropdown opened but no rows could be read",
+        "options_count": 0,
+        "options": [],
+        "present": [],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      },
+      {
+        "kind": "House",
+        "verdict": "NOT VERIFIABLE",
+        "reason": "the dropdown opened but no rows could be read",
+        "options_count": 0,
+        "options": [],
+        "present": [],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      }
+    ],
+    "picked": {
+      "ipa": "IPA/26/2026-27",
+      "subject": "SEA-REG-004 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001090 | CONSOLIDATED (MASTER+HOUSE)",
+      "sender": "vigneshwaran.s@unifo.in",
+      "received": "16-12-2026 06:36:53 PM",
+      "mot": "SEA",
+      "text": "IPA/26/2026-27 SEA-REG-004 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001090 | CONSOLIDATED (MASTER+HOUSE) 5 Sea Invoice vigneshwaran.s@unifo.in 16-12-2026 06:36:53 PM - 100% Pending"
+    },
+    "skipped": []
+  },
+  "finished": "16-12-2026 22:51:58",
+  "seconds": 69
+}

@@ -1,0 +1,17 @@
+{
+  "started": "16-12-2026 11:22:59",
+  "status": "ERROR",
+  "reason": "the saved Nexus login is for organisation '(unknown)', not 'UNI': nothing was read",
+  "mode": "Send + check",
+  "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+  "file": "Copy of Copy of LIN   - Copy (1).xlsx (18,915 bytes)",
+  "message_id": "1a27d69479f6b0ad",
+  "mail_time_utc": "16-12-2026 05:53:01",
+  "mail_time_ui": "16-12-2026 11:23:01",
+  "row": null,
+  "earlier_uploads_ignored": [],
+  "looks": [],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261216_112259",
+  "finished": "16-12-2026 11:25:02",
+  "seconds": 123
+}

@@ -1,0 +1,7 @@
+12:07:37 Plan: CHECK ONLY (nothing is sent)
+12:07:37       subject: LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report
+12:07:37       then wait 120s and look in the Others tab (up to 4 looks, 60s apart)
+12:07:38 Mail timestamp: 16-12-2026 05:53:01 UTC = 16-12-2026 11:23:01 Asia/Kolkata on the Nexus clock
+12:07:39 the saved Nexus login is for organisation '(unknown)', not 'UNI': nothing was read
+12:07:39 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+12:07:39 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/20261216_120737

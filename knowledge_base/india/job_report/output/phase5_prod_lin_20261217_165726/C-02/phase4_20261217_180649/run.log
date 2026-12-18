@@ -1,0 +1,20 @@
+18:06:49 Plan: send Sea_JR_Consolidate_Doc.pdf to prealert.nexus@unifo.in | subject: Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED | body first line: Org:LIN
+18:06:49       then wait for the pre-alert in the Pre-Alerts tab (up to 5 min), check the job is created and the Job Report's job numbers are on Master and House
+18:06:49 Job Report used for the expected job numbers: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/sea/Phase5_JR_Rule_Reports/JR_Report_SEA_C-02.xlsx
+18:07:10 Preflight: 0 pre-alert(s) and 0 Others row(s) already have 'Sea_JR_Consolidate_Doc'
+18:07:13 Mail sent (Gmail message id 1a28401b1d9d25ed)
+18:07:13 Mail timestamp: 17-12-2026 18:07:12 on the Nexus clock
+18:08:47 Look 1: 35 pre-alert(s) listed, IPA/109/2026-27 at 75%
+18:09:38 Look 2: 35 pre-alert(s) listed, IPA/109/2026-27 at 100%
+18:09:38   pre-alert IPA/109/2026-27 is on the screen: waiting 150s before the job numbers are read
+18:12:16   created? Pre-alert row is in the Pre-Alerts tab: yes IPA/109/2026-27
+18:12:16   created? Job Progress is 100%: yes 100%
+18:12:16   created? Master row exists in Shipment Details: yes 
+18:12:16   created? House row exists in Shipment Details: yes 
+18:12:16   Master: bill BCN/MAA/06983 | Job Number shown CSLIN0000408 | expected none -> the Master's expected job number depends on a House that could not be verified
+18:12:16   House: bill 1605213872 | Job Number shown SSLIN0001070 | expected SSLIN0001070 -> unverified: rule C: Consignor + Consignee match; Shipper Invoice Number could not be read from Nexus
+18:12:16   House: bill CODE68138100 | Job Number shown none | expected none -> OK
+18:12:16   mapping: REVIEW (Master BCN/MAA/06983: the Master's expected job number depends on a House that could not be verified; House 1605213872: unverified: rule C: Consignor + Consignee match; Shipper Invoice Number could not be read from Nexus)
+18:12:16 RESULT: REVIEW (Job created: PASS. Job numbers on Master and House: REVIEW)
+18:12:16 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase5_prod_lin_20261217_165726/C-02/report.html
+18:12:16 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase5_prod_lin_20261217_165726/C-02/phase4_20261217_180649

@@ -1,0 +1,6 @@
+13:17:51 Plan: send JR_Report_AIR_B-06.xlsx (15343 bytes) to prealert.nexus@unifo.in
+13:17:51       subject: LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report
+13:17:51       then wait 120s and look in the Others tab (up to 4 looks, 60s apart)
+13:17:53 Mail sent (Gmail message id 1a2881f278bc0cc7)
+13:17:53 Mail timestamp: 18-12-2026 07:47:52 UTC = 18-12-2026 13:17:52 Asia/Kolkata on the Nexus clock
+13:17:53 Waiting 120s for Nexus to process the upload ...

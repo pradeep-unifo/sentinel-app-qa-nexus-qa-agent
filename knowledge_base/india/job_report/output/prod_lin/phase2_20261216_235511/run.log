@@ -1,0 +1,38 @@
+23:55:11 Gate: Phase 1 FOUND at 16-12-2026 22:48:34: IPA/47/2026-27
+23:55:12 Job Report: Copy of Copy of LIN   - Copy (1).xlsx (8 job row(s), MOT AIR; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})
+23:55:20 Pre-Alerts tab: 35 job(s) listed (35 with a readable MOT)
+23:55:20 Pick rule: only pre-alerts of the Job Report's MOT: AIR
+23:55:20 Picked IPA/41/2026-27 | AMF-007 | QA agent trigger / Don't delete / Regression testing | Pre-Alert 020-02468826 | INDIVIDUAL | MANIFEST | MOT AIR | expecting Master ['CALCN0001083', 'CALIN0001246'], House ['SALCN0001116', 'SALIN0001391', 'SALIN0001392', 'SALIN0001393', 'SALIN0001394', 'SALIN0001406', 'SALIN0001427', 'SALIN0001429']
+23:55:23   screening IPA/41/2026-27: Master free | House no House row -> not used
+23:55:23   skipped IPA/41/2026-27 (see the screening line above); trying another
+23:55:28 Picked IPA/20/2026-27 | MH-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert EVLHR035465 | INDIVIDUAL | HOUSE | MOT AIR | expecting Master ['CALCN0001083', 'CALIN0001246'], House ['SALCN0001116', 'SALIN0001391', 'SALIN0001392', 'SALIN0001393', 'SALIN0001394', 'SALIN0001406', 'SALIN0001427', 'SALIN0001429']
+23:55:32   screening IPA/20/2026-27: Master free | House free -> usable
+23:55:36     Master search 'CALCN0001083': 1 row(s)
+23:55:38     Master search 'CALIN0001246': 1 row(s)
+23:55:39   Master: PASS (4 options) all 2 expected job number(s) are listed
+23:55:43     House search 'SALCN0001116': 2 row(s)
+23:55:45     House search 'SALIN0001391': 1 row(s)
+23:55:46     House search 'SALIN0001392': 1 row(s)
+23:55:48     House search 'SALIN0001393': 1 row(s)
+23:55:49     House search 'SALIN0001394': 1 row(s)
+23:55:51     House search 'SALIN0001406': 1 row(s)
+23:55:53     House search 'SALIN0001427': 1 row(s)
+23:55:54     House search 'SALIN0001429': 1 row(s)
+23:55:55   House: PASS (16 options) all 8 expected job number(s) are listed
+23:56:00 MOT filter check: trying IPA/30/2026-27 | SEA-REG-008 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001498 | CONSOLIDATED (MASTER) | MOT SEA (the Job Report's job must NOT be listed)
+23:56:03   screening IPA/30/2026-27: Master free | House free -> usable
+23:56:07     Master search 'CALCN0001083': 0 row(s)
+23:56:09     Master search 'CALIN0001246': 0 row(s)
+23:56:10   Master: NOT VERIFIABLE (0 options) the dropdown opened but no rows could be read
+23:56:14     House search 'SALCN0001116': 0 row(s)
+23:56:16     House search 'SALIN0001391': 0 row(s)
+23:56:17     House search 'SALIN0001392': 0 row(s)
+23:56:19     House search 'SALIN0001393': 0 row(s)
+23:56:20     House search 'SALIN0001394': 0 row(s)
+23:56:22     House search 'SALIN0001406': 0 row(s)
+23:56:24     House search 'SALIN0001427': 0 row(s)
+23:56:25     House search 'SALIN0001429': 0 row(s)
+23:56:26   House: NOT VERIFIABLE (0 options) the dropdown opened but no rows could be read
+23:56:27 RESULT: REVIEW (Same MOT: Master PASS; House PASS | MOT filter (other MOT): REVIEW)
+23:56:27 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT_PROD_LIN.html
+23:56:27 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261216_235511

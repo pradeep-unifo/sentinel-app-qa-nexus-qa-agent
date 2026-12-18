@@ -1,0 +1,25 @@
+{
+  "phase": 4,
+  "started": "17-12-2026 16:32:28",
+  "status": "NOT FOUND",
+  "reason": "no pre-alert for Sea_JR_Consolidate_Doc appeared in the Pre-Alerts tab within 12 minutes (it may be in the Others tab: check the mailbox and the Org line)",
+  "mode": "Phase 4: upload pre-alert, job created + job number mapping",
+  "subject": "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED",
+  "file": "Sea_JR_Consolidate_Doc.pdf (1,278,103 bytes)",
+  "message_id": "1a283ab510c30343",
+  "mail_time_ui": "17-12-2026 16:32:52",
+  "prealert": null,
+  "created": null,
+  "mapping": null,
+  "preflight": {
+    "pre_alerts": [
+      "IPA/72/2026-27"
+    ],
+    "others": []
+  },
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase5_prod_lin_20261217_163013/A-01/phase4_20261217_163228",
+  "mail_time_utc": "17-12-2026 11:02:52",
+  "looks": 14,
+  "finished": "17-12-2026 16:45:35",
+  "seconds": 787
+}

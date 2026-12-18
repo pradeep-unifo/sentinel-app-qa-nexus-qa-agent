@@ -1,0 +1,17 @@
+01:48:26 Plan: send SEA - Consolidate JR Doc.pdf to prealert.nexus@unifo.in | subject: Job Report automation | Pre-Alert SEA - Consolidate JR Doc | CONSOLIDATED | body first line: Org:LIN
+01:48:26       then wait for the pre-alert in the Pre-Alerts tab (up to 12 min), check the job is created and the Job Report's job numbers are on Master and House
+01:48:26 Job Report used for the expected job numbers: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/sea/JR_Report_Doc_SEA_IPA-3368/JR_Report_SEA_IPA-3368.xlsx
+01:48:59 Preflight: 1 pre-alert(s) and 0 Others row(s) already have 'SEA - Consolidate JR Doc'
+01:49:01 Mail timestamp: 17-12-2026 01:28:13 on the Nexus clock
+01:49:07 Look 1: 35 pre-alert(s) listed, IPA/62/2026-27 at 100%
+01:49:12   created? Pre-alert row is in the Pre-Alerts tab: yes IPA/62/2026-27
+01:49:12   created? Job Progress is 100%: yes 100%
+01:49:12   created? Master row exists in Shipment Details: yes 
+01:49:12   created? House row exists in Shipment Details: yes 
+01:49:12   Master: bill 01/26/142252 | Job Number shown none | expected none -> the Master's expected job number depends on a House that could not be verified
+01:49:12   House: bill 264580261 | Job Number shown none | expected SSEIN0007101 -> unverified: rule C: Consignor + Consignee match; Origin + Destination, Shipper Invoice Number could not be read from Nexus
+01:49:12   House: bill IL 303621 | Job Number shown none | expected SSEIN0007102 -> unverified: rule C: Consignor + Consignee match; Origin + Destination could not be read from Nexus
+01:49:12   mapping: REVIEW (Master 01/26/142252: the Master's expected job number depends on a House that could not be verified; House 264580261: unverified: rule C: Consignor + Consignee match; Origin + Destination, Shipper Invoice Number could not be read from Nexus; House IL 303621: unverified: rule C: Consignor + Consignee match; Origin + Destination could not be read from Nexus)
+01:49:12 RESULT: REVIEW (Job created: PASS. Job numbers on Master and House: REVIEW)
+01:49:12 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT_PROD_LIN.html
+01:49:12 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase4_20261217_014826

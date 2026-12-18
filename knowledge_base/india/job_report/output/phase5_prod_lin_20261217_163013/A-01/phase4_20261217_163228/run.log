@@ -1,0 +1,23 @@
+16:32:28 Plan: send Sea_JR_Consolidate_Doc.pdf to prealert.nexus@unifo.in | subject: Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED | body first line: Org:LIN
+16:32:28       then wait for the pre-alert in the Pre-Alerts tab (up to 12 min), check the job is created and the Job Report's job numbers are on Master and House
+16:32:28 Job Report used for the expected job numbers: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/sea/Phase5_JR_Rule_Reports/JR_Report_SEA_A-01.xlsx
+16:32:49 Preflight: 1 pre-alert(s) and 0 Others row(s) already have 'Sea_JR_Consolidate_Doc'
+16:32:52 Mail sent (Gmail message id 1a283ab510c30343)
+16:32:53 Mail timestamp: 17-12-2026 16:32:52 on the Nexus clock
+16:34:33 Look 1: 35 pre-alert(s) listed, ours not there yet
+16:35:24 Look 2: 35 pre-alert(s) listed, ours not there yet
+16:36:14 Look 3: 35 pre-alert(s) listed, ours not there yet
+16:37:04 Look 4: 35 pre-alert(s) listed, ours not there yet
+16:37:55 Look 5: 35 pre-alert(s) listed, ours not there yet
+16:38:46 Look 6: 35 pre-alert(s) listed, ours not there yet
+16:39:36 Look 7: 35 pre-alert(s) listed, ours not there yet
+16:40:27 Look 8: 35 pre-alert(s) listed, ours not there yet
+16:41:18 Look 9: 35 pre-alert(s) listed, ours not there yet
+16:42:09 Look 10: 35 pre-alert(s) listed, ours not there yet
+16:43:00 Look 11: 35 pre-alert(s) listed, ours not there yet
+16:43:50 Look 12: 35 pre-alert(s) listed, ours not there yet
+16:44:43 Look 13: 35 pre-alert(s) listed, ours not there yet
+16:45:35 Look 14: 35 pre-alert(s) listed, ours not there yet
+16:45:35 RESULT: NOT FOUND - no pre-alert for Sea_JR_Consolidate_Doc appeared in the Pre-Alerts tab within 12 minutes (it may be in the Others tab: check the mailbox and the Org line)
+16:45:35 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase5_prod_lin_20261217_163013/A-01/report.html
+16:45:35 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase5_prod_lin_20261217_163013/A-01/phase4_20261217_163228

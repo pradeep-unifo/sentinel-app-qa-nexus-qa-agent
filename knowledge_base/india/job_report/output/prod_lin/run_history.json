@@ -1,0 +1,2123 @@
+[
+  {
+    "started": "16-12-2026 19:13:54",
+    "status": "NOT FOUND",
+    "reason": "no row in the Others tab has the Job Report subject",
+    "mode": "Send + check",
+    "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (UNI) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+    "file": "Copy of Copy of LIN   - Copy (1).xlsx (18,915 bytes)",
+    "message_id": "1a27f186782cea9c",
+    "mail_time_utc": "16-12-2026 13:43:55",
+    "mail_time_ui": "16-12-2026 19:13:55",
+    "row": null,
+    "earlier_uploads_ignored": [],
+    "looks": [
+      {
+        "n": 1,
+        "at": "16-12-2026 19:16:07",
+        "rows": [],
+        "found": false,
+        "reason": "no row in the Others tab has the Job Report subject",
+        "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_191354/others_tab_look1.png"
+      },
+      {
+        "n": 2,
+        "at": "16-12-2026 19:17:16",
+        "rows": [],
+        "found": false,
+        "reason": "no row in the Others tab has the Job Report subject",
+        "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_191354/others_tab_look2.png"
+      },
+      {
+        "n": 3,
+        "at": "16-12-2026 19:18:25",
+        "rows": [],
+        "found": false,
+        "reason": "no row in the Others tab has the Job Report subject",
+        "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_191354/others_tab_look3.png"
+      },
+      {
+        "n": 4,
+        "at": "16-12-2026 19:19:35",
+        "rows": [],
+        "found": false,
+        "reason": "no row in the Others tab has the Job Report subject",
+        "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_191354/others_tab_look4.png"
+      }
+    ],
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_191354",
+    "finished": "16-12-2026 19:19:35",
+    "seconds": 341
+  },
+  {
+    "started": "16-12-2026 19:23:18",
+    "status": "FOUND",
+    "reason": "latest matching row is not older than the mail",
+    "mode": "Send + check",
+    "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+    "file": "Copy of Copy of LIN   - Copy (1).xlsx (18,915 bytes)",
+    "message_id": "1a27f21042551240",
+    "mail_time_utc": "16-12-2026 13:53:19",
+    "mail_time_ui": "16-12-2026 19:23:19",
+    "row": {
+      "ipa": "IPA/46/2026-27",
+      "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "16-12-2026 07:23:19 PM",
+      "received": "2026-12-16 19:23:19"
+    },
+    "earlier_uploads_ignored": [],
+    "looks": [
+      {
+        "n": 1,
+        "at": "16-12-2026 19:25:31",
+        "rows": [
+          {
+            "ipa": "IPA/46/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "16-12-2026 07:23:19 PM",
+            "received": "2026-12-16 19:23:19"
+          }
+        ],
+        "found": true,
+        "reason": "latest matching row is not older than the mail",
+        "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_192318/others_tab_look1.png"
+      }
+    ],
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_192318",
+    "finished": "16-12-2026 19:25:31",
+    "seconds": 133
+  },
+  {
+    "phase": 2,
+    "started": "16-12-2026 22:46:39",
+    "status": "REVIEW",
+    "reason": "Same MOT: Master PASS; House PASS | MOT filter (other MOT): REVIEW",
+    "mode": "Phase 2: Job Number dropdown",
+    "file": "Copy of Copy of LIN   - Copy (1).xlsx (8 job row(s), MOT AIR; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})",
+    "picked": {
+      "ipa": "IPA/10/2026-27",
+      "subject": "REG-007 | QA agent trigger / Don't delete / Regression testing | Pre-Alert ORAE26040499 | INDIVIDUAL | MASTER",
+      "sender": "vigneshwaran.s@unifo.in",
+      "received": "16-12-2026 06:23:09 PM",
+      "mot": "AIR",
+      "text": "IPA/10/2026-27 REG-007 | QA agent trigger / Don't delete / Regression testing | Pre-Alert ORAE26040499 | INDIVIDUAL | MASTER 6 Air Invoice vigneshwaran.s@unifo.in 16-12-2026 06:23:09 PM - 100% Pending"
+    },
+    "expected_jobs": [
+      "Master (Consol ID): CALCN0001083, CALIN0001246",
+      "House (Shipment ID): SALCN0001116, SALIN0001391, SALIN0001392, SALIN0001393, SALIN0001394, SALIN0001406, SALIN0001427, SALIN0001429"
+    ],
+    "other_mot_jobs": [
+      "Master: none",
+      "House: none"
+    ],
+    "records": [
+      {
+        "kind": "Master",
+        "verdict": "PASS",
+        "reason": "all 2 expected job number(s) are listed",
+        "options_count": 2,
+        "options": [
+          "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+          "CALIN0001246 | SALIN0001406 | - | SEVALROM | SEVAL SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [
+          "CALCN0001083",
+          "CALIN0001246"
+        ],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      },
+      {
+        "kind": "House",
+        "verdict": "PASS",
+        "reason": "all 8 expected job number(s) are listed",
+        "options_count": 8,
+        "options": [
+          "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN0001391 | - | YANGLOHOG1 | YANMAR GLOBAL CS CO.,LTD. | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | - | - | JPHOG | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN0001392 | - | YIKEMUKIX | Y.IKEMURA & COMPANY LTD. | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | - | - | JPKIX | INBLR | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN0001393 | - | MESCUTMUC1 | MESSER CUTTING SYSTEMS GMBH | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | - | - | DEMUC | INRA7 | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN0001394 | - | VALQINDNG | VALVINE QINGDAO INTERNATIONAL BUSINESS CO., LTD | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | - | - | CNTFU | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "CALIN0001246 | SALIN0001406 | - | SEVALROM | SEVAL SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN0001429 | - | TECINTROM | TECNOGOMMA INTERNATIONAL SPA | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | - | RD 261-01284 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "CALIN0001246 | SALIN0001427 | - | COGITAROM | COGEME ITALIA SRL | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | 58000.0_0389 | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [
+          "SALCN0001116",
+          "SALIN0001391",
+          "SALIN0001392",
+          "SALIN0001393",
+          "SALIN0001394",
+          "SALIN0001406",
+          "SALIN0001427",
+          "SALIN0001429"
+        ],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      }
+    ],
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261216_224639",
+    "pick_rule": "only pre-alerts of the Job Report's MOT: AIR",
+    "skipped_assigned": [],
+    "screening": [
+      {
+        "ipa": "IPA/10/2026-27",
+        "mot": "AIR",
+        "master": "free",
+        "house": "free",
+        "usable": true,
+        "why": "both Master and House exist and have no Job Number"
+      }
+    ],
+    "mot_filter": {
+      "status": "REVIEW",
+      "reason": "Master: NOT VERIFIABLE; House: NOT VERIFIABLE",
+      "records": [
+        {
+          "kind": "Master",
+          "verdict": "NOT VERIFIABLE",
+          "reason": "the dropdown opened but no rows could be read",
+          "options_count": 0,
+          "options": [],
+          "present": [],
+          "missing": [],
+          "other_mot_seen": [],
+          "assigned_value": ""
+        },
+        {
+          "kind": "House",
+          "verdict": "NOT VERIFIABLE",
+          "reason": "the dropdown opened but no rows could be read",
+          "options_count": 0,
+          "options": [],
+          "present": [],
+          "missing": [],
+          "other_mot_seen": [],
+          "assigned_value": ""
+        }
+      ],
+      "picked": {
+        "ipa": "IPA/25/2026-27",
+        "subject": "SEA-REG-003 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001318 | CONSOLIDATED (MASTER+HOUSE)",
+        "sender": "vigneshwaran.s@unifo.in",
+        "received": "16-12-2026 06:35:50 PM",
+        "mot": "SEA",
+        "text": "IPA/25/2026-27 SEA-REG-003 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001318 | CONSOLIDATED (MASTER+HOUSE) 3 Sea Invoice vigneshwaran.s@unifo.in 16-12-2026 06:35:50 PM - 100% Pending"
+      },
+      "skipped": []
+    },
+    "finished": "16-12-2026 22:47:43",
+    "seconds": 63
+  },
+  {
+    "phase": 3,
+    "started": "16-12-2026 22:47:46",
+    "status": "CANCELLED",
+    "reason": "you did not type yes: nothing was sent",
+    "mode": "Phase 3: fresh job numbers, re-upload, dropdown check",
+    "subject": "",
+    "file": "Copy of Copy of LIN   - Copy (1).xlsx",
+    "message_id": "",
+    "steps": [
+      "copy written (11 cells): 8 rows, 10 job numbers replaced, nothing else changed",
+      "earlier pre-alerts of doc10926720261113153240: none"
+    ],
+    "existing": [],
+    "deleted": [],
+    "id_map": [
+      [
+        "Master (Consol ID)",
+        "CALCN0001083",
+        "CALCN9535700"
+      ],
+      [
+        "Master (Consol ID)",
+        "CALIN0001246",
+        "CALIN9535701"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALCN0001116",
+        "SALCN9535702"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALIN0001391",
+        "SALIN9535703"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALIN0001392",
+        "SALIN9535704"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALIN0001393",
+        "SALIN9535705"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALIN0001394",
+        "SALIN9535706"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALIN0001406",
+        "SALIN9535707"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALIN0001429",
+        "SALIN9535708"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALIN0001427",
+        "SALIN9535709"
+      ]
+    ],
+    "fresh_file": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase3_20261216_224746/Copy of Copy of LIN   - Copy (1) (fresh IDs).xlsx",
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase3_20261216_224746",
+    "finished": "16-12-2026 22:48:08",
+    "seconds": 22
+  },
+  {
+    "started": "16-12-2026 22:48:34",
+    "status": "FOUND",
+    "reason": "latest matching row is not older than the mail",
+    "mode": "Send + check",
+    "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+    "file": "Copy of Copy of LIN   - Copy (1) (fresh IDs).xlsx (16,236 bytes)",
+    "message_id": "1a27fdcf5af34c4c",
+    "mail_time_utc": "16-12-2026 17:18:36",
+    "mail_time_ui": "16-12-2026 22:48:36",
+    "row": {
+      "ipa": "IPA/47/2026-27",
+      "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "16-12-2026 10:48:36 PM",
+      "received": "2026-12-16 22:48:36"
+    },
+    "earlier_uploads_ignored": [
+      {
+        "ipa": "IPA/46/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "16-12-2026 07:23:19 PM",
+        "received": "2026-12-16 19:23:19"
+      }
+    ],
+    "looks": [
+      {
+        "n": 1,
+        "at": "16-12-2026 22:50:48",
+        "rows": [
+          {
+            "ipa": "IPA/47/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "16-12-2026 10:48:36 PM",
+            "received": "2026-12-16 22:48:36"
+          },
+          {
+            "ipa": "IPA/46/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "16-12-2026 07:23:19 PM",
+            "received": "2026-12-16 19:23:19"
+          }
+        ],
+        "found": true,
+        "reason": "latest matching row is not older than the mail",
+        "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_224834/others_tab_look1.png"
+      }
+    ],
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_224834",
+    "finished": "16-12-2026 22:50:48",
+    "seconds": 134
+  },
+  {
+    "phase": 2,
+    "started": "16-12-2026 22:50:49",
+    "status": "REVIEW",
+    "reason": "Same MOT: Master REVIEW; House REVIEW | MOT filter (other MOT): REVIEW",
+    "mode": "Phase 2: Job Number dropdown",
+    "file": "Copy of Copy of LIN   - Copy (1) (fresh IDs).xlsx (8 job row(s), MOT AIR; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})",
+    "picked": {
+      "ipa": "IPA/4/2026-27",
+      "subject": "REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | MANIFEST",
+      "sender": "vigneshwaran.s@unifo.in",
+      "received": "16-12-2026 06:18:54 PM",
+      "mot": "AIR",
+      "text": "IPA/4/2026-27 REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | MANIFEST 6 Air All present vigneshwaran.s@unifo.in 16-12-2026 06:18:54 PM - 100% Pending"
+    },
+    "expected_jobs": [
+      "Master (Consol ID): CALCN9535800, CALIN9535801",
+      "House (Shipment ID): SALCN9535802, SALIN9535803, SALIN9535804, SALIN9535805, SALIN9535806, SALIN9535807, SALIN9535808, SALIN9535809"
+    ],
+    "other_mot_jobs": [
+      "Master: none",
+      "House: none"
+    ],
+    "records": [
+      {
+        "kind": "Master",
+        "verdict": "REVIEW",
+        "reason": "none of the 2 expected job number(s) is listed: it may already be assigned to another pre-alert (a job that is chosen is not offered to any other pre-alert)",
+        "options_count": 2,
+        "options": [
+          "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+          "CALIN0001246 | SALIN0001406 | - | SEVALROM | SEVAL SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [],
+        "missing": [
+          "CALCN9535800",
+          "CALIN9535801"
+        ],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      },
+      {
+        "kind": "House",
+        "verdict": "REVIEW",
+        "reason": "none of the 8 expected job number(s) is listed: it may already be assigned to another pre-alert (a job that is chosen is not offered to any other pre-alert)",
+        "options_count": 8,
+        "options": [
+          "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN0001391 | - | YANGLOHOG1 | YANMAR GLOBAL CS CO.,LTD. | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | - | - | JPHOG | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN0001392 | - | YIKEMUKIX | Y.IKEMURA & COMPANY LTD. | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | - | - | JPKIX | INBLR | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN0001393 | - | MESCUTMUC1 | MESSER CUTTING SYSTEMS GMBH | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | - | - | DEMUC | INRA7 | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN0001394 | - | VALQINDNG | VALVINE QINGDAO INTERNATIONAL BUSINESS CO., LTD | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | - | - | CNTFU | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "CALIN0001246 | SALIN0001406 | - | SEVALROM | SEVAL SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN0001429 | - | TECINTROM | TECNOGOMMA INTERNATIONAL SPA | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | - | RD 261-01284 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "CALIN0001246 | SALIN0001427 | - | COGITAROM | COGEME ITALIA SRL | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | 58000.0_0389 | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [],
+        "missing": [
+          "SALCN9535802",
+          "SALIN9535803",
+          "SALIN9535804",
+          "SALIN9535805",
+          "SALIN9535806",
+          "SALIN9535807",
+          "SALIN9535808",
+          "SALIN9535809"
+        ],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      }
+    ],
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261216_225049",
+    "pick_rule": "only pre-alerts of the Job Report's MOT: AIR",
+    "skipped_assigned": [
+      "IPA/42/2026-27"
+    ],
+    "screening": [
+      {
+        "ipa": "IPA/42/2026-27",
+        "mot": "AIR",
+        "master": "free",
+        "house": "no House row",
+        "usable": false,
+        "why": "House: no House row"
+      },
+      {
+        "ipa": "IPA/4/2026-27",
+        "mot": "AIR",
+        "master": "free",
+        "house": "free",
+        "usable": true,
+        "why": "both Master and House exist and have no Job Number"
+      }
+    ],
+    "mot_filter": {
+      "status": "REVIEW",
+      "reason": "Master: NOT VERIFIABLE; House: NOT VERIFIABLE",
+      "records": [
+        {
+          "kind": "Master",
+          "verdict": "NOT VERIFIABLE",
+          "reason": "the dropdown opened but no rows could be read",
+          "options_count": 0,
+          "options": [],
+          "present": [],
+          "missing": [],
+          "other_mot_seen": [],
+          "assigned_value": ""
+        },
+        {
+          "kind": "House",
+          "verdict": "NOT VERIFIABLE",
+          "reason": "the dropdown opened but no rows could be read",
+          "options_count": 0,
+          "options": [],
+          "present": [],
+          "missing": [],
+          "other_mot_seen": [],
+          "assigned_value": ""
+        }
+      ],
+      "picked": {
+        "ipa": "IPA/26/2026-27",
+        "subject": "SEA-REG-004 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001090 | CONSOLIDATED (MASTER+HOUSE)",
+        "sender": "vigneshwaran.s@unifo.in",
+        "received": "16-12-2026 06:36:53 PM",
+        "mot": "SEA",
+        "text": "IPA/26/2026-27 SEA-REG-004 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001090 | CONSOLIDATED (MASTER+HOUSE) 5 Sea Invoice vigneshwaran.s@unifo.in 16-12-2026 06:36:53 PM - 100% Pending"
+      },
+      "skipped": []
+    },
+    "finished": "16-12-2026 22:51:58",
+    "seconds": 69
+  },
+  {
+    "phase": 3,
+    "started": "16-12-2026 22:48:12",
+    "status": "REVIEW",
+    "reason": "uploaded, but the dropdown check needs attention (see Phase 2 above)",
+    "mode": "Phase 3: fresh job numbers, re-upload, dropdown check",
+    "subject": "",
+    "file": "Copy of Copy of LIN   - Copy (1).xlsx",
+    "message_id": "",
+    "steps": [
+      "copy written (11 cells): 8 rows, 10 job numbers replaced, nothing else changed",
+      "earlier pre-alerts of doc10926720261113153240: none",
+      "upload: FOUND in the Others tab",
+      "dropdown: not all listed (exit 1)"
+    ],
+    "existing": [],
+    "deleted": [],
+    "id_map": [
+      [
+        "Master (Consol ID)",
+        "CALCN0001083",
+        "CALCN9535800"
+      ],
+      [
+        "Master (Consol ID)",
+        "CALIN0001246",
+        "CALIN9535801"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALCN0001116",
+        "SALCN9535802"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALIN0001391",
+        "SALIN9535803"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALIN0001392",
+        "SALIN9535804"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALIN0001393",
+        "SALIN9535805"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALIN0001394",
+        "SALIN9535806"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALIN0001406",
+        "SALIN9535807"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALIN0001429",
+        "SALIN9535808"
+      ],
+      [
+        "House (Shipment ID)",
+        "SALIN0001427",
+        "SALIN9535809"
+      ]
+    ],
+    "fresh_file": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase3_20261216_224812/Copy of Copy of LIN   - Copy (1) (fresh IDs).xlsx",
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase3_20261216_224812",
+    "finished": "16-12-2026 22:51:58",
+    "seconds": 225
+  },
+  {
+    "phase": 4,
+    "started": "16-12-2026 22:52:42",
+    "status": "ERROR",
+    "reason": "the last Phase 3 run (16-12-2026 22:48:12) was REVIEW, not PASS",
+    "mode": "Phase 4: upload pre-alert, job created + job number mapping",
+    "subject": "Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED",
+    "file": "doc10926720261113153240.pdf (4,168,179 bytes)",
+    "message_id": "",
+    "mail_time_ui": "",
+    "prealert": null,
+    "created": null,
+    "mapping": null,
+    "preflight": null,
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase4_20261216_225242",
+    "finished": "16-12-2026 22:52:42",
+    "seconds": 0
+  },
+  {
+    "phase": 2,
+    "started": "16-12-2026 23:55:11",
+    "status": "REVIEW",
+    "reason": "Same MOT: Master PASS; House PASS | MOT filter (other MOT): REVIEW",
+    "mode": "Phase 2: Job Number dropdown",
+    "file": "Copy of Copy of LIN   - Copy (1).xlsx (8 job row(s), MOT AIR; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})",
+    "picked": {
+      "ipa": "IPA/20/2026-27",
+      "subject": "MH-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert EVLHR035465 | INDIVIDUAL | HOUSE",
+      "sender": "vigneshwaran.s@unifo.in",
+      "received": "16-12-2026 06:31:34 PM",
+      "mot": "AIR",
+      "text": "IPA/20/2026-27 MH-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert EVLHR035465 | INDIVIDUAL | HOUSE 7 Air Invoice vigneshwaran.s@unifo.in 16-12-2026 06:31:34 PM - 100% Pending"
+    },
+    "expected_jobs": [
+      "Master (Consol ID): CALCN0001083, CALIN0001246",
+      "House (Shipment ID): SALCN0001116, SALIN0001391, SALIN0001392, SALIN0001393, SALIN0001394, SALIN0001406, SALIN0001427, SALIN0001429"
+    ],
+    "other_mot_jobs": [
+      "Master: none",
+      "House: none"
+    ],
+    "records": [
+      {
+        "kind": "Master",
+        "verdict": "PASS",
+        "reason": "all 2 expected job number(s) are listed",
+        "options_count": 4,
+        "options": [
+          "CALIN9535801 | SALIN9535807 | - | SEVALROM | SEVAL SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "CALCN9535800 | SALCN9535802 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:14:59.999Z | - | - | - | - | - | - | - | - | - | - | -",
+          "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+          "CALIN0001246 | SALIN0001406 | - | SEVALROM | SEVAL SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [
+          "CALCN0001083",
+          "CALIN0001246"
+        ],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      },
+      {
+        "kind": "House",
+        "verdict": "PASS",
+        "reason": "all 8 expected job number(s) are listed",
+        "options_count": 16,
+        "options": [
+          "CALCN9535800 | SALCN9535802 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:14:59.999Z | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN9535803 | - | YANGLOHOG1 | YANMAR GLOBAL CS CO.,LTD. | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | - | - | JPHOG | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN9535804 | - | YIKEMUKIX | Y.IKEMURA & COMPANY LTD. | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | - | - | JPKIX | INBLR | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN9535805 | - | MESCUTMUC1 | MESSER CUTTING SYSTEMS GMBH | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | - | - | DEMUC | INRA7 | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN9535806 | - | VALQINDNG | VALVINE QINGDAO INTERNATIONAL BUSINESS CO., LTD | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | - | - | CNTFU | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "CALIN9535801 | SALIN9535807 | - | SEVALROM | SEVAL SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN9535808 | - | TECINTROM | TECNOGOMMA INTERNATIONAL SPA | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | - | RD 261-01284 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "CALIN9535801 | SALIN9535809 | - | COGITAROM | COGEME ITALIA SRL | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | 58000.0_0389 | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN0001391 | - | YANGLOHOG1 | YANMAR GLOBAL CS CO.,LTD. | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | - | - | JPHOG | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN0001392 | - | YIKEMUKIX | Y.IKEMURA & COMPANY LTD. | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | - | - | JPKIX | INBLR | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN0001393 | - | MESCUTMUC1 | MESSER CUTTING SYSTEMS GMBH | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | - | - | DEMUC | INRA7 | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN0001394 | - | VALQINDNG | VALVINE QINGDAO INTERNATIONAL BUSINESS CO., LTD | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | - | - | CNTFU | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "CALIN0001246 | SALIN0001406 | - | SEVALROM | SEVAL SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "- | SALIN0001429 | - | TECINTROM | TECNOGOMMA INTERNATIONAL SPA | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | - | RD 261-01284 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "CALIN0001246 | SALIN0001427 | - | COGITAROM | COGEME ITALIA SRL | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | 58000.0_0389 | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [
+          "SALCN0001116",
+          "SALIN0001391",
+          "SALIN0001392",
+          "SALIN0001393",
+          "SALIN0001394",
+          "SALIN0001406",
+          "SALIN0001427",
+          "SALIN0001429"
+        ],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      }
+    ],
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261216_235511",
+    "pick_rule": "only pre-alerts of the Job Report's MOT: AIR",
+    "skipped_assigned": [
+      "IPA/41/2026-27"
+    ],
+    "screening": [
+      {
+        "ipa": "IPA/41/2026-27",
+        "mot": "AIR",
+        "master": "free",
+        "house": "no House row",
+        "usable": false,
+        "why": "House: no House row"
+      },
+      {
+        "ipa": "IPA/20/2026-27",
+        "mot": "AIR",
+        "master": "free",
+        "house": "free",
+        "usable": true,
+        "why": "both Master and House exist and have no Job Number"
+      }
+    ],
+    "mot_filter": {
+      "status": "REVIEW",
+      "reason": "Master: NOT VERIFIABLE; House: NOT VERIFIABLE",
+      "records": [
+        {
+          "kind": "Master",
+          "verdict": "NOT VERIFIABLE",
+          "reason": "the dropdown opened but no rows could be read",
+          "options_count": 0,
+          "options": [],
+          "present": [],
+          "missing": [],
+          "other_mot_seen": [],
+          "assigned_value": ""
+        },
+        {
+          "kind": "House",
+          "verdict": "NOT VERIFIABLE",
+          "reason": "the dropdown opened but no rows could be read",
+          "options_count": 0,
+          "options": [],
+          "present": [],
+          "missing": [],
+          "other_mot_seen": [],
+          "assigned_value": ""
+        }
+      ],
+      "picked": {
+        "ipa": "IPA/30/2026-27",
+        "subject": "SEA-REG-008 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001498 | CONSOLIDATED (MASTER)",
+        "sender": "vigneshwaran.s@unifo.in",
+        "received": "16-12-2026 06:41:13 PM",
+        "mot": "SEA",
+        "text": "IPA/30/2026-27 SEA-REG-008 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001498 | CONSOLIDATED (MASTER) 3 Sea Invoice vigneshwaran.s@unifo.in 16-12-2026 06:41:13 PM - 100% Pending"
+      },
+      "skipped": []
+    },
+    "finished": "16-12-2026 23:56:27",
+    "seconds": 75
+  },
+  {
+    "phase": 4,
+    "started": "17-12-2026 00:01:35",
+    "status": "REVIEW",
+    "reason": "Job created: PASS. Job numbers on Master and House: REVIEW",
+    "mode": "Phase 4: upload pre-alert, job created + job number mapping",
+    "subject": "Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED",
+    "file": "doc10926720261113153240.pdf (4,168,179 bytes)",
+    "message_id": "1a2802032fdfeddd",
+    "mail_time_ui": "17-12-2026 00:02:03",
+    "prealert": {
+      "ipa": "IPA/53/2026-27",
+      "subject": "Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED",
+      "sender": "pradeep.e@unifo.in",
+      "received": "17-12-2026 12:02:03 AM",
+      "mot": "AIR",
+      "text": "IPA/53/2026-27 Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED 24 Air All present pradeep.e@unifo.in 17-12-2026 12:02:03 AM - 100% Pending"
+    },
+    "created": {
+      "status": "PASS",
+      "checks": [
+        {
+          "check": "Pre-alert row is in the Pre-Alerts tab",
+          "ok": true,
+          "detail": "IPA/53/2026-27"
+        },
+        {
+          "check": "Job Progress is 100%",
+          "ok": true,
+          "detail": "100%"
+        },
+        {
+          "check": "Master row exists in Shipment Details",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "House row exists in Shipment Details",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "reason": "the job was created: row, 100% progress, Master and House rows"
+    },
+    "mapping": {
+      "status": "REVIEW",
+      "reason": "Master 157-39465392: the Master's expected job number depends on a House that could not be verified; House 262580992: unverified: rule C: Consignor + Consignee match; PO Number could not be read from Nexus; House 262580993: unverified: rule C: Consignor + Consignee match; Shipper Invoice Number could not be read from Nexus; House 262580994: unverified: rule C: Consignor + Consignee match; Shipper Invoice Number could not be read from Nexus; House 262580995: unverified: rule C: Consignor + Consignee match; Origin + Destination, Shipper Invoice Number could not be read from Nexus",
+      "rows": [
+        {
+          "kind": "Master",
+          "bill": "157-39465392",
+          "shown": "",
+          "expected": "",
+          "ok": null,
+          "note": "the Master's expected job number depends on a House that could not be verified",
+          "rule": ""
+        },
+        {
+          "kind": "House",
+          "bill": "262580992",
+          "shown": "",
+          "expected": "SALIN0001427",
+          "ok": null,
+          "note": "unverified: rule C: Consignor + Consignee match; PO Number could not be read from Nexus",
+          "rule": "C"
+        },
+        {
+          "kind": "House",
+          "bill": "262580993",
+          "shown": "",
+          "expected": "SALIN0001429",
+          "ok": null,
+          "note": "unverified: rule C: Consignor + Consignee match; Shipper Invoice Number could not be read from Nexus",
+          "rule": "C"
+        },
+        {
+          "kind": "House",
+          "bill": "262580994",
+          "shown": "",
+          "expected": "SALIN0001429",
+          "ok": null,
+          "note": "unverified: rule C: Consignor + Consignee match; Shipper Invoice Number could not be read from Nexus",
+          "rule": "C"
+        },
+        {
+          "kind": "House",
+          "bill": "262580995",
+          "shown": "",
+          "expected": "SALIN0001406",
+          "ok": null,
+          "note": "unverified: rule C: Consignor + Consignee match; Origin + Destination, Shipper Invoice Number could not be read from Nexus",
+          "rule": "C"
+        },
+        {
+          "kind": "House",
+          "bill": "262580996",
+          "shown": "",
+          "expected": "",
+          "ok": true,
+          "note": "correctly left without a job number: no Job Report row satisfies rule A, B or C",
+          "rule": ""
+        },
+        {
+          "kind": "House",
+          "bill": "262580997",
+          "shown": "",
+          "expected": "",
+          "ok": true,
+          "note": "correctly left without a job number: no Job Report row satisfies rule A, B or C",
+          "rule": ""
+        }
+      ],
+      "matched_by": "6 House(s) matched by the A / B / C rules",
+      "report_row": null
+    },
+    "preflight": {
+      "pre_alerts": [],
+      "others": []
+    },
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase4_20261217_000135",
+    "mail_time_utc": "16-12-2026 18:32:03",
+    "looks": 2,
+    "finished": "17-12-2026 00:04:33",
+    "seconds": 177
+  },
+  {
+    "phase": 2,
+    "started": "17-12-2026 01:19:20",
+    "status": "REVIEW",
+    "reason": "Same MOT: Master NOT VERIFIABLE; House NOT VERIFIABLE | MOT filter (other MOT): PASS",
+    "mode": "Phase 2: Job Number dropdown",
+    "file": "JR_Report_SEA_IPA-3368.xlsx (3 job row(s), MOT SEA; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})",
+    "picked": {
+      "ipa": "IPA/23/2026-27",
+      "subject": "SEA-REG-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001380 | CONSOLIDATED (MASTER+HOUSE+INVOICE+PACKING LIST)",
+      "sender": "vigneshwaran.s@unifo.in",
+      "received": "16-12-2026 06:33:44 PM",
+      "mot": "SEA",
+      "text": "IPA/23/2026-27 SEA-REG-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001380 | CONSOLIDATED (MASTER+HOUSE+INVOICE+PACKING LIST) 19 Sea All present vigneshwaran.s@unifo.in 16-12-2026 06:33:44 PM - 100% Pending"
+    },
+    "expected_jobs": [
+      "Master (Consol ID): CSEIN0007001",
+      "House (Shipment ID): SSEIN0007101, SSEIN0007102, SSEIN0007103"
+    ],
+    "other_mot_jobs": [
+      "Master: none",
+      "House: none"
+    ],
+    "records": [
+      {
+        "kind": "Master",
+        "verdict": "NOT VERIFIABLE",
+        "reason": "the dropdown opened but no rows could be read",
+        "options_count": 0,
+        "options": [],
+        "present": [],
+        "missing": [
+          "CSEIN0007001"
+        ],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      },
+      {
+        "kind": "House",
+        "verdict": "NOT VERIFIABLE",
+        "reason": "the dropdown opened but no rows could be read",
+        "options_count": 0,
+        "options": [],
+        "present": [],
+        "missing": [
+          "SSEIN0007101",
+          "SSEIN0007102",
+          "SSEIN0007103"
+        ],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      }
+    ],
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261217_011920",
+    "pick_rule": "only pre-alerts of MOT SEA (--mot)",
+    "skipped_assigned": [],
+    "screening": [
+      {
+        "ipa": "IPA/23/2026-27",
+        "mot": "SEA",
+        "master": "free",
+        "house": "free",
+        "usable": true,
+        "why": "both Master and House exist and have no Job Number"
+      }
+    ],
+    "mot_filter": {
+      "status": "PASS",
+      "reason": "Master: PASS; House: PASS",
+      "records": [
+        {
+          "kind": "Master",
+          "verdict": "PASS",
+          "reason": "the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)",
+          "options_count": 3,
+          "options": [
+            "CALCN9535800 | SALCN9535802 | - | TOFSCISHA | SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+            "CALIN9535801 | SALIN9535807 | - | SEVALROM | SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -"
+          ],
+          "present": [],
+          "missing": [],
+          "other_mot_seen": [],
+          "assigned_value": ""
+        },
+        {
+          "kind": "House",
+          "verdict": "PASS",
+          "reason": "the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)",
+          "options_count": 13,
+          "options": [
+            "CALCN9535800 | SALCN9535802 | - | TOFSCISHA | SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN9535803 | - | YANGLOHOG1 | GLOBAL CS CO.,LTD. | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | - | - | JPHOG | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN9535804 | - | YIKEMUKIX | & COMPANY LTD. | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | - | - | JPKIX | INBLR | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN9535805 | - | MESCUTMUC1 | CUTTING SYSTEMS GMBH | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | - | - | DEMUC | INRA7 | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN9535806 | - | VALQINDNG | QINGDAO INTERNATIONAL BUSINESS CO., LTD | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | - | - | CNTFU | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "CALIN9535801 | SALIN9535807 | - | SEVALROM | SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN9535808 | - | TECINTROM | INTERNATIONAL SPA | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | - | RD 261-01284 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "CALIN9535801 | SALIN9535809 | - | COGITAROM | ITALIA | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | 58000.0_0389 | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN0001391 | - | YANGLOHOG1 | YANMAR GLOBAL CS CO.,LTD. | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | - | - | JPHOG | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN0001392 | - | YIKEMUKIX | Y.IKEMURA & COMPANY LTD. | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | - | - | JPKIX | INBLR | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN0001393 | - | MESCUTMUC1 | MESSER CUTTING SYSTEMS GMBH | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | - | - | DEMUC | INRA7 | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN0001394 | - | VALQINDNG | VALVINE QINGDAO INTERNATIONAL BUSINESS CO., LTD | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | - | - | CNTFU | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -"
+          ],
+          "present": [],
+          "missing": [],
+          "other_mot_seen": [],
+          "assigned_value": ""
+        }
+      ],
+      "picked": {
+        "ipa": "IPA/43/2026-27",
+        "subject": "TC-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert PRE-ALERT | CONSOLIDATED (MASTER+HOUSE)",
+        "sender": "vigneshwaran.s@unifo.in",
+        "received": "16-12-2026 06:53:52 PM",
+        "mot": "AIR",
+        "text": "IPA/43/2026-27 TC-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert PRE-ALERT | CONSOLIDATED (MASTER+HOUSE) 3 Air Invoice vigneshwaran.s@unifo.in 16-12-2026 06:53:52 PM - 100% Pending"
+      },
+      "skipped": [
+        "IPA/35/2026-27",
+        "IPA/33/2026-27",
+        "IPA/44/2026-27",
+        "IPA/36/2026-27"
+      ]
+    },
+    "finished": "17-12-2026 01:22:37",
+    "seconds": 196
+  },
+  {
+    "started": "17-12-2026 01:23:06",
+    "status": "FOUND",
+    "reason": "latest matching row is not older than the mail",
+    "mode": "Send + check",
+    "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+    "file": "JR_Report_SEA_IPA-3368.xlsx (17,181 bytes)",
+    "message_id": "1a2806a733c7020b",
+    "mail_time_utc": "16-12-2026 19:53:09",
+    "mail_time_ui": "17-12-2026 01:23:09",
+    "row": {
+      "ipa": "IPA/59/2026-27",
+      "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "17-12-2026 01:23:09 AM",
+      "received": "2026-12-17 01:23:09"
+    },
+    "earlier_uploads_ignored": [
+      {
+        "ipa": "IPA/55/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "17-12-2026 12:25:17 AM",
+        "received": "2026-12-17 00:25:17"
+      },
+      {
+        "ipa": "IPA/47/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "16-12-2026 10:48:36 PM",
+        "received": "2026-12-16 22:48:36"
+      },
+      {
+        "ipa": "IPA/46/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "16-12-2026 07:23:19 PM",
+        "received": "2026-12-16 19:23:19"
+      }
+    ],
+    "looks": [
+      {
+        "n": 1,
+        "at": "17-12-2026 01:25:24",
+        "rows": [
+          {
+            "ipa": "IPA/59/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "17-12-2026 01:23:09 AM",
+            "received": "2026-12-17 01:23:09"
+          },
+          {
+            "ipa": "IPA/55/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "17-12-2026 12:25:17 AM",
+            "received": "2026-12-17 00:25:17"
+          },
+          {
+            "ipa": "IPA/47/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "16-12-2026 10:48:36 PM",
+            "received": "2026-12-16 22:48:36"
+          },
+          {
+            "ipa": "IPA/46/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "16-12-2026 07:23:19 PM",
+            "received": "2026-12-16 19:23:19"
+          }
+        ],
+        "found": true,
+        "reason": "latest matching row is not older than the mail",
+        "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261217_012306/others_tab_look1.png"
+      }
+    ],
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261217_012306",
+    "finished": "17-12-2026 01:25:24",
+    "seconds": 137
+  },
+  {
+    "phase": 2,
+    "started": "17-12-2026 01:25:28",
+    "status": "REVIEW",
+    "reason": "Same MOT: Master PASS; House PASS | MOT filter (other MOT): REVIEW",
+    "mode": "Phase 2: Job Number dropdown",
+    "file": "JR_Report_SEA_IPA-3368.xlsx (3 job row(s), MOT SEA; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})",
+    "picked": {
+      "ipa": "IPA/26/2026-27",
+      "subject": "SEA-REG-004 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001090 | CONSOLIDATED (MASTER+HOUSE)",
+      "sender": "vigneshwaran.s@unifo.in",
+      "received": "16-12-2026 06:36:53 PM",
+      "mot": "SEA",
+      "text": "IPA/26/2026-27 SEA-REG-004 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001090 | CONSOLIDATED (MASTER+HOUSE) 5 Sea Invoice vigneshwaran.s@unifo.in 16-12-2026 06:36:53 PM - 100% Pending"
+    },
+    "expected_jobs": [
+      "Master (Consol ID): CSEIN0007001",
+      "House (Shipment ID): SSEIN0007101, SSEIN0007102, SSEIN0007103"
+    ],
+    "other_mot_jobs": [
+      "Master: none",
+      "House: none"
+    ],
+    "records": [
+      {
+        "kind": "Master",
+        "verdict": "PASS",
+        "reason": "all 1 expected job number(s) are listed",
+        "options_count": 1,
+        "options": [
+          "CSEIN0007001 | SSEIN0007101 | - | CARINDROM | CAREL INDUSTRIES SPA | SCHELEBLR9 | SCHNEIDER ELECTRIC IT BUSINESS (I) P LTD | - | - | - | Import | ITGOA | INMAA | INMAA | - | - | LCL | - | - | ITGOA | - | - | 10050 | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [
+          "CSEIN0007001"
+        ],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      },
+      {
+        "kind": "House",
+        "verdict": "PASS",
+        "reason": "all 3 expected job number(s) are listed",
+        "options_count": 3,
+        "options": [
+          "CSEIN0007001 | SSEIN0007101 | - | CARINDROM | CAREL INDUSTRIES SPA | SCHELEBLR9 | SCHNEIDER ELECTRIC IT BUSINESS (I) P LTD | - | - | - | Import | ITGOA | INMAA | INMAA | - | - | LCL | - | - | ITGOA | - | - | 10050 | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "CSEIN0007001 | SSEIN0007102 | - | - | MERHAV ALUMOT LTD | TAMFLEBLR | TAMNOON FLEX INDUSTRIES PRIVATE LIMITED | - | - | - | Import | ITMIL | INMAA | INMAA | - | - | LCL | - | - | ITMIL | - | - | - | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -",
+          "CSEIN0007001 | SSEIN0007103 | - | - | MERHAV ALUMOT LTD . | TAMFLEBLR | TAMNOON FLEX INDUSTRIES PRIVATE LIMITED | - | - | - | Import | - | INMAA | INMAA | - | - | LCL | - | - | - | - | - | - | SEA | - | - | - | - | - | - | - | - | - | - | - | - | -"
+        ],
+        "present": [
+          "SSEIN0007101",
+          "SSEIN0007102",
+          "SSEIN0007103"
+        ],
+        "missing": [],
+        "other_mot_seen": [],
+        "assigned_value": ""
+      }
+    ],
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261217_012528",
+    "pick_rule": "only pre-alerts of MOT SEA (--mot)",
+    "skipped_assigned": [],
+    "screening": [
+      {
+        "ipa": "IPA/26/2026-27",
+        "mot": "SEA",
+        "master": "free",
+        "house": "free",
+        "usable": true,
+        "why": "both Master and House exist and have no Job Number"
+      }
+    ],
+    "mot_filter": {
+      "status": "REVIEW",
+      "reason": "Master: NOT VERIFIABLE; House: PASS",
+      "records": [
+        {
+          "kind": "Master",
+          "verdict": "NOT VERIFIABLE",
+          "reason": "no Job Number control on this row",
+          "options_count": 0,
+          "options": [],
+          "present": [],
+          "missing": [],
+          "other_mot_seen": []
+        },
+        {
+          "kind": "House",
+          "verdict": "PASS",
+          "reason": "the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)",
+          "options_count": 13,
+          "options": [
+            "CALCN9535800 | SALCN9535802 | - | TOFSCISHA | SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN9535803 | - | YANGLOHOG1 | GLOBAL CS CO.,LTD. | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | - | - | JPHOG | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN9535804 | - | YIKEMUKIX | & COMPANY LTD. | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | - | - | JPKIX | INBLR | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN9535805 | - | MESCUTMUC1 | CUTTING SYSTEMS GMBH | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | - | - | DEMUC | INRA7 | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN9535806 | - | VALQINDNG | QINGDAO INTERNATIONAL BUSINESS CO., LTD | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | - | - | CNTFU | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "CALIN9535801 | SALIN9535807 | - | SEVALROM | SRL | BARHYDCJB | BARANI HYDRAULICS INDIA PRIVATE | - | - | - | - | ITMXP | INMAA | - | - | - | LSE | - | - | - | - | - | E2026/327 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN9535808 | - | TECINTROM | INTERNATIONAL SPA | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | - | RD 261-01284 | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "CALIN9535801 | SALIN9535809 | - | COGITAROM | ITALIA | TURENEKCP | TURBO ENERGY PRIVATE LIMITED | - | - | - | - | - | INMAA | - | - | - | LSE | - | - | - | - | 58000.0_0389 | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "CALCN0001083 | SALCN0001116 | - | TOFSCISHA | TOFFLON SCIENCE AND TECHNOLOGY CO.,LTD. | HETBIOKAT | HETERO BIOPHARMA LIMITED | HETBIOKAT | HETERO BIOPHARMA LIMITED | FIA | Import | CNPVG | INHYD | INHYD | SALCN0001116 | EXW | LSE | 2026-07-13T09:11:59.999Z | HYD | QADOH | 15748784805 | - | - | AIR | 2026-07-18T17:10:00.000Z | 2026-07-23T15:15:00.000Z | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN0001391 | - | YANGLOHOG1 | YANMAR GLOBAL CS CO.,LTD. | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | YANENGMAA5 | YANMAR ENGINE MANUFACTURING INDIA PVT LTD | - | - | JPHOG | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN0001392 | - | YIKEMUKIX | Y.IKEMURA & COMPANY LTD. | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | ENDTECBLR | ENDURANCE TECHNOLOGIES LIMITED | - | - | JPKIX | INBLR | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN0001393 | - | MESCUTMUC1 | MESSER CUTTING SYSTEMS GMBH | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | MESCUTRA7 | MESSER CUTTING SYSTEMS INDIA PVT LT | - | - | DEMUC | INRA7 | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -",
+            "- | SALIN0001394 | - | VALQINDNG | VALVINE QINGDAO INTERNATIONAL BUSINESS CO., LTD | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | VELVALCJB1 | VELAN VALVES INDIA PRIVATE LIMITED | - | - | CNTFU | INMAA | - | - | - | LSE | - | - | - | - | - | - | AIR | - | - | - | - | - | - | - | - | - | - | - | - | -"
+          ],
+          "present": [],
+          "missing": [],
+          "other_mot_seen": [],
+          "assigned_value": ""
+        }
+      ],
+      "picked": {
+        "ipa": "IPA/61/2026-27",
+        "subject": "Re: Master Draft using House - AIR",
+        "sender": "pradeep.e@unifo.in",
+        "received": "17-12-2026 01:24:59 AM",
+        "mot": "AIR",
+        "text": "IPA/61/2026-27 Re: Master Draft using House - AIR 1 Air Master, Invoice pradeep.e@unifo.in 17-12-2026 01:24:59 AM - 50% Pending"
+      },
+      "skipped": [
+        "IPA/33/2026-27"
+      ]
+    },
+    "finished": "17-12-2026 01:26:58",
+    "seconds": 90
+  },
+  {
+    "phase": 4,
+    "started": "17-12-2026 01:27:12",
+    "status": "REVIEW",
+    "reason": "Job created: PASS. Job numbers on Master and House: REVIEW",
+    "mode": "Phase 4: upload pre-alert, job created + job number mapping",
+    "subject": "Job Report automation | Pre-Alert SEA - Consolidate JR Doc | CONSOLIDATED",
+    "file": "SEA - Consolidate JR Doc.pdf (1,502,653 bytes)",
+    "message_id": "1a2806f166839bcc",
+    "mail_time_ui": "17-12-2026 01:28:13",
+    "prealert": {
+      "ipa": "IPA/62/2026-27",
+      "subject": "Job Report automation | Pre-Alert SEA - Consolidate JR Doc | CONSOLIDATED",
+      "sender": "pradeep.e@unifo.in",
+      "received": "17-12-2026 01:28:13 AM",
+      "mot": "SEA",
+      "text": "IPA/62/2026-27 Job Report automation | Pre-Alert SEA - Consolidate JR Doc | CONSOLIDATED 11 Sea Invoice pradeep.e@unifo.in 17-12-2026 01:28:13 AM - 100% Pending"
+    },
+    "created": {
+      "status": "PASS",
+      "checks": [
+        {
+          "check": "Pre-alert row is in the Pre-Alerts tab",
+          "ok": true,
+          "detail": "IPA/62/2026-27"
+        },
+        {
+          "check": "Job Progress is 100%",
+          "ok": true,
+          "detail": "100%"
+        },
+        {
+          "check": "Master row exists in Shipment Details",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "House row exists in Shipment Details",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "reason": "the job was created: row, 100% progress, Master and House rows"
+    },
+    "mapping": {
+      "status": "REVIEW",
+      "reason": "Master 01/26/142252: the Master's expected job number depends on a House that could not be verified; House 264580261: unverified: rule C: Consignor + Consignee match; Origin + Destination, Shipper Invoice Number could not be read from Nexus; House IL 303621: unverified: rule C: Consignor + Consignee match; Origin + Destination could not be read from Nexus",
+      "rows": [
+        {
+          "kind": "Master",
+          "bill": "01/26/142252",
+          "shown": "",
+          "expected": "",
+          "ok": null,
+          "note": "the Master's expected job number depends on a House that could not be verified",
+          "rule": ""
+        },
+        {
+          "kind": "House",
+          "bill": "264580261",
+          "shown": "",
+          "expected": "SSEIN0007101",
+          "ok": null,
+          "note": "unverified: rule C: Consignor + Consignee match; Origin + Destination, Shipper Invoice Number could not be read from Nexus",
+          "rule": "C"
+        },
+        {
+          "kind": "House",
+          "bill": "IL 303621",
+          "shown": "",
+          "expected": "SSEIN0007102",
+          "ok": null,
+          "note": "unverified: rule C: Consignor + Consignee match; Origin + Destination could not be read from Nexus",
+          "rule": "C"
+        }
+      ],
+      "matched_by": "2 House(s) matched by the A / B / C rules",
+      "report_row": null
+    },
+    "preflight": {
+      "pre_alerts": [],
+      "others": []
+    },
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase4_20261217_012712",
+    "mail_time_utc": "16-12-2026 19:58:13",
+    "looks": 1,
+    "finished": "17-12-2026 01:29:57",
+    "seconds": 165
+  },
+  {
+    "phase": 4,
+    "started": "17-12-2026 01:47:28",
+    "status": "REVIEW",
+    "reason": "Job created: PASS. Job numbers on Master and House: REVIEW",
+    "mode": "Phase 4: upload pre-alert, job created + job number mapping",
+    "subject": "Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED",
+    "file": "doc10926720261113153240.pdf (4,168,179 bytes)",
+    "message_id": "1a2802032fdfeddd",
+    "mail_time_ui": "17-12-2026 00:02:03",
+    "prealert": {
+      "ipa": "IPA/53/2026-27",
+      "subject": "Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED",
+      "sender": "pradeep.e@unifo.in",
+      "received": "17-12-2026 12:02:03 AM",
+      "mot": "AIR",
+      "text": "IPA/53/2026-27 Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED 24 Air All present pradeep.e@unifo.in 17-12-2026 12:02:03 AM - 100% Failed"
+    },
+    "created": {
+      "status": "PASS",
+      "checks": [
+        {
+          "check": "Pre-alert row is in the Pre-Alerts tab",
+          "ok": true,
+          "detail": "IPA/53/2026-27"
+        },
+        {
+          "check": "Job Progress is 100%",
+          "ok": true,
+          "detail": "100%"
+        },
+        {
+          "check": "Master row exists in Shipment Details",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "House row exists in Shipment Details",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "reason": "the job was created: row, 100% progress, Master and House rows"
+    },
+    "mapping": {
+      "status": "REVIEW",
+      "reason": "Master 157-39465392: the Master's expected job number depends on a House that could not be verified; House 262580992: unverified: rule C: Consignor + Consignee match; PO Number could not be read from Nexus; House 262580993: unverified: rule C: Consignor + Consignee match; Shipper Invoice Number could not be read from Nexus; House 262580994: unverified: rule C: Consignor + Consignee match; Shipper Invoice Number could not be read from Nexus; House 262580995: unverified: rule C: Consignor + Consignee match; Origin + Destination, Shipper Invoice Number could not be read from Nexus",
+      "rows": [
+        {
+          "kind": "Master",
+          "bill": "157-39465392",
+          "shown": "",
+          "expected": "",
+          "ok": null,
+          "note": "the Master's expected job number depends on a House that could not be verified",
+          "rule": ""
+        },
+        {
+          "kind": "House",
+          "bill": "262580992",
+          "shown": "",
+          "expected": "SALIN0001427",
+          "ok": null,
+          "note": "unverified: rule C: Consignor + Consignee match; PO Number could not be read from Nexus",
+          "rule": "C"
+        },
+        {
+          "kind": "House",
+          "bill": "262580993",
+          "shown": "",
+          "expected": "SALIN0001429",
+          "ok": null,
+          "note": "unverified: rule C: Consignor + Consignee match; Shipper Invoice Number could not be read from Nexus",
+          "rule": "C"
+        },
+        {
+          "kind": "House",
+          "bill": "262580994",
+          "shown": "",
+          "expected": "SALIN0001429",
+          "ok": null,
+          "note": "unverified: rule C: Consignor + Consignee match; Shipper Invoice Number could not be read from Nexus",
+          "rule": "C"
+        },
+        {
+          "kind": "House",
+          "bill": "262580995",
+          "shown": "",
+          "expected": "SALIN0001406",
+          "ok": null,
+          "note": "unverified: rule C: Consignor + Consignee match; Origin + Destination, Shipper Invoice Number could not be read from Nexus",
+          "rule": "C"
+        },
+        {
+          "kind": "House",
+          "bill": "262580996",
+          "shown": "",
+          "expected": "",
+          "ok": true,
+          "note": "correctly left without a job number: no Job Report row satisfies rule A, B or C",
+          "rule": ""
+        },
+        {
+          "kind": "House",
+          "bill": "262580997",
+          "shown": "",
+          "expected": "",
+          "ok": true,
+          "note": "correctly left without a job number: no Job Report row satisfies rule A, B or C",
+          "rule": ""
+        }
+      ],
+      "matched_by": "6 House(s) matched by the A / B / C rules",
+      "report_row": null
+    },
+    "preflight": {
+      "pre_alerts": [
+        "IPA/53/2026-27"
+      ],
+      "others": []
+    },
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase4_20261217_014728",
+    "mail_time_utc": "16-12-2026 18:32:03",
+    "looks": 1,
+    "finished": "17-12-2026 01:48:25",
+    "seconds": 56
+  },
+  {
+    "phase": 4,
+    "started": "17-12-2026 01:48:26",
+    "status": "REVIEW",
+    "reason": "Job created: PASS. Job numbers on Master and House: REVIEW",
+    "mode": "Phase 4: upload pre-alert, job created + job number mapping",
+    "subject": "Job Report automation | Pre-Alert SEA - Consolidate JR Doc | CONSOLIDATED",
+    "file": "SEA - Consolidate JR Doc.pdf (1,502,653 bytes)",
+    "message_id": "1a2806f166839bcc",
+    "mail_time_ui": "17-12-2026 01:28:13",
+    "prealert": {
+      "ipa": "IPA/62/2026-27",
+      "subject": "Job Report automation | Pre-Alert SEA - Consolidate JR Doc | CONSOLIDATED",
+      "sender": "pradeep.e@unifo.in",
+      "received": "17-12-2026 01:28:13 AM",
+      "mot": "SEA",
+      "text": "IPA/62/2026-27 Job Report automation | Pre-Alert SEA - Consolidate JR Doc | CONSOLIDATED 11 Sea Invoice pradeep.e@unifo.in 17-12-2026 01:28:13 AM - 100% Pending"
+    },
+    "created": {
+      "status": "PASS",
+      "checks": [
+        {
+          "check": "Pre-alert row is in the Pre-Alerts tab",
+          "ok": true,
+          "detail": "IPA/62/2026-27"
+        },
+        {
+          "check": "Job Progress is 100%",
+          "ok": true,
+          "detail": "100%"
+        },
+        {
+          "check": "Master row exists in Shipment Details",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "House row exists in Shipment Details",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "reason": "the job was created: row, 100% progress, Master and House rows"
+    },
+    "mapping": {
+      "status": "REVIEW",
+      "reason": "Master 01/26/142252: the Master's expected job number depends on a House that could not be verified; House 264580261: unverified: rule C: Consignor + Consignee match; Origin + Destination, Shipper Invoice Number could not be read from Nexus; House IL 303621: unverified: rule C: Consignor + Consignee match; Origin + Destination could not be read from Nexus",
+      "rows": [
+        {
+          "kind": "Master",
+          "bill": "01/26/142252",
+          "shown": "",
+          "expected": "",
+          "ok": null,
+          "note": "the Master's expected job number depends on a House that could not be verified",
+          "rule": ""
+        },
+        {
+          "kind": "House",
+          "bill": "264580261",
+          "shown": "",
+          "expected": "SSEIN0007101",
+          "ok": null,
+          "note": "unverified: rule C: Consignor + Consignee match; Origin + Destination, Shipper Invoice Number could not be read from Nexus",
+          "rule": "C"
+        },
+        {
+          "kind": "House",
+          "bill": "IL 303621",
+          "shown": "",
+          "expected": "SSEIN0007102",
+          "ok": null,
+          "note": "unverified: rule C: Consignor + Consignee match; Origin + Destination could not be read from Nexus",
+          "rule": "C"
+        }
+      ],
+      "matched_by": "2 House(s) matched by the A / B / C rules",
+      "report_row": null
+    },
+    "preflight": {
+      "pre_alerts": [
+        "IPA/62/2026-27"
+      ],
+      "others": []
+    },
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase4_20261217_014826",
+    "mail_time_utc": "16-12-2026 19:58:13",
+    "looks": 1,
+    "finished": "17-12-2026 01:49:12",
+    "seconds": 45
+  },
+  {
+    "started": "17-12-2026 03:44:05",
+    "status": "FOUND",
+    "reason": "latest matching row is not older than the mail",
+    "mode": "Send + check",
+    "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+    "file": "JR_Report_SEA_REG-001_with_pushed_numbers.xlsx (14,953 bytes)",
+    "message_id": "1a280eb8137491d3",
+    "mail_time_utc": "16-12-2026 22:14:07",
+    "mail_time_ui": "17-12-2026 03:44:07",
+    "row": {
+      "ipa": "IPA/67/2026-27",
+      "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "17-12-2026 03:44:07 AM",
+      "received": "2026-12-17 03:44:07"
+    },
+    "earlier_uploads_ignored": [
+      {
+        "ipa": "IPA/64/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "17-12-2026 02:01:03 AM",
+        "received": "2026-12-17 02:01:03"
+      },
+      {
+        "ipa": "IPA/63/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "17-12-2026 01:57:11 AM",
+        "received": "2026-12-17 01:57:11"
+      },
+      {
+        "ipa": "IPA/59/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "17-12-2026 01:23:09 AM",
+        "received": "2026-12-17 01:23:09"
+      },
+      {
+        "ipa": "IPA/55/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "17-12-2026 12:25:17 AM",
+        "received": "2026-12-17 00:25:17"
+      },
+      {
+        "ipa": "IPA/47/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "16-12-2026 10:48:36 PM",
+        "received": "2026-12-16 22:48:36"
+      },
+      {
+        "ipa": "IPA/46/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "16-12-2026 07:23:19 PM",
+        "received": "2026-12-16 19:23:19"
+      }
+    ],
+    "looks": [
+      {
+        "n": 1,
+        "at": "17-12-2026 03:46:23",
+        "rows": [
+          {
+            "ipa": "IPA/67/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "17-12-2026 03:44:07 AM",
+            "received": "2026-12-17 03:44:07"
+          },
+          {
+            "ipa": "IPA/64/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "17-12-2026 02:01:03 AM",
+            "received": "2026-12-17 02:01:03"
+          },
+          {
+            "ipa": "IPA/63/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "17-12-2026 01:57:11 AM",
+            "received": "2026-12-17 01:57:11"
+          },
+          {
+            "ipa": "IPA/59/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "17-12-2026 01:23:09 AM",
+            "received": "2026-12-17 01:23:09"
+          },
+          {
+            "ipa": "IPA/55/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "17-12-2026 12:25:17 AM",
+            "received": "2026-12-17 00:25:17"
+          },
+          {
+            "ipa": "IPA/47/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "16-12-2026 10:48:36 PM",
+            "received": "2026-12-16 22:48:36"
+          },
+          {
+            "ipa": "IPA/46/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "16-12-2026 07:23:19 PM",
+            "received": "2026-12-16 19:23:19"
+          }
+        ],
+        "found": true,
+        "reason": "latest matching row is not older than the mail",
+        "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261217_034405/others_tab_look1.png"
+      }
+    ],
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261217_034405",
+    "finished": "17-12-2026 03:46:23",
+    "seconds": 137
+  },
+  {
+    "phase": 2,
+    "started": "17-12-2026 03:46:27",
+    "status": "REVIEW",
+    "reason": "every pre-alert tried (IPA/27/2026-27, IPA/60/2026-27, IPA/30/2026-27, IPA/32/2026-27, IPA/49/2026-27, IPA/26/2026-27, IPA/52/2026-27, IPA/24/2026-27) already had a job chosen or lacked a Master or House row; none was usable",
+    "mode": "Phase 2: Job Number dropdown",
+    "file": "JR_Report_SEA_REG-001_with_pushed_numbers.xlsx (1 job row(s), MOT SEA; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})",
+    "picked": null,
+    "expected_jobs": [
+      "Master (Consol ID): CSLIN0000585",
+      "House (Shipment ID): SSLIN0000988"
+    ],
+    "other_mot_jobs": [
+      "Master: none",
+      "House: none"
+    ],
+    "records": [],
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261217_034627",
+    "pick_rule": "only pre-alerts of MOT SEA (--mot)",
+    "skipped_assigned": [
+      "IPA/27/2026-27",
+      "IPA/60/2026-27",
+      "IPA/30/2026-27",
+      "IPA/32/2026-27",
+      "IPA/49/2026-27",
+      "IPA/26/2026-27",
+      "IPA/52/2026-27",
+      "IPA/24/2026-27"
+    ],
+    "screening": [
+      {
+        "ipa": "IPA/27/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number -",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number -; House: already has Job Number -"
+      },
+      {
+        "ipa": "IPA/60/2026-27",
+        "mot": "SEA",
+        "master": "no Master row",
+        "house": "already has Job Number SSLIN0001068",
+        "usable": false,
+        "why": "Master: no Master row; House: already has Job Number SSLIN0001068"
+      },
+      {
+        "ipa": "IPA/30/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number -",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number -; House: already has Job Number -"
+      },
+      {
+        "ipa": "IPA/32/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number -",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number -; House: already has Job Number -"
+      },
+      {
+        "ipa": "IPA/49/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number -",
+        "house": "no House row",
+        "usable": false,
+        "why": "Master: already has Job Number -; House: no House row"
+      },
+      {
+        "ipa": "IPA/26/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number -",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number -; House: already has Job Number -"
+      },
+      {
+        "ipa": "IPA/52/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number CSLIN0000593",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number CSLIN0000593; House: already has Job Number -"
+      },
+      {
+        "ipa": "IPA/24/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number -",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number -; House: already has Job Number -"
+      }
+    ],
+    "finished": "17-12-2026 03:47:52",
+    "seconds": 85
+  },
+  {
+    "started": "17-12-2026 13:42:07",
+    "status": "FOUND",
+    "reason": "latest matching row is not older than the mail",
+    "mode": "Send + check",
+    "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+    "file": "JR_Report_SEA_IPA-69_RuleC.xlsx (14,946 bytes)",
+    "message_id": "1a2830f041827e96",
+    "mail_time_utc": "17-12-2026 08:12:09",
+    "mail_time_ui": "17-12-2026 13:42:09",
+    "row": {
+      "ipa": "IPA/70/2026-27",
+      "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "17-12-2026 01:42:09 PM",
+      "received": "2026-12-17 13:42:09"
+    },
+    "earlier_uploads_ignored": [
+      {
+        "ipa": "IPA/67/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "17-12-2026 03:44:07 AM",
+        "received": "2026-12-17 03:44:07"
+      },
+      {
+        "ipa": "IPA/64/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "17-12-2026 02:01:03 AM",
+        "received": "2026-12-17 02:01:03"
+      },
+      {
+        "ipa": "IPA/63/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "17-12-2026 01:57:11 AM",
+        "received": "2026-12-17 01:57:11"
+      },
+      {
+        "ipa": "IPA/59/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "17-12-2026 01:23:09 AM",
+        "received": "2026-12-17 01:23:09"
+      },
+      {
+        "ipa": "IPA/55/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "17-12-2026 12:25:17 AM",
+        "received": "2026-12-17 00:25:17"
+      },
+      {
+        "ipa": "IPA/47/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "16-12-2026 10:48:36 PM",
+        "received": "2026-12-16 22:48:36"
+      },
+      {
+        "ipa": "IPA/46/2026-27",
+        "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+        "sender": "pradeep.e@unifo.in",
+        "received_text": "16-12-2026 07:23:19 PM",
+        "received": "2026-12-16 19:23:19"
+      }
+    ],
+    "looks": [
+      {
+        "n": 1,
+        "at": "17-12-2026 13:44:21",
+        "rows": [
+          {
+            "ipa": "IPA/70/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "17-12-2026 01:42:09 PM",
+            "received": "2026-12-17 13:42:09"
+          },
+          {
+            "ipa": "IPA/67/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "17-12-2026 03:44:07 AM",
+            "received": "2026-12-17 03:44:07"
+          },
+          {
+            "ipa": "IPA/64/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "17-12-2026 02:01:03 AM",
+            "received": "2026-12-17 02:01:03"
+          },
+          {
+            "ipa": "IPA/63/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "17-12-2026 01:57:11 AM",
+            "received": "2026-12-17 01:57:11"
+          },
+          {
+            "ipa": "IPA/59/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "17-12-2026 01:23:09 AM",
+            "received": "2026-12-17 01:23:09"
+          },
+          {
+            "ipa": "IPA/55/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "17-12-2026 12:25:17 AM",
+            "received": "2026-12-17 00:25:17"
+          },
+          {
+            "ipa": "IPA/47/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "16-12-2026 10:48:36 PM",
+            "received": "2026-12-16 22:48:36"
+          },
+          {
+            "ipa": "IPA/46/2026-27",
+            "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+            "sender": "pradeep.e@unifo.in",
+            "received_text": "16-12-2026 07:23:19 PM",
+            "received": "2026-12-16 19:23:19"
+          }
+        ],
+        "found": true,
+        "reason": "latest matching row is not older than the mail",
+        "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261217_134207/others_tab_look1.png"
+      }
+    ],
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261217_134207",
+    "finished": "17-12-2026 13:44:21",
+    "seconds": 134
+  },
+  {
+    "phase": 2,
+    "started": "17-12-2026 13:44:24",
+    "status": "REVIEW",
+    "reason": "every pre-alert tried (IPA/31/2026-27, IPA/60/2026-27, IPA/28/2026-27, IPA/30/2026-27, IPA/25/2026-27, IPA/62/2026-27, IPA/29/2026-27, IPA/49/2026-27) already had a job chosen or lacked a Master or House row; none was usable",
+    "mode": "Phase 2: Job Number dropdown",
+    "file": "JR_Report_SEA_IPA-69_RuleC.xlsx (1 job row(s), MOT SEA; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})",
+    "picked": null,
+    "expected_jobs": [
+      "Master (Consol ID): CSLIN0000408",
+      "House (Shipment ID): SSLIN0001070"
+    ],
+    "other_mot_jobs": [
+      "Master: none",
+      "House: none"
+    ],
+    "records": [],
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261217_134424",
+    "pick_rule": "only pre-alerts of MOT SEA (--mot)",
+    "skipped_assigned": [
+      "IPA/31/2026-27",
+      "IPA/60/2026-27",
+      "IPA/28/2026-27",
+      "IPA/30/2026-27",
+      "IPA/25/2026-27",
+      "IPA/62/2026-27",
+      "IPA/29/2026-27",
+      "IPA/49/2026-27"
+    ],
+    "screening": [
+      {
+        "ipa": "IPA/31/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number -",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number -; House: already has Job Number -"
+      },
+      {
+        "ipa": "IPA/60/2026-27",
+        "mot": "SEA",
+        "master": "no Master row",
+        "house": "already has Job Number SSLIN0001068",
+        "usable": false,
+        "why": "Master: no Master row; House: already has Job Number SSLIN0001068"
+      },
+      {
+        "ipa": "IPA/28/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number -",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number -; House: already has Job Number -"
+      },
+      {
+        "ipa": "IPA/25/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number -",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number -; House: already has Job Number -"
+      },
+      {
+        "ipa": "IPA/62/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number CSEIN0007001",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number CSEIN0007001; House: already has Job Number -"
+      },
+      {
+        "ipa": "IPA/29/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number -",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number -; House: already has Job Number -"
+      },
+      {
+        "ipa": "IPA/49/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number CSLJP0002373",
+        "house": "no House row",
+        "usable": false,
+        "why": "Master: already has Job Number CSLJP0002373; House: no House row"
+      }
+    ],
+    "finished": "17-12-2026 13:45:46",
+    "seconds": 81
+  },
+  {
+    "phase": 2,
+    "started": "17-12-2026 13:50:30",
+    "status": "REVIEW",
+    "reason": "every pre-alert tried (IPA/31/2026-27, IPA/25/2026-27, IPA/60/2026-27, IPA/51/2026-27, IPA/52/2026-27, IPA/62/2026-27, IPA/49/2026-27, IPA/29/2026-27) already had a job chosen or lacked a Master or House row; none was usable",
+    "mode": "Phase 2: Job Number dropdown",
+    "file": "JR_Report_SEA_IPA-69_RuleC.xlsx (1 job row(s), MOT SEA; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})",
+    "picked": null,
+    "expected_jobs": [
+      "Master (Consol ID): CSLIN0000408",
+      "House (Shipment ID): SSLIN0001070"
+    ],
+    "other_mot_jobs": [
+      "Master: none",
+      "House: none"
+    ],
+    "records": [],
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261217_135030",
+    "pick_rule": "only pre-alerts of MOT SEA (--mot)",
+    "skipped_assigned": [
+      "IPA/31/2026-27",
+      "IPA/25/2026-27",
+      "IPA/60/2026-27",
+      "IPA/51/2026-27",
+      "IPA/52/2026-27",
+      "IPA/62/2026-27",
+      "IPA/49/2026-27",
+      "IPA/29/2026-27"
+    ],
+    "screening": [
+      {
+        "ipa": "IPA/31/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number -",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number -; House: already has Job Number -"
+      },
+      {
+        "ipa": "IPA/25/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number -",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number -; House: already has Job Number -"
+      },
+      {
+        "ipa": "IPA/60/2026-27",
+        "mot": "SEA",
+        "master": "no Master row",
+        "house": "already has Job Number SSLIN0001068",
+        "usable": false,
+        "why": "Master: no Master row; House: already has Job Number SSLIN0001068"
+      },
+      {
+        "ipa": "IPA/51/2026-27",
+        "mot": "SEA",
+        "master": "no Master row",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: no Master row; House: already has Job Number -"
+      },
+      {
+        "ipa": "IPA/52/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number CSLIN0000593",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number CSLIN0000593; House: already has Job Number -"
+      },
+      {
+        "ipa": "IPA/62/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number CSEIN0007001",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number CSEIN0007001; House: already has Job Number -"
+      },
+      {
+        "ipa": "IPA/49/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number CSLJP0002373",
+        "house": "no House row",
+        "usable": false,
+        "why": "Master: already has Job Number CSLJP0002373; House: no House row"
+      },
+      {
+        "ipa": "IPA/29/2026-27",
+        "mot": "SEA",
+        "master": "already has Job Number -",
+        "house": "already has Job Number -",
+        "usable": false,
+        "why": "Master: already has Job Number -; House: already has Job Number -"
+      }
+    ],
+    "finished": "17-12-2026 13:51:51",
+    "seconds": 81
+  },
+  {
+    "phase": 4,
+    "started": "17-12-2026 13:51:51",
+    "status": "FAIL",
+    "reason": "Job created: PASS. Job numbers on Master and House: FAIL",
+    "mode": "Phase 4: upload pre-alert, job created + job number mapping",
+    "subject": "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED",
+    "file": "Sea_JR_Consolidate_Doc.pdf (1,278,103 bytes)",
+    "message_id": "1a28318450e44d5a",
+    "mail_time_ui": "17-12-2026 13:52:15",
+    "prealert": {
+      "ipa": "IPA/72/2026-27",
+      "subject": "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED",
+      "sender": "pradeep.e@unifo.in",
+      "received": "17-12-2026 01:52:15 PM",
+      "mot": "SEA",
+      "text": "IPA/72/2026-27 Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED 10 Sea All present pradeep.e@unifo.in 17-12-2026 01:52:15 PM - 100% Pending"
+    },
+    "created": {
+      "status": "PASS",
+      "checks": [
+        {
+          "check": "Pre-alert row is in the Pre-Alerts tab",
+          "ok": true,
+          "detail": "IPA/72/2026-27"
+        },
+        {
+          "check": "Job Progress is 100%",
+          "ok": true,
+          "detail": "100%"
+        },
+        {
+          "check": "Master row exists in Shipment Details",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "House row exists in Shipment Details",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "reason": "the job was created: row, 100% progress, Master and House rows"
+    },
+    "mapping": {
+      "status": "FAIL",
+      "reason": "House CODE68138100: a job number is shown although no rule matches: no Job Report row satisfies rule A, B or C",
+      "rows": [
+        {
+          "kind": "Master",
+          "bill": "BCN/MAA/06983",
+          "shown": "-",
+          "expected": "",
+          "ok": null,
+          "note": "the Master's expected job number depends on a House that could not be verified",
+          "rule": ""
+        },
+        {
+          "kind": "House",
+          "bill": "1605213872",
+          "shown": "-",
+          "expected": "SSLIN0001070",
+          "ok": null,
+          "note": "unverified: rule C: Consignor + Consignee match; Origin + Destination, Shipper Invoice Number could not be read from Nexus",
+          "rule": "C"
+        },
+        {
+          "kind": "House",
+          "bill": "CODE68138100",
+          "shown": "-",
+          "expected": "",
+          "ok": false,
+          "note": "a job number is shown although no rule matches: no Job Report row satisfies rule A, B or C",
+          "rule": ""
+        }
+      ],
+      "matched_by": "2 House(s) matched by the A / B / C rules",
+      "report_row": null
+    },
+    "preflight": {
+      "pre_alerts": [],
+      "others": []
+    },
+    "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase4_20261217_135151",
+    "mail_time_utc": "17-12-2026 08:22:15",
+    "looks": 2,
+    "finished": "17-12-2026 13:54:44",
+    "seconds": 172
+  }
+]

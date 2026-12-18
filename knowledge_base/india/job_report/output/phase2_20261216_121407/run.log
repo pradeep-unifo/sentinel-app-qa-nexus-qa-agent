@@ -1,0 +1,27 @@
+12:14:07 Gate: Phase 1 FOUND at 16-12-2026 12:12:38: IPA/3651/2026-27
+12:14:07 Job Report: Copy of Copy of LIN   - Copy (1).xlsx (8 job row(s), MOT AIR; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})
+12:14:14 Pre-Alerts tab: 35 job(s) listed (31 with a readable MOT)
+12:14:14 Pick rule: only pre-alerts of the Job Report's MOT: AIR
+12:14:14 Picked IPA/3640/2026-27 | IPA-3524-2026-27 | MOT AIR | expecting Master ['CALCN0001083', 'CALIN0001246'], House ['SALCN0001116', 'SALIN0001391', 'SALIN0001392', 'SALIN0001393', 'SALIN0001394', 'SALIN0001406', 'SALIN0001427', 'SALIN0001429']
+12:14:17   screening IPA/3640/2026-27: Master free | House free -> usable
+12:14:20     Master search 'CALCN0001083': 1 row(s)
+12:14:22     Master search 'CALIN0001246': 0 row(s)
+12:14:23   Master: REVIEW (5 options) 1 of 2 expected job number(s) listed; missing: CALIN0001246
+12:14:27     House search 'SALCN0001116': 3 row(s)
+12:14:28     House search 'SALIN0001391': 1 row(s)
+12:14:30     House search 'SALIN0001392': 1 row(s)
+12:14:31     House search 'SALIN0001393': 1 row(s)
+12:14:33     House search 'SALIN0001394': 1 row(s)
+12:14:34     House search 'SALIN0001406': 0 row(s)
+12:14:36     House search 'SALIN0001427': 0 row(s)
+12:14:38     House search 'SALIN0001429': 0 row(s)
+12:14:39   House: REVIEW (20 options) 5 of 8 expected job number(s) listed; missing: SALIN0001406, SALIN0001427, SALIN0001429
+12:15:01 MOT filter check: trying IPA/3645/2026-27 | IPA-3774-2026-27 | MOT SEA (the Job Report's job must NOT be listed)
+12:15:04   screening IPA/3645/2026-27: Master no Master row | House free -> not used
+12:15:04   skipped IPA/3645/2026-27: no Master and House row to test
+12:15:14 MOT filter check: trying IPA/3646/2026-27 | IPA-3802-2026-27 | MOT SEA (the Job Report's job must NOT be listed)
+12:15:17   screening IPA/3646/2026-27: Master no Master row | House free -> not used
+12:15:17   skipped IPA/3646/2026-27: no Master and House row to test
+12:15:17 RESULT: REVIEW (Same MOT: Master REVIEW; House REVIEW | MOT filter (other MOT): NOT VERIFIABLE)
+12:15:17 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+12:15:17 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase2_20261216_121407

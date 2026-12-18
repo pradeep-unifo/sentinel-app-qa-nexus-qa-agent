@@ -1,0 +1,12 @@
+[
+  {
+    "case": "A-01",
+    "title": "Master No. + House No. both match",
+    "rule": "A",
+    "expect": "mapped",
+    "phase1": "FOUND",
+    "ipa": "",
+    "verdict": "ERROR",
+    "why": "the Master or the House 1605213872 was not read from the pre-alert"
+  }
+]

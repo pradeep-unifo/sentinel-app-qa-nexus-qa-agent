@@ -1,0 +1,14 @@
+{
+  "master": "<Master AWB as on the pre-alert>",
+  "house": "<House AWB as on the pre-alert>",
+  "consignor_code": "<Shipper ID set on the pre-alert>",
+  "consignor": "<Consignor name as on the pre-alert>",
+  "consignee": "<Consignee name as on the pre-alert>",
+  "origin": "<origin code, e.g. CNPVG>",
+  "destination": "<destination code, e.g. INHYD>",
+  "invoice": "<shipper invoice number in the PDF>",
+  "po": "<PO number in the PDF, or leave out>",
+  "shipment_id": "<House job number after the push>",
+  "consol_id": "<Master job number after the push>",
+  "pdf": "<absolute path of the AIR pre-alert PDF>"
+}

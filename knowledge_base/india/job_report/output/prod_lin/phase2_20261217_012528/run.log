@@ -1,0 +1,24 @@
+01:25:28 Gate: Phase 1 FOUND at 17-12-2026 01:23:06: IPA/59/2026-27
+01:25:28 Job Report: JR_Report_SEA_IPA-3368.xlsx (3 job row(s), MOT SEA; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})
+01:25:36 Pre-Alerts tab: 35 job(s) listed (35 with a readable MOT)
+01:25:36 Pick rule: only pre-alerts of MOT SEA (--mot)
+01:25:36 Picked IPA/26/2026-27 | SEA-REG-004 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001090 | CONSOLIDATED (MASTER+HOUSE) | MOT SEA | expecting Master ['CSEIN0007001'], House ['SSEIN0007101', 'SSEIN0007102', 'SSEIN0007103']
+01:25:41   screening IPA/26/2026-27: Master free | House free -> usable
+01:25:47     Master search 'CSEIN0007001': 1 row(s)
+01:25:50   Master: PASS (1 options) all 1 expected job number(s) are listed
+01:25:54     House search 'SSEIN0007101': 1 row(s)
+01:25:58     House search 'SSEIN0007102': 1 row(s)
+01:26:01     House search 'SSEIN0007103': 1 row(s)
+01:26:04   House: PASS (3 options) all 3 expected job number(s) are listed
+01:26:12 MOT filter check: trying IPA/33/2026-27 | AMF-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert S00005958 | INDIVIDUAL | MANIFEST | MOT AIR (the Job Report's job must NOT be listed)
+01:26:29   screening IPA/33/2026-27: Master free | House no House row -> not used
+01:26:29   skipped IPA/33/2026-27: no Master and House row to test
+01:26:46 MOT filter check: trying IPA/61/2026-27 | Re: Master Draft using House - AIR | MOT AIR (the Job Report's job must NOT be listed)
+01:26:49   screening IPA/61/2026-27: Master already has Job Number - | House free -> not used
+01:26:53     House search 'SSEIN0007101': 0 row(s)
+01:26:55     House search 'SSEIN0007102': 0 row(s)
+01:26:57     House search 'SSEIN0007103': 0 row(s)
+01:26:58   House: PASS (13 options) the Job Report has no job of this MOT, and the other MOT's job(s) are correctly not listed (MOT filter works)
+01:26:58 RESULT: REVIEW (Same MOT: Master PASS; House PASS | MOT filter (other MOT): REVIEW)
+01:26:58 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT_PROD_LIN.html
+01:26:58 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261217_012528

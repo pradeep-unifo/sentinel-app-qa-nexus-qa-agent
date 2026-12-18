@@ -38,6 +38,8 @@ SUBJECT_TEMPLATE = "Job Report automation | Pre-Alert {ref} | CONSOLIDATED"
 GATE_HOURS = 24
 WAIT_FIRST_SECONDS = 90
 POLL_SECONDS = 45
+SETTLE_LOOKS = 4                                     # extra looks when a matched House still has no job number at 100% (Nexus fills it in a little later)
+SETTLE_SECONDS = 45
 MAX_WAIT_MINUTES = 12                                # the agent's experience: usually ~3 min, sometimes 12
 log = logging.getLogger("jr_phase4")
 
@@ -233,7 +235,7 @@ def build_prealert(pdf: Path, to: str, subject: str, ref: str, org: str):
     m = EmailMessage()
     m["To"], m["Subject"] = to, subject
     m["X-Priority"], m["Importance"] = "1 (Highest)", "High"
-    m.set_content((f"Org:{org}\n\n" if org else "") + f"Pre-alert {ref}\n\nAttached document: {pdf.name}\n")
+    m.set_content((f"{'org' if p1.ENV == 'prod_lin' else 'Org'}:{org}\n\n" if org else "") + f"Pre-alert {ref}\n\nAttached document: {pdf.name}\n")
     m.add_attachment(pdf.read_bytes(), maintype="application", subtype="pdf", filename=pdf.name)
     return m
 
@@ -278,6 +280,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--skip-gate", action="store_true")
     p.add_argument("--accept-line-break", action="store_true", help="the tester says the uploaded Job Report had a line break after the job number: Nexus then shows '&#10;' and that is correct")
     p.add_argument("--allow-existing", action="store_true", help="send even if a pre-alert for this reference already exists")
+    p.add_argument("--settle-wait", type=int, default=0, help="seconds to wait after the pre-alert shows at 100 percent before the job numbers are read (Nexus fills them in a little later)")
     p.add_argument("--max-wait", type=int, default=MAX_WAIT_MINUTES, help="minutes to wait for the pre-alert to appear and finish")
     p.add_argument("--message-id", help="check only: an already-sent Gmail message id; nothing is sent")
     p.add_argument("--headed", action="store_true")
@@ -368,6 +371,10 @@ def _run(a, out_dir: Path, rec: dict) -> int:
                 if hit and (prog == 100 or time.monotonic() >= deadline):
                     pick = hit[0]
                     page.screenshot(path=str(out_dir / "prealerts_list.png"))
+                    if a.settle_wait > 0:
+                        log.info("  pre-alert %s is on the screen: waiting %ds before the job numbers are read", pick["ipa"], a.settle_wait)
+                        time.sleep(a.settle_wait)
+                        p2.list_prealerts(page)
                     records = read_records(page, pick, out_dir)
                     break
             finally:
@@ -375,6 +382,19 @@ def _run(a, out_dir: Path, rec: dict) -> int:
             if time.monotonic() >= deadline:
                 break
             time.sleep(POLL_SECONDS)
+        if pick is not None:
+            for settle in range(1, SETTLE_LOOKS + 1):
+                pending = [o for o in judge_multi(records, jr["rows"], {}, a.accept_line_break)["rows"] if o["expected"] and not o["shown"]]
+                if not pending:
+                    break
+                log.info("  %d row(s) expect a job number but show none yet; looking again in %ds (%d of %d)", len(pending), SETTLE_SECONDS, settle, SETTLE_LOOKS)
+                time.sleep(SETTLE_SECONDS)
+                browser, page = new_page(pw, root, not a.headed)
+                try:
+                    p2.list_prealerts(page)
+                    records = read_records(page, pick, out_dir)
+                finally:
+                    browser.close()
     rec["looks"] = looks
     if pick is None:
         rec["status"], rec["reason"] = "NOT FOUND", f"no pre-alert for {ref} appeared in the Pre-Alerts tab within {a.max_wait} minutes (it may be in the Others tab: check the mailbox and the Org line)"

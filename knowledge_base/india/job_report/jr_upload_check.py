@@ -62,6 +62,8 @@ ORG_CLAIM = "custom:organization_code"
 ENVIRONMENTS = {
     "uat": {"base_url": "https://uat.sentinel.unifo.in", "to": "uat.prealert.nexus@unifo.in", "session": "state/nexus_session.json", "out": "output", "report": "EXECUTION_REPORT.html"},
     "prod": {"base_url": "https://sentinel.unifo.in", "to": "prealert.nexus@unifo.in", "session": "state/dubai_prod/nexus_session.json", "out": "output/prod", "report": "EXECUTION_REPORT_PROD.html"},
+    # PROD, org LIN (user go 16 Dec 2026): session saved by  ./nx --tenant india_prod login ; read-only apart from the one Job Report mail; never deletes.
+    "prod_lin": {"base_url": "https://sentinel.unifo.in", "to": "prealert.nexus@unifo.in", "session": "state/india_prod/nexus_session.json", "out": "output/prod_lin", "report": "EXECUTION_REPORT_PROD_LIN.html", "org": "LIN", "body": "org:LIN"},
 }
 
 
@@ -79,8 +81,13 @@ def env_from_argv(argv: list[str], environ: dict | None = None) -> str:
 
 
 def apply_env(env: str) -> None:
-    global ENV, TO_ADDRESS, BASE_URL, SESSION_FILE, REPORT_FILE, OUT_ROOT
+    global ENV, TO_ADDRESS, BASE_URL, SESSION_FILE, REPORT_FILE, OUT_ROOT, EXPECTED_ORG
     e = ENVIRONMENTS[env]
+    EXPECTED_ORG = e.get("org", "UNI")
+    global SUBJECT, BODY
+    if EXPECTED_ORG != "UNI":                                 # CHENNAI - (LIN) in the subject, 'org:LIN' in the body (user, 16 Dec 2026)
+        SUBJECT = SUBJECT.replace("(UNI)", f"({EXPECTED_ORG})")
+    BODY = e.get("body", BODY)
     ENV, TO_ADDRESS, BASE_URL, SESSION_FILE = env, e["to"], e["base_url"], e["session"]
     REPORT_FILE, OUT_ROOT = HERE / e["report"], HERE / e["out"].removeprefix("output/") if e["out"] != "output" else HERE / "output"
     if e["out"] != "output":

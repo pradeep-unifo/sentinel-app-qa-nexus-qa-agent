@@ -1,0 +1,19 @@
+13:51:51 Plan: send Sea_JR_Consolidate_Doc.pdf to prealert.nexus@unifo.in | subject: Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED | body first line: Org:LIN
+13:51:51       then wait for the pre-alert in the Pre-Alerts tab (up to 12 min), check the job is created and the Job Report's job numbers are on Master and House
+13:51:51 Job Report used for the expected job numbers: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/sea/New_JR_Report_Doc/JR_Report_SEA_IPA-69_RuleC.xlsx
+13:52:12 Preflight: 0 pre-alert(s) and 0 Others row(s) already have 'Sea_JR_Consolidate_Doc'
+13:52:15 Mail sent (Gmail message id 1a28318450e44d5a)
+13:52:16 Mail timestamp: 17-12-2026 13:52:15 on the Nexus clock
+13:53:50 Look 1: 34 pre-alert(s) listed, IPA/72/2026-27 at 67%
+13:54:40 Look 2: 34 pre-alert(s) listed, IPA/72/2026-27 at 100%
+13:54:44   created? Pre-alert row is in the Pre-Alerts tab: yes IPA/72/2026-27
+13:54:44   created? Job Progress is 100%: yes 100%
+13:54:44   created? Master row exists in Shipment Details: yes 
+13:54:44   created? House row exists in Shipment Details: yes 
+13:54:44   Master: bill BCN/MAA/06983 | Job Number shown - | expected none -> the Master's expected job number depends on a House that could not be verified
+13:54:44   House: bill 1605213872 | Job Number shown - | expected SSLIN0001070 -> unverified: rule C: Consignor + Consignee match; Origin + Destination, Shipper Invoice Number could not be read from Nexus
+13:54:44   House: bill CODE68138100 | Job Number shown - | expected none -> a job number is shown although no rule matches: no Job Report row satisfies rule A, B or C
+13:54:44   mapping: FAIL (House CODE68138100: a job number is shown although no rule matches: no Job Report row satisfies rule A, B or C)
+13:54:44 RESULT: FAIL (Job created: PASS. Job numbers on Master and House: FAIL)
+13:54:44 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT_PROD_LIN.html
+13:54:44 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase4_20261217_135151

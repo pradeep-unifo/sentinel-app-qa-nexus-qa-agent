@@ -117,3 +117,65 @@ def test_job_report_and_document_mails_never_share_a_subject():
     import jr_upload_check as p1
     doc = p3.SUBJECT_TEMPLATE.format(ref="doc10926720261113153240")
     assert doc != p1.SUBJECT and p1.REQUIRED_PHRASE not in doc
+
+
+def test_a_lone_dash_in_the_job_number_column_counts_as_empty():
+    import jr_phase2 as p2
+    assert p2._shown({"cell": "-"}) == "" and p2._shown({"cell": "–"}) == "" and p2._shown({"cell": "Job Number"}) == ""
+    assert p2._shown({"cell": "SSLIN0001070"}) == "SSLIN0001070"
+    r = p3.judge_multi([{"kind": "Master", "cell": "AUT1212121212", "bill": "157-39465392"},
+                        {"kind": "House", "cell": "AUT32223232", "bill": "HYT552523223"},
+                        {"kind": "House", "cell": "-", "bill": "UNKNOWN999"}], [ROW])
+    assert not any(o["shown"] for o in r["rows"] if o["bill"] == "UNKNOWN999")
+
+
+def test_phase5_judge_and_cases():
+    import jr_phase5 as p5
+    import jr_phase5_cases as c5
+    ok = [{"kind": "Master", "bill": "BCN/MAA/06983", "shown": "CSLIN0000408"}, {"kind": "House", "bill": "1605213872", "shown": "SSLIN0001070"},
+          {"kind": "House", "bill": "CODE68138100", "shown": "-"}]
+    assert p5.judge_case("mapped", ok)[0] == "PASS" and p5.judge_case("none", ok)[0] == "FAIL"
+    empty = [{"kind": "Master", "bill": "BCN/MAA/06983", "shown": "-"}, {"kind": "House", "bill": "1605213872", "shown": "Job Number"}]
+    assert p5.judge_case("none", empty)[0] == "PASS" and p5.judge_case("mapped", empty)[0] == "FAIL"
+    assert p5.judge_case("mapped", [{"kind": "Master", "bill": "x", "shown": ""}])[0] == "ERROR"
+    assert [x["id"] for x in p5.select("")][0] == "A-01" and all(x["expect"] != "none" for x in p5.select("")) and len(p5.select("")) == 12 and len(c5.CASES) == 25
+    assert p5.judge_case("house_only", [{"kind": "Master", "bill": "x", "shown": "-"}, {"kind": "House", "bill": "1605213872", "shown": "SSLIN0001070"}])[0] == "PASS"
+
+
+def test_phase5_delete_guard():
+    import jr_phase5_delete as d
+    from datetime import datetime
+    now, subj = datetime(2026, 12, 17, 15, 0), "Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED"
+    ok = lambda **k: d.may_delete(**{"env": "prod_lin", "ipa": "IPA/80/2026-27", "expected_ipa": "IPA/80/2026-27", "subject": subj, "received": datetime(2026, 12, 17, 15, 2), "not_before": now, **k})[0]
+    assert ok()
+    assert not ok(env="dubai_prod") and not ok(ipa="IPA/81/2026-27") and not ok(protected=("IPA/80/2026-27",))
+    assert not ok(received=datetime(2026, 12, 17, 14, 59)) and not ok(received=None)
+    assert not ok(subject="SEA-REG-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001380")
+    assert not ok(subject="Job Report automation | Pre-Alert RT-263 | CONSOLIDATED")
+    assert not ok(subject="IPA-3213-2026-27")
+
+
+def test_phase5_air_profile_and_po_cases(tmp_path):
+    import json
+    import jr_phase5 as p5
+    import jr_phase5_cases as c5
+    import jr_phase2 as p2
+    job = {"master": "157-39465392", "house": "HYT552523223", "consignor_code": "SHPR01", "consignor": "ACME EXPORTS LTD", "consignee": "BETA IMPORTS PVT LTD", "origin": "CNPVG",
+           "destination": "INHYD", "invoice": "INV-555", "po": "PO-4455", "shipment_id": "SALIN0009999", "consol_id": "CALIN0009999", "pdf": str(tmp_path / "x.pdf")}
+    f = tmp_path / "air.json"
+    f.write_text(json.dumps(job))
+    prof = c5.air_profile(f)
+    ids = [c["id"] for c in prof["cases"]]
+    assert prof["mot"] == "AIR" and {"B-13", "C-11", "C-12"} <= set(ids) and len(ids) == 28
+    paths = c5.build_all(prof["template"], tmp_path / "rep", prof)
+    row = p2.read_job_report(paths[0])
+    assert len(row["rows"]) == 1 and row["rows"][0]["house_job"] == "SALIN0009999" and row["rows"][0]["master_job"] == "CALIN0009999"
+    ok = [{"kind": "Master", "bill": "157-39465392", "shown": "CALIN0009999"}, {"kind": "House", "bill": "HYT552523223", "shown": "SALIN0009999"}]
+    assert p5.judge_case("mapped", ok, prof)[0] == "PASS"
+    del job["invoice"]
+    f.write_text(json.dumps(job))
+    try:
+        c5.air_profile(f)
+        raise AssertionError("a missing field must stop")
+    except SystemExit:
+        pass

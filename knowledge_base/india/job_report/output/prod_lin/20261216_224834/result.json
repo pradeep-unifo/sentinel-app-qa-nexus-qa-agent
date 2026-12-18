@@ -1,0 +1,55 @@
+{
+  "started": "16-12-2026 22:48:34",
+  "status": "FOUND",
+  "reason": "latest matching row is not older than the mail",
+  "mode": "Send + check",
+  "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+  "file": "Copy of Copy of LIN   - Copy (1) (fresh IDs).xlsx (16,236 bytes)",
+  "message_id": "1a27fdcf5af34c4c",
+  "mail_time_utc": "16-12-2026 17:18:36",
+  "mail_time_ui": "16-12-2026 22:48:36",
+  "row": {
+    "ipa": "IPA/47/2026-27",
+    "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+    "sender": "pradeep.e@unifo.in",
+    "received_text": "16-12-2026 10:48:36 PM",
+    "received": "2026-12-16 22:48:36"
+  },
+  "earlier_uploads_ignored": [
+    {
+      "ipa": "IPA/46/2026-27",
+      "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+      "sender": "pradeep.e@unifo.in",
+      "received_text": "16-12-2026 07:23:19 PM",
+      "received": "2026-12-16 19:23:19"
+    }
+  ],
+  "looks": [
+    {
+      "n": 1,
+      "at": "16-12-2026 22:50:48",
+      "rows": [
+        {
+          "ipa": "IPA/47/2026-27",
+          "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "16-12-2026 10:48:36 PM",
+          "received": "2026-12-16 22:48:36"
+        },
+        {
+          "ipa": "IPA/46/2026-27",
+          "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "16-12-2026 07:23:19 PM",
+          "received": "2026-12-16 19:23:19"
+        }
+      ],
+      "found": true,
+      "reason": "latest matching row is not older than the mail",
+      "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_224834/others_tab_look1.png"
+    }
+  ],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_224834",
+  "finished": "16-12-2026 22:50:48",
+  "seconds": 134
+}

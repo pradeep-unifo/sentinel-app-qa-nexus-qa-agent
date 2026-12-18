@@ -1,0 +1,7 @@
+02:10:39 Plan: send SEA-REG-001 FJ-0001380.pdf to uat.prealert.nexus@unifo.in | subject: Job Report automation | Pre-Alert FJ-0001380 | CONSOLIDATED | body first line: Org:UNI
+02:10:39       then wait for the pre-alert in the Pre-Alerts tab (up to 12 min), check the job is created and the Job Report's job numbers are on Master and House
+02:10:39 Job Report used for the expected job numbers: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/sea/JR_Report_Doc_SEA_REG-001/JR_Report_SEA_REG-001_draft.xlsx
+02:11:06 Preflight: 1 pre-alert(s) and 0 Others row(s) already have 'FJ-0001380'
+02:11:06 a pre-alert for FJ-0001380 already exists (IPA/3605/2026-27): a new mail would only become a duplicate. Delete it in Nexus or use --allow-existing
+02:11:06 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+02:11:06 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase4_20261217_021039

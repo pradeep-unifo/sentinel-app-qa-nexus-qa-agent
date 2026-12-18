@@ -1,0 +1,23 @@
+17:05:02 Plan: send Sea_JR_Consolidate_Doc.pdf to prealert.nexus@unifo.in | subject: Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED | body first line: Org:LIN
+17:05:02       then wait for the pre-alert in the Pre-Alerts tab (up to 12 min), check the job is created and the Job Report's job numbers are on Master and House
+17:05:02 Job Report used for the expected job numbers: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/sea/Phase5_JR_Rule_Reports/JR_Report_SEA_B-01.xlsx
+17:05:24 Preflight: 0 pre-alert(s) and 0 Others row(s) already have 'Sea_JR_Consolidate_Doc'
+17:05:27 Mail sent (Gmail message id 1a283c92663c8504)
+17:05:28 Mail timestamp: 17-12-2026 17:05:27 on the Nexus clock
+17:07:03 Look 1: 35 pre-alert(s) listed, IPA/95/2026-27 at 83%
+17:07:53 Look 2: 35 pre-alert(s) listed, IPA/95/2026-27 at 100%
+17:07:56   1 row(s) expect a job number but show none yet; looking again in 45s (1 of 4)
+17:08:50   1 row(s) expect a job number but show none yet; looking again in 45s (2 of 4)
+17:09:43   1 row(s) expect a job number but show none yet; looking again in 45s (3 of 4)
+17:10:37   1 row(s) expect a job number but show none yet; looking again in 45s (4 of 4)
+17:11:30   created? Pre-alert row is in the Pre-Alerts tab: yes IPA/95/2026-27
+17:11:30   created? Job Progress is 100%: yes 100%
+17:11:30   created? Master row exists in Shipment Details: yes 
+17:11:30   created? House row exists in Shipment Details: yes 
+17:11:30   Master: bill BCN/MAA/06983 | Job Number shown CSLIN0000408 | expected none -> the Master's expected job number depends on a House that could not be verified
+17:11:30   House: bill 1605213872 | Job Number shown none | expected SSLIN0001070 -> unverified: rule B: Master No. + Consignor + Consignee match; Origin + Destination could not be read from Nexus
+17:11:30   House: bill CODE68138100 | Job Number shown none | expected none -> OK
+17:11:30   mapping: REVIEW (Master BCN/MAA/06983: the Master's expected job number depends on a House that could not be verified; House 1605213872: unverified: rule B: Master No. + Consignor + Consignee match; Origin + Destination could not be read from Nexus)
+17:11:30 RESULT: REVIEW (Job created: PASS. Job numbers on Master and House: REVIEW)
+17:11:30 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase5_prod_lin_20261217_165726/B-01/report.html
+17:11:30 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase5_prod_lin_20261217_165726/B-01/phase4_20261217_170502

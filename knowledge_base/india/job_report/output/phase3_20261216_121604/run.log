@@ -1,0 +1,12 @@
+12:16:05 Plan: new numbers for 0 job number(s) of 8 row(s) in Copy of Copy of LIN   - Copy (1).xlsx; look for earlier pre-alerts of 'doc10926720261113153240' and delete them; send the copy; check the dropdown
+12:16:05 Copy: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261216_121604/Copy of Copy of LIN   - Copy (1) (as given).xlsx (identical copy, job numbers as given)
+12:17:22 the email list did not finish loading
+12:17:30 Earlier pre-alerts of 'doc10926720261113153240': IPA/3389/2026-27 [Pre-Alerts] Job Report automation | Pre-Alert doc10926720261113153240 | 
+12:17:30 Document saved for re-use before the delete: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261216_121604/document_before_delete/doc10926720261113153240.pdf
+12:19:00   nx delete: IPA/3389/2026-27: Pre-Alerts FAILED: confirmed in the 'Delete job' dialog, but the row is still listed   Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDAT
+12:19:00   nx delete: [nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+12:19:00   nx delete: 2026-12-16 12:17:31,186 INFO nexus_agent.nexus.session: Reusing saved Nexus session /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/nexus_session.json
+12:19:00   nx delete: 2026-12-16 12:18:58,959 WARNING nexus_agent.nexus.uat: the email list did not finish loading
+12:19:00 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT.html
+12:19:00 RESULT: ERROR (the delete of IPA/3389/2026-27 did not finish cleanly)
+12:19:00 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase3_20261216_121604

@@ -1,0 +1,19 @@
+16:59:41 Plan: send Sea_JR_Consolidate_Doc.pdf to prealert.nexus@unifo.in | subject: Job Report automation | Pre-Alert Sea_JR_Consolidate_Doc | CONSOLIDATED | body first line: Org:LIN
+16:59:41       then wait for the pre-alert in the Pre-Alerts tab (up to 12 min), check the job is created and the Job Report's job numbers are on Master and House
+16:59:41 Job Report used for the expected job numbers: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/sea/Phase5_JR_Rule_Reports/JR_Report_SEA_A-01.xlsx
+17:00:01 Preflight: 0 pre-alert(s) and 0 Others row(s) already have 'Sea_JR_Consolidate_Doc'
+17:00:04 Mail sent (Gmail message id 1a283c439c6269af)
+17:00:05 Mail timestamp: 17-12-2026 17:00:04 on the Nexus clock
+17:01:39 Look 1: 35 pre-alert(s) listed, IPA/93/2026-27 at 67%
+17:02:29 Look 2: 35 pre-alert(s) listed, IPA/93/2026-27 at 100%
+17:02:32   created? Pre-alert row is in the Pre-Alerts tab: yes IPA/93/2026-27
+17:02:32   created? Job Progress is 100%: yes 100%
+17:02:32   created? Master row exists in Shipment Details: yes 
+17:02:32   created? House row exists in Shipment Details: yes 
+17:02:32   Master: bill BCN/MAA/06983 | Job Number shown CSLIN0000408 | expected CSLIN0000408 -> OK
+17:02:32   House: bill 1605213872 | Job Number shown SSLIN0001070 | expected SSLIN0001070 -> OK
+17:02:32   House: bill CODE68138100 | Job Number shown none | expected none -> OK
+17:02:32   mapping: PASS (Master and 2 House(s) are mapped as the rules say (1605213872: A, CODE68138100: no match))
+17:02:32 RESULT: PASS (Job created: PASS. Job numbers on Master and House: PASS)
+17:02:32 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase5_prod_lin_20261217_165726/A-01/report.html
+17:02:32 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase5_prod_lin_20261217_165726/A-01/phase4_20261217_165941

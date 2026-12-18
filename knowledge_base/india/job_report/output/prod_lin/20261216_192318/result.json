@@ -1,0 +1,40 @@
+{
+  "started": "16-12-2026 19:23:18",
+  "status": "FOUND",
+  "reason": "latest matching row is not older than the mail",
+  "mode": "Send + check",
+  "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+  "file": "Copy of Copy of LIN   - Copy (1).xlsx (18,915 bytes)",
+  "message_id": "1a27f21042551240",
+  "mail_time_utc": "16-12-2026 13:53:19",
+  "mail_time_ui": "16-12-2026 19:23:19",
+  "row": {
+    "ipa": "IPA/46/2026-27",
+    "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+    "sender": "pradeep.e@unifo.in",
+    "received_text": "16-12-2026 07:23:19 PM",
+    "received": "2026-12-16 19:23:19"
+  },
+  "earlier_uploads_ignored": [],
+  "looks": [
+    {
+      "n": 1,
+      "at": "16-12-2026 19:25:31",
+      "rows": [
+        {
+          "ipa": "IPA/46/2026-27",
+          "subject": "LOGISTEED INDIA PRIVATE LIMITED - LOGISTEED INDIA PRIVATE LIMITED | CHENNAI - (LIN) - PreAlert AI Not Uploaded (Daily) Shipment Profile Report",
+          "sender": "pradeep.e@unifo.in",
+          "received_text": "16-12-2026 07:23:19 PM",
+          "received": "2026-12-16 19:23:19"
+        }
+      ],
+      "found": true,
+      "reason": "latest matching row is not older than the mail",
+      "screenshot": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_192318/others_tab_look1.png"
+    }
+  ],
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/20261216_192318",
+  "finished": "16-12-2026 19:25:31",
+  "seconds": 133
+}

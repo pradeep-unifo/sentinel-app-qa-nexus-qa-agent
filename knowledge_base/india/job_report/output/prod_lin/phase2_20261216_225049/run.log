@@ -1,0 +1,41 @@
+22:50:49 Gate: Phase 1 FOUND at 16-12-2026 22:48:34: IPA/47/2026-27
+22:50:49 Job Report: Copy of Copy of LIN   - Copy (1) (fresh IDs).xlsx (8 job row(s), MOT AIR; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})
+22:50:56 Pre-Alerts tab: 32 job(s) listed (32 with a readable MOT)
+22:50:56 Pick rule: only pre-alerts of the Job Report's MOT: AIR
+22:50:56 Picked IPA/42/2026-27 | AMF-008 | QA agent trigger / Don't delete / Regression testing | Pre-Alert 232-17354245 | INDIVIDUAL | MANIFEST | MOT AIR | expecting Master ['CALCN9535800', 'CALIN9535801'], House ['SALCN9535802', 'SALIN9535803', 'SALIN9535804', 'SALIN9535805', 'SALIN9535806', 'SALIN9535807', 'SALIN9535808', 'SALIN9535809']
+22:50:59   screening IPA/42/2026-27: Master free | House no House row -> not used
+22:50:59   skipped IPA/42/2026-27 (see the screening line above); trying another
+22:51:03 Picked IPA/4/2026-27 | REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FLD6445 | INDIVIDUAL | MANIFEST | MOT AIR | expecting Master ['CALCN9535800', 'CALIN9535801'], House ['SALCN9535802', 'SALIN9535803', 'SALIN9535804', 'SALIN9535805', 'SALIN9535806', 'SALIN9535807', 'SALIN9535808', 'SALIN9535809']
+22:51:06   screening IPA/4/2026-27: Master free | House free -> usable
+22:51:10     Master search 'CALCN9535800': 0 row(s)
+22:51:12     Master search 'CALIN9535801': 0 row(s)
+22:51:13   Master: REVIEW (2 options) none of the 2 expected job number(s) is listed: it may already be assigned to another pre-alert (a job that is chosen is not offered to any other pre-alert)
+22:51:16     House search 'SALCN9535802': 0 row(s)
+22:51:18     House search 'SALIN9535803': 0 row(s)
+22:51:20     House search 'SALIN9535804': 0 row(s)
+22:51:21     House search 'SALIN9535805': 0 row(s)
+22:51:23     House search 'SALIN9535806': 0 row(s)
+22:51:24     House search 'SALIN9535807': 0 row(s)
+22:51:26     House search 'SALIN9535808': 0 row(s)
+22:51:27     House search 'SALIN9535809': 0 row(s)
+22:51:28   House: REVIEW (8 options) none of the 8 expected job number(s) is listed: it may already be assigned to another pre-alert (a job that is chosen is not offered to any other pre-alert)
+22:51:33 MOT filter check: trying IPA/26/2026-27 | SEA-REG-004 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001090 | CONSOLIDATED (MASTER+HOUSE) | MOT SEA (the Job Report's job must NOT be listed)
+22:51:36   screening IPA/26/2026-27: Master free | House free -> usable
+22:51:39     Master search 'CALCN9535800': 0 row(s)
+22:51:41     Master search 'CALIN9535801': 0 row(s)
+22:51:42   Master: NOT VERIFIABLE (0 options) the dropdown opened but no rows could be read
+22:51:46     House search 'SALCN9535802': 0 row(s)
+22:51:47     House search 'SALIN9535803': 0 row(s)
+22:51:49     House search 'SALIN9535804': 0 row(s)
+22:51:50     House search 'SALIN9535805': 0 row(s)
+22:51:52     House search 'SALIN9535806': 0 row(s)
+22:51:54     House search 'SALIN9535807': 0 row(s)
+22:51:55     House search 'SALIN9535808': 0 row(s)
+22:51:57     House search 'SALIN9535809': 0 row(s)
+22:51:58   House: NOT VERIFIABLE (0 options) the dropdown opened but no rows could be read
+22:51:58 RESULT: REVIEW (Same MOT: Master REVIEW; House REVIEW | MOT filter (other MOT): REVIEW)
+22:51:58 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT_PROD_LIN.html
+22:51:58 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261216_225049
+22:51:58 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT_PROD_LIN.html
+22:51:58 RESULT: REVIEW (uploaded, but the dropdown check needs attention (see Phase 2 above))
+22:51:58 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase3_20261216_224812

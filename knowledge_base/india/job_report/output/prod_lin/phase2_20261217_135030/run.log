@@ -1,0 +1,31 @@
+13:50:30 Gate: Phase 1 FOUND at 17-12-2026 13:42:07: IPA/70/2026-27
+13:50:30 Job Report: JR_Report_SEA_IPA-69_RuleC.xlsx (1 job row(s), MOT SEA; columns used: {'house_job': 'Shipment ID', 'mot': 'Trans', 'origin': 'Origin', 'destination': 'Destination', 'consignor': 'Consignor Name', 'consignee': 'Consignee Name', 'house': 'House Ref', 'master_job': 'Consol ID', 'master': 'Master', 'po': 'PO Number', 'invoice': 'Shipper Invoice Number'})
+13:50:40 Pre-Alerts tab: 32 job(s) listed (32 with a readable MOT)
+13:50:40 Pick rule: only pre-alerts of MOT SEA (--mot)
+13:50:40 Picked IPA/31/2026-27 | SEA-REG-009 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0002952 | CONSOLIDATED (MASTER+HOUSE) | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:50:43   screening IPA/31/2026-27: Master already has Job Number - | House already has Job Number - -> not used
+13:50:43   skipped IPA/31/2026-27 (see the screening line above); trying another
+13:50:50 Picked IPA/25/2026-27 | SEA-REG-003 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001318 | CONSOLIDATED (MASTER+HOUSE) | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:50:54   screening IPA/25/2026-27: Master already has Job Number - | House already has Job Number - -> not used
+13:50:54   skipped IPA/25/2026-27 (see the screening line above); trying another
+13:50:58 Picked IPA/60/2026-27 | Re: Master Draft using House - SEA | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:51:01   screening IPA/60/2026-27: Master no Master row | House already has Job Number SSLIN0001068 -> not used
+13:51:01   skipped IPA/60/2026-27 (see the screening line above); trying another
+13:51:06 Picked IPA/51/2026-27 | SEA-DBL-001 | QA agent trigger / Don't delete / Regression testing | Pre-Alert SHIPMENT-N-001-2026-01291-CONSOLIDATED | CONSOLIDATED (MASTER) | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:51:14   screening IPA/51/2026-27: Master no Master row | House already has Job Number - -> not used
+13:51:14   skipped IPA/51/2026-27 (see the screening line above); trying another
+13:51:19 Picked IPA/52/2026-27 | SEA-DBL-002 | QA agent trigger / Don't delete / Regression testing | Pre-Alert SHIPMENT-N-001-2026-01303-CONSOLIDATED | CONSOLIDATED (INVOICE+PACKING LIST) | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:51:22   screening IPA/52/2026-27: Master already has Job Number CSLIN0000593 | House already has Job Number - -> not used
+13:51:22   skipped IPA/52/2026-27 (see the screening line above); trying another
+13:51:27 Picked IPA/62/2026-27 | Job Report automation | Pre-Alert SEA - Consolidate JR Doc | CONSOLIDATED | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:51:30   screening IPA/62/2026-27: Master already has Job Number CSEIN0007001 | House already has Job Number - -> not used
+13:51:30   skipped IPA/62/2026-27 (see the screening line above); trying another
+13:51:35 Picked IPA/49/2026-27 | SEA-JRT-061A | QA agent trigger / Don't delete / Regression testing | Pre-Alert PASU6473325060 | INDIVIDUAL | MASTER | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:51:43   screening IPA/49/2026-27: Master already has Job Number CSLJP0002373 | House no House row -> not used
+13:51:43   skipped IPA/49/2026-27 (see the screening line above); trying another
+13:51:47 Picked IPA/29/2026-27 | SEA-REG-007 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001393 | CONSOLIDATED (MASTER+HOUSE) | MOT SEA | expecting Master ['CSLIN0000408'], House ['SSLIN0001070']
+13:51:51   screening IPA/29/2026-27: Master already has Job Number - | House already has Job Number - -> not used
+13:51:51   skipped IPA/29/2026-27 (see the screening line above); trying another
+13:51:51 RESULT: REVIEW - every pre-alert tried (IPA/31/2026-27, IPA/25/2026-27, IPA/60/2026-27, IPA/51/2026-27, IPA/52/2026-27, IPA/62/2026-27, IPA/49/2026-27, IPA/29/2026-27) already had a job chosen or lacked a Master or House row; none was usable
+13:51:51 HTML report refreshed: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/EXECUTION_REPORT_PROD_LIN.html
+13:51:51 Evidence: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/prod_lin/phase2_20261217_135030
