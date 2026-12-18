@@ -216,3 +216,50 @@ def test_org_code_is_the_first_body_line_not_in_the_subject(tmp_path):
     assert msg.get_body(preferencelist=("plain",)).get_content().splitlines()[0] == "org : LJP"
     cfg.settings["local_docs"]["body_org_code"] = False
     assert sender.org_line() == ""
+
+
+def test_reply_case_second_email_is_a_true_reply_in_the_same_thread(tmp_path):
+    """UAT row 281: the 2nd email of a reply case goes out as 'Re: <first subject>' in the first email's Gmail thread,
+    with In-Reply-To / References naming the first email's Message-ID."""
+    cfg, sender, fwd, kb = setup(tmp_path)
+    (kb / "consolidated" / "scan_001.pdf").unlink()
+    ind = kb / "individual" / "FJ-0002020"
+    ind.mkdir(parents=True)
+    (ind / "A_first.pdf").write_bytes(make_pdf(["x"]))
+    (ind / "B_second.pdf").write_bytes(make_pdf(["y"]))
+    cfg.settings["local_docs"]["reply_cases"] = ["RT-281"]
+    sender.case_for_path = {ind / "A_first.pdf": "RT-281", ind / "B_second.pdf": "RT-281"}
+    bodies = []
+    svc = fwd.svc
+    orig_send = svc.send
+
+    def send(userId, body):
+        bodies.append(body)
+        return orig_send(userId=userId, body=body)
+    svc.send = send
+    svc.execute = lambda: {"id": f"msg{len(svc.sent)}", "threadId": "T1"}
+    svc.get = lambda **kw: type("G", (), {"execute": lambda self: {"payload": {"headers": [{"name": "Message-Id", "value": "<first@mail>"}]}}})()
+    assert len(sender.send_all()) == 2
+    first, second = (decode(r) for r in svc.sent)
+    assert not first["Subject"].startswith("Re:") and first["In-Reply-To"] is None and "threadId" not in bodies[0]
+    assert second["Subject"] == "Re: " + first["Subject"]
+    assert second["In-Reply-To"] == "<first@mail>" and second["References"] == "<first@mail>"
+    assert bodies[1]["threadId"] == "T1"
+
+
+def test_non_reply_case_is_unchanged(tmp_path):
+    cfg, sender, fwd, kb = setup(tmp_path)
+    (kb / "consolidated" / "scan_001.pdf").unlink()
+    ind = kb / "individual" / "UNF3003"
+    ind.mkdir(parents=True)
+    (ind / "UNF3003_INVOICE.pdf").write_bytes(make_pdf(["x"]))
+    (ind / "UNF3003_HBL.pdf").write_bytes(make_pdf(["y"]))
+    sender.send_all()
+    assert all(not decode(r)["Subject"].startswith("Re:") and decode(r)["In-Reply-To"] is None for r in fwd.svc.sent)
+
+
+def test_reply_subject_is_still_ours_for_delete():
+    from nexus_agent.cleanup import is_ours, expand
+    s = "Re: RT-281 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0002020 | CONSOLIDATED"
+    assert is_ours(s, "RT-281") and is_ours(s[4:], "RT-281") and not is_ours(s, "RT-28")
+    assert expand(["rt-281"]) == ["RT-281"]

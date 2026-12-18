@@ -10,3 +10,6 @@ __pycache__/
 # Files committed before 2026-11-25 stay tracked until they are removed on purpose (see docs/CHANGELOG_FRAMEWORK.md).
 runs/
 *.lock
+
+# Auto-forwarding Pre-alerts LIN India Tenant copy (customer data) - never commit
+Auto-forwarding_Pre-alerts_LIN_India_Tenant/

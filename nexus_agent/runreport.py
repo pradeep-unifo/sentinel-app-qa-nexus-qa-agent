@@ -69,6 +69,27 @@ def dev_completed_to_retest(cfg) -> list[dict] | None:
         return None
 
 
+
+def retest_evidence(runs_dir: Path, date: str) -> list[dict]:
+    """Today's re-test evidence (field_shots.capture_retest): passing fields of bugs waiting for QA, one item per section."""
+    import json
+    out = []
+    for f in sorted((runs_dir / date).glob("*/retest_evidence.json")):
+        try:
+            for x in json.loads(f.read_text()):
+                out.append(dict(x, case=f.parent.name))
+        except Exception:
+            continue
+    return out
+
+
+def _retest_text(items: list[dict]) -> list[str]:
+    out = ["", f"RE-TEST EVIDENCE: PASSING FIELDS OF BUGS WAITING FOR QA ({len(items)})"]
+    for x in items:
+        out.append(f"  - {x['bug']} · {x['case']} · {x['check']} {x['section']}: {len(x.get('fields', []))} field(s) PASS · {Path(x['shot']).name}")
+    return out if items else out + ["  none"]
+
+
 def _compare(reports: Path, day: str) -> dict:
     """Today's cases against each case's last earlier day (standing rule); never stops the report."""
     try:
@@ -343,6 +364,12 @@ def write(reports: Path, store: Store, date: str | None = None, cfg=None) -> tup
             d["note"] = "bug sheet could not be read: every passed bug is listed, including ones already re-tested"
     d["to_retest"] = dev_completed_to_retest(cfg) if cfg is not None else None
     text = report(d)
+    try:
+        ev = retest_evidence(reports.parent, date)
+        if ev:
+            text += "\n" + "\n".join(_retest_text(ev))
+    except Exception:
+        pass
     if d.get("note"):
         text += "\n\n(" + d["note"] + ")"
     path = reports / f"runreport_{date.replace('-', '')}_{datetime.now():%H%M%S}.md"
@@ -549,6 +576,10 @@ def html_report(d: dict, reports: Path) -> str:
     if d.get("to_retest") is not None:
         tail += ("<section><h2>Development Completed, re-test blank: to re-test now (" + str(len(d["to_retest"])) + ")</h2><ul>"
                  + "".join(f"<li>row {esc(x['row'])} · {esc(x['job'])} · {esc(x['file'])}</li>" for x in d["to_retest"]) + "</ul></section>")
+    if d.get("retest_evidence"):
+        tail += ("<section><h2>Re-test evidence: passing fields of bugs waiting for QA (" + str(len(d["retest_evidence"])) + ")</h2><ul>"
+                 + "".join(f"<li>{esc(x['bug'])} · {esc(x['case'])} · {esc(x['check'])} {esc(x['section'])}: {len(x.get('fields', []))} field(s) PASS · "
+                           f"<a href='{esc(x['shot'])}'>{esc(Path(x['shot']).name)}</a></li>" for x in d["retest_evidence"]) + "</ul></section>")
     tail += f'<p class="sub">Accepted as not a bug: {len(d["accepted"])} seen, no action.</p>'
     # consolidation of the day: tiles + the timeline of every run session of the day
     cases = d["cases"]
@@ -598,6 +629,10 @@ def write_html(cfg, store: Store, date: str | None = None, with_sheet: bool = Tr
     reports = cfg.runs_dir / "_reports"
     d = build(store, reports, date)
     d["to_retest"] = dev_completed_to_retest(cfg) if with_sheet else None
+    try:
+        d["retest_evidence"] = retest_evidence(cfg.runs_dir, date)
+    except Exception:
+        d["retest_evidence"] = []
     path = reports / f"runreport_{date.replace('-', '')}.html"
     path.write_text(html_report(d, reports), encoding="utf-8")
     return path

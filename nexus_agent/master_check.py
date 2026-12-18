@@ -398,6 +398,14 @@ def nexus_to_document(rows: list[dict], page_text: str) -> list[dict]:
                 r["class"] = SC.classify(r)
                 continue
             ok, how = _found_in_scan(spaced, flat, toks, nums, r.get("label", r["field"]))
+            exp = (r.get("expected_from_document") or "").strip()
+            if not ok and r["result"] == "FAIL" and exp and not exp.startswith("(") and \
+                    _found_in_scan(exp, flat, toks, nums, r.get("label", r["field"]))[0]:
+                # the document value IS printed and the Nexus value is not: a real mismatch, keep FAIL with both values
+                # (Sl 55, 14-Dec: HAWB AI441/17 vs Nexus 'Al441' was turned into '(not available in the document)' and hidden as INFO)
+                r["note"] = ((r.get("note") or "") + "  [the document prints " + exp + "; the Nexus value is not printed on the page]").strip()
+                r["class"] = SC.classify(r)
+                continue
             if not ok:
                 r["result"], r["expected_from_document"] = "REVIEW", "(not available in the document)"
                 r["note"] = "the document prints no such value: not available in the document (" + how + ")"
@@ -511,7 +519,9 @@ def _check_one(cfg: Config, ui: UatPages, store: Store, case: Case, wait_seconds
     from .false_alarm import guard
     guard(res["rows"], doc.get("text") or "", cfg.settings["validation"].get("location_codes"))
     from .field_shots import capture
-    capture(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, "master")                 # field evidence in the run itself
+    capture(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, "master", cfg=cfg)                 # field evidence in the run itself
+    from . import nanonets_hitl                        # Master / House mismatch -> Nanonets (HITL) value, read-only (spec 13-Dec)
+    res["hitl"] = nanonets_hitl.check(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, "master", "MAWB", cfg.settings["validation"].get("nanonets_hitl", True), doc.get("text") or "")
     res["verdict"] = verdict(res["rows"])
     return res
 
@@ -546,11 +556,13 @@ def write_report(cfg: Config, results: list[dict], prefix: str = "master_data") 
     path = out / f"{prefix}_{datetime.now():%Y%m%d_%H%M%S}.csv"
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["case_id", "ipa", "source", "section", "field", "expected_from_document", "shown_in_nexus", "result", "note"])
+        w.writerow(["case_id", "ipa", "source", "section", "field", "expected_from_document", "shown_in_nexus", "result", "note",
+                    "nanonets_field", "nanonets_value", "nanonets_class"])                       # Nanonets (HITL) columns, spec 13-Dec
         for r in results:
             from .docextract import fill_blanks
             for x in fill_blanks(r["rows"] or [{"field": "", "expected_from_document": "", "shown_in_nexus": "",
                                                 "result": r["verdict"], "note": r["message"]}]):
                 w.writerow([r["case_id"], r["ipa"], r["source"], x.get("section", ""), x["field"], x["expected_from_document"],
-                            x["shown_in_nexus"], x["result"], x["note"]])
+                            x["shown_in_nexus"], x["result"], x["note"], x.get("nanonets_field", ""), x.get("nanonets_value", ""),
+                            x.get("defect_class", "")])
     return path

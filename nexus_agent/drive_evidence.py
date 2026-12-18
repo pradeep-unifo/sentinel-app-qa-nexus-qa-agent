@@ -113,6 +113,25 @@ def upload_day(cfg: Config, date: str | None = None, dry_run: bool = False, out=
         else:
             drive.files().create(body={"name": pdf.name, "parents": [rep]}, media_body=MediaFileUpload(str(pdf)), fields="id", supportsAllDrives=True).execute()
         out(f"report: {pdf.name} {'updated' if found else 'uploaded'} in '{REPORT}'")
+        try:                                                    # the same report as ONE html file with every attachment embedded (rule 15-Dec)
+            from . import report_bundle as RB
+            bundle, st = RB.build_for_day(cfg, date)
+            if bundle:
+                from googleapiclient.http import MediaFileUpload
+                found = drive.files().list(q=f"name = '{bundle.name}' and '{rep}' in parents and trashed = false", fields="files(id)",
+                                           pageSize=1, supportsAllDrives=True, includeItemsFromAllDrives=True).execute().get("files", [])
+                media = MediaFileUpload(str(bundle), mimetype="text/html", resumable=True)
+                if found:
+                    drive.files().update(fileId=found[0]["id"], media_body=media, supportsAllDrives=True).execute()
+                else:
+                    drive.files().create(body={"name": bundle.name, "parents": [rep]}, media_body=media, fields="id",
+                                         supportsAllDrives=True).execute()
+                out(f"report: {bundle.name} {'updated' if found else 'uploaded'} in '{REPORT}' ({st['attachments']} screenshots, "
+                    f"{st['traces']} traces, {st['pdfs']} source PDFs embedded, {st['mb']} MB"
+                    + (f"; {len(st['missing'])} linked file(s) not found" if st["missing"] else "") + ")")
+        except Exception as exc:
+            log.warning("the HTML report with attachments was not uploaded: %s", exc)
+            out(f"report: HTML with attachments NOT uploaded ({type(exc).__name__}: {str(exc)[:120]})")
     else:
         out("report: no HTML report for this day yet (run ./nx runreport first)")
     url = _link(day)

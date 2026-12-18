@@ -917,32 +917,191 @@ screenshots: 0 uploaded, 71 already there
 report: Automated test report 2026-11-28.pdf updated in '03 Report'
 Drive folder of 2026-11-28: https://drive.google.com/drive/folders/1kSFuGkutkS0Vr1DsOdstj5nbII0zUFn_
 
---- 2026-12-10 16:01:27 auto upload started ---
-[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
-2026-12-10: 0 screenshot(s) in 0 case folder(s) to upload
+--- 2026-12-08 13:10:00 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/unifo/Downloads/nexus_agent/config db=/home/unifo/Downloads/nexus_agent/state/agent.db runs=/home/unifo/Downloads/nexus_agent/runs
+2026-12-08: 0 screenshot(s) in 0 case folder(s) to upload
 screenshots: 0 uploaded, 0 already there
 report: no HTML report for this day yet (run ./nx runreport first)
-Drive folder of 2026-12-10: https://drive.google.com/drive/folders/1CJUdBZkaQraPq7J3iST8upiolXkY6qiH
-2026-12-07: 0 screenshot(s) in 0 case folder(s) to upload
-screenshots: 0 uploaded, 0 already there
-report: no HTML report for this day yet (run ./nx runreport first)
-Drive folder of 2026-12-07: https://drive.google.com/drive/folders/15QCX5Q76clpMkajEBfqhZgKvn7YOVR1j
-2026-11-20: 14 screenshot(s) in 1 case folder(s) to upload
-screenshots: 0 uploaded, 14 already there
-report: Automated test report 2026-11-20.pdf updated in '03 Report'
-Drive folder of 2026-11-20: https://drive.google.com/drive/folders/1reHGYw0flS2djhk2FeMBJ48mZnAeudR-
+Drive folder of 2026-12-08: https://drive.google.com/drive/folders/1tFBsT9d0qakH6CG07au8SYa5m_A9HLBX
+2026-11-30: 30 screenshot(s) in 3 case folder(s) to upload
+screenshots: 0 uploaded, 30 already there
+report: Automated test report 2026-11-30.pdf updated in '03 Report'
+Drive folder of 2026-11-30: https://drive.google.com/drive/folders/1xbvJjhyLawfdNxlcUOaD3-WHSZEv6ZDA
+2026-11-29: 44 screenshot(s) in 6 case folder(s) to upload
+screenshots: 0 uploaded, 44 already there
+report: Automated test report 2026-11-29.pdf updated in '03 Report'
+Drive folder of 2026-11-29: https://drive.google.com/drive/folders/16aX8HSPAsAMH5D7yhrUAA4VzwjiZ_CKS
+2026-11-28: 71 screenshot(s) in 6 case folder(s) to upload
+screenshots: 0 uploaded, 71 already there
+report: Automated test report 2026-11-28.pdf updated in '03 Report'
+Drive folder of 2026-11-28: https://drive.google.com/drive/folders/1kSFuGkutkS0Vr1DsOdstj5nbII0zUFn_
 
---- 2026-12-14 19:19:59 auto upload started ---
-[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
-2026-12-14: 0 screenshot(s) in 0 case folder(s) to upload
-screenshots: 0 uploaded, 0 already there
-report: no HTML report for this day yet (run ./nx runreport first)
-Drive folder of 2026-12-14: https://drive.google.com/drive/folders/1cxLbnXfuGYBMfbIsgIHKxlMsxEoke_R6
+--- 2026-12-10 13:23:17 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/unifo/Downloads/nexus_agent/config db=/home/unifo/Downloads/nexus_agent/state/agent.db runs=/home/unifo/Downloads/nexus_agent/runs
 2026-12-10: 0 screenshot(s) in 0 case folder(s) to upload
 screenshots: 0 uploaded, 0 already there
 report: no HTML report for this day yet (run ./nx runreport first)
 Drive folder of 2026-12-10: https://drive.google.com/drive/folders/1CJUdBZkaQraPq7J3iST8upiolXkY6qiH
-2026-12-07: 0 screenshot(s) in 0 case folder(s) to upload
+2026-12-08: 55 screenshot(s) in 4 case folder(s) to upload
+screenshots: 0 uploaded, 55 already there
+report: Automated test report 2026-12-08.pdf updated in '03 Report'
+Drive folder of 2026-12-08: https://drive.google.com/drive/folders/1tFBsT9d0qakH6CG07au8SYa5m_A9HLBX
+2026-11-30: 30 screenshot(s) in 3 case folder(s) to upload
+screenshots: 0 uploaded, 30 already there
+report: Automated test report 2026-11-30.pdf updated in '03 Report'
+Drive folder of 2026-11-30: https://drive.google.com/drive/folders/1xbvJjhyLawfdNxlcUOaD3-WHSZEv6ZDA
+2026-11-29: 44 screenshot(s) in 6 case folder(s) to upload
+screenshots: 0 uploaded, 44 already there
+report: Automated test report 2026-11-29.pdf updated in '03 Report'
+Drive folder of 2026-11-29: https://drive.google.com/drive/folders/16aX8HSPAsAMH5D7yhrUAA4VzwjiZ_CKS
+
+--- 2026-12-10 13:29:09 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/unifo/Downloads/nexus_agent/config db=/home/unifo/Downloads/nexus_agent/state/agent.db runs=/home/unifo/Downloads/nexus_agent/runs
+2026-12-10: 0 screenshot(s) in 0 case folder(s) to upload
 screenshots: 0 uploaded, 0 already there
 report: no HTML report for this day yet (run ./nx runreport first)
-Drive folder of 2026-12-07: https://drive.google.com/drive/folders/15QCX5Q76clpMkajEBfqhZgKvn7YOVR1j
+Drive folder of 2026-12-10: https://drive.google.com/drive/folders/1CJUdBZkaQraPq7J3iST8upiolXkY6qiH
+2026-12-08: 55 screenshot(s) in 4 case folder(s) to upload
+screenshots: 0 uploaded, 55 already there
+report: Automated test report 2026-12-08.pdf updated in '03 Report'
+Drive folder of 2026-12-08: https://drive.google.com/drive/folders/1tFBsT9d0qakH6CG07au8SYa5m_A9HLBX
+2026-11-30: 30 screenshot(s) in 3 case folder(s) to upload
+screenshots: 0 uploaded, 30 already there
+report: Automated test report 2026-11-30.pdf updated in '03 Report'
+Drive folder of 2026-11-30: https://drive.google.com/drive/folders/1xbvJjhyLawfdNxlcUOaD3-WHSZEv6ZDA
+
+--- 2026-12-10 13:33:27 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/unifo/Downloads/nexus_agent/config db=/home/unifo/Downloads/nexus_agent/state/agent.db runs=/home/unifo/Downloads/nexus_agent/runs
+2026-12-10: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-10: https://drive.google.com/drive/folders/1CJUdBZkaQraPq7J3iST8upiolXkY6qiH
+2026-12-08: 55 screenshot(s) in 4 case folder(s) to upload
+screenshots: 0 uploaded, 55 already there
+report: Automated test report 2026-12-08.pdf updated in '03 Report'
+Drive folder of 2026-12-08: https://drive.google.com/drive/folders/1tFBsT9d0qakH6CG07au8SYa5m_A9HLBX
+2026-11-30: 30 screenshot(s) in 3 case folder(s) to upload
+screenshots: 0 uploaded, 30 already there
+report: Automated test report 2026-11-30.pdf updated in '03 Report'
+Drive folder of 2026-11-30: https://drive.google.com/drive/folders/1xbvJjhyLawfdNxlcUOaD3-WHSZEv6ZDA
+
+--- 2026-12-10 13:35:08 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/unifo/Downloads/nexus_agent/config db=/home/unifo/Downloads/nexus_agent/state/agent.db runs=/home/unifo/Downloads/nexus_agent/runs
+2026-12-10: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-10: https://drive.google.com/drive/folders/1CJUdBZkaQraPq7J3iST8upiolXkY6qiH
+2026-12-08: 55 screenshot(s) in 4 case folder(s) to upload
+screenshots: 0 uploaded, 55 already there
+report: Automated test report 2026-12-08.pdf updated in '03 Report'
+Drive folder of 2026-12-08: https://drive.google.com/drive/folders/1tFBsT9d0qakH6CG07au8SYa5m_A9HLBX
+2026-11-30: 30 screenshot(s) in 3 case folder(s) to upload
+screenshots: 0 uploaded, 30 already there
+report: Automated test report 2026-11-30.pdf updated in '03 Report'
+Drive folder of 2026-11-30: https://drive.google.com/drive/folders/1xbvJjhyLawfdNxlcUOaD3-WHSZEv6ZDA
+
+--- 2026-12-10 13:37:46 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/unifo/Downloads/nexus_agent/config db=/home/unifo/Downloads/nexus_agent/state/agent.db runs=/home/unifo/Downloads/nexus_agent/runs
+2026-12-10: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-10: https://drive.google.com/drive/folders/1CJUdBZkaQraPq7J3iST8upiolXkY6qiH
+2026-12-08: 55 screenshot(s) in 4 case folder(s) to upload
+screenshots: 0 uploaded, 55 already there
+report: Automated test report 2026-12-08.pdf updated in '03 Report'
+Drive folder of 2026-12-08: https://drive.google.com/drive/folders/1tFBsT9d0qakH6CG07au8SYa5m_A9HLBX
+2026-11-30: 30 screenshot(s) in 3 case folder(s) to upload
+screenshots: 0 uploaded, 30 already there
+report: Automated test report 2026-11-30.pdf updated in '03 Report'
+Drive folder of 2026-11-30: https://drive.google.com/drive/folders/1xbvJjhyLawfdNxlcUOaD3-WHSZEv6ZDA
+
+--- 2026-12-10 16:11:02 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/unifo/Downloads/nexus_agent/config db=/home/unifo/Downloads/nexus_agent/state/agent.db runs=/home/unifo/Downloads/nexus_agent/runs
+2026-12-10: 44 screenshot(s) in 3 case folder(s) to upload
+screenshots: 41 uploaded, 3 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-10: https://drive.google.com/drive/folders/1CJUdBZkaQraPq7J3iST8upiolXkY6qiH
+2026-12-08: 55 screenshot(s) in 4 case folder(s) to upload
+screenshots: 0 uploaded, 55 already there
+report: Automated test report 2026-12-08.pdf updated in '03 Report'
+Drive folder of 2026-12-08: https://drive.google.com/drive/folders/1tFBsT9d0qakH6CG07au8SYa5m_A9HLBX
+2026-11-30: 30 screenshot(s) in 3 case folder(s) to upload
+screenshots: 0 uploaded, 30 already there
+report: Automated test report 2026-11-30.pdf updated in '03 Report'
+Drive folder of 2026-11-30: https://drive.google.com/drive/folders/1xbvJjhyLawfdNxlcUOaD3-WHSZEv6ZDA
+
+--- 2026-12-10 17:51:10 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/unifo/Downloads/nexus_agent/config db=/home/unifo/Downloads/nexus_agent/state/agent.db runs=/home/unifo/Downloads/nexus_agent/runs
+2026-12-10: 217 screenshot(s) in 15 case folder(s) to upload
+
+--- 2026-12-10 17:51:17 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/unifo/Downloads/nexus_agent/config db=/home/unifo/Downloads/nexus_agent/state/agent.db runs=/home/unifo/Downloads/nexus_agent/runs
+Drive upload: another upload is already running
+
+--- 2026-12-10 17:59:51 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/unifo/Downloads/nexus_agent/config db=/home/unifo/Downloads/nexus_agent/state/agent.db runs=/home/unifo/Downloads/nexus_agent/runs
+Drive upload: another upload is already running
+
+--- 2026-12-10 17:59:57 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/unifo/Downloads/nexus_agent/config db=/home/unifo/Downloads/nexus_agent/state/agent.db runs=/home/unifo/Downloads/nexus_agent/runs
+Drive upload: another upload is already running
+screenshots: 213 uploaded, 4 already there
+report: Automated test report 2026-12-10.pdf uploaded in '03 Report'
+Drive folder of 2026-12-10: https://drive.google.com/drive/folders/1CJUdBZkaQraPq7J3iST8upiolXkY6qiH
+2026-12-08: 55 screenshot(s) in 4 case folder(s) to upload
+screenshots: 0 uploaded, 55 already there
+report: Automated test report 2026-12-08.pdf updated in '03 Report'
+Drive folder of 2026-12-08: https://drive.google.com/drive/folders/1tFBsT9d0qakH6CG07au8SYa5m_A9HLBX
+2026-11-30: 30 screenshot(s) in 3 case folder(s) to upload
+screenshots: 0 uploaded, 30 already there
+report: Automated test report 2026-11-30.pdf updated in '03 Report'
+Drive folder of 2026-11-30: https://drive.google.com/drive/folders/1xbvJjhyLawfdNxlcUOaD3-WHSZEv6ZDA
+
+--- 2026-12-10 19:46:46 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/unifo/Downloads/nexus_agent/config db=/home/unifo/Downloads/nexus_agent/state/agent.db runs=/home/unifo/Downloads/nexus_agent/runs
+2026-12-10: 237 screenshot(s) in 17 case folder(s) to upload
+screenshots: 0 uploaded, 237 already there
+report: Automated test report 2026-12-10.pdf updated in '03 Report'
+Drive folder of 2026-12-10: https://drive.google.com/drive/folders/1CJUdBZkaQraPq7J3iST8upiolXkY6qiH
+2026-12-08: 55 screenshot(s) in 4 case folder(s) to upload
+screenshots: 0 uploaded, 55 already there
+report: Automated test report 2026-12-08.pdf updated in '03 Report'
+Drive folder of 2026-12-08: https://drive.google.com/drive/folders/1tFBsT9d0qakH6CG07au8SYa5m_A9HLBX
+2026-11-30: 30 screenshot(s) in 3 case folder(s) to upload
+screenshots: 0 uploaded, 30 already there
+report: Automated test report 2026-11-30.pdf updated in '03 Report'
+Drive folder of 2026-11-30: https://drive.google.com/drive/folders/1xbvJjhyLawfdNxlcUOaD3-WHSZEv6ZDA
+
+--- 2026-12-10 19:52:49 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/unifo/Downloads/nexus_agent/config db=/home/unifo/Downloads/nexus_agent/state/agent.db runs=/home/unifo/Downloads/nexus_agent/runs
+2026-12-10: 256 screenshot(s) in 18 case folder(s) to upload
+
+--- 2026-12-10 19:52:55 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/unifo/Downloads/nexus_agent/config db=/home/unifo/Downloads/nexus_agent/state/agent.db runs=/home/unifo/Downloads/nexus_agent/runs
+Drive upload: another upload is already running
+screenshots: 19 uploaded, 237 already there
+report: Automated test report 2026-12-10.pdf updated in '03 Report'
+Drive folder of 2026-12-10: https://drive.google.com/drive/folders/1CJUdBZkaQraPq7J3iST8upiolXkY6qiH
+2026-12-08: 55 screenshot(s) in 4 case folder(s) to upload
+screenshots: 0 uploaded, 55 already there
+report: Automated test report 2026-12-08.pdf updated in '03 Report'
+Drive folder of 2026-12-08: https://drive.google.com/drive/folders/1tFBsT9d0qakH6CG07au8SYa5m_A9HLBX
+2026-11-30: 30 screenshot(s) in 3 case folder(s) to upload
+screenshots: 0 uploaded, 30 already there
+report: Automated test report 2026-11-30.pdf updated in '03 Report'
+Drive folder of 2026-11-30: https://drive.google.com/drive/folders/1xbvJjhyLawfdNxlcUOaD3-WHSZEv6ZDA
+
+--- 2026-12-13 21:21:49 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/unifo/Downloads/nexus_agent/config db=/home/unifo/Downloads/nexus_agent/state/agent.db runs=/home/unifo/Downloads/nexus_agent/runs
+2026-12-13: 21 screenshot(s) in 1 case folder(s) to upload
+screenshots: 21 uploaded, 0 already there
+report: Automated test report 2026-12-13.pdf uploaded in '03 Report'
+Drive folder of 2026-12-13: https://drive.google.com/drive/folders/1dsKZgHvxBrIEjwWRukyb1EJXUF8H4CLb
+2026-12-10: 257 screenshot(s) in 18 case folder(s) to upload
+screenshots: 0 uploaded, 257 already there
+report: Automated test report 2026-12-10.pdf updated in '03 Report'
+Drive folder of 2026-12-10: https://drive.google.com/drive/folders/1CJUdBZkaQraPq7J3iST8upiolXkY6qiH
+2026-12-08: 55 screenshot(s) in 4 case folder(s) to upload
+screenshots: 0 uploaded, 55 already there
+report: Automated test report 2026-12-08.pdf updated in '03 Report'
+Drive folder of 2026-12-08: https://drive.google.com/drive/folders/1tFBsT9d0qakH6CG07au8SYa5m_A9HLBX

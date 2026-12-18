@@ -1,0 +1,11 @@
+[Unit]
+Description=Nexus QA nightly cleanup (India UNI UAT only)
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Downloads/nexus_agent
+# headed browser in the logged-in desktop session (install script imports DISPLAY / XAUTHORITY / WAYLAND_DISPLAY)
+ExecStart=%h/Downloads/nexus_agent/nx --tenant india nightly-cleanup
+StandardOutput=append:%h/Downloads/nexus_agent/runs/_logs/nightly_cleanup.log
+StandardError=append:%h/Downloads/nexus_agent/runs/_logs/nightly_cleanup.log
+TimeoutStartSec=3h

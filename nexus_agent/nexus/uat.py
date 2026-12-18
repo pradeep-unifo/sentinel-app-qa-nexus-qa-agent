@@ -578,7 +578,9 @@ def read_panel_inputs(page: Page) -> list[dict]:
               // box, which was read as the field's label (JPN-AIR-001 House Incoterm reported empty although Nexus showed EXW)
               label: (e.tagName === 'SELECT' && e.getAttribute('aria-label'))
                      || ([...e.parentElement.querySelectorAll('label,span')].map(x => x.innerText.trim()).filter(Boolean)[0] || ''),
-              value: e.tagName === 'SELECT' ? (e.selectedOptions[0] ? e.selectedOptions[0].text : e.value) : (e.value || ''),
+              // a dropdown's value = what is painted: Nexus hides the native select text (IncotermSelect.tsx, text-fill transparent) and
+              // draws the code over it in an aria-hidden span, so the option text "CIF – Cost, ..." is never seen (08-Dec false alarm)
+              value: e.tagName === 'SELECT' ? ((() => { const f = getComputedStyle(e).webkitTextFillColor; const ov = (f === 'transparent' || f === 'rgba(0, 0, 0, 0)') ? [...e.parentElement.querySelectorAll(':scope > span[aria-hidden="true"]')].map(x => x.innerText.trim()).filter(Boolean)[0] : ''; return ov || (e.selectedOptions[0] ? e.selectedOptions[0].text : e.value); })()) : (e.value || ''),
               readonly: !!(e.readOnly || e.disabled), block: cur});
           } else if (e.children.length === 0) {
             const t = (e.innerText || '').trim();
@@ -693,7 +695,7 @@ def read_panel_fields(page: Page) -> list[dict]:
               .map(x => x.innerText.trim()).filter(t => t && t !== e.value && t.length < 40);
           if (sp.length) label = sp[0];
         }
-        return {tag: e.tagName, label, value: e.tagName === 'SELECT' ? (e.selectedOptions[0] ? e.selectedOptions[0].text : e.value) : (e.value || ''),
+        return {tag: e.tagName, label, value: e.tagName === 'SELECT' ? ((() => { const f = getComputedStyle(e).webkitTextFillColor; const ov = (f === 'transparent' || f === 'rgba(0, 0, 0, 0)') ? [...e.parentElement.querySelectorAll(':scope > span[aria-hidden="true"]')].map(x => x.innerText.trim()).filter(Boolean)[0] : ''; return ov || (e.selectedOptions[0] ? e.selectedOptions[0].text : e.value); })()) : (e.value || ''),
                 readonly: !!(e.readOnly || e.disabled)}; })""")
 
 

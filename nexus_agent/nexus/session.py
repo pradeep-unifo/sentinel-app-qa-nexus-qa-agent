@@ -6,6 +6,7 @@ import logging
 from playwright.sync_api import sync_playwright, Page, TimeoutError as PWTimeout
 
 from ..config import Config
+from .write_guard import WriteGuard
 
 log = logging.getLogger(__name__)
 
@@ -38,9 +39,12 @@ def org_from_cookies(cookies: list[dict]) -> str:
 
 
 class NexusSession:
-    def __init__(self, cfg: Config, headless: bool = True):
+    def __init__(self, cfg: Config, headless: bool = True, allow_writes: frozenset[str] | set[str] = frozenset()):
+        """allow_writes: commanded writes this session may make (write_guard.COMMANDED_WRITES), e.g. {"delete_job"} for `./nx delete`
+        only. Everything else that is not a read is blocked in the browser."""
         self.cfg = cfg
         self.headless = headless
+        self.guard = WriteGuard(allow=frozenset(allow_writes))
         self.sel = cfg.selectors["login"]
         self.state_file = cfg.path(cfg.settings["nexus"]["session_file"])
         self._pw = self.browser = self.context = None
@@ -48,18 +52,26 @@ class NexusSession:
 
     # --- lifecycle --------------------------------------------------------
     def __enter__(self) -> "NexusSession":
+        from ..config import ConfigError
         problem = self.cfg.profile_problem()          # checked before any browser opens: a wrong profile must not look like a logout
         if problem:
-            from ..config import ConfigError
             raise ConfigError(f"Nothing was opened. {problem}")
+        self.cfg.assert_tenant_allowed()              # tenant lock (config/safety.yaml)
         self._pw = sync_playwright().start()
-        self.browser = self._pw.chromium.launch(headless=self.headless)
+        self.browser = self._pw.chromium.launch(headless=self.headless, args=["--test-type"])
         kwargs = {"accept_downloads": True, "viewport": {"width": 1800, "height": 1000}}   # wide enough to draw the whole Shipment Details table
         if self.state_file.exists():
             kwargs["storage_state"] = str(self.state_file)
             log.info("Reusing saved Nexus session %s", self.state_file)
         self.context = self.browser.new_context(**kwargs)
         self.context.set_default_timeout(self.cfg.settings["nexus"].get("navigation_timeout_ms", 30000))
+        if not self.cfg.is_real_nexus:                # the local mock server is not Nexus: its save/push flows stay testable
+            log.info("Write guard not installed: %s is the local mock, not Nexus", self.cfg.base_url)
+        elif self.cfg.write_guard_enabled:            # read-only network guard: installed before the first page loads
+            self.guard.install(self.context)
+            log.info("Write guard on%s", f" (commanded writes allowed: {', '.join(sorted(self.guard.allow))})" if self.guard.allow else "")
+        else:
+            log.warning("Write guard is OFF (config/safety.yaml write_guard.enabled: false)")
         try:
             self.context.grant_permissions(["clipboard-read", "clipboard-write"], origin=self.cfg.base_url)
         except Exception:  # not supported in every browser / origin
@@ -68,6 +80,9 @@ class NexusSession:
         return self
 
     def __exit__(self, *exc) -> None:
+        if self.guard.blocked:                        # every blocked write is reported, so a hidden write attempt is never silent
+            log.warning("Write guard blocked %d request(s) in this session: %s", len(self.guard.blocked),
+                        "; ".join(f"{b['method']} {b['path']}" for b in self.guard.blocked[:10]))
         for obj in (self.context, self.browser):
             try:
                 obj and obj.close()

@@ -1,0 +1,13 @@
+# Global safety settings, read for EVERY tenant (they are not per tenant on purpose).
+# Phase 1 (08-Dec-2026). Change only with the QA owner's explicit decision.
+
+tenant_lock:
+  # User, 07-Dec-2026: "Currently whatever we need to test only use UNI UAT india tenant".
+  # A browser session or an email send for any other tenant stops before it starts.
+  # Offline commands (dashboard, run-finalise, unit tests, replaying saved logs) are not affected.
+  allowed_tenants: [india]
+
+write_guard:
+  # Read-only network guard (nexus_agent/nexus/write_guard.py): every non-GET request is blocked in the browser except sign-in,
+  # read-only preview/lookup POSTs, and the pre-alert delete of a commanded `./nx delete`. Do not switch off.
+  enabled: true
