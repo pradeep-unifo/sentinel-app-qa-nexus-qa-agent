@@ -1,0 +1,125 @@
+{
+  "phase": 4,
+  "started": "18-12-2026 13:20:05",
+  "status": "FAIL",
+  "reason": "Job created: PASS. Job numbers on Master and House: FAIL",
+  "mode": "Phase 4: upload pre-alert, job created + job number mapping",
+  "subject": "Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED",
+  "file": "doc10926720261113153240.pdf (4,168,179 bytes)",
+  "message_id": "1a2882192ea60ce9",
+  "mail_time_ui": "18-12-2026 13:20:30",
+  "prealert": {
+    "ipa": "IPA/182/2026-27",
+    "subject": "Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED",
+    "sender": "pradeep.e@unifo.in",
+    "received": "18-12-2026 01:20:30 PM",
+    "mot": "AIR",
+    "text": "IPA/182/2026-27 Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDATED 24 Air All present pradeep.e@unifo.in 18-12-2026 01:20:30 PM - 100% Pending"
+  },
+  "created": {
+    "status": "PASS",
+    "checks": [
+      {
+        "check": "Pre-alert row is in the Pre-Alerts tab",
+        "ok": true,
+        "detail": "IPA/182/2026-27"
+      },
+      {
+        "check": "Job Progress is 100%",
+        "ok": true,
+        "detail": "100%"
+      },
+      {
+        "check": "Master row exists in Shipment Details",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "House row exists in Shipment Details",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "reason": "the job was created: row, 100% progress, Master and House rows"
+  },
+  "mapping": {
+    "status": "FAIL",
+    "reason": "House 262580992: a job number is shown although no rule matches: no Job Report row satisfies rule A, B or C; House 262580994: a job number is shown although no rule matches: no Job Report row satisfies rule A, B or C",
+    "rows": [
+      {
+        "kind": "Master",
+        "bill": "157-39465392",
+        "shown": "CALIN0001246",
+        "expected": "",
+        "ok": null,
+        "note": "the Master's expected job number depends on a House that could not be verified",
+        "rule": ""
+      },
+      {
+        "kind": "House",
+        "bill": "262580992",
+        "shown": "SALIN0001427",
+        "expected": "",
+        "ok": false,
+        "note": "a job number is shown although no rule matches: no Job Report row satisfies rule A, B or C",
+        "rule": ""
+      },
+      {
+        "kind": "House",
+        "bill": "262580993",
+        "shown": "",
+        "expected": "",
+        "ok": true,
+        "note": "correctly left without a job number: no Job Report row satisfies rule A, B or C",
+        "rule": ""
+      },
+      {
+        "kind": "House",
+        "bill": "262580994",
+        "shown": "SALIN0001429",
+        "expected": "",
+        "ok": false,
+        "note": "a job number is shown although no rule matches: no Job Report row satisfies rule A, B or C",
+        "rule": ""
+      },
+      {
+        "kind": "House",
+        "bill": "262580995",
+        "shown": "",
+        "expected": "SALIN0001406",
+        "ok": null,
+        "note": "unverified: rule B: House No. + Consignor + Consignee match; Origin + Destination, Shipper Invoice Number could not be read from Nexus",
+        "rule": "B"
+      },
+      {
+        "kind": "House",
+        "bill": "262580996",
+        "shown": "",
+        "expected": "",
+        "ok": true,
+        "note": "correctly left without a job number: no Job Report row satisfies rule A, B or C",
+        "rule": ""
+      },
+      {
+        "kind": "House",
+        "bill": "262580997",
+        "shown": "",
+        "expected": "",
+        "ok": true,
+        "note": "correctly left without a job number: no Job Report row satisfies rule A, B or C",
+        "rule": ""
+      }
+    ],
+    "matched_by": "6 House(s) matched by the A / B / C rules",
+    "report_row": null
+  },
+  "preflight": {
+    "pre_alerts": [],
+    "others": []
+  },
+  "evidence": "/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/knowledge_base/india/job_report/output/phase5_air_prod_lin_20261218_122652/B-06/phase4_20261218_132005",
+  "mail_time_utc": "18-12-2026 07:50:30",
+  "looks": 1,
+  "finished": "18-12-2026 13:28:20",
+  "seconds": 495
+}

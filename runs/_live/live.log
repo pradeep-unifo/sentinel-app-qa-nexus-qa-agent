@@ -77521,3 +77521,10 @@ Call log:
 21:21:47  Report: /home/unifo/Downloads/nexus_agent/runs/_reports/master_data_20261213_212147.csv
 21:21:49  HTML run report: /home/unifo/Downloads/nexus_agent/runs/_reports/runreport_20261213.html   (opened once at the end of the run by ./nx runreport)
 ===== finished =====
+
+===== delete IPA/3389/2026-27 · started 2026-12-16 12:17:30 =====
+12:17:30  live page: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_live/index.html
+12:17:31  INFO session: Reusing saved Nexus session /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/nexus_session.json
+12:18:58  WARNING uat: the email list did not finish loading
+12:18:59  IPA/3389/2026-27: Pre-Alerts FAILED: confirmed in the 'Delete job' dialog, but the row is still listed   Job Report automation | Pre-Alert doc10926720261113153240 | CONSOLIDAT
+===== finished =====
