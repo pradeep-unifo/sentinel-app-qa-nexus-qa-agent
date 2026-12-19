@@ -208,6 +208,17 @@ def write_outputs(folder: Path, jobs: list[dict], meta: dict) -> None:
     (folder / "cleanup.json").write_text(json.dumps({**meta, "jobs": jobs}, indent=1, default=str))
 
 
+def outside_window(st: dict, now: datetime, manual: bool = False) -> str:
+    """'' when the cleanup may run now. The timer can fire late (a laptop that slept through 20:30 runs it on wake-up, e.g. 08:29):
+    outside nightly_cleanup.window (default 19:00-23:59) it refuses, so it never runs into the morning regression. A confirmed manual run
+    (--execute / --only) is not limited."""
+    if manual:
+        return ""
+    start, end = str(st.get("window", "19:00-23:59")).split("-")
+    t = now.strftime("%H:%M")
+    return "" if start <= t <= end else f"outside the evening window {start}-{end} (now {t}); the cleanup waits for the next evening"
+
+
 def run(cfg: Config, dry_run: bool | None = None, headless: bool = False, out=print, today: str | None = None,
         execute: bool = False, only: list[str] | None = None) -> int:
     """execute=True overrides a settings mode of dry_run (a one-off, confirmed run); only = the confirmed job list: any other job found
@@ -223,6 +234,9 @@ def run(cfg: Config, dry_run: bool | None = None, headless: bool = False, out=pr
 
     if not st.get("enabled", False):
         say("REFUSED: nightly_cleanup.enabled is false in settings"); return 2
+    win = outside_window(st, datetime.now(), manual=execute or bool(only))
+    if win:
+        say(f"REFUSED: {win}"); return 2
     problem = tenant_problem(cfg)
     if problem:
         say(f"REFUSED: {problem}"); return 2

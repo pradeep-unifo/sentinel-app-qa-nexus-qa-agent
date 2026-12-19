@@ -100,7 +100,8 @@ def test_house_check_passes_what_matches_and_reports_what_does_not(tmp_path):
     extra = [dict(i) for i in HOUSE_PANEL]
     extra[3]["value"] = "FABRIKAM ELECTRIC ALPES FR01"                                 # party-master name adds words
     r = run(tmp_path, extra)[0]["Shipper · Name"]
-    assert r["result"] == "REVIEW" and "ALPES" in r["note"] and "FR01" in r["note"]
+    # Party Master spec 16-Dec: half the name is not on the document -> significant mismatch, Medium priority
+    assert r["result"] == "FAIL" and r["priority"] == "Medium" and "ALPES" in r["note"] and "FR01" in r["note"]
 
 
 def test_house_check_flags_wrong_values(tmp_path):
@@ -119,13 +120,13 @@ def test_house_check_flags_wrong_values(tmp_path):
     assert MC.verdict(list(rows.values())) == "FAIL"
 
 
-def test_a_party_address_that_is_a_different_place_is_a_fail(tmp_path):
+def test_a_party_address_that_is_a_different_place_is_a_low_priority_mismatch(tmp_path):
     panel = [dict(i) for i in HOUSE_PANEL]
     cons = [i for i in panel if i["label"] == "Address"][1]
     cons["value"] = "SURVEY NO 4 AANGADU VILLAGE PONNERI TIRUVALLUR CHENNAI 33 IN"
     rows, _ = run(tmp_path, panel)
     r = rows["Consignee · Address"]
-    assert r["result"] == "FAIL" and "different address" in r["note"]
+    assert r["result"] == "REVIEW" and r["priority"] == "Low" and "different address" in r["note"]    # spec 16-Dec: address = Low
     ok = [dict(i) for i in HOUSE_PANEL]
     [i for i in ok if i["label"] == "Address"][1]["value"] = "POONAMALLEE ROAD CHENNAI 111111"
     assert run(tmp_path, ok)[0]["Consignee · Address"]["result"] == "PASS"

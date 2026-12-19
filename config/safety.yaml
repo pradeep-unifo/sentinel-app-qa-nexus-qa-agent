@@ -6,6 +6,50 @@ tenant_lock:
   # A browser session or an email send for any other tenant stops before it starts.
   # Offline commands (dashboard, run-finalise, unit tests, replaying saved logs) are not affected.
   allowed_tenants: [india]
+  # LIN PROD is a LIVE customer organisation (user, 16-Dec-2026: "first send one mail and check"). Tenants here may open Nexus to LOOK;
+  # no delete, push or edit. An email goes out only for the cases listed in send_cases. Kept out of allowed_tenants on purpose:
+  # the nightly cleanup runs only while that list is exactly [india].
+  view_only_tenants: [lin_prod]
+  # 17-Dec, user: "you can push, because currently the CargoWise push ... XML was pointed to the UAT CargoWise only ... push around 4 to 5
+  # jobs". Master / House push only (write_guard push_job), only these shipments; no Approve, no document push, no edit, no delete.
+  # 17-Dec, user: "delete and re-test" (Nanonets fixes Sl 1, 2, 3, 5, 6, 7, 10, 14, 16, 17, 18). Commanded ./nx delete only, only these cases,
+  # only on this date; the agent's own rows ('<case> | QA agent trigger ...') - never other users' jobs.
+  delete_cases:
+    lin_prod:
+      date: "2026-12-19"   # 19-Dec user: "pradeep stopped testing you can proceed now and start deleting" - client hand-over cleanup, all 108 tested jobs
+      cases: [HANDOVER:a17fdefdfb94]   # scripts/lin_prod_handover_cleanup.py inventory 19-Dec 14:54 (IPA/33-IPA/250, senders pradeep.e + vigneshwaran.s only); earlier today: IPA/89, IPA/219
+  push_shipments:
+    lin_prod:
+      - 6b258c036b156800bf8ec38e   # IPA/243 SEA-REG-009 (19-Dec user: re-test Sl 26, Master push)
+      - 6b228cc105616d984a8cf125   # IPA/22 DBL-001 (Air Direct BL)
+      - 6b24ead1141fbedf74c78f21   # IPA/189 DBL-001 resend - 18-Dec user "delete and re-test" (Sl 23)
+      - 6b2289e305616d984a8ccc30   # IPA/10 REG-007 (Air consol)
+      - 6b228d687def8d3d79aca165   # IPA/27 SEA-REG-005 (Sea consol)
+      - 6b2291077def8d3d79acebcf   # IPA/43 TC-001 (third country, Air)
+      - 6b22cf1905616d984a8f530b   # IPA/49 SEA-JRT-061A (Sea)
+      - 6b228de205616d984a8cfdf2   # IPA/29 SEA-REG-007 (Sea, Nhava Sheva) - 17-Dec rule "always push and confirm" (Sl 305)
+      - 6b23a9f344fb8ac01df14e40   # IPA/88 SEA-REG-008 (Sea, Nhava Sheva) - same
+      - 6b24256fdb505a2617d28bee   # IPA/126 REG-007 - 18-Dec user: 'push the Masters' (Sl 24/25/26 re-test)
+      - 6b2430f4db505a2617d2ceeb   # IPA/145 SEA-REG-001 - 18-Dec user: 'push the Masters' (Sl 24/25/26 re-test)
+      - 6b2432bfdb505a2617d2e54f   # IPA/146 SEA-REG-002 - 18-Dec user: 'push the Masters' (Sl 24/25/26 re-test)
+      - 6b24344844fb8ac01df6200c   # IPA/147 SEA-REG-003 - 18-Dec user: 'push the Masters' (Sl 24/25/26 re-test)
+      - 6b2435cadb505a2617d2ea9a   # IPA/148 SEA-REG-004 - 18-Dec user: 'push the Masters' (Sl 24/25/26 re-test)
+      - 6b243764db505a2617d2febd   # IPA/149 SEA-REG-005 - 18-Dec user: 'push the Masters' (Sl 24/25/26 re-test)
+      - 6b2438fadb505a2617d31772   # IPA/150 SEA-REG-006 - 18-Dec user: 'push the Masters' (Sl 24/25/26 re-test)
+      - 6b243a9644fb8ac01df66202   # IPA/151 SEA-REG-007 - 18-Dec user: 'push the Masters' (Sl 24/25/26 re-test)
+      - 6b243c2944fb8ac01df67f83   # IPA/152 SEA-REG-008 - 18-Dec user: 'push the Masters' (Sl 24/25/26 re-test)
+      - 6b243d9e44fb8ac01df69b3a   # IPA/153 SEA-REG-009 - 18-Dec user: 'push the Masters' (Sl 24/25/26 re-test)
+      - 6b243f52db505a2617d32353   # IPA/154 SEA-MH-001 - 18-Dec user: 'push the Masters' (Sl 24/25/26 re-test)
+  send_cases:
+    # 16-Dec, user: "send all the remaining scenarios and complete the regression run". Not listed: REG-003 (same shipment as REG-007),
+    # MH-002..004 (same shipment as MH-001), REG-016 and UNR-001 (sample missing / incomplete), RT-* and JRT-* bug re-tests.
+    lin_prod: [REG-001, REG-002, REG-005, REG-006, REG-007, REG-009, REG-011, DBL-001, MH-001, SEA-REG-001, SEA-REG-002, SEA-REG-003,
+               SEA-REG-004, SEA-REG-005, SEA-REG-006, SEA-REG-007, SEA-REG-008, SEA-REG-009, SEA-MH-001,
+               AMF-001, AMF-002, AMF-003, AMF-004, AMF-005, AMF-006, AMF-007, AMF-008,
+               TC-001, TC-002, SEA-TC-001,
+               DBL-002, SEA-DBL-001, SEA-DBL-002, SEA-JRT-061A, RT-263,
+               RT-054, RT-269, RT-281, SEA-RT-270, JRT-057, SEA-JRT-059, SEA-JRT-061B,
+               MH-002, MH-003, MH-004, UNR-001, REG-016, DUP-001]   # 18-Dec user: re-test Sl 11, 26, 27, 31, 33 (DUP-001 = Sl 33)   # 18-Dec user: 'test these in the prod India' (UAT bug re-test flows)   # Direct BL coverage + High bug re-test (user, 16-Dec)   # third country, samples from the user's Desktop / Gmail (16-Dec)
 
 write_guard:
   # Read-only network guard (nexus_agent/nexus/write_guard.py): every non-GET request is blocked in the browser except sign-in,

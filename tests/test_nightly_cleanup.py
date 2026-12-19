@@ -62,6 +62,7 @@ def test_classify_dev_copy_deleted_own_needs_evidence_protected_kept():
 
 
 def test_run_refuses_before_any_browser(tmp_path, monkeypatch):
+    monkeypatch.setattr(NC, "outside_window", lambda *a, **k: "")              # test the other guards at any time of day
     monkeypatch.setattr(NC, "busy_processes", lambda: [])
     c = cfg(tmp_path, tenant="dubai")
     assert NC.run(c, dry_run=True, out=lambda m: None, today="2026-12-15") == 2
@@ -72,3 +73,11 @@ def test_run_refuses_before_any_browser(tmp_path, monkeypatch):
     assert NC.run(c, dry_run=True, out=lambda m: None, today="2026-12-15") == 2
     log = next((tmp_path / "_cleanup" / "2026-12-15").glob("*/cleanup.log")).read_text()
     assert "REFUSED" in log
+
+
+def test_evening_window_blocks_a_late_timer():
+    from datetime import datetime
+    from nexus_agent import nightly_cleanup as NC
+    assert NC.outside_window({}, datetime(2026, 12, 16, 8, 29))                 # woke up in the morning: refused
+    assert NC.outside_window({}, datetime(2026, 12, 16, 20, 30)) == ""
+    assert NC.outside_window({}, datetime(2026, 12, 16, 8, 29), manual=True) == ""   # confirmed manual run is not limited

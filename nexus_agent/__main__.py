@@ -11,6 +11,7 @@ from __future__ import annotations
 
 # Always run with the project's own Python (.venv), whichever terminal this is started from.
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -206,11 +207,13 @@ def _main(argv: list[str] | None = None) -> int:
     vm.add_argument("--cases", nargs="+", default=["REG-001"], help="test case ids (default: REG-001)")
     vm.add_argument("--wait", type=int, help="seconds to wait for the pre-alert (default: buffer + polling from the send time)")
     vm.add_argument("--headless", action="store_true", help="hide the browser (default: shown)")
+    vm.add_argument("--ipa", nargs="+", default=[], metavar="CASE=IPA", help="CASE=IPA/nnn/yyyy-yy: check that job when it is not among the newest rows (found with the list's ID search; view only)")
 
     vh = sub.add_parser("validate-house", help="compare the House data Nexus extracted with what the source PDF says")
     vh.add_argument("--cases", nargs="+", default=["REG-001"], help="test case ids (default: REG-001)")
     vh.add_argument("--wait", type=int, help="seconds to wait for the pre-alert (default: buffer + polling from the send time)")
     vh.add_argument("--headless", action="store_true", help="hide the browser (default: shown)")
+    vh.add_argument("--ipa", nargs="+", default=[], metavar="CASE=IPA", help="CASE=IPA/nnn/yyyy-yy: check that job when it is not among the newest rows (found with the list's ID search; view only)")
 
     vf = sub.add_parser("validate-mhfields", help="field-by-field check of the Master and every House of a multi-house job (MH-002..004), each against its own page")
     vf.add_argument("--cases", nargs="+", default=["MH-003"], help="multi-house case ids")
@@ -247,6 +250,18 @@ def _main(argv: list[str] | None = None) -> int:
     nc.add_argument("--headless", action="store_true", help="hide the browser (default: shown)")
     nc.add_argument("--execute", action="store_true", help="delete now even if the settings mode is dry_run (use after the QA owner confirmed the list)")
     nc.add_argument("--only", default="", help="comma-separated confirmed jobs (IPA/n/yyyy-yy); every other job found is skipped")
+    cs = sub.add_parser("code-sync", help="read-only: fetch the Nexus source, pin the DEPLOYED tag (v.uat.* / v.prod.*), report what changed "
+                                          "and which checks it affects (runs/_code_sync/latest.md)")
+    cs.add_argument("--env", choices=["uat", "prod"], help="default: from the profile (uat)")
+    cs.add_argument("--no-fetch", action="store_true", help="use the tags already on this machine (offline)")
+    cs.add_argument("--quiet", action="store_true", help="short output (used at the start of every run)")
+    ct = sub.add_parser("checker-baseline", help="read-only: checker golden set + baseline accuracy (flag precision, missed bugs, "
+                                                 "false-alarm causes) from the saved CSVs and the bug store (runs/_checker_golden/)")
+    ct.add_argument("--replay", action="store_true", help="also re-score every saved row with the step-2 three-source verdict (verdict3)")
+    pa = sub.add_parser("party-check-autoforward", help="read-only, offline: Party Master validation (Pincode High / Name Medium / "
+                                                         "Address Low) of an Auto-forwarding run's saved results against its downloaded PDFs")
+    pa.add_argument("run_dir", help="the run's fw_validation_<date> folder (holds framework_validation_rows.json)")
+    pa.add_argument("--out", help="output folder (default runs/_party_check/autoforward/<run>)")
     pu = sub.add_parser("post-update", help="draft today's update, show it, and post it to Zoho Cliq / Sprints after your answer")
     pu.add_argument("--date", help="yyyy-mm-dd (default: today)")
     pu.add_argument("--file", help="post this text file instead of the automatic draft (e.g. state/zoho_update.md)")
@@ -315,6 +330,14 @@ def _main(argv: list[str] | None = None) -> int:
     su.add_argument("--no-preflight", action="store_true",
                     help="skip the pre-send bill look-up (only when the user says so, e.g. an empty tenant: PROD demo 01 Dec 2026)")
 
+    ra = sub.add_parser("report-artifact", help="build the run report page WITH evidence (field shots, Nanonets proof, root cause, full traces) "
+                                              "into runs/<tenant>/_reports/artifact_<date>/, ready to publish as a Claude artifact (offline)")
+    ra.add_argument("--date", help="run day (default today)")
+    ra.add_argument("--findings", help="curated findings JSON (default runs/<date>/_report/findings.json; none = every FAIL/REVIEW, unverified)")
+    ra.add_argument("--cases", nargs="*", default=[], help="cases for the unverified list (default: every case folder of the day)")
+    pv = sub.add_parser("party-ids-vs-uat", help="compare every Shipper ID / Consignee ID of the tenant's field reports with the UAT twin's latest "
+                                                 "reports (PROD empty + UAT filled = FAIL); writes runs/<tenant>/_reports/party_ids_vs_uat_<date>.csv (offline)")
+    pv.add_argument("--uat-reports", help="UAT field-report folder (default: the uat_twin tenant's runs/_reports)")
     uc = sub.add_parser("uat-compare", help="PROD tenant: compare every FAIL / REVIEW field with the same sample on the UAT twin (settings uat_twin)")
     uc.add_argument("--cases", nargs="+", required=True)
     uc.add_argument("--refresh", action="store_true", help="first re-read the UAT pre-alerts with validate-run (view only)")
@@ -344,6 +367,11 @@ def _main(argv: list[str] | None = None) -> int:
     try:                                          # a wrong or partial config stops here, before Nexus, Gmail or the database
         cfg = Config(args.config, profile=None if profile == "mock" else profile, tenant=args.tenant)
         cfg.validate()
+        for pin in getattr(args, "ipa", None) or []:               # --ipa REG-007=IPA/3595/2026-27: this process only, settings untouched
+            case_id, _, ipa = pin.partition("=")
+            if not re.match(r"^IPA/\d+/\d{4}-\d{2}$", ipa.strip(), re.IGNORECASE):
+                raise ConfigError(f"--ipa expects CASE=IPA/nnn/yyyy-yy, got '{pin}'")
+            cfg.settings.setdefault("validation", {}).setdefault("case_ipa", {})[case_id.strip().upper()] = ipa.strip().upper()
     except ConfigError as exc:
         print(f"Nothing was run. {exc}", file=sys.stderr)
         return 2
@@ -551,6 +579,20 @@ def _main(argv: list[str] | None = None) -> int:
         only = [x.strip() for x in args.only.split(",") if x.strip()] or None
         return NC.run(cfg, dry_run=args.dry_run or None, headless=args.headless, execute=args.execute, only=only)
 
+    if args.cmd == "checker-baseline":
+        from . import checker_truth as CT
+        CT.run(cfg, do_replay=args.replay)
+        return 0
+
+    if args.cmd == "party-check-autoforward":
+        from . import party_autoforward as PA
+        PA.run(Path(args.run_dir), Path(args.out) if args.out else None)
+        return 0
+
+    if args.cmd == "code-sync":
+        from . import code_sync as CS
+        return CS.run(cfg, env=args.env, fetch=not args.no_fetch, quiet=args.quiet)
+
     if args.cmd == "post-update":
         from . import zoho_post as Z
         from .store import Store
@@ -718,6 +760,38 @@ def _main(argv: list[str] | None = None) -> int:
         print(f"\nReport: {MC.write_report(cfg, results, 'house_data')}")
         _note_bugs(cfg, groups=[("House", results)])
         return 0 if all(r["verdict"] == "PASS" for r in results) else 2
+
+    if args.cmd == "party-ids-vs-uat":
+        import csv as _csv
+        from datetime import datetime as _dt
+        from . import party_ids as PI
+        twin = cfg.settings.get("uat_twin") or "india"
+        uat_dir = Path(args.uat_reports) if args.uat_reports else Config(profile=cfg.profile, tenant=twin).runs_dir / "_reports"
+        rows = PI.compare_with_uat(PI.latest_party_ids(cfg.runs_dir / "_reports"), PI.latest_party_ids(uat_dir))
+        out = cfg.runs_dir / "_reports" / f"party_ids_vs_uat_{_dt.now():%Y%m%d_%H%M%S}.csv"
+        if rows:
+            with open(out, "w", newline="", encoding="utf-8") as fh:
+                w = _csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+        from collections import Counter as _C
+        print(f"{len(rows)} party IDs compared with UAT ({twin}): {dict(_C(r['result'] for r in rows))}" + (f" -> {out}" if rows else ""))
+        for r in rows:
+            if r["result"] in ("FAIL", "REVIEW"):
+                print(f"  {r['result']:6} {r['case']:13} {r['record']:6} {r['field'].split('· ')[1]:13} PROD {r['prod']:14} UAT {r['uat']:14} {r['note']}")
+        return 1 if any(r["result"] == "FAIL" for r in rows) else 0
+    if args.cmd == "report-artifact":
+        from datetime import datetime as _dt
+        from . import report_artifact as RA
+        day = args.date or _dt.now().strftime("%Y-%m-%d")
+        day_dir = cfg.runs_dir / day
+        fpath = Path(args.findings) if args.findings else day_dir / "_report" / "findings.json"
+        cases = args.cases or sorted(p.name for p in day_dir.iterdir() if p.is_dir() and not p.name.startswith(("_", "LNP-", "IND-", "HOLD"))) if day_dir.is_dir() else []
+        findings = RA.load(fpath) if fpath.exists() else RA.raw_findings(cfg.runs_dir, cases)
+        logo = (cfg.root / "assets" / "nexus_logo.svg").read_text(encoding="utf-8").replace('style="width: 100%; height: 100%;"', 'style="width:100%;height:100%"')
+        out = cfg.runs_dir / "_reports" / f"artifact_{day}"
+        st = RA.build(day_dir, findings, out, logo)
+        print(f"{'curated' if fpath.exists() else 'UNVERIFIED (no findings.json)'} report: {out}/index.html - {st['files']} files, {st['mb']} MB, "
+              f"{st['traces']} traces, {st['shots']} evidence shots; publish batches: {[len(b) for b in RA.batches(out)]}")
+        return 0
 
     if args.cmd == "uat-compare":
         twin = cfg.settings.get("uat_twin")

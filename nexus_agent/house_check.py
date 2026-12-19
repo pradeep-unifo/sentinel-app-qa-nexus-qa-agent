@@ -107,34 +107,14 @@ def compare_house(doc: dict, house_no: str | None, master_doc: dict | None, ui: 
     put("House Air Waybill", "Master AWB Reference", _exact("", doc["awb_number"], ui.get("master_ref")))
 
     for who, lines in (("Shipper", doc["shipper_lines"]), ("Consignee", doc["consignee_lines"])):
-        p, text = ui.get(who.lower(), {}), " ".join(lines or [])
-        first = " ".join((p.get("name") or "").split()[:2])                # party-master names carry extra codes: "…ALPES FR01"
-        r = _text("", text, p.get("name"), "name found in the document block")
-        if r["result"] == "FAIL" and first and norm(first) in norm(text):
-            extra = sorted(tokens(p.get("name")) - tokens(text))
+        p = ui.get(who.lower(), {})
+        from . import party_check as PC                                   # Party Master validation (user spec 16-Dec-2026)
+        for lab, key in (("Name", "name"), ("Address", "address"), ("Postal Code", "postal_code")):
+            r = PC.validate(lab, lines or [], p.get(key))
             table_name = (details or {}).get(who)
-            r.update(result="REVIEW", note="starts like the document's name but Nexus adds: " + ", ".join(extra)
-                     + (f"; the Shipment Details table shows '{table_name}'" if table_name and norm(table_name) != norm(p.get("name")) else ""))
-        r["expected_from_document"] = " ".join(lines[:2])                          # the name lines of the block (display only)
-        put(who, "Name", r)
-        a = address_check(text, p.get("address"))
-        a["expected_from_document"] = " ".join(x for x in lines[2:] if not re.match(r"^(TE|TEL)\b", x))   # the address lines
-        put(who, "Address", a)
-        pc = p.get("postal_code")
-        if not text:
-            put(who, "Postal Code", row("", None, pc, "NOT_VERIFIABLE", "could not be read from the document"))
-        elif not pc:
-            put(who, "Postal Code", row("", "(see document block)", pc, "INFO", "empty in the party master"))
-        else:
-            ok = norm(pc) in norm(text)
-            codes = printed_codes(text)
-            printed = ", ".join(codes) or "(none printed)"
-            if ok:
-                put(who, "Postal Code", row("", pc, pc, "PASS", ""))
-            elif not codes:                                       # the document prints no postal code at all: nothing to compare
-                put(who, "Postal Code", row("", printed, pc, "INFO", "no postal code is printed in the document block (party-master value)"))
-            else:
-                put(who, "Postal Code", row("", printed, pc, "FAIL", "the party master's postal code is not the one printed on the document"))
+            if lab == "Name" and table_name and norm(table_name) != norm(p.get("name")):
+                r["note"] += f"; the Shipment Details table shows '{table_name}'"
+            put(who, lab, r)
         info(who, "Party ID", None, p.get("party_id"), "assigned by the Nexus party master, not printed on the document")
 
     mshipper = " ".join((master_doc or {}).get("shipper_lines") or [])
@@ -285,7 +265,10 @@ def check_house_one(cfg: Config, ui: UatPages, store: Store, case: Case, wait_se
     from .field_shots import capture
     capture(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, "house", cfg=cfg)                  # field evidence in the run itself
     from . import nanonets_hitl                        # Master / House mismatch -> Nanonets (HITL) value, read-only (spec 13-Dec)
-    res["hitl"] = nanonets_hitl.check(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, "house", "HAWB", v.get("nanonets_hitl", True), doc.get("text") or "")
+    res["hitl"] = nanonets_hitl.check(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, "house", "HAWB", v.get("nanonets_hitl", True), doc.get("text") or "",
+                                      bill_no=(rec or {}).get("Bill No.", ""))
+    from . import nexus_code_check                     # Nanonets classified -> Nexus code path at the deployed tag (rule 16-Dec)
+    res["nexus_code"] = nexus_code_check.annotate(cfg, res["rows"])
     res["verdict"] = verdict(res["rows"])
     if rec is None:
         res["message"] = "the House row of the Shipment Details table was not found"

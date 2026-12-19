@@ -212,6 +212,28 @@ def _consistent(value: str, box_text: str) -> bool:
     return bool(v) and len(v & tokens(_legal(box_text))) / len(v) >= 0.5
 
 
+def _party_master(section: str, label: str, value: str, flds: list[dict], src: dict, boxes: dict) -> dict | None:
+    """Party Master row for a Sea Shipper / Consignee field: the party's block on the bill is located from the Nexus party name
+    (block under that name, same column), else the box read by position (then a mismatch is only REVIEW: it may be another box).
+    None when no block can be found (the old check stays)."""
+    from . import party_check as PC
+    pname = next((g["value"] for g in flds if g["section"] == section and g["label"] == "Name" and (g["value"] or "").strip()), "")
+    if pname:
+        blk, sure = PC.locate_block(docextract._layout_lines(src), pname)
+        if blk:
+            r = PC.validate(label, blk, value, located=True, reliable=sure >= 0.75)
+            r["note"] += f" [block '{blk[0][:40]}', bill page {', '.join(str(p) for p in src.get('pages', []))}]"
+            return r
+    key = PARTY_BOX.get(section)
+    if key in boxes:
+        text, pg = boxes[key]
+        reliable = bool(pname) and _consistent(pname, text)
+        r = PC.validate(label, text, value, reliable=reliable)
+        r["note"] += f" [box '{key.upper()}' read by position, bill page {pg}]"
+        return r
+    return None
+
+
 def compare_sea(fields: dict, src: dict) -> list[dict]:
     """Every Nexus field against the bill. Standard (Air and Sea): a value the bill prints must be in the Nexus shipment data, so an empty
     field is MISSING only when the bill really prints that value; a party block is the one Nexus headed it with (Notify Party and For
@@ -274,8 +296,13 @@ def compare_sea(fields: dict, src: dict) -> list[dict]:
             if res in ("FAIL", "REVIEW") and box_key and box_key in boxes and not doc_value:
                 doc_value = _box_value(boxes, box_key) + "  (Nexus value does not look like this box: check by eye)"
             r = row(name, doc_value, value, res, note)
+        if section in ("Shipper", "Consignee") and label in ("Name", "Address", "Postal Code") and not src.get("scanned") \
+                and (value or label == "Postal Code"):                   # an empty name / address keeps the MISSING check above
+            pr = _party_master(section, label, value, flds, src, boxes)      # Party Master validation (user spec 16-Dec-2026)
+            if pr:
+                r = dict(pr, field=name)
         doc_now = str(r.get("expected_from_document") or "").strip()
-        if not doc_now or doc_now.startswith("(printed on the bill"):          # rule: 'Document says' holds the extracted value, never blank
+        if not r.get("party_check") and (not doc_now or doc_now.startswith("(printed on the bill")):          # rule: 'Document says' holds the extracted value, never blank
             if label in HELD_BY_NEXUS:
                 r["expected_from_document"] = docextract.NO_VALUE + " (assigned or held by Nexus)"
             else:
@@ -379,6 +406,9 @@ def check_sea_one(cfg: Config, ui: UatPages, store: Store, case: Case, kind: str
     incoterm_check.fix_value_rows(res["rows"], src.get("text", ""), _other_docs(cfg, case))   # CIF from the invoice (IPA/11)
     res["rows"] += incoterm_check.display_row(inc or next((r.get("shown_in_nexus", "") for r in res["rows"]
                                                            if (r.get("label") or "").lower() == "incoterm"), ""), title)
+    if kind == "MBL":                                  # rule 17-Dec: LOGISTEED / FLYJAC Master consignee -> branch party LIN_IN<branch>
+        from . import party_ids
+        party_ids.apply_master_rule(res["rows"])
     if extras:
         res["extra_records"] = [x.get("Bill No.", "") or "(empty)" for x in extras]
     res["message"] = "scanned page: read with OCR, differences are REVIEW, not FAIL" if src["scanned"] else ""
@@ -389,7 +419,10 @@ def check_sea_one(cfg: Config, ui: UatPages, store: Store, case: Case, kind: str
     from .field_shots import capture
     capture(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, title.lower(), cfg=cfg)            # field evidence in the run itself
     from . import nanonets_hitl                        # Master / House mismatch -> Nanonets (HITL) value, read-only (spec 13-Dec)
-    res["hitl"] = nanonets_hitl.check(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, title.lower(), kind, cfg.settings["validation"].get("nanonets_hitl", True), src.get("text", ""))
+    res["hitl"] = nanonets_hitl.check(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, title.lower(), kind, cfg.settings["validation"].get("nanonets_hitl", True), src.get("text", ""),
+                                      bill_no=(rec or {}).get("Bill No.", ""))
+    from . import nexus_code_check                     # Nanonets classified -> Nexus code path at the deployed tag (rule 16-Dec)
+    res["nexus_code"] = nexus_code_check.annotate(cfg, res["rows"])
     res["verdict"] = verdict(res["rows"])
     return res
 

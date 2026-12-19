@@ -206,13 +206,20 @@ def compare_doc(kind: str, items: list[dict], raw: str) -> list[dict]:
     if extra:
         raw = extra + "\n" + raw
     rules, party_names, _ = SPECS[kind]
-    rows, seen = [], {}
+    rows, seen, party_name = [], {}, {}
     for it in items:
         label, value = it["label"] or "(unlabelled)", it["value"] or ""
         if label in ("Name", "Address", "Postal Code"):
             n = seen[label] = seen.get(label, 0) + 1
             section = party_names[min(n - 1, len(party_names) - 1)]
-            if label == "Postal Code":
+            if label == "Name":
+                party_name[section] = value
+            from . import party_check as PC                                   # Party Master validation (user spec 16-Dec-2026)
+            blk, sure = PC.locate_block(raw.splitlines(), party_name.get(section, "")) if party_name.get(section) else ([], 0.0)
+            if blk and (value or label == "Postal Code"):
+                r = PC.validate(label, blk, value, located=True, reliable=sure >= 0.75)
+                r["note"] += f" [block '{blk[0][:40]}']"
+            elif label == "Postal Code":
                 r = check_value("postal", None, value, raw)
             else:
                 if value:

@@ -172,26 +172,20 @@ def compare_master(doc: dict, ui: dict, details: dict | None = None, rules: dict
         put(sec, "Status", _exact("", rules.get("expected_master_status", "CW Sync Pending"), details.get("Status")))
         info(sec, "Page Nos.", None, details.get("Page Nos."), "page of the master within its document group")
         info(sec, "Job Number", None, details.get("Job Number"), "assigned later when the job is created" if not details.get("Job Number") else "")
+        from . import party_ids                    # rule 17-Dec: LOGISTEED / FLYJAC Master consignee -> branch party LIN_IN<branch>
+        party_ids.apply_master_rule(list(checks.values()))
 
     page = doc.get("text") or ""
     for who, lines in (("Shipper", doc["shipper_lines"]), ("Consignee", doc["consignee_lines"])):
         p = ui.get(who.lower(), {})
-        text = " ".join(lines or [])
-        put(who, "Name", _text("", text, p.get("name"), "name found in the document block"))
-        if who == "Shipper":
-            put(who, "Address", address_check(text, p.get("address")))
-        else:
-            r = _text("", text, p.get("address"))
-            glued = glued_words(lines, p.get("address"))
-            if glued and r["result"] == "PASS":
-                r["note"] = "Nexus joins the document's address lines without a space: " + ", ".join(glued)
-            put(who, "Address", r)
-        pc = p.get("postal_code")
-        ok_pc = bool(pc) and norm(pc) in norm(text)
-        printed = ", ".join(dict.fromkeys(re.findall(r"\b\d{4,6}\b", text))) or "(in document block)"
-        put(who, "Postal Code", row("", (pc if ok_pc else printed) if pc else None, pc,
-                                    ("PASS" if ok_pc else "FAIL") if text else "NOT_VERIFIABLE",
-                                    "" if text else "could not be read from the document"))
+        from . import party_check as PC                                   # Party Master validation (user spec 16-Dec-2026)
+        for lab, key in (("Name", "name"), ("Address", "address"), ("Postal Code", "postal_code")):
+            r = PC.validate(lab, lines or [], p.get(key))
+            if lab == "Address" and r["result"] == "PASS":
+                glued = glued_words(lines, p.get("address"))
+                if glued:
+                    r["note"] += "; Nexus joins the document's address lines without a space: " + ", ".join(glued)
+            put(who, lab, r)
         info(who, "Party ID", None, p.get("party_id"), "assigned by the Nexus party master, not printed on the document")
 
     segs = ui.get("segments", [])
@@ -521,7 +515,10 @@ def _check_one(cfg: Config, ui: UatPages, store: Store, case: Case, wait_seconds
     from .field_shots import capture
     capture(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, "master", cfg=cfg)                 # field evidence in the run itself
     from . import nanonets_hitl                        # Master / House mismatch -> Nanonets (HITL) value, read-only (spec 13-Dec)
-    res["hitl"] = nanonets_hitl.check(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, "master", "MAWB", cfg.settings["validation"].get("nanonets_hitl", True), doc.get("text") or "")
+    res["hitl"] = nanonets_hitl.check(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, "master", "MAWB", cfg.settings["validation"].get("nanonets_hitl", True), doc.get("text") or "",
+                                      bill_no=(mrec or {}).get("Bill No.", ""))
+    from . import nexus_code_check                     # Nanonets classified -> Nexus code path at the deployed tag (rule 16-Dec)
+    res["nexus_code"] = nexus_code_check.annotate(cfg, res["rows"])
     res["verdict"] = verdict(res["rows"])
     return res
 
@@ -557,12 +554,12 @@ def write_report(cfg: Config, results: list[dict], prefix: str = "master_data") 
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["case_id", "ipa", "source", "section", "field", "expected_from_document", "shown_in_nexus", "result", "note",
-                    "nanonets_field", "nanonets_value", "nanonets_class"])                       # Nanonets (HITL) columns, spec 13-Dec
+                    "nanonets_field", "nanonets_value", "nanonets_class", "hitl_status", "hitl_evidence", "nexus_code"])                       # Nanonets (HITL) columns, spec 13-Dec
         for r in results:
             from .docextract import fill_blanks
             for x in fill_blanks(r["rows"] or [{"field": "", "expected_from_document": "", "shown_in_nexus": "",
                                                 "result": r["verdict"], "note": r["message"]}]):
                 w.writerow([r["case_id"], r["ipa"], r["source"], x.get("section", ""), x["field"], x["expected_from_document"],
                             x["shown_in_nexus"], x["result"], x["note"], x.get("nanonets_field", ""), x.get("nanonets_value", ""),
-                            x.get("defect_class", "")])
+                            x.get("defect_class", ""), x.get("hitl_status", ""), x.get("hitl_shot", ""), x.get("nexus_code", "")])
     return path

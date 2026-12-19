@@ -302,7 +302,7 @@ class LocalSender:
                     msg["References"] = parent["msgid"]
                 try:
                     with _SendGate(self.cfg, gap):
-                        resp = self._send_once(users, msg, it.subject, thread_id=(parent or {}).get("thread") or None)
+                        resp = self._send_once(users, msg, it.subject, thread_id=(parent or {}).get("thread") or None, case=it.case)
                 except Exception as exc:  # one failed email must not stop the other cases
                     log.error("SEND FAILED for '%s': %s", it.subject, exc)
                     row["status"] = "SEND_FAILED"
@@ -339,10 +339,11 @@ class LocalSender:
             log.warning("could not read the Message-ID of %s: %s", gmail_id, exc)
             return ""
 
-    def _send_once(self, users, msg: EmailMessage, subject: str, attempts: int = 3, thread_id: str | None = None) -> dict:
+    def _send_once(self, users, msg: EmailMessage, subject: str, attempts: int = 3, thread_id: str | None = None,
+                   case: str | None = None) -> dict:
         """Send, retrying on timeouts. A timed-out send may still have gone out, so look in Sent
         for the subject before every retry to avoid a duplicate in Nexus. thread_id: send into that Gmail thread (a reply)."""
-        self.cfg.assert_tenant_allowed()                  # tenant lock (config/safety.yaml): no email to a locked tenant
+        self.cfg.assert_send_allowed(case)                # tenant lock (config/safety.yaml): no email to a locked tenant
         body = {"raw": base64.urlsafe_b64encode(msg.as_bytes()).decode()}
         if thread_id:
             body["threadId"] = thread_id
