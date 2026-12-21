@@ -18,7 +18,8 @@ def test_lin_prod_config():
     assert c.settings["local_docs"]["root"] != Config(profile="uat").settings["local_docs"]["root"]
 
 
-def test_view_passes_but_general_lock_does_not():
+def test_view_passes_but_general_lock_does_not(monkeypatch):
+    monkeypatch.setattr(Config, "safety", property(lambda self: {"tenant_lock": {"allowed_tenants": ["india"], "view_only_tenants": ["lin_prod"]}}))
     assert lin().tenant_lock_problem(view=True) is None
     with pytest.raises(ConfigError):
         lin().assert_tenant_allowed()
@@ -67,3 +68,24 @@ def test_dated_delete_on_view_only_tenant(monkeypatch):
     assert cfg.delete_allowed(["REG-001"]) and not cfg.delete_allowed(["REG-002"])
     lock["delete_cases"]["lin_prod"]["date"] = "2000-01-01"
     assert not cfg.delete_allowed(["REG-001"]) and not cfg.delete_allowed()
+
+
+# RULE, user 21-Dec-2026: "Don't test anything from now in LIN Prod" -> tenant_lock.frozen_tenants (checked against the real safety.yaml).
+def test_lin_prod_is_frozen_in_safety_yaml():
+    assert lin().frozen and not Config(profile="uat").frozen
+
+
+def test_frozen_tenant_cannot_even_view(monkeypatch):
+    monkeypatch.setattr(S, "sync_playwright", lambda: pytest.fail("browser opened"))
+    assert "frozen" in lin().tenant_lock_problem(view=True)
+    for allow in (set(), {"push_job"}, {"delete_job"}):
+        with pytest.raises(ConfigError, match="frozen"):
+            S.NexusSession(lin(), allow_writes=allow).__enter__()
+
+
+def test_frozen_tenant_sends_nothing_even_for_listed_cases(monkeypatch):
+    monkeypatch.setattr(Config, "safety", property(lambda self: {"tenant_lock": {
+        "allowed_tenants": ["india"], "view_only_tenants": ["lin_prod"], "frozen_tenants": ["lin_prod"], "send_cases": {"lin_prod": ["REG-001"]}}}))
+    with pytest.raises(ConfigError, match="frozen"):
+        lin().assert_send_allowed("REG-001")
+    Config(profile="uat").assert_send_allowed("REG-001")        # India UAT is not affected

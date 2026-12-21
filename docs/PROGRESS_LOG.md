@@ -801,3 +801,12 @@ The agent (Claude) also adds an entry whenever we finish a piece of work.
 - Register relabelled (cascade rows named their parent); script now records 'deleted HH:MM:SS with IPA/x (cascade)'. Reference doc LIN_PROD_handover_cleanup_deleted_prealerts_19Dec2026.html + CSV + log + before/after shots in Drive Lin_Prod/2026-12-19/05 Hand-over cleanup (folder 107xuGTnvXcZspPRxL2A_xRriun4KWedY). safety.yaml approval expires with the date.
 - 19-Dec ~16:05: posted the hand-over cleanup message to the Cliq group (ZOHO_CLIQ_CHAT_ID, daily-update group) with the user's two screenshots (Emails all tabs 0, Dashboard all 0); text state/cliq_group_lin_prod_handover_cleanup_20261219.md.
 - 19-Dec ~16:15: re-posted the hand-over cleanup message + 2 screenshots to the Nexus pre-alert group = dev chat 1797742509438469757 (user link); the earlier post went to the .env daily-update chat CT_1252334763903890021_60028770321, which the user could not see.
+
+## 2026-12-21
+
+- code sync: prealert-service v.uat.1.0.499 · email-service v.uat.1.0.187 · extract v.uat.1.0.67 · app v.uat.1.0.239; new: nexus-prealert-service v.uat.1.0.496->v.uat.1.0.499, nexus-email-service v.uat.1.0.184->v.uat.1.0.187, nexus-extract v.uat.1.0.65->v.uat.1.0.67, nexus-app v.uat.1.0.234->v.uat.1.0.239
+
+## 2026-12-21 - RULE: no testing on LIN PROD
+- User: "Don't test anything from now in LIN Prod - Rule" (LIN PROD handed over to the client after the 19-Dec cleanup).
+- Enforced: config/safety.yaml tenant_lock.frozen_tenants: [lin_prod]; Config.frozen makes tenant_lock_problem refuse even view sessions and assert_send_allowed refuse every case, before any browser opens. Overrides view_only_tenants / send_cases / push_shipments / delete_cases for lin_prod. Tests: tests/test_view_only_tenant.py (+3), suite 479 passed.
+- LIN PROD bug-row re-tests move to India UAT org UNI. Offline work (bug sheet, reports, 19-Dec register) unaffected.

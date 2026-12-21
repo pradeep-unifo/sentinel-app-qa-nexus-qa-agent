@@ -10,6 +10,10 @@ tenant_lock:
   # no delete, push or edit. An email goes out only for the cases listed in send_cases. Kept out of allowed_tenants on purpose:
   # the nightly cleanup runs only while that list is exactly [india].
   view_only_tenants: [lin_prod]
+  # RULE, user 21-Dec-2026: "Don't test anything from now in LIN Prod". LIN PROD was cleaned and handed over to the client on 19-Dec.
+  # A frozen tenant is refused before any browser opens (even to look) and before any send, push or delete; this overrides
+  # view_only_tenants, send_cases, push_shipments and delete_cases below. Change only on the QA owner's decision.
+  frozen_tenants: [lin_prod]
   # 17-Dec, user: "you can push, because currently the CargoWise push ... XML was pointed to the UAT CargoWise only ... push around 4 to 5
   # jobs". Master / House push only (write_guard push_job), only these shipments; no Approve, no document push, no edit, no delete.
   # 17-Dec, user: "delete and re-test" (Nanonets fixes Sl 1, 2, 3, 5, 6, 7, 10, 14, 16, 17, 18). Commanded ./nx delete only, only these cases,
