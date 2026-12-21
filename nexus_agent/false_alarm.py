@@ -95,6 +95,8 @@ def guard(rows: list[dict], doc_text: str = "", location_codes: dict | None = No
     for r in rows:
         if r.get("result") not in ("FAIL", "REVIEW"):
             continue
+        if r.get("party_check"):        # Party Master rows are judged by party_check.py (its own reading of the party block)
+            continue
         label = _label(r)
         doc = " ".join(str(r.get("expected_from_document", "")).split())
         shown = " ".join(str(r.get("shown_in_nexus", "")).split())

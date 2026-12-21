@@ -22,7 +22,7 @@ from .store import Store
 from .testsuite import sample_files
 
 log = logging.getLogger(__name__)
-CASE_ID = re.compile(r"^((SEA-)?(REG|MH)-\d{3}|(SEA-)?RT-\d{3}|SEA-JPN-\d{3}|JPN-AIR-\d{3}|(SEA-)?DXB-\d{3}|DBL-\d{3}|UNR-\d{3}|AMF-\d{3})$")
+CASE_ID = re.compile(r"^((SEA-)?(REG|MH)-\d{3}|(SEA-)?RT-\d{3}|(SEA-)?JRT-\d{3}[A-Z]?|SEA-JPN-\d{3}|JPN-AIR-\d{3}|(SEA-)?DXB-\d{3}|(SEA-)?DBL-\d{3}|(SEA-)?TC-\d{3}|UNR-\d{3}|AMF-\d{3})$")
 IPA_ID = re.compile(r"^IPA/\d+/\d{4}-\d{2}$", re.IGNORECASE)
 TAG = "QA agent trigger"
 GROUPS = {"AIR-DAILY": ["REG-001", "REG-002", "REG-005", "REG-009", "REG-006", "REG-007"],
@@ -236,6 +236,14 @@ def search_bills(ui: UatPages, bills: list[str]) -> list[dict]:
     return search_terms(ui, [("Bill No", b) for b in bills])
 
 
+def bill_hit_is_ours(m: dict, case_id: str, sender: str = "") -> bool:
+    """A bill-search hit is the case's own row when its subject is the agent's subject of this case (and it came from the sender, when one is
+    named). The list shows only the newest rows, so an older own row is often found only by the bill search (18-Dec: MH-001 IPA/20 was held)."""
+    if not m.get("ipa") or not is_ours(m.get("subject") or "", case_id):
+        return False
+    return not sender or (m.get("from") or "").lower() == sender.lower()
+
+
 def plan_cases(ui: UatPages, cfg: Config, case_ids: list[str], extra_bills: list[str], sender: str = "") -> dict[str, dict]:
     """Decides what is safe to delete, for ALL cases in one pass (each tab is loaded once and every bill number is searched once, instead of once
     per case: 16 cases went from ~13 min to a few). A row is the case's own when its subject starts with '<CASE> |' AND (when the sample text is
@@ -264,9 +272,13 @@ def plan_cases(ui: UatPages, cfg: Config, case_ids: list[str], extra_bills: list
     all_bills = sorted(set().union(*(p["bills"] for p in per.values()))) if per else []
     found = search_bills(ui, all_bills) if all_bills else []                      # ONE search session for every case's bill numbers
     for case_id, p in per.items():
+        p["own_ids"] = []
         for m in found:
             if m["bill"] in p["bills"] and m["ipa"] not in p["own"] and all(x["ipa"] != m["ipa"] for x in p["review"]):
-                p["review"].append({**m, "why": f"carries bill {m['bill']} of this case, but its subject is not '{case_id} | ... QA agent trigger'"})
+                if bill_hit_is_ours(m, case_id, sender) and m["ipa"] not in p["own_ids"]:
+                    p["own_ids"].append(m["ipa"])            # the case's own row, only found by the bill search (older rows are not loaded in the list)
+                elif m["ipa"] not in p["own_ids"]:
+                    p["review"].append({**m, "why": f"carries bill {m['bill']} of this case, but its subject is not '{case_id} | ... QA agent trigger'"})
         p["excluded"] = {x["ipa"] for x in p["review"]}
         p["bills"] = sorted(p["bills"])
     return per
@@ -578,6 +590,9 @@ def fresh_clear(cfg: Config, case_ids: list[str], store: Store, now: datetime | 
 
 def run(cfg: Config, names: list[str], dry_run: bool = False, headless: bool = False, out=print, bills: list[str] | None = None, sender: str = "") -> int:
     cases = expand(names)
+    if cfg.view_only and not dry_run and not cfg.delete_allowed(cases):
+        raise ValueError(f"Nothing was deleted. Tenant '{cfg.tenant}' is view-only; deleting {', '.join(cases)} needs today's approval in "
+                         f"config/safety.yaml tenant_lock.delete_cases.{cfg.tenant} (date + cases).")
     store = Store(cfg.state_dir / "agent.db")
     failed = False
     try:
@@ -603,6 +618,11 @@ def run(cfg: Config, names: list[str], dry_run: bool = False, headless: bool = F
                 if tabs and not dry_run:
                     ui.open_list(); before = counts(ui)
                 res = delete_case(ui, case_id, evidence, dry_run, plan["excluded"], tabs) if tabs else []
+                done = {r["ipa"] for r in res}
+                for ipa in [x for x in plan.get("own_ids", []) if x not in done]:      # own rows found only by the bill search
+                    if not before and not dry_run:
+                        ui.open_list(); before = counts(ui)
+                    res += delete_ipa(ui, ipa, evidence, dry_run)
                 if not res:
                     out(f"{case_id}: nothing to delete in Nexus" + (f" (but {len(plan['review'])} row(s) were left for your confirmation)" if plan["review"] else ""))
                 for r in res:

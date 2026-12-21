@@ -1,0 +1,103 @@
+# Checker golden set: hand-verified truth labels for single checker findings (./nx checker-baseline).
+#
+# A label says whether NEXUS was right (OK) or wrong (BUG) for one reading of one field:
+#   fp     the finding's fingerprint (bugs.fingerprint(case, document, field, expected, shown)); the review queue
+#          runs/_checker_golden/<date>/review_queue.csv lists the fingerprints that still have no label
+#   truth  BUG  = Nexus shows a wrong value (the checker must flag it)
+#          OK   = Nexus is right (a FAIL / REVIEW on it is a false alarm)
+#   cause  for OK rows the checker flagged, why it was wrong:
+#          document_reading | business_rule | literal_compare | page_problem | other
+#   why    one line; evidence = where the proof is; by = who verified it, and when
+#
+# Labels here override the bug-store decisions (LOGGED / NOT_A_BUG). Add a label only after checking the bill/PDF.
+# Never label from memory (see feedback-name-only-verified).
+
+labels:
+  # ---- REG-005 IPA/3587 (15-Dec run), verified against FJ-0000883 - Consolidated - Sh.pdf ----
+  - {fp: 718190adc929, truth: OK, cause: business_rule, by: QA 2026-12-16,
+     why: "House Segment 1 flight AF963: Nexus adds the carrier prefix to the printed 963 (India Sl 27 accepted)"}
+  - {fp: 8cf54474e647, truth: OK, cause: business_rule, by: QA 2026-12-16,
+     why: "Master Segment 1 flight AF963: carrier prefix added by Nexus (India Sl 27 accepted)"}
+  - {fp: 69d765242e53, truth: BUG, by: QA 2026-12-16, evidence: "India Tenant Bug List Sl 59, runs/2026-12-16/BUG_REG-005_SEG2",
+     why: "House Segment 2 flight shows 194 without the AF prefix while Segment 1 shows AF963 (checker PASSed it literally)"}
+  - {fp: 2bee1ae547e5, truth: BUG, by: QA 2026-12-16, evidence: "India Tenant Bug List Sl 59",
+     why: "Master Segment 2 flight shows 194 without the AF prefix (checker PASSed it literally)"}
+
+  # ---- REG-011 IPA/3601 ----
+  - {fp: 2a20ad33424e, truth: OK, cause: literal_compare, by: QA 2026-12-16,
+     why: "Master shipper ITG AIR & SEA GMBH = ITG AIR AND SEA GMBH (& vs AND; address lines are separate fields)"}
+  - {fp: eaba214d5d1f, truth: BUG, by: QA 2026-12-16 (corrected),
+     why: "Master shipper postal code: the bill prints 'HESSENRING 13 D 64546 MOERFELDEN-WALLDORF' (64546); Party Master pincode blank (High). First label OK was wrong: the checker read 'no value'"}
+
+  # ---- Sea cases (15-Dec run): the checker read the wrong box of the bill ----
+  - {fp: 0814960bdf4b, truth: OK, cause: document_reading, by: QA 2026-12-16,
+     why: "SEA-REG-001 House shipper: checker took the B/L number header text; shipper box is REMOSA SRL"}
+  - {fp: 994f1d76d32b, truth: OK, cause: document_reading, by: QA 2026-12-16,
+     why: "SEA-REG-001 Master vessel: GENOA is the port of loading; the vessel box is CMA CGM COLUMBIA"}
+  - {fp: e63a2bc3dee5, truth: OK, cause: document_reading, by: QA 2026-12-16,
+     why: "SEA-REG-001 Master Place of Delivery: checker read the vessel/port row; blank PoDel is accepted (project-incoterm-rules)"}
+  - {fp: 2dff505661a8, truth: OK, cause: document_reading, by: QA 2026-12-16,
+     why: "SEA-REG-001 Master Final Destination: checker read the vessel/port row"}
+  - {fp: 079e0ffb6368, truth: OK, cause: document_reading, by: QA 2026-12-16,
+     why: "SEA-REG-004 House shipper: checker read the cargo description lines"}
+  - {fp: 15deb5c83015, truth: OK, cause: document_reading, by: QA 2026-12-16,
+     why: "SEA-REG-004 House shipper address: checker read the cargo description lines"}
+  - {fp: 7c7a0e9f48b1, truth: OK, cause: document_reading, by: QA 2026-12-16,
+     why: "SEA-REG-006 House shipper: checker read the 'SAY THIRTY SEVEN PALLETS' cargo lines"}
+  - {fp: 138399bca355, truth: OK, cause: document_reading, by: QA 2026-12-16,
+     why: "SEA-REG-006 House shipper address: checker read the cargo lines"}
+  - {fp: cbee480ff5c4, truth: OK, cause: document_reading, by: QA 2026-12-16,
+     why: "SEA-REG-005 House shipper: checker included the HOUSE BILL OF LADING title"}
+  - {fp: 29ec388a446f, truth: OK, cause: document_reading, by: QA 2026-12-16,
+     why: "SEA-REG-005 House consignee: checker included the BERKSHIRE line of the box above"}
+  - {fp: aa5f23cc913c, truth: OK, cause: document_reading, by: QA 2026-12-16,
+     why: "SEA-REG-005 Master consignee: checker included the 'B/L or SWB Nr' header"}
+  - {fp: 79363f6f5be5, truth: OK, cause: document_reading, by: QA 2026-12-16,
+     why: "SEA-REG-005 Master Place of Delivery: checker read the PAN/GSTN line"}
+  - {fp: 1eee4951b858, truth: OK, cause: document_reading, by: QA 2026-12-16,
+     why: "SEA-REG-005 Master Final Destination: checker read the PAN/GSTN line"}
+  - {fp: 4837e358740f, truth: OK, cause: document_reading, by: QA 2026-12-16,
+     why: "SEA-REG-009 House Place of Delivery: checker read the word WAYBILL"}
+  - {fp: 392f90f8425a, truth: OK, cause: document_reading, by: QA 2026-12-16,
+     why: "SEA-REG-009 House Final Destination: checker read the word WAYBILL"}
+  - {fp: 644ce768674a, truth: OK, cause: literal_compare, by: QA 2026-12-16,
+     why: "SEA-REG-002 House volume 10.530CBM = 10.53"}
+
+  # ---- December review queue, verified 16-Dec against the sample PDFs and the India Tenant Bug List ----
+  # REG-007 / REG-003 House ORAE26040499: second leg missing (India Sl 55, logged 10-Dec; route fixed 14-Dec)
+  - {fp: 3fcef11dd7e3, truth: BUG, by: QA 2026-12-16, evidence: "India Sl 55", why: "REG-007 House Segment 1 To BOM instead of DEL (HAWB 2 legs)"}
+  - {fp: acb3e3772478, truth: BUG, by: QA 2026-12-16, evidence: "India Sl 55", why: "REG-007 House Segment 2 missing (From DEL)"}
+  - {fp: 9f239957f95e, truth: BUG, by: QA 2026-12-16, evidence: "India Sl 55", why: "REG-007 House Segment 2 missing (To BOM)"}
+  - {fp: a5656d386415, truth: BUG, by: QA 2026-12-16, evidence: "India Sl 55", why: "REG-007 House Segment 2 missing (Mumbai)"}
+  - {fp: 17b2dc56a739, truth: BUG, by: QA 2026-12-16, evidence: "India Sl 55", why: "REG-007 House Segment 2 missing (carrier AI)"}
+  - {fp: 25e6f9d679e0, truth: BUG, by: QA 2026-12-16, evidence: "India Sl 55", why: "REG-007 House Segment 2 missing (AI441)"}
+  - {fp: 6a37e85d8510, truth: BUG, by: QA 2026-12-16, evidence: "India Sl 55", why: "REG-007 House Segment 2 missing (date 17)"}
+  - {fp: 10c0e8e55d38, truth: BUG, by: QA 2026-12-16, evidence: "India Sl 55 comment (IPA/3433)", why: "REG-003 House Segment 1 To BOM instead of DEL"}
+  - {fp: a748bf939012, truth: BUG, by: QA 2026-12-16, evidence: "India Sl 55 comment (IPA/3433)", why: "REG-003 House Segment 2 missing (From DEL)"}
+  - {fp: da88d006f744, truth: BUG, by: QA 2026-12-16, evidence: "India Sl 55 comment (IPA/3433)", why: "REG-003 House Segment 2 missing (To BOM)"}
+  - {fp: c96fff3c91ad, truth: BUG, by: QA 2026-12-16, evidence: "India Sl 55 comment (IPA/3433)", why: "REG-003 House Segment 2 missing (Mumbai)"}
+  - {fp: 23ad0ee8d9ec, truth: BUG, by: QA 2026-12-16, evidence: "India Sl 55 comment (IPA/3433)", why: "REG-003 House Segment 2 missing (carrier AI)"}
+  - {fp: 6c0ca2d9d885, truth: BUG, by: QA 2026-12-16, evidence: "India Sl 55 comment (IPA/3433)", why: "REG-003 House Segment 2 missing (AI441)"}
+  - {fp: e0edb25a6bbd, truth: BUG, by: QA 2026-12-16, evidence: "India Sl 55 comment (IPA/3433)", why: "REG-003 House Segment 2 missing (date 17)"}
+  - {fp: 07b026963f49, truth: BUG, by: QA 2026-12-16, evidence: "India Sl 55 re-test 14-Dec (IPA/3439)", why: "REG-007 House Segment 2 flight Al441 (lowercase L) vs AI441 on the HAWB"}
+  # SEA-REG-005 House on IPA/3077 (08-Dec): wrong then, correct on IPA/3427 and IPA/3609
+  - {fp: 0c4dfb03e78d, truth: BUG, by: QA 2026-12-16, why: "House shipper postal HG1 4AX vs HG1 4DS printed on the HBL page 3 (BELZONA, HARROGATE); not reproduced since 10-Dec"}
+  - {fp: 23ccc2d4bdfd, truth: BUG, by: QA 2026-12-16, why: "House container type blank vs 40HC on the HBL page 3; not reproduced since 10-Dec"}
+  # new bug candidates (NOT on the bug sheet; logging needs the QA owner's yes)
+  - {fp: 6164ab1feaf6, truth: BUG, by: QA 2026-12-16, why: "SEA-REG-006 House volume 6.74 vs 26.74 CBM on the bill (37 PALLETS / 17875KGS / 26.74CBM): leading digit lost; seen since IPA/3153"}
+  - {fp: 715de6074173, truth: BUG, by: QA 2026-12-16, why: "SEA-REG-004 Master freight 'FREIGHT NOT FOUND' while the Maersk master bill page 2 prints FREIGHT PREPAID"}
+  # checker read the wrong text (Nexus right)
+  - {fp: da6f0aeb8a61, truth: OK, cause: document_reading, by: QA 2026-12-16, why: "SEA-REG-001 Master consignee: bill box is LOGISTEED INDIA PVT LTD (CHHABILDAS TOWERS ...); checker cut the first line"}
+  - {fp: b37a4f195f36, truth: OK, cause: document_reading, by: QA 2026-12-16, why: "SEA-REG-007 House delivery agent: bill prints LOGISTEED INDIA PVT. LTD; checker read squashed text"}
+  - {fp: 8c85d48de0b3, truth: OK, cause: document_reading, by: QA 2026-12-16, why: "SEA-REG-005 Master shipper address: DM LOGISTICS, THE MEWS GRENVILLE COURT, BRITWELL ROAD, BURNHAM, SLOUGH; checker mixed in the 'surrendered duly endorsed' clause"}
+  # AMF-001..008 (14-Dec): no pre-alert existed (deleted / not sent) -> a setup state, not a Nexus result
+  - {fp: f8fe27f32538, truth: OK, cause: page_problem, by: QA 2026-12-16, why: "AMF-001 no pre-alert in Nexus at check time (setup state)"}
+  - {fp: 22e2915a791e, truth: OK, cause: page_problem, by: QA 2026-12-16, why: "AMF-002 no pre-alert in Nexus at check time (setup state)"}
+  - {fp: 400d802b3df5, truth: OK, cause: page_problem, by: QA 2026-12-16, why: "AMF-003 no pre-alert in Nexus at check time (setup state)"}
+  - {fp: e71d58482d3d, truth: OK, cause: page_problem, by: QA 2026-12-16, why: "AMF-004 no pre-alert in Nexus at check time (setup state)"}
+  - {fp: cb46c820c430, truth: OK, cause: page_problem, by: QA 2026-12-16, why: "AMF-006 no pre-alert in Nexus at check time (setup state)"}
+  - {fp: eb23288154f4, truth: OK, cause: page_problem, by: QA 2026-12-16, why: "AMF-007 no pre-alert in Nexus at check time (setup state)"}
+  - {fp: 59a355e2930b, truth: OK, cause: page_problem, by: QA 2026-12-16, why: "AMF-008 no pre-alert in Nexus at check time (setup state)"}
+  # left unlabelled on purpose (need a decision, see the 16-Dec progress log): 047cf5b89aa3 REG-002 BOMBAY vs 'BOMBAY, INDIA';
+  # 2db29df6520e SITC vs NINGBO SEAMARCO carrier; 0c35dff5a3fc 4043.001752 vs 4,043.00; party-master addresses/names:
+  # 7291e7ab3f1a, e1c4ef05dd26, ceeff34ccc67, d98d730a9c9e

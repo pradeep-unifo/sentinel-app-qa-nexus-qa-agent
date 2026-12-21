@@ -1,0 +1,11 @@
+[Unit]
+Description=Nexus QA code sync every morning (Mon-Sat 09:00 IST; also runs at the start of every regression run)
+
+[Timer]
+OnCalendar=Mon..Sat 09:00 Asia/Kolkata
+# read-only fetch: a missed morning (laptop off) is caught up at the next start
+Persistent=true
+Unit=nexus-code-sync.service
+
+[Install]
+WantedBy=timers.target

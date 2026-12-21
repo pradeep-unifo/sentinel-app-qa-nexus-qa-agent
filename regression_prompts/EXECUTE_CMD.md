@@ -279,3 +279,53 @@ No second visit to Nexus for screenshots. Unresolved Documents rows are read one
 - Refuses (exit 2) unless tenant india / org UNI / uat / the configured URL, safety.yaml locked to [india], no regression command running and no unfinished India run today. More than `max_deletes` qualifying jobs = nothing deleted (exit 3).
 - Logs: runs/_cleanup/<date>/<time>/cleanup.log, cleanup.csv, cleanup.json, screens/ (identified / deleted / skipped with reason / failed). Summary line in docs/PROGRESS_LOG.md.
 - Timer: `deploy/systemd/install_nightly_cleanup.sh` (Mon-Sat 20:30 IST, user systemd, headed; a missed evening is not replayed). Stop: `systemctl --user disable --now nexus-nightly-cleanup.timer`.
+
+## Party Master validation (added 16-Dec-2026, applies to Regression and Auto-forwarding)
+The original document is the source of truth. Shipper / Consignee Party Master values in the Nexus UI are compared with the party's own
+block on the document (`nexus_agent/party_check.py`):
+| Field | Rule | Priority | Result when it differs |
+|---|---|---|---|
+| Pincode | must match the pincode printed in the block (P.O. Box, phone, tax ids, street / room numbers ignored) | High | FAIL |
+| Party Name | partial match allowed (abbreviations, spelling, legal form, short form on the document) | Medium | FAIL only if significant |
+| Address | partial match allowed | Low | REVIEW |
+Not printed on the document: blank in Nexus = PASS, a Party Master value = INFO. Block not found = NOT_VERIFIABLE (never a false mismatch).
+- Regression: runs inside validate-master / validate-house / Sea / validate-docs automatically; rows carry `Party Master <field> (<priority>)`
+  in the note, bug candidates get the priority as Severity; the run report has a "Party Master validation" section (document value,
+  Party Master value, result, priority, field screenshot).
+- Auto-forwarding (LIN folder stays read-only): after a run,
+  `./nx --tenant india party-check-autoforward Auto-forwarding_Pre-alerts_LIN_India_Tenant/runs/<date>/fw_validation_<date>`
+  -> runs/_party_check/autoforward/<run>/party_master.{csv,md,html}. Offline: reads the run's saved values and downloaded PDFs only.
+
+## Checker golden set and baseline accuracy (read-only, added 16-Dec-2026)
+`./nx --tenant india checker-baseline` measures whether the field checker is RIGHT, not whether a run changed (that is `./nx golden`).
+- Truth labels: `config/checker_truth.yaml` (hand-verified against the bill/PDF, strongest), then the bug store (LOGGED = Nexus wrong,
+  NOT_A_BUG = Nexus right, except notes pointing to a logged sheet row), then a folding rule for flagged values that are equal
+  after case/space/punctuation/&=AND/trailing-zero folding.
+- Counts one finding per field reading per pre-alert (re-checks of the same IPA once, newest verdict).
+- Output `runs/_checker_golden/<date>/`: `baseline.md/.json` (flag precision, missed bugs, false-alarm causes, per document, Air vs Sea),
+  `golden_set.csv` (every labelled row), `review_queue.csv` (flagged findings with no label yet: verify, then add to the YAML).
+- `--replay` (step 2): re-scores every saved row with `nexus_agent/verdict3.py` (three-source verdict: bill reading, Nanonets when
+  present, Nexus; named rules such as carrier prefix Sl 27 / Sl 59, blank Place of Delivery, party master) and prints old vs new:
+  FAIL precision, bugs caught/missed, false FAILs, NEEDS LOOK load, and the last run's list. The live checkers are NOT switched yet.
+- Nothing in Nexus is opened. No data is modified in Nexus or Quadance.
+
+## Nexus code sync (read-only, added 16-Dec-2026)
+Keeps a copy of the Nexus source pinned to what is DEPLOYED, so results and root-cause notes refer to the code that actually runs.
+- `./nx code-sync` - `git fetch --tags` of the 4 repos in `~/Downloads/nexus_app_source`, newest `v.uat.*` tag (PROD profile: `v.prod.*`)
+  checked out in `~/Downloads/nexus_app_source/_pinned/<env>/<repo>`; report `runs/_code_sync/latest.md`: commits, changed files, which of our
+  checks they affect (settings `code_sync.area_map`), bug references in commit messages (re-test leads), checker rules to check again (`code_sync.watch`).
+- Runs automatically at the start of every `run_regression.sh` (never stops a run; a failed fetch is reported as stale) and every morning
+  Mon-Sat 09:00 (`deploy/systemd/install_code_sync.sh`). The run report shows "Validated against Nexus code (UAT ...): prealert-service v.uat.1.0.N ...".
+- Options: `--env uat|prod`, `--no-fetch` (offline), `--quiet`. Only fetch + checkout of deploy tags; file contents are not read by the sync,
+  secret-like file names are left out, the code never leaves this machine.
+
+## Report page with evidence (16-Dec-2026)
+After a run is verified, write `runs/<tenant>/<date>/_report/findings.json` (bugs / repeated with case, kind, field, expected, actual, compare, cause), then:
+`./nx --tenant <tenant> report-artifact --date <YYYY-MM-DD>`. It builds `runs/<tenant>/_reports/artifact_<date>/`: each bug shows its root cause
+(Nanonets / Nexus code / Not confirmed + why), its outlined field screenshot, the Nanonets (HITL) proof and an "Open trace" link to the case's full
+trace (one self-contained page per trace). Publish that folder as the run's Claude artifact. Without findings.json the page lists every FAIL/REVIEW, marked unverified.
+
+## Party IDs vs the UAT twin (17-Dec)
+`./nx --tenant lin_prod party-ids-vs-uat` - compares every Shipment Details Shipper ID / Consignee ID in the tenant's latest field reports with the UAT
+twin (settings `uat_twin`, default india). PROD empty + UAT filled = FAIL. Output runs/<tenant>/_reports/party_ids_vs_uat_<time>.csv. Offline.
+The Master check now fails an empty Master Consignee ID when the consignee is LOGISTEED / FLYJAC (expected LIN_IN<branch>).

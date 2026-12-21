@@ -185,19 +185,55 @@ class Config:
     def write_guard_enabled(self) -> bool:
         return bool((self.safety.get("write_guard") or {}).get("enabled", True))      # on unless explicitly switched off
 
-    def tenant_lock_problem(self) -> str | None:
-        """Tenant lock (user, 07-Dec-2026: test only India UAT / UNI). Checked before a browser session opens and before an email
-        is sent; offline commands are not affected."""
-        allowed = [str(t).strip().lower() for t in ((self.safety.get("tenant_lock") or {}).get("allowed_tenants") or [])]
-        if allowed and self.tenant not in allowed:
+    def _lock(self, key: str):
+        return (self.safety.get("tenant_lock") or {}).get(key) or []
+
+    @property
+    def view_only(self) -> bool:
+        """True for a tenant that may be opened to look only (safety.yaml tenant_lock.view_only_tenants), e.g. the live LIN PROD."""
+        return self.tenant in [str(t).strip().lower() for t in self._lock("view_only_tenants")]
+
+    def tenant_lock_problem(self, view: bool = False) -> str | None:
+        """Tenant lock (user, 07-Dec-2026: test only India UAT / UNI). Checked before a browser session opens (view=True) and before
+        an email is sent; offline commands are not affected. A view-only tenant passes only the view check."""
+        allowed = [str(t).strip().lower() for t in self._lock("allowed_tenants")]
+        if view and self.view_only:
+            return None
+        if self.view_only or (allowed and self.tenant not in allowed):
             return (f"tenant '{self.tenant}' is locked: only {', '.join(allowed)} may open Nexus or send emails "
                     f"(config/safety.yaml tenant_lock.allowed_tenants). Change it only on the QA owner's decision.")
         return None
 
-    def assert_tenant_allowed(self) -> None:
-        problem = self.tenant_lock_problem()
+    def assert_tenant_allowed(self, view: bool = False) -> None:
+        problem = self.tenant_lock_problem(view)
         if problem:
             raise ConfigError(f"Nothing was sent or opened. {problem}")
+
+    def assert_send_allowed(self, case_id: str | None) -> None:
+        """A view-only tenant gets an email only for a case the QA owner approved (tenant_lock.send_cases.<tenant>)."""
+        if not self.view_only:
+            return self.assert_tenant_allowed()
+        cases = [str(c).upper() for c in ((self._lock("send_cases") or {}).get(self.tenant) or [])]
+        if (case_id or "").upper() not in cases:
+            raise ConfigError(f"Nothing was sent. Tenant '{self.tenant}' is view-only and case '{case_id or '-'}' is not approved for sending "
+                              f"(config/safety.yaml tenant_lock.send_cases: {', '.join(cases) or 'none'}).")
+
+    def push_allowed(self, allow, scope) -> bool:
+        """A view-only tenant may open a push-only session (allow == {push_job}, write guard on) for shipment ids the QA owner approved
+        (tenant_lock.push_shipments.<tenant>); every id in the scope must be listed, and the scope must not be empty."""
+        listed = {str(s).strip() for s in ((self._lock("push_shipments") or {}).get(self.tenant) or [])}
+        scope = set(scope or ())
+        return (set(allow or ()) == {"push_job"} and self.write_guard_enabled and bool(scope) and scope <= listed)
+
+    def delete_allowed(self, cases=None) -> bool:
+        """A view-only tenant may run the commanded `./nx delete` only on the date the QA owner approved
+        (tenant_lock.delete_cases.<tenant>.date) and only for the listed cases (tenant_lock.delete_cases.<tenant>.cases)."""
+        from datetime import date
+        entry = (self._lock("delete_cases") or {}).get(self.tenant) or {}
+        if str(entry.get("date", "")) != date.today().isoformat():
+            return False
+        listed = {str(c).upper() for c in entry.get("cases") or []}
+        return bool(listed) and (cases is None or {str(c).upper() for c in cases} <= listed)
 
     def profile_problem(self) -> str | None:
         """A real Nexus needs profile 'uat' (selectors.uat.yaml). Without it the mock selectors load, the login marker is never

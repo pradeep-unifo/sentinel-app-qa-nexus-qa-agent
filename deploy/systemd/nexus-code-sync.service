@@ -1,0 +1,10 @@
+[Unit]
+Description=Nexus QA code sync: fetch the Nexus source and pin the deployed UAT tag (read-only)
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Downloads/nexus_agent
+ExecStart=%h/Downloads/nexus_agent/nx --tenant india code-sync
+StandardOutput=append:%h/Downloads/nexus_agent/runs/_logs/code_sync.log
+StandardError=append:%h/Downloads/nexus_agent/runs/_logs/code_sync.log
+TimeoutStartSec=20min

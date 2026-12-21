@@ -66,6 +66,7 @@ def candidates_from_results(results: list[dict], title: str, cases: dict[str, Ca
                         "doc_file": re.sub(r" page [\d-]+$", "", r.get("source", "") or ""),
                         "document": title, "field": field, "expected": exp, "shown": shown, "result": x["result"],
                         "note": x.get("note", ""),
+                        **({"severity": x["priority"]} if x.get("priority") else {}),   # Party Master: High / Medium / Low
                         "evidence": x["shot"] if x.get("shot") and Path(x["shot"]).exists()        # the failing field itself (field_shots)
                         else str(evidence) if evidence.name and evidence.exists() else "",
                         "fingerprint": fingerprint(r["case_id"], title, field, exp, shown)})

@@ -20,7 +20,7 @@ while [ $# -gt 0 ]; do
     --no-wait) wait=(--interval 0) ;;
     --no-force) force=() ;;
     --no-preflight) nopf=(--no-preflight) ;;
-    REG-*|SEA-REG-*|SEA-JPN-*|JPN-AIR-*|SEA-DXB-*|DXB-*|AMF-*|MH-*|SEA-MH-*|SEA-RT-*|DBL-*|UNR-*|RT-*) cases+=("$a") ;;
+    REG-*|SEA-REG-*|SEA-JPN-*|JPN-AIR-*|SEA-DXB-*|DXB-*|AMF-*|MH-*|SEA-MH-*|SEA-RT-*|JRT-*|SEA-JRT-*|DBL-*|UNR-*|RT-*|TC-*|SEA-TC-*) cases+=("$a") ;;
     *) echo "unknown argument: $a"; exit 2 ;;
   esac
 done
@@ -49,6 +49,8 @@ if [ ${#dry[@]} -eq 0 ] && [ -z "${NEXUS_RUN_ID:-}" ]; then
   echo "Run ID: $NEXUS_RUN_ID"
   trap 'python -m nexus_agent "${tenant[@]}" run-finalise "$NEXUS_RUN_ID" --interrupted 2>/dev/null; exit 130' INT TERM HUP
 fi
+# Nexus code version this run is validated against (read-only git fetch of the deployed tag; never stops the run)
+[ ${#dry[@]} -eq 0 ] && mkdir -p "$logdir" && { timeout 600 python -m nexus_agent "${tenant[@]}" code-sync --quiet 2>&1 | grep -v -e "^\[nexus-agent\]" -e fontTools | tee -a "$logdir/run_$(date +%Y%m%d_%H%M%S).log" || echo "code sync skipped"; }
 val=(); [ $validate -eq 1 ] && val=(--validate)      # validate right after each case is sent (headed browser, buffer + polling)
 mkdir -p "$logdir"
 python -m nexus_agent "${tenant[@]}" suite "${dry[@]}" "${nopf[@]}" "${force[@]}" "${wait[@]}" "${val[@]}" --cases "${cases[@]}" 2>&1 | grep --line-buffered -v -e fontTools -e "INFO nexus_agent.nexus.session" | tee -a "$logdir/run_$(date +%Y%m%d_%H%M%S).log"

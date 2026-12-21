@@ -39,12 +39,13 @@ def org_from_cookies(cookies: list[dict]) -> str:
 
 
 class NexusSession:
-    def __init__(self, cfg: Config, headless: bool = True, allow_writes: frozenset[str] | set[str] = frozenset()):
+    def __init__(self, cfg: Config, headless: bool = True, allow_writes: frozenset[str] | set[str] = frozenset(),
+                 push_scope: frozenset[str] | set[str] = frozenset()):
         """allow_writes: commanded writes this session may make (write_guard.COMMANDED_WRITES), e.g. {"delete_job"} for `./nx delete`
         only. Everything else that is not a read is blocked in the browser."""
         self.cfg = cfg
         self.headless = headless
-        self.guard = WriteGuard(allow=frozenset(allow_writes))
+        self.guard = WriteGuard(allow=frozenset(allow_writes), push_scope=frozenset(push_scope))
         self.sel = cfg.selectors["login"]
         self.state_file = cfg.path(cfg.settings["nexus"]["session_file"])
         self._pw = self.browser = self.context = None
@@ -56,7 +57,13 @@ class NexusSession:
         problem = self.cfg.profile_problem()          # checked before any browser opens: a wrong profile must not look like a logout
         if problem:
             raise ConfigError(f"Nothing was opened. {problem}")
-        self.cfg.assert_tenant_allowed()              # tenant lock (config/safety.yaml)
+        self.cfg.assert_tenant_allowed(view=True)     # tenant lock (config/safety.yaml)
+        if self.cfg.view_only and self.guard.allow and self.cfg.push_allowed(self.guard.allow, self.guard.push_scope):
+            pass
+        elif self.cfg.view_only and set(self.guard.allow) == {"delete_job"} and self.cfg.write_guard_enabled and self.cfg.delete_allowed():
+            pass                                      # approved, dated delete on a view-only tenant (safety.yaml delete_cases)                                      # approved push-only session on a view-only tenant (safety.yaml push_shipments)
+        elif self.cfg.view_only and (self.guard.allow or not self.cfg.write_guard_enabled):
+            raise ConfigError(f"Nothing was opened. Tenant '{self.cfg.tenant}' is view-only: no delete, push or edit, and the write guard must be on.")
         self._pw = sync_playwright().start()
         self.browser = self._pw.chromium.launch(headless=self.headless, args=["--test-type"])
         kwargs = {"accept_downloads": True, "viewport": {"width": 1800, "height": 1000}}   # wide enough to draw the whole Shipment Details table

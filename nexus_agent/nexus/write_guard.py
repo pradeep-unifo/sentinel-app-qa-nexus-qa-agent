@@ -71,8 +71,9 @@ def body_sha(body: str | None) -> str:
 
 
 def decide(method: str, url: str, allow: frozenset[str] | set[str] = frozenset(), body: str | None = None,
-           pinned: frozenset[str] | set[str] = frozenset()) -> Decision:
-    """Allow or block one request. Pure: no browser needed, so every rule is unit-tested."""
+           pinned: frozenset[str] | set[str] = frozenset(), push_scope: frozenset[str] | set[str] = frozenset()) -> Decision:
+    """Allow or block one request. Pure: no browser needed, so every rule is unit-tested.
+    push_scope: when not empty, a push_job is allowed only for these shipment ids (LIN PROD push test, user 17-Dec-2026)."""
     m = (method or "").upper()
     if m in READ_METHODS:
         return Decision(True, "read")
@@ -87,6 +88,10 @@ def decide(method: str, url: str, allow: frozenset[str] | set[str] = frozenset()
             if pattern is not None and m == want_method and pattern.match(path):
                 if name in PINNED_BODY and body_sha(body) not in pinned:
                     return Decision(False, f"{name}: request body is not one of the pinned (checked) bodies")
+                if name == "push_job" and push_scope:
+                    sid = path.split("/")[5] if len(path.split("/")) > 5 else ""
+                    if sid not in push_scope:
+                        return Decision(False, f"push_job: shipment {sid or '-'} is not in this session's push scope")
                 return Decision(True, f"commanded: {name}")
         return Decision(False, f"{m} to the Nexus data API is not allowed (read-only rule)")
     if _AUTH_HOST.search(host) or _AUTH_PATH.search(path):
@@ -98,6 +103,7 @@ def decide(method: str, url: str, allow: frozenset[str] | set[str] = frozenset()
 class WriteGuard:
     """Installed on a Playwright BrowserContext; keeps the list of blocked requests for the run's log and report."""
     allow: frozenset[str] = frozenset()
+    push_scope: frozenset[str] = frozenset()         # shipment ids a push_job may reach (empty = any; required on a view-only tenant)
     pinned: frozenset[str] = frozenset()             # sha256 of request bodies a PINNED_BODY write may send
     blocked: list[dict] = field(default_factory=list)
     allowed_writes: list[dict] = field(default_factory=list)
@@ -113,7 +119,7 @@ class WriteGuard:
             body = request.post_data
         except Exception:
             body = None
-        d = decide(request.method, request.url, self.allow, body, self.pinned)
+        d = decide(request.method, request.url, self.allow, body, self.pinned, self.push_scope)
         if d.allow:
             if d.reason.startswith("commanded"):
                 self.allowed_writes.append(self._row(request, d))

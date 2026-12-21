@@ -278,7 +278,37 @@ def build(store: Store, reports: Path, date: str, retested: dict[str, bool] | No
     return {"date": date, "cases": cases, "runs": runs, "attempts": dict(attempts), "sent": dict(sent), "new": new, "still": still, "accepted": accepted,
             "passed": sorted(passed, key=lambda x: x["row"] or "0"), "not_tested": not_tested, "already": already,
             "sheet_read": retested is not None and bool(retested), "compare": cmp_, "missing": missing,
-            "drafts": _newest_by_case(reports, f"drafts_data_{day}_*.csv"), "directbl": _newest_by_case(reports, f"directbl_data_{day}_*.csv")}
+            "drafts": _newest_by_case(reports, f"drafts_data_{day}_*.csv"), "directbl": _newest_by_case(reports, f"directbl_data_{day}_*.csv"),
+            "code": _code_stamp(reports), "party": party_rows(reports, date)}
+
+
+def party_rows(reports: Path, date: str) -> list[dict]:
+    """Party Master validation rows of the day (party_check.py, spec 16-Dec-2026): newest result per case and document, with the
+    document value, the Party Master value Nexus shows, the result, the priority and the field screenshots taken in the run."""
+    day = date.replace("-", "")
+    out = []
+    for doc, prefix in DATA_FILES.items():
+        for cid, rows in _newest_by_case(reports, f"{prefix}_{day}_*.csv").items():
+            for r in rows:
+                note = r.get("note", "")
+                m = re.match(r"Party Master (Pincode|Party Name|Address) \((High|Medium|Low)\): ?(.*)", note)
+                if not m:
+                    continue
+                section = r.get("section", "") or r.get("field", "").split("·")[0].strip()
+                label = r.get("field", "").split("·")[-1].strip()
+                safe = lambda t: re.sub(r"[^A-Za-z0-9]+", "_", t).strip("_")[:60]
+                shots = sorted((reports.parent / date / cid).glob(f"*_field_{safe(section)}_{safe(label)}.png"))
+                out.append({"case_id": cid, "ipa": r.get("ipa", ""), "document": doc, "party": section, "field": m.group(1),
+                            "doc": r.get("expected_from_document", ""), "nexus": r.get("shown_in_nexus", ""), "result": r.get("result", ""),
+                            "priority": m.group(2), "why": m.group(3), "evidence": [str(x) for x in shots]})
+    order = {"High": 0, "Medium": 1, "Low": 2}
+    return sorted(out, key=lambda x: (x["result"] == "PASS", order.get(x["priority"], 3), x["case_id"], x["document"], x["party"]))
+
+
+def _code_stamp(reports: Path) -> str:
+    """'Nexus code (UAT, synced ...): prealert-service v.uat.1.0.496 · ...' from ./nx code-sync; '' when it never ran."""
+    from .code_sync import stamp_for_report
+    return stamp_for_report(reports.parent)
 
 
 def _newest_by_case(reports: Path, pattern: str) -> dict[str, list[dict]]:
@@ -297,7 +327,7 @@ def _line(x: dict) -> str:
 
 
 def report(d: dict) -> str:
-    out = [f"RUN REPORT {d['date']}  (today's run only)", ""]
+    out = [f"RUN REPORT {d['date']}  (today's run only)"] + ([d["code"]] if d.get("code") else []) + [""]
     out.append("OBSERVATIONS")
     if not d["cases"]:
         out.append("  No pre-alert from today's run was found in Nexus yet.")
@@ -331,6 +361,19 @@ def report(d: dict) -> str:
                 out.append(f"      {title}")
                 for x in t[key]:
                     out.append(f"        [{x['class']}] {x['document']} · {x['field']}: document says '{(x['doc'] or '-')[:60]}' | Nexus shows '{(x['nexus'] or '-')[:60]}'")
+    if d.get("party"):
+        P = d["party"]
+        out += ["", "PARTY MASTER VALIDATION  (document = source of truth; Pincode High, Party Name Medium, Address Low)"]
+        cnt = defaultdict(lambda: defaultdict(int))
+        for x in P:
+            cnt[x["field"]][x["result"]] += 1
+        for f in ("Pincode", "Party Name", "Address"):
+            if f in cnt:
+                out.append(f"  {f}: " + ", ".join(f"{k} {v}" for k, v in sorted(cnt[f].items())))
+        bad = [x for x in P if x["result"] in ("FAIL", "REVIEW")]
+        out += [f"  - [{x['priority']}] {x['result']} {x['case_id']} {x['ipa']} {x['document']} · {x['party']} · {x['field']}: "
+                f"document '{x['doc'][:60]}' | Party Master in Nexus '{x['nexus'][:60]}' ({x['why'][:90]})"
+                + (f"  evidence: {x['evidence'][0]}" if x["evidence"] else "") for x in bad] or ["  no mismatch"]
     out += ["", f"BUGS FOUND IN THIS RUN ({len(d['new'])} new, waiting for your decision)"]
     out += [f"  - {_line(x)}" + (f"  [also seen on {x['first']}]" if x["first"] != d["date"] else "") for x in d["new"]] or ["  none"]
     out += ["", f"RAISED BUGS STILL THERE ({len(d['still'])})"]
@@ -540,6 +583,20 @@ def html_report(d: dict, reports: Path) -> str:
                 f"<details open><summary>every point checked ({len(rows)}) · {esc(head)}</summary><table class='small'><tr>"
                 + "".join(f"<th>{esc(h)}</th>" for _, h in cols) + f"</tr>{body}</table></details>" + _shots(cid, pats) + "</section>"), verdict, ipa, head
 
+    if d.get("party"):
+        P = d["party"]
+        bad = [x for x in P if x["result"] != "PASS"]
+        prow = lambda x: ("<tr>" + f"<td>{_chip(x['priority'], 'FAIL' if x['priority'] == 'High' else 'REVIEW')}</td>"
+                          + "".join(f"<td>{esc(str(v)[:160])}</td>" for v in (x["case_id"], x["ipa"], x["document"], f"{x['party']} · {x['field']}",
+                                                                              x["doc"], x["nexus"]))
+                          + f"<td>{_chip(x['result'], x['result'])}</td><td>{esc(x['why'][:160])}</td><td>"
+                          + " ".join(f'<a href="{rel(e)}">shot</a>' for e in x["evidence"]) + "</td></tr>")
+        head = "<tr>" + "".join(f"<th>{h}</th>" for h in ("Priority", "Case", "IPA", "Document", "Party · field", "Document value",
+                                                         "Party Master value (Nexus UI)", "Result", "Why", "Evidence")) + "</tr>"
+        details += ('<section><h2 id="party-master">Party Master validation</h2><p>The original document is the source of truth: '
+                    'Pincode must match (High), Party Name partial match allowed (Medium), Address partial match allowed (Low).</p>'
+                    f"<table class='small'>{head}{''.join(prow(x) for x in bad) or '<tr><td colspan=10>no mismatch</td></tr>'}</table>"
+                    f"<details><summary>all {len(P)} party fields checked</summary><table class='small'>{head}{''.join(prow(x) for x in P)}</table></details></section>")
     for cid, rows in sorted(d.get("drafts", {}).items()):
         sec, verdict, ipa, head = _check_section(cid, "AMF drafts (Manifest only)", rows,
                                                  [("check", "Check"), ("expected", "Expected"), ("actual", "Nexus shows"), ("result", "Result"), ("note", "Note")],
@@ -616,7 +673,8 @@ def html_report(d: dict, reports: Path) -> str:
             '.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}figure{margin:0}img{width:100%;border:1px solid var(--line)}'
             'figcaption{font-size:12px;color:var(--mute)}a{color:#2563eb}</style>'
             f'<header><div class="logo">{logo}</div><div><h1>Automated test report</h1>'
-            f'<p>Nexus Pre-Alert regression · {esc(d["date"])} · consolidated: every run of the day · generated {datetime.now():%H:%M:%S}</p></div></header><main>'
+            f'<p>Nexus Pre-Alert regression · {esc(d["date"])} · consolidated: every run of the day · generated {datetime.now():%H:%M:%S}</p>'
+            + (f'<p class="sub">Validated against {esc(d["code"])}</p>' if d.get("code") else "") + '</div></header><main>'
             f'<div class="tiles">{tiles}</div>' + timeline +
             '<section><h2>Cases, latest result of the day</h2><table><tr><th>Case</th><th>Verdict</th><th>Pre-alert</th><th>Appeared after</th><th>Mapping</th>'
             f'<th>Data checks</th><th>Trace</th></tr>{summary}</table></section>' + _triage_html(d, esc) + _compare_html(d, esc) + details + tail +

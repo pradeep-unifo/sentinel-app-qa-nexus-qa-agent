@@ -1,0 +1,67 @@
+# Nexus code-level check (user rule 16-Dec-2026): after the Nanonets (HITL) step, a mismatching Master / House row gets the Nexus
+# code path that decides that field, looked up in the PINNED deployed source (./nx code-sync: <source_root>/_pinned/<env>/<repo>).
+#   when: nexus_issue    -> Nanonets matches the document, so the wrong value comes from Nexus code: name the code that changes it
+#         nanonets_issue -> Nanonets is wrong: name the Nexus fallback (or the missing one) for that field
+#         any            -> both
+# field: regex on "<section> <label>" of the row (case-insensitive). symbol: text that must exist in the file at the deployed tag;
+# if it is gone the row says "code path moved" so the rule is re-checked, never trusted blindly.
+rules:
+  - id: party-postal-from-party-master
+    field: '(shipper|consignee|notify|delivery).*post(al)?\s*code|pin\s*code'
+    when: nexus_issue
+    repo: nexus-app
+    file: lib/jobs-view/partyDumpDetail.ts
+    symbol: 'if (fieldKey.endsWith("_postal_code")) return d.pinCode ?? "";'
+    explain: >-
+      the panel shows the postal code from the Party Master record (pinCode) once a Party ID is resolved; a blank Party Master
+      pincode is shown as blank even though Nanonets read the code from the document (feature #1092)
+  - id: party-postal-guard
+    field: '(shipper|consignee|notify|delivery).*post(al)?\s*code|pin\s*code'
+    when: nexus_issue
+    repo: nexus-prealert-service
+    file: src/services/party-detail-from-dump.ts
+    symbol: 'export function overlayPartyDumpDetail'
+    explain: >-
+      the postal guard keeps the document values only when both postal codes are present and differ; a missing Party Master
+      postal code counts as agreement, so the Party Master values win
+  - id: party-name-address-from-party-master
+    field: '(shipper|consignee|notify|delivery).*(name|address)'
+    when: nexus_issue
+    repo: nexus-prealert-service
+    file: src/services/party-detail-from-dump.ts
+    symbol: 'export function mergeDumpDetailIntoSlot'
+    explain: non-empty Party Master fields replace the document's name / address once a Party ID is resolved
+  - id: freight-payment-no-text-fallback
+    field: 'freight\s*(payment|terms)'
+    when: nanonets_issue
+    repo: nexus-prealert-service
+    file: src/services/freight-payment-resolution.ts
+    symbol: 'export function resolveFreightPaymentLabel'
+    explain: >-
+      Freight Payment is taken only from the structured Nanonets freight keys (plus FreightTerms ORIGIN/DESTINATION); there is no
+      OCR-text fallback, so an empty Nanonets value shows FREIGHT NOT FOUND, and LAE-12 then blocks the CargoWise push
+  - id: freight-payment-classify
+    field: 'freight\s*(payment|terms)'
+    when: nexus_issue
+    repo: nexus-prealert-service
+    file: src/services/freight-payment-resolution.ts
+    symbol: 'export function classifyFreightPaymentTerm'
+    explain: only prepaid / ppd / p and collect / coll / c are recognised; any other wording becomes FREIGHT NOT FOUND
+  - id: bill-volume-nanonets-first
+    field: 'volume'
+    when: any
+    repo: nexus-prealert-service
+    file: src/services/bill-volume.ts
+    symbol: 'export function applyBillVolumeDefaults'
+    explain: >-
+      the Nanonets volume is used first; the OCR-text recovery and the Gemini sweep run only when Nanonets returns nothing, so a
+      misread Nanonets value is never cross-checked
+  - id: container-type-from-nanonets-table
+    field: 'container\s*type'
+    when: nanonets_issue
+    repo: nexus-app
+    file: components/document-viewer/extracted-data-sea-shared.ts
+    symbol: 'aliases: ["containerType_CI", ...aliasesFor("containerTypeCI")],'
+    explain: >-
+      Container Type is read only from the Nanonets line-item column containerType_CI; the only Nexus backfill
+      (applyCargoAnnexBackfill) reads a separate CARGO-ANNEX sheet, not the container line printed on the bill itself

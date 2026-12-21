@@ -24,6 +24,8 @@ log = logging.getLogger(__name__)
 
 DOC_TYPES = frozenset({"MAWB", "HAWB", "MBL", "HBL"})            # Master / House only
 CLASSES = ("Nanonets issue", "Nexus issue", "Passed")
+# How a class is written in every note, report and message (user rule 16-Dec-2026, do not deviate): the team that fixes it
+OWNER = {"Nexus issue": "Development team (Nexus)", "Nanonets issue": "Technical team (Nanonets)"}
 NOT_FOUND = "Nanonets value not found"
 NO_FIELDS = "Nanonets returned no fields"          # the HITL page showed no extracted fields for this document
 HITL_BUTTON = re.compile(r"Verify \(HITL\)")
@@ -46,7 +48,8 @@ SYNONYMS = {                       # keys = Nanonets field names seen on the HIT
     "waybillnumber": ["billno", "billofladingnumber", "masterbillofladingnumber", "housebillofladingnumber", "blnumber"],
     "vesselname": ["vessel", "vesselname"], "voyagenumber": ["voyage", "voyageno", "voyagenumber"], "portofdischarge": ["portofdischarge", "pod"],
     "placeofreceipt": ["placeofreceipt"], "placeofdelivery": ["placeofdelivery"], "finaldestination": ["finaldestination"],
-    "portoftransshipment": ["portoftransshipment", "transshipment"], "loadtype": ["loadtype", "loadterm", "containertype"],
+    "portoftransshipment": ["portoftransshipment", "transshipment"], "loadtype": ["loadtype", "loadterm"],                     # FCL/LCL, never the container type (16-Dec, JRT-061)
+    "containertypeci": ["containertype", "containersizetype"], "containernumberci": ["containerno", "containernumber"],
     "containerqty": ["containerqty", "noofcontainers"], "precarriageby": ["precarriageby", "precarriage"],
     "dateofwaybill": ["dateofissue", "issuedate", "date"], "placeanddateofissue": ["placeofissue", "placeanddateofissue"],
 }
@@ -190,11 +193,39 @@ _SCROLL_JS = """(step) => {
   const before = sc.scrollTop; sc.scrollTop = before + sc.clientHeight * 0.7; return sc.scrollTop > before ? 1 : 0;
 }"""
 
-_MARK_JS = """(name) => {
+_MARK_JS = """async (name) => {
   // outline only (a local style change for the screenshot); the row's 'Mark this data as correct' tick is never touched
   document.querySelectorAll('[data-qa-hitl]').forEach(x => { x.style.outline = ''; x.removeAttribute('data-qa-hitl'); });
   const box = document.querySelector('[data-testid="label_box_div_' + name + '"]');
-  if (!box) return false;
+  if (!box) {                                           // a line-item column (spec 16-Dec): scroll its table sideways to it,
+    const m = name.match(/^(.*?)(?:_(\\d+))?$/), col = m[1], row = Number(m[2] || 1);    // outline the header and the row's cell
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const find = () => Array.from(document.querySelectorAll('[role=combobox] input')).find(e => (e.value || '').trim() === col);
+    const scrollers = new Set();
+    document.querySelectorAll('[role=combobox] input').forEach(h => { let p = h.parentElement;
+      while (p && !(p.scrollWidth > p.clientWidth + 20 && getComputedStyle(p).overflowX !== 'visible')) p = p.parentElement;
+      if (p) scrollers.add(p); });
+    let h = find();
+    for (const sc of scrollers) {
+      if (h) break;
+      sc.scrollLeft = 0; await sleep(300);
+      for (let i = 0; i < 40 && !(h = find()); i++) {
+        const before = sc.scrollLeft; sc.scrollLeft = before + sc.clientWidth * 0.6; await sleep(350);
+        if (sc.scrollLeft <= before) { h = find(); break; }
+      }
+    }
+    if (!h) return false;
+    const head = h.closest('[role=combobox]') || h;
+    head.scrollIntoView({block: 'center', inline: 'center'}); await sleep(300);
+    const hr = h.getBoundingClientRect();
+    const cells = Array.from(document.querySelectorAll('input')).filter(e => !e.closest('[role=combobox]') && e.type !== 'hidden')
+      .map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.width && Math.abs(r.x - hr.x) < 20 && r.y > hr.y)
+      .sort((a, b) => a[1].y - b[1].y);
+    const marks = [head];
+    if (cells[row - 1]) marks.push(cells[row - 1][0].parentElement || cells[row - 1][0]);
+    marks.forEach(x => { x.setAttribute('data-qa-hitl', '1'); x.style.outline = '3px solid #e11d48'; });
+    return true;
+  }
   const row = box.closest('[data-index]') || box;
   row.scrollIntoView({block: 'center'}); row.setAttribute('data-qa-hitl', '1'); row.style.outline = '3px solid #e11d48';
   return true;
@@ -231,6 +262,86 @@ def read_fields(frame) -> dict[str, str]:
     except Exception as exc:
         log.warning("reading the Nanonets fields failed: %s", str(exc).splitlines()[0][:120])
     return fields
+
+
+_TABLES_JS = """async () => {
+  // Nanonets 'Line items' tables (probe 16-Dec, SEA-REG-006 IPA/3610 House): the header row is one Autocomplete input per column
+  // (value = column name, e.g. measurement_LI, VolumeOfGoodsValue); each data cell is a plain input placed under its column.
+  // Columns further right render only after a horizontal scroll, so every scroller is stepped through (scrollLeft only).
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const heads = () => Array.from(document.querySelectorAll('[role=combobox] input'));
+  const cols = {};                                    // column name -> {row offset (px below its header): value}
+  const read = () => {
+    const hs = heads().map(h => { const r = h.getBoundingClientRect(); return {name: (h.value || '').trim(), x: r.x, y: r.y}; })
+                      .filter(h => h.name);
+    document.querySelectorAll('input').forEach(e => {
+      if (e.closest('[role=combobox]') || e.closest('.MuiSlider-root') || e.type === 'hidden') return;
+      const r = e.getBoundingClientRect(); if (!r.width) return;
+      const above = hs.filter(h => Math.abs(h.x - r.x) < 20 && h.y < r.y);
+      if (!above.length) return;
+      const h = above.reduce((a, b) => (b.y > a.y ? b : a));
+      const off = Math.round(r.y - h.y);
+      (cols[h.name] = cols[h.name] || {})[off] = (e.value || '').trim();
+    });
+  };
+  const scrollers = new Set();
+  heads().forEach(h => { let p = h.parentElement;
+    while (p && !(p.scrollWidth > p.clientWidth + 20 && getComputedStyle(p).overflowX !== 'visible')) p = p.parentElement;
+    if (p) scrollers.add(p); });
+  read();
+  for (const sc of scrollers) {
+    const start = sc.scrollLeft;
+    for (let i = 0; i < 40; i++) {
+      const before = sc.scrollLeft; sc.scrollLeft = before + sc.clientWidth * 0.6; await sleep(350); read();
+      if (sc.scrollLeft <= before) break;
+    }
+    sc.scrollLeft = start;
+  }
+  const out = {};
+  for (const [name, rows] of Object.entries(cols)) {
+    Object.keys(rows).map(Number).sort((a, b) => a - b).forEach((off, i) => { out[i ? name + '_' + (i + 1) : name] = rows[off]; });
+  }
+  return out;
+}"""
+
+
+def read_tables(frame) -> dict[str, str]:
+    """Nanonets line-item table cells: column name -> row-1 value (column_2, column_3 … for further rows).
+    Scrolls the tables sideways only; nothing is clicked, focused or typed."""
+    try:
+        return {str(k): str(v) for k, v in (frame.evaluate(_TABLES_JS) or {}).items()}
+    except Exception as exc:
+        log.warning("reading the Nanonets line-item tables failed: %s", str(exc).splitlines()[0][:120])
+        return {}
+
+
+_BILL_FIELDS = ("waybillnumber", "masternumber", "housenumber", "airwaybillnumber", "mawbnumber", "hawbnumber", "blnumber",
+                "billofladingnumber")
+
+
+_MASTER_FIELDS = ("masternumber", "mawbnumber")
+
+
+def bill_mismatch(nn: dict[str, str], bill_no: str | None, doc_type: str = "", header: str = "") -> str:
+    """'' when the HITL page belongs to the expected Master / House (or cannot be told); else the bill number(s) Nanonets shows.
+    Guards spec point 4: the right document preview must be the one verified. On a House page the Master number is printed too
+    (an air HAWB's top line '020 NCE 27293980'), so for a House it is not taken as the page's own bill (LIN PROD REG-001, 16-Dec)."""
+    want = key(bill_no)
+    if len(want) < 5 or want in key(header):                     # the HITL page names its file '...-HAWB-ONAE26049373.pdf': that decides
+        return ""
+    house = str(doc_type).upper() in ("HBL", "HAWB", "HOUSE")
+    seen = [v for f, v in nn.items() if key(re.sub(r"\d+$", "", f)) in _BILL_FIELDS and key(v)
+            and not (house and key(re.sub(r"\d+$", "", f)) in _MASTER_FIELDS)]
+    if not seen or any(want in key(v) or key(v) in want for v in seen if len(key(v)) >= 5):
+        return ""
+    return ", ".join(dict.fromkeys(seen))
+
+
+# spec 16-Dec, step 3: final validation status wording per class
+STATUS = {"Nexus issue": "Investigate: Nexus differs from the document, Nanonets matches it",
+          "Nanonets issue": "Review: Nanonets also differs from the document",
+          "Passed": "Passed: document, Nanonets and Nexus agree",
+          NOT_FOUND: "Review: Nanonets value not found", NO_FIELDS: "Review: Nanonets returned no fields"}
 
 
 def open_hitl(page, button_wait_ms: int = 8000):
@@ -271,6 +382,7 @@ def annotate(rows: list[dict], nn: dict[str, str], *, doc_key: str, nexus_key: s
         f, v = find_value(nn, r.get("section", ""), label)
         r["nanonets_field"], r["nanonets_value"] = f or "", v if v is not None else ""
         r["defect_class"] = NO_FIELDS if not nn else classify(r.get(doc_key), r.get(nexus_key), v, found=f is not None, page_text=page_text)
+        r["hitl_status"] = STATUS.get(r["defect_class"], r["defect_class"])
         if frame is not None and shot is not None and folder is not None and f:
             try:
                 frame.evaluate(_SCROLL_JS, 0)
@@ -293,12 +405,15 @@ def note_text(r: dict) -> str:
         return ""
     if r["defect_class"] == NOT_FOUND:
         return " | Nanonets (HITL): field not found"
-    return f" | Nanonets (HITL) {r.get('nanonets_field')}='{str(r.get('nanonets_value', ''))[:80]}' -> {r['defect_class']}"
+    return f" | Nanonets (HITL) {r.get('nanonets_field')}='{str(r.get('nanonets_value', ''))[:80]}' -> {OWNER.get(r['defect_class'], r['defect_class'])}"
 
 
-def check(ui, rows: list[dict], folder: Path, prefix: str, doc_type: str, enabled: bool = True, page_text: str | None = None) -> dict:
+def check(ui, rows: list[dict], folder: Path, prefix: str, doc_type: str, enabled: bool = True, page_text: str | None = None,
+          bill_no: str | None = None) -> dict:
     """Regression step, called right after field_shots.capture() while the viewer shows this Master / House.
-    Never raises; returns {'status', 'classified', 'reason'} and writes the classification into the rows (and their note)."""
+    Spec 13-Dec / 16-Dec: Document vs Nexus first; only when a field is FAIL / REVIEW is 'Verify (HITL)' clicked (once per
+    document). The header Fields and the line-item tables are read, and the page is checked to be the same bill (bill_no)
+    before any row is classified. Never raises; returns {'status', 'classified', 'reason'} and writes the result into the rows."""
     out = {"status": "skipped", "classified": 0, "reason": ""}
     if not enabled or doc_type not in DOC_TYPES:
         out["reason"] = "not a Master / House document" if enabled else "switched off (validation.nanonets_hitl)"
@@ -320,7 +435,22 @@ def check(ui, rows: list[dict], folder: Path, prefix: str, doc_type: str, enable
         ui.screenshot(folder / f"{prefix}_hitl_page.png")
         nn = read_fields(frame)
         out["fields_read"] = len(nn)
+        tables = read_tables(frame)
+        out["table_cells_read"] = len(tables)
+        for k, v in tables.items():                                 # a header Field wins over a table column of the same name
+            nn.setdefault(k, v)
         out["nanonets"] = nn
+        try:                                                        # the document name the Nanonets page shows (file name with the bill)
+            header = " ".join([page.title() or ""] + [t for t in frame.locator("body").inner_text(timeout=3000).splitlines()[:6]])
+        except Exception:
+            header = ""
+        other = bill_mismatch(nn, bill_no, doc_type, header)
+        if other:                                                   # spec point 4: never classify against another document
+            why = f"the HITL page shows bill {other}, not {bill_no}"
+            out.update(status="wrong document", reason=why)
+            for r in todo:
+                r["note"] = (r.get("note") or "") + f" | Nanonets (HITL): not checked ({why})"
+            return out
         out["classified"] = annotate(rows, nn, doc_key="expected_from_document", nexus_key="shown_in_nexus", result_key="result",
                                      frame=frame, shot=ui.screenshot, folder=folder, prefix=prefix, page_text=page_text)
         for r in todo:

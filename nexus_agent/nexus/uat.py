@@ -210,6 +210,15 @@ class UatPages:
         if not ipa:
             return None
         hit = self.page.get_by_text(ipa, exact=True)
+        if hit.count() == 0:                    # not among the newest rows: the list's own ID search (typing in the search box only)
+            try:
+                self.page.get_by_placeholder("Search").first.fill(ipa)
+                self.page.wait_for_timeout(2500)
+                hit = self.page.get_by_text(ipa, exact=True)
+                log.info("%s: not in the loaded rows; ID search for %s found %d row(s)", case_id, ipa, hit.count())
+            except Exception as exc:
+                log.warning("%s: ID search for %s failed: %s", case_id, ipa, str(exc).splitlines()[0][:120])
+                return None
         if hit.count() == 0:
             return None
         node = hit.first

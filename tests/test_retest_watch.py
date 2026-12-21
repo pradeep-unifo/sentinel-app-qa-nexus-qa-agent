@@ -101,3 +101,11 @@ def test_runreport_lists_retest_evidence(tmp_path):
     items = retest_evidence(tmp_path, "2026-12-15")
     assert items[0]["case"] == "REG-007"
     assert "India Sl 55 · REG-007 · house Segment 2: 2 field(s) PASS" in "\n".join(_retest_text(items))
+
+
+def test_japan_retest_case_ids_are_accepted_for_delete():
+    import pytest
+    from nexus_agent.cleanup import expand
+    assert expand(["jrt-057", "SEA-JRT-059", "SEA-JRT-061A", "SEA-JRT-061B"]) == ["JRT-057", "SEA-JRT-059", "SEA-JRT-061A", "SEA-JRT-061B"]
+    with pytest.raises(ValueError):
+        expand(["JRT-57"])
