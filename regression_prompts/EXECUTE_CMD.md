@@ -203,6 +203,38 @@ a name box that ran into the address, location code vs name (table `LOCATION_COD
 A blank document value (no reading, e.g. a scan) is never decided by the guard. Unresolved rows remarked 'duplicate ...' after a follow-up email are expected.
 New false alarm -> add a rule + a test from the real row (tests/test_false_alarm.py) and replay the LOGGED bugs of all tenants: none may become INFO / PASS.
 
+**verdict3 (live from 24-Dec-2026, checker plan step 1).** At the end of `guard()` every row is re-judged by `nexus_agent/verdict3.py`
+`apply_live()` (named rules: folding, numbers, look-alike letters, flight carrier prefix, box over-read, document words, party master ...).
+The live mapping only LOWERS a flag (FAIL -> REVIEW / PASS / NOT_VERIFIABLE, REVIEW -> PASS / NOT_VERIFIABLE); the one raise is a flight
+number missing the carrier prefix that another segment has (PASS -> FAIL, India Sl 27/59). REVIEW is never raised to FAIL (OCR rule), a flag
+where Nexus shows nothing is never lowered, and KNOWN / ERROR / Party Master rows are left alone. A changed row keeps the old verdict in
+`result_v1` and says `[verdict3: OLD -> NEW; why]` in its note. Off switch: `NEXUS_VERDICT3=0`.
+Measure every checker change with `./nx checker-baseline --replay` ("live" block in replay.json: before vs after on the labelled rows).
+
+**Nanonets on every field (live from 24-Dec-2026, checker plan step 2).** `validation.nanonets_hitl_all: true` (config/settings.yaml): the
+Verify (HITL) page is read for EVERY Master / House (also with no mismatch; read-only, left by URL), and each field gets
+`nanonets_field / nanonets_value / nanonets_agree` (yes / no / n/a; n/a = not a fair pair: codes vs names, units, a leg field vs an
+unsegmented Nanonets field, day-only dates). Rule A: bill not read (INFO / NOT_VERIFIABLE), Nexus blank, Nanonets has a value printed on
+the document -> REVIEW, 'Nexus issue' (Nexus dropped it), with a HITL screenshot. Rule B: a FAIL that Nanonets classifies 'Passed' (and
+Nexus is not blank) -> REVIEW, never PASS. Field CSVs have two new columns: `nanonets_agree`, `result_v1` (verdict before verdict3 / Nanonets).
+Off: `nanonets_hitl_all: false` (back to FAIL / REVIEW rows only).
+
+**Ruled-box reader (live from 24-Dec-2026, checker plan step 3).** `validation.boxread: true`: after the Nanonets step, FAIL / REVIEW rows of
+box fields (Shipper / Consignee / Notify name + address, Vessel, Port of Loading / Discharge, Place of Receipt / Delivery, Final Destination)
+are re-read by `nexus_agent/boxread.py`: the label is found on the page, the cell is taken from the PDF's own drawn lines (a label strip ->
+the cell below), and only the words inside are read. If that box holds the Nexus value: FAIL -> REVIEW, REVIEW -> PASS, note
+`[boxread: ...]`. Never raises a row; skips scans (no lines), blank Nexus values and ambiguous labels (found in more than one box).
+`./nx checker-baseline --replay` re-runs it on the golden set ('boxread' block: real bugs lowered must be 0).
+Rule A (step 2) does not apply to Place of Delivery / Final Destination (a blank one is accepted, project rule).
+
+**Second OCR engine (live from 24-Dec-2026, checker plan step 4).** `validation.ocr2: true`: on a scanned Master / House / Sea bill,
+REVIEW rows are looked up again in the **Tesseract** text of the same page (`nexus_agent/ocr2.py`; Tesseract 5 = system package
+`tesseract-ocr`, wrapper `pytesseract`; free, local). Same look-up as `ocr_adjust` does on the RapidOCR text (`_found_in_scan`:
+spaces dropped, dates, numbers, look-alike letters, 75% of name / address words): found -> PASS with `[ocr2: ...]` in the note.
+Only specific values (>= 6 letters/digits with a letter) or rows RapidOCR did not find at all; units and Nexus codes (KGS, VIR_WW)
+are never looked up; FAIL and blank-Nexus rows are untouched; nothing is raised. No Tesseract installed = no-op.
+Tesseract text is cached in state/ocr_cache/<hash>_<page>_tess.txt. Golden replay: 'ocr2' block in checker-baseline --replay.
+
 ### Field evidence in the run itself (27 Nov 2026)
 Every check run (all tenants, all validate commands, `--validate` runs) captures each FAIL / REVIEW left after the false-alarm guard on the spot:
 the field is found inside its own section box, outlined red and screenshotted with the document beside it

@@ -65,7 +65,11 @@ def test_check_skips_without_touching_the_page(tmp_path: Path):
     rows = [{"result": "FAIL", "label": "Name"}]
     assert H.check(_UI(), rows, tmp_path, "inv", "Invoice")["status"] == "skipped"          # not a Master / House document
     assert H.check(_UI(), rows, tmp_path, "m", "MAWB", enabled=False)["status"] == "skipped"
-    assert H.check(_UI(), [{"result": "PASS"}], tmp_path, "m", "MAWB")["reason"] == "no mismatch"
+    assert H.check(_UI(), [{"result": "PASS"}], tmp_path, "m", "MAWB", all_fields=False)["reason"] == "no mismatch"
+    # step 2 (24-Dec): with all_fields (default) a Master / House with no mismatch is still read -> the page IS used
+    import pytest
+    with pytest.raises(AssertionError, match="page"):
+        H.check(_UI(), [{"result": "PASS"}], tmp_path, "m", "MAWB")
 
 
 def test_only_master_and_house_types():
@@ -226,3 +230,64 @@ def test_container_type_is_not_load_type():
     nn = {"Load_Type": "FCL", "containerType_CI": "40GP"}
     assert H.find_value(nn, "For Delivery Details", "Container Type") == ("containerType_CI", "40GP")
     assert H.find_value({"Load_Type": "FCL"}, "For Delivery Details", "Container Type") == (None, None)   # not extracted -> not found
+
+
+# ---- step 2 (24-Dec-2026): every field on the HITL visit, Rule A (Nexus dropped the value) and Rule B (Passed lowers FAIL)
+def _r(section, label, doc, shown, result):
+    return {"section": section, "label": label, "field": f"{section} · {label}", "expected_from_document": doc,
+            "shown_in_nexus": shown, "result": result, "note": ""}
+
+
+def test_annotate_all_agree_and_differ():
+    rows = [_r("Consignee", "Name", "HITACHI ENERGY INDIA LIMITED", "HITACHI ENERGY INDIA LIMITED", "PASS"),
+            _r("Flight Route", "Flight Number", "CX035", "CX 999", "PASS")]
+    c = H.annotate_all(rows, NN, page_text="")
+    assert rows[0]["nanonets_agree"] == "yes" and rows[1]["nanonets_agree"] == "no"
+    assert rows[1]["result"] == "PASS" and rows[1]["note"] == ""
+    assert c["compared"] == 2 and c["agree"] == 1 and c["differ"] == 1 and c["dropped"] == 0
+
+
+def test_rule_a_nexus_blank_nanonets_value_on_document():
+    rows = [_r("Consignee", "Name", "", "", "NOT_VERIFIABLE")]
+    c = H.annotate_all(rows, NN, page_text="CONSIGNEE HITACHI ENERGY INDIA LIMITED MUMBAI")
+    assert rows[0]["result"] == "REVIEW" and rows[0]["result_v1"] == "NOT_VERIFIABLE"
+    assert rows[0]["defect_class"] == "Nexus issue" and c["dropped"] == 1
+
+
+def test_rule_a_needs_the_value_on_the_document():
+    rows = [_r("Consignee", "Name", "", "", "INFO")]
+    H.annotate_all(rows, NN, page_text="SOME OTHER TEXT")
+    assert rows[0]["result"] == "INFO" and not rows[0].get("defect_class")
+
+
+def test_annotate_all_skips_flagged_rows():
+    rows = [_r("Consignee", "Name", "X", "Y", "FAIL")]
+    H.annotate_all(rows, NN, page_text="")
+    assert "nanonets_agree" not in rows[0]
+
+
+def test_rule_b_passed_lowers_fail_to_review_only():
+    a = _r("Other", "Vessel Name", "GENOA", "CMA CGM COLUMBIA", "FAIL") | {"defect_class": "Passed"}
+    b = _r("Shipper", "Postal Code", "no value found in the document", "", "FAIL") | {"defect_class": "Passed"}  # REG-011: real bug
+    c = _r("Other", "Vessel Name", "A", "B", "FAIL") | {"defect_class": "Nanonets issue"}
+    assert H.lower_passed([a, b, c]) == 1
+    assert (a["result"], b["result"], c["result"]) == ("REVIEW", "FAIL", "FAIL")
+
+
+def test_not_comparable_pairs_are_na():
+    assert not H.comparable("From", "Segment 1 · From", "PortofLoading", "FRANKFURT")
+    assert not H.comparable("Gross Weight Unit", "Cargo · Gross Weight Unit", "GrossWeight", "172,0")
+    assert not H.comparable("Polname", "Segment 2 · Polname", "PortofLoading", "FRANKFURT")
+    assert H.comparable("Flight Number", "Segment 2 · Flight Number", "Flight_Number_2", "QR8694")
+    assert not H.comparable("Podname", "Segment 1 · Podname", "PortofDestination", "BANGALORE")      # leg 1 arrival is not the final port
+    assert H.comparable("Polname", "Segment 1 · Polname", "PortofLoading", "FRANKFURT")
+    assert not H.comparable("Flight Date", "Segment 1 · Flight Date", "Flight_Date_1", "31")
+    rows = [_r("Segment 2", "To", "", "", "NOT_VERIFIABLE")]
+    H.annotate_all(rows, {"PortofDestination": "BANGALORE"}, page_text="BANGALORE")
+    assert rows[0]["result"] == "NOT_VERIFIABLE"            # no Rule A on a mismatched pair
+
+
+def test_rule_a_not_for_blank_place_of_delivery():
+    rows = [_r("Other", "Place", "no value found in the document", "", "INFO")]
+    H.annotate_all(rows, {"PlaceOfDelivery": "NHAVA SHEVA"}, page_text="PLACE OF DELIVERY NHAVA SHEVA")
+    assert rows[0]["result"] == "INFO"            # project rule: a blank Place of Delivery is not a bug (IPA/3756, 24-Dec)

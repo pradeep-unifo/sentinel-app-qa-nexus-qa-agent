@@ -89,3 +89,18 @@ def test_frozen_tenant_sends_nothing_even_for_listed_cases(monkeypatch):
     with pytest.raises(ConfigError, match="frozen"):
         lin().assert_send_allowed("REG-001")
     Config(profile="uat").assert_send_allowed("REG-001")        # India UAT is not affected
+
+
+def test_merge_mail_only_within_scope():
+    """India Sl 66 re-test (user 21-Dec-2026): merge / demerge only on the named own test jobs."""
+    import json
+    from nexus_agent.nexus.write_guard import decide
+    base = "https://uat.sentinel.unifo.in/api/nexus/v1/emails/{}/{}"
+    scope = {"aaa", "bbb"}
+    assert decide("POST", base.format("aaa", "merge"), {"merge_mail"}, json.dumps({"childIds": ["bbb"]}), merge_scope=scope).allow
+    assert decide("POST", base.format("aaa", "demerge"), {"merge_mail"}, "{}", merge_scope=scope).allow
+    assert not decide("POST", base.format("aaa", "merge"), {"merge_mail"}, json.dumps({"childIds": ["zzz"]}), merge_scope=scope).allow
+    assert not decide("POST", base.format("zzz", "demerge"), {"merge_mail"}, "{}", merge_scope=scope).allow
+    assert not decide("POST", base.format("aaa", "merge"), {"merge_mail"}, json.dumps({"childIds": ["bbb"]})).allow      # no scope = no merge
+    assert not decide("POST", base.format("aaa", "merge"), set(), json.dumps({"childIds": ["bbb"]}), merge_scope=scope).allow
+    assert not decide("DELETE", "https://uat.sentinel.unifo.in/api/nexus/v1/emails/aaa", {"merge_mail"}, merge_scope=scope).allow

@@ -31,7 +31,7 @@ _EMAIL_URL = re.compile(r"\S+@\S+|\bWWW\.\S+|HTTPS?://\S+", re.I)
 _RANGE = re.compile(r"\b\d{3,}\s?-\s?\d{3,}\b(?!-)")                     # 'UNIT 2011-2015' (Japanese 123-4567 is handled first)
 _PIN_PATTERNS = [
     re.compile(r"\b(\d{5}-\d{3})\b"),                                     # Brazil CEP 13213-100
-    re.compile(r"〒?\s?\b(\d{3}-\d{4})\b"),                               # Japan 105-6409
+    re.compile(r"〒?\s?(?<![\d.])\b(\d{3}-\d{4})\b"),                     # Japan 105-6409 (not '9.563-8080', a phone)
     re.compile(r"\b(\d{4}-\d{3})\b"),                                     # Portugal 4800-128
     re.compile(r"\b([A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2})\b(?=[ \t]*(?:$|,|\.|UK\b|UNITED|ENGLAND|GB\b|GREAT))", re.M),   # UK HG1 4DS
     re.compile(r"\b([A-Z]\d[A-Z]\s?\d[A-Z]\d)\b"),                        # Canada K1A 0B1
@@ -91,8 +91,15 @@ def doc_pincodes(text: str) -> list[str]:
     return out
 
 
+_DASHES = str.maketrans({c: "-" for c in "\u2010\u2011\uff0d"})          # true hyphens only; an en dash is a separator
+
+
 def check_pincode(block: str, nexus: str) -> dict:
-    nexus = (nexus or "").strip()
+    nexus = (nexus or "").strip().translate(_DASHES)
+    # rule fix 21-Dec (IPA/5019, 4746): Unicode hyphens ('488\u2010 8501') are hyphens; a lower-case 'l' glued to capitals or digits
+    # in an alphanumeric postal code is the digit 1 ('JlL1W5' = 'J1L 1W5')
+    block = (block or "").translate(_DASHES)
+    folded = re.sub(r"(?<=[A-Z0-9])l|l(?=[A-Z0-9])", "1", block)           # only for the 'printed in the block' test below
     if not (block or "").strip():
         return _row("Postal Code", "", nexus, "NOT_VERIFIABLE", "the party block could not be read from the document")
     pins = doc_pincodes(block)
@@ -100,6 +107,11 @@ def check_pincode(block: str, nexus: str) -> dict:
     pv = _pin(nexus)
     if len(pv) >= 4 and re.search(rf"(?<![\d]){re.escape(pv)}(?![\d])", re.sub(r"[ \t-]", "", clean.upper())):
         return _row("Postal Code", nexus, nexus, "PASS", "printed in the party block on the document")
+    if len(pv) >= 4 and re.search(rf"(?<![\d]){re.escape(pv)}(?![\d])", re.sub(r"[ \t-]", "", _strip_noise(folded)[0].upper())):
+        return _row("Postal Code", nexus, nexus, "PASS", "printed in the party block (look-alike letter l for 1 on the document)")
+    jp = re.fullmatch(r"(\d{3})-(\d{4})", nexus)
+    if jp and re.search(rf"(?<!\d){jp[1]}\s?-", block) and re.search(rf"(?<![\d-]){jp[2]}(?!\d)", block):
+        return _row("Postal Code", nexus, nexus, "PASS", "printed in the party block, split over two lines by the layout")
     if not pins:
         if not nexus:
             return _row("Postal Code", "(no pincode printed)", nexus, "PASS", "the document prints no pincode and Nexus is blank")
@@ -122,6 +134,12 @@ def check_pincode(block: str, nexus: str) -> dict:
            f"Nexus {nexus} is not the pincode printed on the document ({shown})")
     if not hit and any(_pn(nexus).lstrip("0") == _pn(p).lstrip("0") for p in pins):
         why = f"leading zero lost: the document prints {shown}"
+    # rule fix 21-Dec (IPA/5046): a postal code printed right after a P.O. box ('Postfach 501263 · 22712 Hamburg') belongs to
+    # the box; the company's street address has its own (22769): REVIEW, not FAIL
+    box_pin = [p for p in pins if re.search(_PO_BOX.pattern + r"(?:[ \t]*\u00b7[ \t]*|[ \t]+)" + re.escape(p), block, re.I)]
+    if box_pin and nexus:
+        return _row("Postal Code", shown, nexus, "REVIEW", f"the document prints {box_pin[0]} with a P.O. box (the box's postal code); "
+                    f"Nexus {nexus} may be the street address's: check by eye")
     typo = [p for p in pins if re.fullmatch(r"\d{7}", _pn(p)) and re.fullmatch(r"\d{6}", _pn(nexus))
             and any(_pn(p)[:i] + _pn(p)[i + 1:] == _pn(nexus) for i in range(7)) and re.search(r"\bINDIA\b", (block or "").upper())]
     if typo:
@@ -266,7 +284,7 @@ def check_address(doc_address: str, block: str, nexus: str) -> dict:
 _NEXT_PARTY = re.compile(r"^(?:NOTIFY|ALSO\s+NOTIFY|CONSIGNEE|SHIPPER|EXPORTER|IMPORTER|SAME\s+AS\b|FOR\s+DELIVERY|DELIVERY\s+AGENT|"
                          r"SOLD\s+TO|SHIP\s+TO|BILL\s+TO|BUYER|SELLER|PRE-?CARRIAGE|INVOICE|ISSUING|AGENT|CUSTOMER|ATTN)\b", re.I)
 _FORM_LINE = re.compile(r"\b(AIR\s*WAYBILL|NOT\s+NEGOTIABLE|ISSUED\s+BY|ACCOUNT\s+NUMBER|COPIES\s+1|ORIGINALS|BILL\s+OF\s+LADING|"
-                        r"SHIPPER'?S\s+NAME|CONSIGNEE'?S\s+NAME|NAME\s+AND\s+ADDRESS)\b", re.I)
+                        r"SHIPPER'?S\s+NAME|CONSIGNEE'?S\s+NAME|NAME\s+AND\s+ADDRESS|YOUR\s+REF(?:ERENCE)?)\b", re.I)   # 21-Dec IPA/4315: 'Your Reference: AGRO 99461' is not the party
 _STOP_LINE = re.compile(r"\b(UNLESS|IT IS AGREED|AGREED THAT|RECEIVED BY|LEGAL FORM|BANK|IBAN|SWIFT|DATE|INVOICE NO|PAGE \d|"
                         r"ORDER\s+NUMBERS?|OWNER'?S\s+REFERENCE|GOODS|DESCRIPTION|RELEASE\s+TYPE|DELIVERY\s+NOTE|ACCOUNT\s+NO|"
                         r"SUPPLIER\s+NUMBER|HS\s+CODE|CARTONS|INV\s+VALUE|PLACE\s+OF\s+SUPPLY|PORT\s+OF|PLANT:|DV-AREA|"
@@ -299,11 +317,15 @@ def locate_block(lines: list[str], nexus_name: str) -> tuple[list[str], float]:
                     sc2 = sum(_tok_match(w, _core(both), _pn(both)) for w in want) / len(want)
                     if sc2 > sc:
                         sc, above = sc2, mm.group(0)
-            if best is None or sc > best[0] + 1e-9:
-                best = (sc, i, col, cell, above)
+            # rule fix 21-Dec (IPA/5012): equal scores ('soplar s.a.' vs 'Soplar (India) Pvt. Ltd.') go to the cell holding more
+            # of the Nexus words including the legal form, so a sister company printed first is not taken
+            sec = 1.0 if len(_pn(nexus_name)) >= 6 and _pn(cell).startswith(_pn(nexus_name)) else 0.0
+            if best is None or sc > best[0] + 1e-9 or (abs(sc - best[0]) <= 1e-9 and sec > best[5] + 1e-9
+                                                                  and re.search(r"\(\s*[A-Z][A-Za-z ]{2,}\)", best[3]) and "(" not in (nexus_name or "")):
+                best = (sc, i, col, cell, above, sec)
     if not best or best[0] < 0.6:
         return [], best[0] if best else 0.0
-    sc, i, col, cell, above = best
+    sc, i, col, cell, above, _ = best
     # the name ends after its last word; the rest of the cell is address ('Schunk GmbH · Roßtrappenstraße 62 · D-06502 Thale')
     words = cell.split()
     cut = len(words)
@@ -326,6 +348,9 @@ def locate_block(lines: list[str], nexus_name: str) -> tuple[list[str], float]:
         seg = nl[max(col - 2, 0):].strip().split("   ")[0].strip() if len(nl) > col else ""
         if col and len(nl) > col and nl[col - 1:col].strip() and nl[:col].strip():
             break                                                   # text runs into the column from the left: another box
+        left = nl[:col].strip() if col else ""
+        if left and seg.startswith(":") and _NEXT_PARTY.match(left):
+            break                                                   # rule fix 21-Dec (IPA/3988): 'Shipper : SMET ...' is the next labelled field
         if not seg:
             gap += 1
             if gap > 1 or not addr:

@@ -400,6 +400,98 @@ def annotate(rows: list[dict], nn: dict[str, str], *, doc_key: str, nexus_key: s
     return n
 
 
+MAX_DROP_SHOTS = 10                                              # Rule A screenshots per document
+
+
+def _shot_field(frame, f: str, shot, folder: Path, prefix: str):
+    frame.evaluate(_SCROLL_JS, 0)
+    for _ in range(30):
+        if frame.evaluate(_MARK_JS, f) or frame.evaluate(_SCROLL_JS, 1) != 1:
+            break
+        frame.page.wait_for_timeout(300)
+    frame.page.wait_for_timeout(400)
+    p = folder / f"{prefix}_hitl_{re.sub(r'[^A-Za-z0-9]+', '_', f)[:50]}.png"
+    shot(p)
+    return str(p)
+
+
+def lower_passed(rows: list[dict]) -> int:
+    """Rule B (step 2, 24-Dec-2026): a FAIL whose Nexus value Nanonets classifies 'Passed' (Nanonets and Nexus both match the
+    document / are printed on the page) becomes REVIEW: the checker read the wrong box. Never PASS (the golden set has a real bug
+    with 'Passed'), and never when Nexus shows nothing. Returns rows changed."""
+    n = 0
+    for r in rows:
+        if r.get("result") == "FAIL" and r.get("defect_class") == "Passed" and " ".join(str(r.get("shown_in_nexus", "")).split()):
+            r["result_v1"] = r.get("result_v1") or "FAIL"
+            r["result"] = "REVIEW"
+            r["note"] = (r.get("note") or "") + " [nanonets: FAIL -> REVIEW; Nanonets and Nexus agree and the value is on the document]"
+            n += 1
+    return n
+
+
+_CODE_LABELS = re.compile(r"^(from|to|carrier code|.*\bunit)$", re.I)       # codes / units: Nanonets gives names or the number
+
+
+def comparable(label: str, field: str, nn_field: str, nn_value: str | None) -> bool:
+    """Is this Nanonets field a fair third source for this Nexus field? Not for codes vs names (FRA vs FRANKFURT), unit fields,
+    a Segment 2+ field matched to an unsegmented Nanonets field (PortofLoading), or a date Nanonets gives as the day only."""
+    if _CODE_LABELS.match(label.strip()):
+        return False
+    m = re.search(r"segment\s*(\d+)", field or "", re.I)
+    if m and m.group(1) not in (nn_field or ""):       # a leg field vs an unsegmented Nanonets field: only leg 1's departure is the same
+        if not (m.group(1) == "1" and re.search(r"polname|departure", label, re.I)):
+            return False
+    if re.search(r"date", label, re.I) and len(re.sub(r"\D", "", nn_value or "")) < 6:
+        return False
+    return True
+
+
+def annotate_all(rows: list[dict], nn: dict[str, str], page_text: str | None = None, frame=None, shot=None,
+                 folder: Path | None = None, prefix: str = "") -> dict:
+    """Step 2 (user go 24-Dec-2026): the Nanonets value of EVERY field read on this HITL visit, not only the flagged ones.
+    Adds nanonets_field / nanonets_value / nanonets_agree to unflagged rows. Rule A: the bill was not read (INFO / NOT_VERIFIABLE),
+    Nexus is blank, and Nanonets has a value that is printed on the document -> REVIEW, 'Nexus issue' (Nexus dropped the value).
+    Pairs that are not comparable (codes vs names, units, Segment 2+ vs an unsegmented field, day-only dates) get 'n/a'. Returns counts."""
+    c = {"compared": 0, "agree": 0, "differ": 0, "dropped": 0}
+    if not nn:
+        return c
+    shots = 0
+    for r in rows:
+        if r.get("result") in ("FAIL", "REVIEW") or r.get("defect_class"):
+            continue
+        label = (r.get("label") or str(r.get("field", "")).split("·")[-1]).strip()
+        f, v = find_value(nn, r.get("section", ""), label)
+        if f is None:
+            continue
+        nexus = " ".join(str(r.get("shown_in_nexus", "")).split())
+        r["nanonets_field"], r["nanonets_value"] = f, v or ""
+        if not comparable(label, r.get("field", ""), f, v):
+            r["nanonets_agree"] = "n/a"
+            continue
+        c["compared"] += 1
+        agree = same(v, nexus) or (ABSENT.match(v or "") is not None and not nexus)
+        r["nanonets_agree"] = "yes" if agree else "no"
+        c["agree" if agree else "differ"] += 1
+        if agree:
+            continue
+        podel = re.search(r"place\s*of\s*delivery|final\s*destination|^place$", label, re.I) or \
+            re.search(r"placeofdelivery|finaldestination", key(f))       # blank PoDel / Final Destination is accepted (project rule)
+        if r.get("result") in ("INFO", "NOT_VERIFIABLE") and not nexus and not podel and not ABSENT.match(v or "") and on_page(v, page_text):
+            r["result_v1"], r["result"] = r["result"], "REVIEW"
+            r["defect_class"] = "Nexus issue"
+            r["hitl_status"] = "Investigate: Nexus is blank, Nanonets has the value printed on the document"
+            r["note"] = (r.get("note") or "") + (f" [nanonets: {r['result_v1']} -> REVIEW; Nexus is blank, Nanonets {f}='{str(v)[:60]}' "
+                                                 "is printed on the document -> Development team (Nexus) dropped it?]")
+            c["dropped"] += 1
+            if frame is not None and shot is not None and folder is not None and shots < MAX_DROP_SHOTS:
+                try:
+                    r["hitl_shot"] = _shot_field(frame, f, shot, folder, prefix)
+                    shots += 1
+                except Exception as exc:
+                    log.warning("HITL screenshot of %s failed: %s", f, str(exc).splitlines()[0][:120])
+    return c
+
+
 def note_text(r: dict) -> str:
     if not r.get("defect_class"):
         return ""
@@ -409,7 +501,7 @@ def note_text(r: dict) -> str:
 
 
 def check(ui, rows: list[dict], folder: Path, prefix: str, doc_type: str, enabled: bool = True, page_text: str | None = None,
-          bill_no: str | None = None) -> dict:
+          bill_no: str | None = None, all_fields: bool = True) -> dict:
     """Regression step, called right after field_shots.capture() while the viewer shows this Master / House.
     Spec 13-Dec / 16-Dec: Document vs Nexus first; only when a field is FAIL / REVIEW is 'Verify (HITL)' clicked (once per
     document). The header Fields and the line-item tables are read, and the page is checked to be the same bill (bill_no)
@@ -419,7 +511,7 @@ def check(ui, rows: list[dict], folder: Path, prefix: str, doc_type: str, enable
         out["reason"] = "not a Master / House document" if enabled else "switched off (validation.nanonets_hitl)"
         return out
     todo = [r for r in rows if r.get("result") in ("FAIL", "REVIEW")]
-    if not todo:
+    if not todo and not all_fields:                     # step 2 (24-Dec): with all_fields the HITL page is read for every Master / House
         out["reason"] = "no mismatch"
         return out
     page = ui.page
@@ -455,6 +547,9 @@ def check(ui, rows: list[dict], folder: Path, prefix: str, doc_type: str, enable
                                      frame=frame, shot=ui.screenshot, folder=folder, prefix=prefix, page_text=page_text)
         for r in todo:
             r["note"] = (r.get("note") or "") + note_text(r)
+        out["lowered"] = lower_passed(todo)
+        if all_fields:
+            out["all_fields"] = annotate_all(rows, nn, page_text, frame=frame, shot=ui.screenshot, folder=folder, prefix=prefix)
         out["status"] = "done"
     except Exception as exc:                                        # evidence must never break a check
         log.warning("Nanonets HITL check failed: %s", str(exc).splitlines()[0][:160])

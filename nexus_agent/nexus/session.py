@@ -40,12 +40,12 @@ def org_from_cookies(cookies: list[dict]) -> str:
 
 class NexusSession:
     def __init__(self, cfg: Config, headless: bool = True, allow_writes: frozenset[str] | set[str] = frozenset(),
-                 push_scope: frozenset[str] | set[str] = frozenset()):
+                 push_scope: frozenset[str] | set[str] = frozenset(), merge_scope: frozenset[str] | set[str] = frozenset()):
         """allow_writes: commanded writes this session may make (write_guard.COMMANDED_WRITES), e.g. {"delete_job"} for `./nx delete`
         only. Everything else that is not a read is blocked in the browser."""
         self.cfg = cfg
         self.headless = headless
-        self.guard = WriteGuard(allow=frozenset(allow_writes), push_scope=frozenset(push_scope))
+        self.guard = WriteGuard(allow=frozenset(allow_writes), push_scope=frozenset(push_scope), merge_scope=frozenset(merge_scope))
         self.sel = cfg.selectors["login"]
         self.state_file = cfg.path(cfg.settings["nexus"]["session_file"])
         self._pw = self.browser = self.context = None

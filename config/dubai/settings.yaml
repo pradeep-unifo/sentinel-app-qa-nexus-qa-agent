@@ -201,6 +201,7 @@ testsuite:                          # Dubai (LAE): 16 sets from the Dubai office
   extra_cases:                      # individual reply-mail scenarios, one email per document in file-name order (03 Dec 2026)
     - {id: DXB-108, scenario: 'Individual mapping + reply mails: Master -> House -> Invoice -> Packing List', docs: 'MAWB, HAWB, Invoice, Packing List (one email each)', sample_ref: 176-63833486}
     - {id: DXB-113, scenario: 'Individual mapping + reply mails: Master -> House -> Manifest', docs: 'MAWB, HAWB, Manifest (one email each)', sample_ref: 176-31528081}
+    - {id: RT-D08, mode: email, scenario: 'Dubai PROD Sl 8 re-test on Dubai UAT (user 23-Dec): Air HAWB AGDXBN3091 alone (MAWB 176-33145722, YEALINK to AVIENTEK FZCO, as Dubai PROD IPA/927); when the document is (re)classified as a House, House Number must be AGDXBN3091 and Master Number 176-33145722', docs: 'HAWB only (as received)', sample_ref: AGDXBN3091}
   sample_ref_overrides: {}
   samples_dir: samples/dubai
   case_interval_seconds: 30
