@@ -13,3 +13,6 @@ runs/
 
 # Auto-forwarding Pre-alerts LIN India Tenant copy (customer data) - never commit
 Auto-forwarding_Pre-alerts_LIN_India_Tenant/
+
+# Personal Claude Code permissions (not shared)
+.claude/settings.local.json

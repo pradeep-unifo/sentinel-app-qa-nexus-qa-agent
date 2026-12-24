@@ -92,6 +92,8 @@ def parse_args(argv=None):
     p.add_argument("--cases", default="", help="comma list, e.g. A-01,B-03 (default: all positive cases; the negative ones, e.g. A-02, must be named)")
     p.add_argument("--mot", default="SEA", help="SEA (default) or AIR: the job, PDF and Job Report set to use (AIR reads air/Phase5_AIR_job.json)")
     p.add_argument("--pdf", default="", help="default: the profile's PDF")
+    p.add_argument("--shipment-id", default="", help="Shipment ID to put in the Job Reports (default: the profile's; set it for a tenant other than LIN)")
+    p.add_argument("--consol-id", default="", help="Consol ID to put in the Job Reports (default: the profile's)")
     p.add_argument("--reports", default="", help="folder with the case Job Reports (default: the profile's folder; built from jr_phase5_cases.py when missing)")
     p.add_argument("--allow-existing", action="store_true", help="send the PDF even if a pre-alert of it already exists (needed for the first case when one is there)")
     p.add_argument("--delete", action="store_true", help="after each case delete the pre-alert THAT case created (guarded: jr_phase5_delete.may_delete; prod_lin and uat only), then go on; stops if a delete fails")
@@ -116,6 +118,10 @@ def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     a = parse_args(argv)
     prof = cases.get_profile(a.mot)
+    if a.shipment_id or a.consol_id:
+        prof["shipment_id"] = a.shipment_id or prof["shipment_id"]
+        prof["consol_id"] = a.consol_id or prof["consol_id"]
+        prof["reports"] = prof["reports"].parent / f"{prof['reports'].name}_{a.env}"      # keep the LIN reports untouched
     chosen = select(a.cases, prof)
     pdf = Path(a.pdf or prof["pdf"]).expanduser().resolve()
     reports = Path(a.reports or prof["reports"]).expanduser().resolve()

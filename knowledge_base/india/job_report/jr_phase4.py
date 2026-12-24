@@ -16,6 +16,7 @@ Exit code: 0 PASS, 1 FAIL / REVIEW / NOT FOUND, 2 could not run or BLOCKED.
 """
 from __future__ import annotations
 
+import os
 import argparse
 import json
 import logging
@@ -34,7 +35,7 @@ import jr_rules  # noqa: E402
 
 DEFAULT_PDF = p2.SAMPLE_DIR / "doc10926720261113153240.pdf"      # the sample set's pre-alert: 1 Master, 6 Houses (scanned PDF)
 PREALERT_TO = "uat.prealert.nexus@unifo.in"          # the mailbox the tester named for the Job Report sample set (the regression agent uses test.prealert.nexus@unifo.in)
-SUBJECT_TEMPLATE = "Job Report automation | Pre-Alert {ref} | CONSOLIDATED"
+SUBJECT_TEMPLATE = os.environ.get("JR_P4_SUBJECT") or "Job Report automation | Pre-Alert {ref} | CONSOLIDATED"     # JR_P4_SUBJECT: test another subject, {ref} stays in it
 GATE_HOURS = 24
 WAIT_FIRST_SECONDS = 90
 POLL_SECONDS = 45
@@ -240,6 +241,46 @@ def build_prealert(pdf: Path, to: str, subject: str, ref: str, org: str):
     return m
 
 
+FOLLOWUP_JS = r"""(ref) => [...document.querySelectorAll('tr')].map(e => (e.innerText || '').replace(/\s+/g, ' ').trim()).filter(t => t.includes(ref) && /IPA\//.test(t))"""
+
+
+def others_followup(page, ref: str) -> str:
+    """Read-only. When the PDF mail never became a pre-alert, Nexus has usually filed it in the Others tab as 'Follow up of IPA/X' (a pre-alert
+    with the same documents already exists). Returns a sentence saying so, or '' when nothing is found there."""
+    try:
+        page.goto(p1.BASE_URL + p1.HOME_PATH, wait_until="domcontentloaded", timeout=60000)
+        page.locator("span.truncate").first.wait_for(state="visible", timeout=60000)
+        p1._click_when_ready(page, page.get_by_text("Others (", exact=False).first)
+        page.wait_for_timeout(3000)
+        box = page.get_by_placeholder("Search").first
+        p1._click_when_ready(page, page.get_by_text("ID", exact=True).first)
+        p1._click_when_ready(page, page.get_by_text("Email Subject", exact=True).first)
+        box.fill(ref)
+        page.wait_for_timeout(4000)
+        hits = page.evaluate(FOLLOWUP_JS, ref)
+        box.fill("")
+    except Exception as exc:
+        log.warning("could not look in the Others tab: %s", type(exc).__name__)
+        return ""
+    for t in hits:
+        m = re.search(r"(IPA/\d+/\d{4}-\d{2}).*?Follow up of (IPA/\d+/\d{4}-\d{2})", t)
+        if m:
+            return f"it is in the Others tab as {m.group(1)}, filed as a 'Follow up of {m.group(2)}': a pre-alert with the same documents already exists, so Nexus does not create a new one"
+    return f"it is in the Others tab ({len(hits)} row(s)) but not as a follow-up" if hits else ""
+
+
+def with_retry(fn, tries: int = 3, pause: int = 20):
+    """UAT's list sometimes does not load (a 30 s timeout): try again a few times before giving up."""
+    for n in range(1, tries + 1):
+        try:
+            return fn()
+        except Exception as exc:
+            if n == tries:
+                raise
+            log.warning("  the list did not load (%s): trying again in %ds (%d of %d)", type(exc).__name__, pause, n, tries)
+            time.sleep(pause)
+
+
 def new_page(pw, root: Path, headless: bool):
     browser = pw.chromium.launch(headless=headless)
     ctx = browser.new_context(storage_state=str(root / p1.SESSION_FILE), viewport={"width": 1800, "height": 1000})
@@ -370,12 +411,13 @@ def _run(a, out_dir: Path, rec: dict) -> int:
                 log.info("Look %d: %d pre-alert(s) listed, %s", looks, len(cands), f"{hit[0]['ipa']} at {prog}%" if hit else "ours not there yet")
                 if hit and (prog == 100 or time.monotonic() >= deadline):
                     pick = hit[0]
+                    rec["prealert"] = {k: pick[k] for k in ("ipa", "subject", "sender", "received", "mot", "text")}      # kept even if a later step crashes, so it can be deleted
                     page.screenshot(path=str(out_dir / "prealerts_list.png"))
                     if a.settle_wait > 0:
                         log.info("  pre-alert %s is on the screen: waiting %ds before the job numbers are read", pick["ipa"], a.settle_wait)
                         time.sleep(a.settle_wait)
-                        p2.list_prealerts(page)
-                    records = read_records(page, pick, out_dir)
+                        with_retry(lambda: p2.list_prealerts(page))
+                    records = with_retry(lambda: (p2.list_prealerts(page), read_records(page, pick, out_dir))[1]) if a.settle_wait > 0 else read_records(page, pick, out_dir)
                     break
             finally:
                 browser.close()
@@ -391,13 +433,19 @@ def _run(a, out_dir: Path, rec: dict) -> int:
                 time.sleep(SETTLE_SECONDS)
                 browser, page = new_page(pw, root, not a.headed)
                 try:
-                    p2.list_prealerts(page)
-                    records = read_records(page, pick, out_dir)
+                    records = with_retry(lambda: (p2.list_prealerts(page), read_records(page, pick, out_dir))[1])
                 finally:
                     browser.close()
     rec["looks"] = looks
     if pick is None:
-        rec["status"], rec["reason"] = "NOT FOUND", f"no pre-alert for {ref} appeared in the Pre-Alerts tab within {a.max_wait} minutes (it may be in the Others tab: check the mailbox and the Org line)"
+        note = ""
+        with sync_playwright() as pw:
+            browser, page = new_page(pw, root, True)
+            try:
+                note = others_followup(page, ref)
+            finally:
+                browser.close()
+        rec["status"], rec["reason"] = "NOT FOUND", f"no pre-alert for {ref} appeared in the Pre-Alerts tab within {a.max_wait} minutes; " + (note or "check the Others tab, the mailbox and the Org line")
         log.info("RESULT: NOT FOUND - %s", rec["reason"])
         return 1
     rec["prealert"] = {k: pick[k] for k in ("ipa", "subject", "sender", "received", "mot", "text")}

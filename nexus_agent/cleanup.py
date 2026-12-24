@@ -95,7 +95,7 @@ def _open_menu(ui: UatPages, cell) -> bool:
     if not box:
         return False
     vw = pg.viewport_size["width"]
-    for dx in (48, 30, 66, 84):                                # the three dots sit at the right end of the row; the exact x differs a little per tab
+    for dx in (30, 48, 66, 84):                                # the three dots sit at the right end of the row; the exact x differs a little per tab
         pg.mouse.click(vw - dx, box["y"] + box["height"] / 2)
         pg.wait_for_timeout(700)
         if pg.get_by_text("View Email", exact=True).count():
@@ -204,7 +204,7 @@ def search_terms(ui: UatPages, terms: list[tuple[str, str]]) -> list[dict]:
     pg = ui.page
     out: list[dict] = []
     for mode in dict.fromkeys(m for m, _ in terms):
-        ui.open_list()
+        ui.open_list(); clear_filters(ui)
         if mode != "ID":                                          # 'ID' is the list's default filter
             _click_when_ready(pg, pg.get_by_text("ID", exact=True).first)
             _click_when_ready(pg, pg.get_by_text(mode, exact=True).first)
@@ -252,7 +252,7 @@ def plan_cases(ui: UatPages, cfg: Config, case_ids: list[str], extra_bills: list
     Returns {case: {own, own_tabs, review, bills, excluded}}."""
     per = {c: {"own": [], "own_tabs": set(), "review": [], "bills": set(extra_bills) | set(known_bills(cfg, c)), "text": sample_text(cfg, c)} for c in case_ids}
     for tab in ("Pre-Alerts", "Others"):
-        ui.open_list()
+        ui.open_list(); clear_filters(ui)
         if tab == "Others":
             ui.page.get_by_text("Others (", exact=False).first.click(); ui.page.wait_for_timeout(3500)
         for case_id, p in per.items():
@@ -296,11 +296,22 @@ def _id_filter(ui: UatPages, ipa: str, on: bool) -> None:
     ui.page.wait_for_timeout(2500 if on else 1500)
 
 
+def clear_filters(ui: UatPages) -> None:
+    """A filter chip left on by an earlier ID search (e.g. 'Job ID: IPA/3483/2026-27') survives a reload and makes the list show one row only:
+    click 'Clear all filters' when it is there (found 23 Dec 2026)."""
+    try:
+        btn = ui.page.get_by_text("Clear all filters", exact=False)
+        if btn.count():
+            btn.first.click(); ui.page.wait_for_timeout(3000)
+    except Exception:
+        pass
+
+
 def delete_ipa(ui: UatPages, ipa: str, evidence: Path, dry_run: bool = False) -> list[dict]:
     """Deletes ONE pre-alert named by its IPA id (an approved row that is not the agent's own). The 'Delete job' dialog must name this IPA, else Cancel.
     The row is looked for on the loaded list first, then with the list's ID search (old rows are not loaded)."""
     for tab in ("Pre-Alerts", "Others"):
-        ui.open_list()
+        ui.open_list(); clear_filters(ui)
         if tab == "Others":
             ui.page.get_by_text("Others (", exact=False).first.click(); ui.page.wait_for_timeout(3500)
         ui.page.mouse.move(5, 5)
@@ -337,9 +348,9 @@ def delete_ipa(ui: UatPages, ipa: str, evidence: Path, dry_run: bool = False) ->
                     if not ui.page.get_by_text(ipa, exact=True).count():
                         gone = True; break
                 _id_filter(ui, ipa, False)
-                ui.open_list()                                  # reload without the filter
+                ui.open_list(); clear_filters(ui)                                  # reload without the filter
             else:
-                ui.open_list()
+                ui.open_list(); clear_filters(ui)
                 if tab == "Others":
                     ui.page.get_by_text("Others (", exact=False).first.click(); ui.page.wait_for_timeout(3500)
                 gone = not ui.page.get_by_text(ipa, exact=True).count()
@@ -365,7 +376,7 @@ def delete_case(ui: UatPages, case_id: str, evidence: Path, dry_run: bool, exclu
         rows = None                                            # rows read after the previous delete (same page): no reload needed
         for attempt in range(30):                              # the list re-renders after each delete: look again, take the first row
             if rows is None:
-                ui.open_list()
+                ui.open_list(); clear_filters(ui)
                 if tab == "Others":
                     ui.page.get_by_text("Others (", exact=False).first.click()
                     ui.page.wait_for_timeout(3500)
@@ -388,7 +399,7 @@ def delete_case(ui: UatPages, case_id: str, evidence: Path, dry_run: bool, exclu
                     raise RuntimeError("the row menu has no Delete option")
                 menu.last.click()
                 how = _confirm(ui, evidence / f"{datetime.now():%H%M%S}_{(r['ipa'] or 'row').replace('/', '-')}_confirm_dialog.png", r['ipa'], case_id)
-                ui.open_list()
+                ui.open_list(); clear_filters(ui)
                 if tab == "Others":
                     ui.page.get_by_text("Others (", exact=False).first.click(); ui.page.wait_for_timeout(3500)
                 left = _rows(ui, case_id)

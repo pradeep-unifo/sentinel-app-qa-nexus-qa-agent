@@ -24,7 +24,7 @@ SUBJECT_PREFIX = "job report automation | pre-alert "
 BLOCKED_WORDS = ("don't delete", "dont delete", "do not delete", "reg-", "jrt-", "rt-", "regression")
 
 
-def may_delete(env: str, ipa: str, expected_ipa: str, subject: str, received: datetime | None, not_before: datetime, protected=()) -> tuple[bool, str]:
+def may_delete(env: str, ipa: str, expected_ipa: str, subject: str, received: datetime | None, not_before: datetime, protected=(), extra_prefixes=(), allow_words=()) -> tuple[bool, str]:
     """(ok, why not). Pure: the guard every delete must pass."""
     if env not in ALLOWED_ENVS:
         return False, f"deleting is not allowed on '{env}' (only {', '.join(ALLOWED_ENVS)})"
@@ -33,16 +33,16 @@ def may_delete(env: str, ipa: str, expected_ipa: str, subject: str, received: da
     if ipa in set(protected):
         return False, f"{ipa} is protected"
     s = " ".join((subject or "").split()).lower()
-    if not s.startswith(SUBJECT_PREFIX):
+    if not s.startswith((SUBJECT_PREFIX, *[x.lower() for x in extra_prefixes])):
         return False, "the subject is not a 'Job Report automation | Pre-Alert ...' subject"
-    if any(w in s for w in BLOCKED_WORDS):
+    if any(w in s for w in BLOCKED_WORDS if w not in allow_words):
         return False, "the subject carries a don't-delete / regression marker"
     if received is None or received < not_before:
         return False, "the row was received before this case's PDF mail"
     return True, ""
 
 
-def _open_menu(page, cell) -> bool:
+def _open_menu(page, cell, offsets=(48, 30, 66, 84)) -> bool:
     try:
         cell.scroll_into_view_if_needed(timeout=5000)
         page.wait_for_timeout(500)
@@ -52,7 +52,7 @@ def _open_menu(page, cell) -> bool:
     if not box:
         return False
     vw = page.viewport_size["width"]
-    for dx in (48, 30, 66, 84):                                # the three dots sit at the right end of the row
+    for dx in offsets:                                # the three dots sit at the right end of the row
         page.mouse.click(vw - dx, box["y"] + box["height"] / 2)
         page.wait_for_timeout(700)
         if page.get_by_text("View Email", exact=True).count():
@@ -61,11 +61,14 @@ def _open_menu(page, cell) -> bool:
     return False
 
 
-def delete_prealert(page, env: str, ipa: str, expected_ipa: str, not_before: datetime, evidence: Path, protected=(), dry_run: bool = False) -> dict:
+def delete_prealert(page, env: str, ipa: str, expected_ipa: str, not_before: datetime, evidence: Path, protected=(), dry_run: bool = False, tab: str = "Pre-Alerts", extra_prefixes=(), allow_words=()) -> dict:
     """Opens the list, finds `ipa` with the ID search, checks may_delete(), then deletes it. dry_run: stops after opening the menu and seeing the Delete option."""
     rec = {"ipa": ipa, "result": "", "subject": ""}
     evidence.mkdir(parents=True, exist_ok=True)
     p2.list_prealerts(page)
+    if tab != "Pre-Alerts":                                     # e.g. "Others": a PDF mail Nexus filed as a follow-up of an existing pre-alert
+        p1._click_when_ready(page, page.get_by_text(f"{tab} (", exact=False).first)
+        page.wait_for_timeout(3000)
     box = page.get_by_placeholder("Search").first
     box.fill(ipa)
     page.wait_for_timeout(4000)
@@ -79,14 +82,14 @@ def delete_prealert(page, env: str, ipa: str, expected_ipa: str, not_before: dat
         rec["result"] = "NOT FOUND: the row is not listed (already deleted?)"
         return rec
     rec["subject"] = row.subject
-    ok, why = may_delete(env, row.ipa, expected_ipa, row.subject, row.received or p1.parse_received(row.received_text), not_before, protected)
+    ok, why = may_delete(env, row.ipa, expected_ipa, row.subject, row.received or p1.parse_received(row.received_text), not_before, protected, extra_prefixes, allow_words)
     if not ok:
         rec["result"] = f"REFUSED: {why}"
         return rec
     cell = page.get_by_text(ipa, exact=True).first
     page.screenshot(path=str(evidence / f"{datetime.now():%H%M%S}_{ipa.replace('/', '-')}_before_delete.png"))
     try:
-        if not _open_menu(page, cell):
+        if not _open_menu(page, cell, (30, 20, 12) if tab != "Pre-Alerts" else (48, 30, 66, 84)):
             raise RuntimeError("could not open the row menu")
         menu = page.get_by_text("Delete", exact=True)
         if not menu.count():

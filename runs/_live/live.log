@@ -89067,3 +89067,795 @@ Call log:
 15:52:14  Nothing has been added to the bug sheet. Review them with:  ./nx bugs
 15:52:15  HTML run report: /home/unifo/Downloads/nexus_agent/runs/_reports/runreport_20261218.html   (opened once at the end of the run by ./nx runreport)
 ===== finished =====
+
+===== preflight SEA-REG-006 SEA-REG-004 · started 2026-12-23 13:14:14 =====
+13:14:14  live page: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_live/index.html
+13:14:14  INFO session: Reusing saved Nexus session /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/nexus_session.json
+13:14:14  INFO session: Write guard on
+13:14:26  INFO cleanup: Bill No search HTHC26072463 in Pre-Alerts: 1 row(s) ['IPA/3610/2026-27']
+13:14:29  INFO cleanup: Bill No search HTHC26072463 in Others: 0 row(s) []
+13:14:32  INFO cleanup: Bill No search SITTAGBO667780 in Pre-Alerts: 1 row(s) ['IPA/3610/2026-27']
+13:14:35  INFO cleanup: Bill No search SITTAGBO667780 in Others: 0 row(s) []
+13:14:50  INFO cleanup: ID search IPA/2767/2026-27 in Pre-Alerts: 0 row(s) []
+13:14:53  INFO cleanup: ID search IPA/2767/2026-27 in Others: 0 row(s) []
+13:14:56  INFO cleanup: ID search IPA/2707/2026-27 in Pre-Alerts: 0 row(s) []
+13:14:59  INFO cleanup: ID search IPA/2707/2026-27 in Others: 0 row(s) []
+13:15:03  INFO cleanup: ID search IPA/2587/2026-27 in Pre-Alerts: 0 row(s) []
+13:15:06  INFO cleanup: ID search IPA/2587/2026-27 in Others: 0 row(s) []
+13:15:09  INFO cleanup: ID search IPA/2528/2026-27 in Pre-Alerts: 0 row(s) []
+13:15:12  INFO cleanup: ID search IPA/2528/2026-27 in Others: 0 row(s) []
+13:15:27  INFO cleanup: Email Subject search FJ-0018972 in Pre-Alerts: 1 row(s) ['IPA/3610/2026-27']
+13:15:31  INFO cleanup: Email Subject search FJ-0018972 in Others: 0 row(s) []
+13:15:35  SEA-REG-006: BLOCKED - 1 row(s) of this sample exist in Nexus (searched HTHC26072463, SITTAGBO667780, IPA/2767/2026-27, IPA/2707/2026-27, IPA/2587/2026-27, IPA/2528/2026-27, FJ-0018972); NOT sent. Confirm manually which to delete:
+13:15:35      Pre-Alerts IPA/3610/2026-27   subject: SEA-REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0018972 | CONSOLIDATED (HOUSE+INVOICE+DEBIT NOTE)
+13:15:35                 from: vigneshwaran.s@unifo.in   received: 15-12-2026 05:08:22 PM   matched: HTHC26072463, SITTAGBO667780, FJ-0018972   (the agent's own row: ./nx delete SEA-REG-006)
+13:15:46  INFO cleanup: Bill No search 274099774 in Pre-Alerts: 1 row(s) ['IPA/3608/2026-27']
+13:15:49  INFO cleanup: Bill No search 274099774 in Others: 0 row(s) []
+13:16:02  INFO cleanup: ID search IPA/2765/2026-27 in Pre-Alerts: 0 row(s) []
+13:16:05  INFO cleanup: ID search IPA/2765/2026-27 in Others: 0 row(s) []
+13:16:09  INFO cleanup: ID search IPA/2718/2026-27 in Pre-Alerts: 0 row(s) []
+13:16:12  INFO cleanup: ID search IPA/2718/2026-27 in Others: 0 row(s) []
+13:16:15  INFO cleanup: ID search IPA/2526/2026-27 in Pre-Alerts: 0 row(s) []
+13:16:18  INFO cleanup: ID search IPA/2526/2026-27 in Others: 0 row(s) []
+13:16:21  INFO cleanup: ID search IPA/2450/2026-27 in Pre-Alerts: 0 row(s) []
+13:16:25  INFO cleanup: ID search IPA/2450/2026-27 in Others: 0 row(s) []
+13:16:38  INFO cleanup: Email Subject search FJ-0001090 in Pre-Alerts: 1 row(s) ['IPA/3608/2026-27']
+13:16:42  INFO cleanup: Email Subject search FJ-0001090 in Others: 0 row(s) []
+13:16:46  SEA-REG-004: BLOCKED - 1 row(s) of this sample exist in Nexus (searched 274099774, IPA/2765/2026-27, IPA/2718/2026-27, IPA/2526/2026-27, IPA/2450/2026-27, FJ-0001090); NOT sent. Confirm manually which to delete:
+13:16:46      Pre-Alerts IPA/3608/2026-27   subject: SEA-REG-004 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001090 | CONSOLIDATED (MASTER+HOUSE)
+13:16:46                 from: vigneshwaran.s@unifo.in   received: 15-12-2026 04:50:49 PM   matched: 274099774, FJ-0001090   (the agent's own row: ./nx delete SEA-REG-004)
+===== finished =====
+
+===== preflight SEA-REG-006 SEA-REG-004 · started 2026-12-23 13:28:28 =====
+13:28:28  live page: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_live/index.html
+13:28:29  INFO session: Reusing saved Nexus session /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/nexus_session.json
+13:28:29  INFO session: Write guard on
+13:28:40  INFO cleanup: Bill No search HTHC26072463 in Pre-Alerts: 0 row(s) []
+13:28:43  INFO cleanup: Bill No search HTHC26072463 in Others: 0 row(s) []
+13:28:46  INFO cleanup: Bill No search SITTAGBO667780 in Pre-Alerts: 0 row(s) []
+13:28:49  INFO cleanup: Bill No search SITTAGBO667780 in Others: 0 row(s) []
+13:29:59  WARNING uat: the email list did not finish loading
+13:30:03  INFO cleanup: ID search IPA/2767/2026-27 in Pre-Alerts: 0 row(s) []
+13:30:06  INFO cleanup: ID search IPA/2767/2026-27 in Others: 0 row(s) []
+13:30:09  INFO cleanup: ID search IPA/2707/2026-27 in Pre-Alerts: 0 row(s) []
+13:30:13  INFO cleanup: ID search IPA/2707/2026-27 in Others: 0 row(s) []
+13:30:16  INFO cleanup: ID search IPA/2587/2026-27 in Pre-Alerts: 0 row(s) []
+13:30:19  INFO cleanup: ID search IPA/2587/2026-27 in Others: 0 row(s) []
+13:30:22  INFO cleanup: ID search IPA/2528/2026-27 in Pre-Alerts: 0 row(s) []
+13:30:25  INFO cleanup: ID search IPA/2528/2026-27 in Others: 0 row(s) []
+13:30:38  INFO cleanup: Email Subject search FJ-0018972 in Pre-Alerts: 0 row(s) []
+13:30:41  INFO cleanup: Email Subject search FJ-0018972 in Others: 0 row(s) []
+13:30:45  SEA-REG-006: CLEAR - not in Nexus (searched HTHC26072463, SITTAGBO667780, IPA/2767/2026-27, IPA/2707/2026-27, IPA/2587/2026-27, IPA/2528/2026-27, FJ-0018972); it can be sent.
+13:30:56  INFO cleanup: Bill No search 274099774 in Pre-Alerts: 0 row(s) []
+13:31:00  INFO cleanup: Bill No search 274099774 in Others: 0 row(s) []
+13:31:12  INFO cleanup: ID search IPA/2765/2026-27 in Pre-Alerts: 0 row(s) []
+13:31:15  INFO cleanup: ID search IPA/2765/2026-27 in Others: 0 row(s) []
+13:31:18  INFO cleanup: ID search IPA/2718/2026-27 in Pre-Alerts: 0 row(s) []
+13:31:22  INFO cleanup: ID search IPA/2718/2026-27 in Others: 0 row(s) []
+13:31:25  INFO cleanup: ID search IPA/2526/2026-27 in Pre-Alerts: 0 row(s) []
+13:31:28  INFO cleanup: ID search IPA/2526/2026-27 in Others: 0 row(s) []
+13:31:31  INFO cleanup: ID search IPA/2450/2026-27 in Pre-Alerts: 0 row(s) []
+13:31:34  INFO cleanup: ID search IPA/2450/2026-27 in Others: 0 row(s) []
+13:32:42  WARNING uat: the email list did not finish loading
+13:32:46  INFO cleanup: Email Subject search FJ-0001090 in Pre-Alerts: 0 row(s) []
+13:32:49  INFO cleanup: Email Subject search FJ-0001090 in Others: 0 row(s) []
+13:32:53  SEA-REG-004: CLEAR - not in Nexus (searched 274099774, IPA/2765/2026-27, IPA/2718/2026-27, IPA/2526/2026-27, IPA/2450/2026-27, FJ-0001090); it can be sent.
+===== finished =====
+
+===== suite SEA-REG-006 SEA-REG-004 · started 2026-12-23 13:33:01 =====
+13:33:01  live page: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_live/index.html
+13:33:02  INFO session: Reusing saved Nexus session /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/nexus_session.json
+13:33:02  INFO session: Write guard on
+13:33:05  Pre-send check reused from the preflight just run (CLEAR, nothing sent since): SEA-REG-004, SEA-REG-006
+13:33:05  INFO local_sender: SCREENING FJ-0001090 - Consolidated.pdf: 5 page(s): MBL pages 1-4; HBL pages 5
+13:33:05  INFO local_sender:     WARNING: sea file: reference taken from the file name (FJ-0001090)
+13:33:09  INFO local_sender: Sent 'SEA-REG-004 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001090 | CONSOLIDATED (MASTER+HOUSE)' to test.prealert.nexus@unifo.in (message id 1a2a1ecebf5a4649)
+13:33:09  SEA-REG-004: sent, now validating in Nexus ...
+13:33:09  INFO validate: SEA-REG-004: waiting 179s for Nexus to process the email before checking
+13:33:39  INFO validate: SEA-REG-004: waiting 149s for Nexus to process the email before checking
+13:34:09  INFO validate: SEA-REG-004: waiting 119s for Nexus to process the email before checking
+13:34:39  INFO validate: SEA-REG-004: waiting 89s for Nexus to process the email before checking
+13:35:09  INFO validate: SEA-REG-004: waiting 59s for Nexus to process the email before checking
+13:35:39  INFO validate: SEA-REG-004: waiting 29s for Nexus to process the email before checking
+13:37:56  WARNING uat: the email list did not finish loading
+13:38:01  SEA-REG-004: PASS CREATED_IN_NEXUS IPA/3754/2026-27 (seen 185s after sending)
+13:38:01  SEA-REG-004: checking the Master data against the document ...
+13:38:30  WARNING retest_watch: re-test watch: tab 'India Tenant Bug List' not readable (<HttpError 403 when requesting https://sheets.googleapis.com/v4/spreadsheets/1hB7HAfvRMvMVPLBUIv-o5AYIeeMQ550qFGVaL2weiE)
+13:38:30  INFO retest_watch: re-test watch: 2 of 2 bug(s) waiting for QA: India Sl 55, India Sl 54
+13:38:30  SEA-REG-004  MASTER DATA  PASS   IPA/3754/2026-27   source: FJ-0001090 - Consolidated.pdf page 1-4
+13:38:30    ALL FIELDS SHOWN IN NEXUS (68)
+13:38:30       1. Shipment Details · Job Number : (empty)
+13:38:30       2. Shipment Details · Page Nos. : 4
+13:38:30       3. Shipment Details · Bill No. : 274099774
+13:38:30       4. Shipment Details · Shipper : SHENZHEN FOCUS GLOBAL LOGISTICS CORPORATION LTD .
+13:38:30       5. Shipment Details · Shipper ID : (empty)
+13:38:30       6. Shipment Details · Consignee : LOGISTEED INDIA PVT . LTD
+13:38:30       7. Shipment Details · Consignee ID : LIN_INLKO
+13:38:30       8. Shipment Details · Branch : LKO
+13:38:30       9. Shipment Details · Job Type : New Job
+13:38:30      10. Shipment Details · Status : Shipper Mapping Pending
+13:38:30      11. Air Waybill · Air Waybill Number : 274099774
+13:38:30      12. Shipper · Name : SHENZHEN FOCUS GLOBAL LOGISTICS CORPORATION LTD .
+13:38:30      13. Shipper · Address : TIANJIN BRANCH UNIT 17DE , BUILDING B , PING AN BUILDING , ZENG 1 , 59 MACHANG ROAD , HEXI DISTRICT , TIANJIN , CHINA 300202
+13:38:30      14. Shipper · Postal Code : 300202
+13:38:30      15. Shipper · Party ID : Select
+13:38:30      16. Consignee · Name : LOGISTEED INDIA PVT . LTD
+13:38:30      17. Consignee · Address : SCF 24 , 2ND FLOOR , PHASE -2 URBAN ESTATE , JAMALPUR , CHANDIGARH ROAD , LUDHIANA - 141010 PUNJAB
+13:38:30      18. Consignee · Postal Code : 141010
+13:38:30      19. Consignee · Party ID : LIN_INLKO
+13:38:30      20. Notify Party · Name : SAME AS CONSIGNEE
+13:38:30      21. Notify Party · Address : SAME AS CONSIGNEE
+13:38:30      22. For Delivery · Name : (empty)
+13:38:30      23. For Delivery · Address : (empty)
+13:38:30      24. Other · Vessel Name : X - PRESS BARDSEY
+13:38:30      25. Other · Voyage Number : 629W
+13:38:30      26. Other · Place Of Receipt : (empty)
+13:38:30      27. Other · Port Of Loading : QINGDAO , CHINA
+13:38:30      28. Other · Ctn Pol City : QIN
+13:38:30      29. Other · Ctn Pol Ctry : CHINA
+13:38:30      30. Other · Port Of Transshipment : (empty)
+13:38:30      31. Other · Port Of Discharge : MUNDRA , INDIA
+13:38:30      32. Other · Place Of Delivery : SAHNEWAL LUDHIANA , INDIA
+13:38:30      33. Other · Final Destination : SAHNEWAL LUDHIANA , INDIA
+13:38:30      34. Other · Ctn Pod City : MUN
+13:38:30      35. Other · Ctn Pod Ctry : INDIA
+13:38:30      36. Segment 1 · From : QIN
+13:38:30      37. Other · From Country : CN
+13:38:30      38. Segment 1 · To : MUN
+13:38:30      39. Other · To Country : IN
+13:38:30      40. Other · Vessel Name : X - PRESS BARDSEY
+13:38:30      41. Other · Voyage Number : 629W
+13:38:30      42. Segment 2 · From : MUN
+13:38:30      43. Other · From Country : IN
+13:38:30      44. Segment 2 · To : SAHNEWAL LUDHIANA , INDIA
+13:38:30      45. Other · To Country : (empty)
+13:38:30      46. Other · Vessel Name : (empty)
+13:38:30      47. Other · Voyage Number : (empty)
+13:38:30      48. Other · Container No : SUDU7851640
+13:38:30      49. Other · Seal No : ML-CN7529663
+13:38:30      50. Other · Seal No1 : (empty)
+13:38:30      51. Other · Container Qty : 1
+13:38:30      52. Other · Container Type : 20DRY
+13:38:30      53. Other · No Of Pieces Value : 2
+13:38:30      54. Other · No Of Pieces Unit : PACKAGES
+13:38:30      55. Other · Gross Weight Value : 4000
+13:38:30      56. Other · Gross Weight Unit : KGS
+13:38:30      57. Other · Volume Of Goods Value : 26
+13:38:30      58. Other · Volume Of Goods Unit : CBM
+13:38:30      59. Other · Description : SQUARE BALER
+13:38:30      60. Other · Split Info : (empty)
+13:38:30      61. Freight · Freight Payment : FREIGHT PREPAID
+13:38:30      62. Cargo · Pieces : FCL
+13:38:30      63. Cargo · Pieces Unit : (empty)
+13:38:30      64. Other · Place : Qingdao
+13:38:30      65. Other · Date : 29/07/2026
+13:38:30      66. Segment 2 · Carrier Name : Maersk A / S
+13:38:30      67. Segment 2 · Carrier Code : MAEU_WW
+13:38:30      68. Cargo · Gross Weight : (empty)
+13:38:30      count per section: Shipment Details 10, Air Waybill 1, Shipper 4, Consignee 4, Notify Party 2, For Delivery 2, Other 35, Segment 1 2, Segment 2 4, Freight 1, Cargo 3  =  68 fields
+13:38:30    VALIDATION AGAINST THE DOCUMENT
+13:38:30    [Shipment Details]
+13:38:30      INFO            Job Number                     doc: no value found in the document (assigned | nexus:    [empty field, nothing to compare]
+13:38:30      INFO            Page Nos.                      doc: no value found in the document (assigned | nexus: 4   [assigned or held by Nexus; no document value]
+13:38:30      PASS            Bill No.                       doc: 274099774                                | nexus: 274099774   [printed on the document [document value read by position from the box 'BILL NO' on page 1, bill page 1, 2, 3, 4]]
+13:38:30      PASS            Shipper                        doc: SHENZHEN FOCUS GLOBAL LOGISTICS          | nexus: SHENZHEN FOCUS GLOBAL LOGISTICS CORPORATIO   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 1, 2, 3, 4]]
+13:38:30      INFO            Shipper ID                     doc: no value found in the document (assigned | nexus:    [empty field, nothing to compare]
+13:38:30      PASS            Consignee                      doc: LOGISTEED INDIA PVT. LTD                 | nexus: LOGISTEED INDIA PVT . LTD   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 1, 2, 3, 4]]
+13:38:30      PASS            Consignee ID                   doc: LIN_INLKO                                | nexus: LIN_INLKO   [branch party LIN_INLKO for the LOGISTEED / FLYJAC consignee, matches the branch LKO]
+13:38:30      INFO            Branch                         doc: no value found in the document (assigned | nexus: LKO   [assigned or held by Nexus; no document value]
+13:38:30      INFO            Job Type                       doc: no value found in the document (assigned | nexus: New Job   [assigned or held by Nexus; no document value]
+13:38:30      INFO            Status                         doc: no value found in the document (assigned | nexus: Shipper Mapping Pending   [assigned or held by Nexus; no document value]
+13:38:30    [Air Waybill]
+13:38:30      PASS            Air Waybill Number             doc: 274099774                                | nexus: 274099774   [number printed on the document [document value read by position from the box 'BILL NO' on page 1, bill page 1, 2, 3, 4]]
+13:38:30    [Shipper]
+13:38:30      PASS            Name                           doc: SHENZHEN FOCUS GLOBAL LOGISTICS          | nexus: SHENZHEN FOCUS GLOBAL LOGISTICS CORPORATIO   [Party Master Party Name (Medium): matches the document [block 'SHENZHEN FOCUS GLOBAL LOGISTICS', bill page 1, 2, 3, 4]]
+13:38:30      PASS            Address                        doc: CORPORATION LTD. TIANJIN BRANCH Export r | nexus: TIANJIN BRANCH UNIT 17DE , BUILDING B , PI   [Party Master Address (Low): matches the document [block 'SHENZHEN FOCUS GLOBAL LOGISTICS', bill page 1, 2, 3, 4]]
+13:38:30      PASS            Postal Code                    doc: 300202                                   | nexus: 300202   [Party Master Pincode (High): printed in the party block on the document [block 'SHENZHEN FOCUS GLOBAL LOGISTICS', bill page 1, 2, 3, 4]]
+13:38:30      INFO            Party ID                       doc: no value found in the document (assigned | nexus: Select   [assigned or held by Nexus; no document value]
+13:38:30    [Consignee]
+13:38:30      PASS            Name                           doc: LOGISTEED INDIA PVT. LTD                 | nexus: LOGISTEED INDIA PVT . LTD   [Party Master Party Name (Medium): matches the document [block 'LOGISTEED INDIA PVT. LTD', bill page 1, 2, 3, 4]]
+13:38:30      PASS            Address                        doc: SCF 24, 2ND FLOOR, PHASE -2 URBAN ESTATE | nexus: SCF 24 , 2ND FLOOR , PHASE -2 URBAN ESTATE   [Party Master Address (Low): matches the document [block 'LOGISTEED INDIA PVT. LTD', bill page 1, 2, 3, 4]]
+13:38:30      PASS            Postal Code                    doc: 141010                                   | nexus: 141010   [Party Master Pincode (High): printed in the party block on the document [block 'LOGISTEED INDIA PVT. LTD', bill page 1, 2, 3, 4]]
+13:38:30      INFO            Party ID                       doc: no value found in the document (assigned | nexus: LIN_INLKO   [assigned or held by Nexus; no document value]
+13:38:30    [Notify Party]
+13:38:30      PASS            Name                           doc: SAME AS CONSIGNEE [bill page 1, box 'NOT | nexus: SAME AS CONSIGNEE   [every word is on the document]
+13:38:30      PASS            Address                        doc: SAME AS CONSIGNEE [bill page 1, box 'NOT | nexus: SAME AS CONSIGNEE   [every word is on the document]
+13:38:30    [For Delivery]
+13:38:30      INFO            Name                           doc: no value found in the document           | nexus:    [the bill has no 'for delivery' box that could be read; nothing to compare]
+13:38:30      INFO            Address                        doc: no value found in the document           | nexus:    [the bill has no 'for delivery' box that could be read; nothing to compare]
+13:38:30    [Other]
+13:38:30      PASS            Vessel Name                    doc: X-PRESS BARDSEY                          | nexus: X - PRESS BARDSEY   [every word is on the document [document value read by position from the box 'VESSEL' on page 1, bill page 1, 2, 3, 4]]
+13:38:30      PASS            Voyage Number                  doc: 629W                                     | nexus: 629W   [every word is on the document [document value read by position from the box 'VOYAGE' on page 1, bill page 1, 2, 3, 4]]
+13:38:30      INFO            Place Of Receipt               doc: no value found in the document (the box  | nexus:    [empty field, nothing to compare [document value read by position: the box 'PLACE OF RECEIPT' on page 1 is blank, bill page 1, 2, 3, 4]]
+13:38:30      PASS            Port Of Loading                doc: QINGDAO,CHINA                            | nexus: QINGDAO , CHINA   [every word is on the document [document value read by position from the box 'PORT OF LOADING' on page 4, bill page 1, 2, 3, 4]]
+13:38:30      PASS            Ctn Pol City                   doc: QINGDAO,CHINA                            | nexus: QIN   [every word is on the document [document value read by position from the box 'PORT OF LOADING' on page 4, bill page 1, 2, 3, 4]]
+13:38:30      PASS            Ctn Pol Ctry                   doc: QINGDAO,CHINA                            | nexus: CHINA   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 1, 2, 3, 4]]
+13:38:30      INFO            Port Of Transshipment          doc: no value found in the document           | nexus:    [empty field, nothing to compare]
+13:38:30      PASS            Port Of Discharge              doc: MUNDRA, INDIA                            | nexus: MUNDRA , INDIA   [every word is on the document [document value read by position from the box 'PORT OF DISCHARGE' on page 4, bill page 1, 2, 3, 4]]
+13:38:30      PASS            Place Of Delivery              doc: SAHNEWAL LUDHIANA, INDIA                 | nexus: SAHNEWAL LUDHIANA , INDIA   [every word is on the document [document value read by position from the box 'PLACE OF DELIVERY' on page 1, bill page 1, 2, 3, 4]]
+13:38:30      PASS            Final Destination              doc: SAHNEWAL LUDHIANA, INDIA                 | nexus: SAHNEWAL LUDHIANA , INDIA   [every word is on the document [document value read by position from the box 'PLACE OF DELIVERY' on page 1, bill page 1, 2, 3, 4]]
+13:38:30      PASS            Ctn Pod City                   doc: MUNDRA, INDIA                            | nexus: MUN   [every word is on the document [document value read by position from the box 'PORT OF DISCHARGE' on page 4, bill page 1, 2, 3, 4]]
+13:38:30      PASS            Ctn Pod Ctry                   doc: INDIA                                    | nexus: INDIA   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 1, 2, 3, 4]]
+13:38:30    [Segment 1]
+13:38:30      PASS            From                           doc: no value found in the document           | nexus: QIN   [every word is on the document]
+13:38:30    [Other]
+13:38:30      PASS            From Country                   doc: no value found in the document           | nexus: CN   [every word is on the document]
+13:38:30    [Segment 1]
+13:38:30      PASS            To                             doc: no value found in the document           | nexus: MUN   [every word is on the document]
+13:38:30    [Other]
+13:38:30      PASS            To Country                     doc: in violation of sanctions.               | nexus: IN   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 1, 2, 3, 4]]
+13:38:30      PASS            Vessel Name                    doc: X-PRESS BARDSEY                          | nexus: X - PRESS BARDSEY   [every word is on the document [document value read by position from the box 'VESSEL' on page 1, bill page 1, 2, 3, 4]]
+13:38:30      PASS            Voyage Number                  doc: 629W                                     | nexus: 629W   [every word is on the document [document value read by position from the box 'VOYAGE' on page 1, bill page 1, 2, 3, 4]]
+13:38:30    [Segment 2]
+13:38:30      PASS            From                           doc: no value found in the document           | nexus: MUN   [every word is on the document]
+13:38:30    [Other]
+13:38:30      PASS            From Country                   doc: in violation of sanctions.               | nexus: IN   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 1, 2, 3, 4]]
+13:38:30    [Segment 2]
+13:38:30      PASS            To                             doc: SAHNEWAL LUDHIANA, INDIA                 | nexus: SAHNEWAL LUDHIANA , INDIA   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 1, 2, 3, 4]]
+13:38:30    [Other]
+13:38:30      INFO            To Country                     doc: no value found in the document           | nexus:    [another 'To Country' field of this record holds the value; this one is an extra empty slot]
+13:38:30      INFO            Vessel Name                    doc: X-PRESS BARDSEY                          | nexus:    [another 'Vessel Name' field of this record holds the value; this one is an extra empty slot [document value read by position from the box 'VESSEL' on page 1, bill page 1, 2, 3, 4]]
+13:38:30      INFO            Voyage Number                  doc: 629W                                     | nexus:    [another 'Voyage Number' field of this record holds the value; this one is an extra empty slot [document value read by position from the box 'VOYAGE' on page 1, bill page 1, 2, 3, 4]]
+13:38:30      PASS            Container No                   doc: SUDU7851640                              | nexus: SUDU7851640   [every word is on the document [document value read value of this form printed on the document, bill page 1, 2, 3, 4]]
+13:38:30      PASS            Seal No                        doc: ML-CN7529663                             | nexus: ML-CN7529663   [every word is on the document [document value read the seal number printed on the document, bill page 1, 2, 3, 4]]
+13:38:30      INFO            Seal No1                       doc: no value found in the document           | nexus:    [empty field, nothing to compare]
+13:38:30      PASS            Container Qty                  doc: no value found in the document           | nexus: 1   [number printed on the document]
+13:38:30      PASS            Container Type                 doc: 20 DRY 8'6                               | nexus: 20DRY   [every word is on the document [document value read value of this form printed on the document, bill page 1, 2, 3, 4]]
+13:38:30      PASS            No Of Pieces Value             doc: 2 PACKAGES                               | nexus: 2   [number printed on the document [document value read value of this form printed on the document, bill page 1, 2, 3, 4]]
+13:38:30      PASS            No Of Pieces Unit              doc: 1 Container Said to Contain 2 PACKAGES   | nexus: PACKAGES   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 1, 2, 3, 4]]
+13:38:30      PASS            Gross Weight Value             doc: 4000.000 KGS                             | nexus: 4000   [number printed on the document [document value read value of this form printed on the document, bill page 1, 2, 3, 4]]
+13:38:30      PASS            Gross Weight Unit              doc: 4000.000 KGS 26.0000 CBM                 | nexus: KGS   [unit printed on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 1, 2, 3, 4]]
+13:38:30      PASS            Volume Of Goods Value          doc: 26.0000 CBM                              | nexus: 26   [number printed on the document [document value read value of this form printed on the document, bill page 1, 2, 3, 4]]
+13:38:30      PASS            Volume Of Goods Unit           doc: 4000.000 KGS 26.0000 CBM                 | nexus: CBM   [unit printed on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 1, 2, 3, 4]]
+13:38:30      PASS            Description                    doc: SQUARE BALER                             | nexus: SQUARE BALER   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 1, 2, 3, 4]]
+13:38:30      INFO            Split Info                     doc: no value found in the document (assigned | nexus:    [empty field, nothing to compare]
+13:38:30    [Freight]
+13:38:30      PASS            Freight Payment                doc: PREPAID, COLLECT, FREIGHT PREPAID        | nexus: FREIGHT PREPAID   [every word is on the document [document value read value of this form printed on the document, bill page 1, 2, 3, 4]]
+13:38:30    [Cargo]
+13:38:30      INFO            Pieces                         doc: 2 PACKAGES                               | nexus: FCL   [in the Sea panel this field holds the service type (FCL / LCL), not a piece count [document value read value of this form printed on the document, bill page 1, 2, 3, 4]]
+13:38:30      INFO            Pieces Unit                    doc: no value found in the document           | nexus:    [empty field, nothing to compare]
+13:38:30    [Other]
+13:38:30      PASS            Place                          doc: QINGDAO,CHINA                            | nexus: Qingdao   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 1, 2, 3, 4]]
+13:38:30      PASS            Date                           doc: 2026-07-29                               | nexus: 29/07/2026   [date printed on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 1, 2, 3, 4]]
+13:38:30    [Segment 2]
+13:38:30      PASS            Carrier Name                   doc: Signed for the Carrier Maersk A/S        | nexus: Maersk A / S   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 1, 2, 3, 4]]
+13:38:30      INFO            Carrier Code                   doc: no value found in the document (assigned | nexus: MAEU_WW   [assigned or held by Nexus; no document value]
+13:38:30    [Cargo]
+13:38:30      INFO            Gross Weight                   doc: 4000.000 KGS                             | nexus:    [empty field, nothing to compare [document value read value of this form printed on the document, bill page 1, 2, 3, 4]]
+13:38:30    68 fields shown in Nexus | compared with the document: 47 (PASS 47, FAIL 0, REVIEW 0, KNOWN 0) | INFO (no document value): 21 | NOT_VERIFIABLE: 0
+13:38:30  SEA-REG-004: checking the House data against the document ...
+13:39:25  SEA-REG-004  HOUSE DATA  FAIL   IPA/3754/2026-27   source: FJ-0001090 - Consolidated.pdf page 5
+13:39:25    ALL FIELDS SHOWN IN NEXUS (82)
+13:39:25       1. Shipment Details · Job Number : (empty)
+13:39:25       2. Shipment Details · Page Nos. : 1
+13:39:25       3. Shipment Details · Bill No. : FGTJ2607000062
+13:39:25       4. Shipment Details · Shipper : SHANDONG JIANGHUA MACHINERY MANUFACTURE CO .
+13:39:25       5. Shipment Details · Shipper ID : (empty)
+13:39:25       6. Shipment Details · Consignee : OSAW UDYOG PVT LTD
+13:39:25       7. Shipment Details · Consignee ID : (empty)
+13:39:25       8. Shipment Details · Branch : LKO
+13:39:25       9. Shipment Details · Job Type : New Job
+13:39:25      10. Shipment Details · Status : Shipper Mapping Pending
+13:39:25      11. House Air Waybill · Master AWB Reference : FGTJ2607000062
+13:39:25      12. Shipper · Name : SHANDONG JIANGHUA MACHINERY MANUFACTURE CO . , LTD
+13:39:25      13. Shipper · Address : ADDRESS : JIANGHUA MACHINERY INTELLIGENT MANUFACTURING INDUSTRIAL PARK , JIANGHUA ROAD , SHANXIAN COUNTY , HEZE CITY , SHANDONGPROVINCE
+13:39:25      14. Shipper · Postal Code : SHANDONGPROVINCE
+13:39:25      15. Shipper · Party ID : Select
+13:39:25      16. Consignee · Name : OSAW UDYOG PVT LTD
+13:39:25      17. Consignee · Address : LS - 77 , VILLAGE - MANGLAI AMBALA - YAMUNANAGAR ROAD P.O - KHUDDA KALAN DISTRICT - AMBALA , HARYANA - 133104 GST NO - 06AADCO4455F1ZK EMAIL-FINANCE@GARUDIMPLEMENTS.COM MOBILE - 9896549286 IEC NO - AADCO4455F PAN NO - AADCO4455F
+13:39:25      18. Consignee · Postal Code : 133104
+13:39:25      19. Consignee · Party ID : Select
+13:39:25      20. Notify Party · Name : SAME AS CONSIGNEE
+13:39:25      21. Notify Party · Address : SAME AS CONSIGNEE
+13:39:25      22. For Delivery · Name : LOGISTEED BUTSTEED tactfor INDIA PVT . ETBase
+13:39:25      23. For Delivery · Address : SCF 24 , 2ND FLOOR , PHASE -2 URBAN ESTATE , JAMALPUR ,
+13:39:25  CHANDIGARH ROAD , LUDHIANA - 141010 PUNJAB
+13:39:25  TEL : + 91-11-40936800
+13:39:25  EMAIL : RANJANA.DEL@LOGISTEED.COM
+13:39:25  GST NO : 03AABCF2133M1ZZ
+13:39:25  PAN NO : AABCF2133M
+13:39:25      24. Other · (unlabelled field) : (empty)
+13:39:25      25. Other · Vessel Name : X - PRESS BARDSEY
+13:39:25      26. Other · Voyage Number : 629W
+13:39:25      27. Other · Port Of Loading : QINGDAO
+13:39:25      28. Other · Ctn Pol City : QIN
+13:39:25      29. Other · Ctn Pol Ctry : CN
+13:39:25      30. Other · Port Of Discharge : MUNDRA
+13:39:25      31. Other · Place Of Delivery : SAHNEWAL , PUNJAB , INDIA
+13:39:25      32. Other · Final Destination : SAHNEWAL , PUNJAB , INDIA
+13:39:25      33. Other · Ctn Pod City : MUN
+13:39:25      34. Other · Ctn Pod Ctry : IN
+13:39:25      35. Segment 1 · From : QIN
+13:39:25      36. Other · From Country : CN
+13:39:25      37. Segment 1 · To : MUN
+13:39:25      38. Other · To Country : IN
+13:39:25      39. Other · Vessel Name : X - PRESS BARDSEY
+13:39:25      40. Other · Voyage Number : 629W
+13:39:25      41. Segment 2 · From : MUN
+13:39:25      42. Other · From Country : IN
+13:39:25      43. Segment 2 · To : SWA
+13:39:25      44. Other · To Country : IN
+13:39:25      45. Other · Vessel Name : (empty)
+13:39:25      46. Other · Voyage Number : (empty)
+13:39:25      47. Other · Container No : SUDU7851640
+13:39:25      48. Other · Seal No : CN7529663
+13:39:25      49. Other · Seal No1 : N/A
+13:39:25      50. Other · Container Qty : 1
+13:39:25      51. Other · Container Type : 20GP
+13:39:25      52. Other · No Of Pieces Value : 2
+13:39:25      53. Other · No Of Pieces Unit : PACKAGE
+13:39:25      54. Other · Gross Weight Value : 4000
+13:39:25      55. Other · Gross Weight Unit : KGS
+13:39:25      56. Other · Volume Of Goods Value : 26
+13:39:25      57. Other · Volume Of Goods Unit : CBM
+13:39:25      58. Other · Description : SQUARE BALER
+13:39:25      59. Other · Split Info : (empty)
+13:39:25      60. Other · (unlabelled field) : QINGDAO
+13:39:25      61. Freight · Freight Payment : FREIGHT COLLECT
+13:39:25      62. Other · (unlabelled field) : CY/CY
+13:39:25      63. Other · (unlabelled field) : FCL
+13:39:25      64. Other · (unlabelled field) : (empty)
+13:39:25      65. Other · Value : 4000
+13:39:25      66. Other · Unit : KGS
+13:39:25      67. Other · Value : 26
+13:39:25      68. Other · Unit : CBM
+13:39:25      69. Other · Value : 2
+13:39:25      70. Other · Unit : PACKAGE
+13:39:25      71. Other · (unlabelled field) : SQUARE BALER
+13:39:25      72. Other · Place : TIANJIN
+13:39:25      73. Other · Date : 18/07/2026
+13:39:25      74. Segment 2 · Carrier Name : FOCUS GLOBAL LOGISTICS
+13:39:25      75. Segment 2 · Carrier Code : (empty)
+13:39:25      76. Reference · Shippers Reference : (empty)
+13:39:25      77. Other · Consignee Reference : (empty)
+13:39:25      78. Other · Inv No : (empty)
+13:39:25      79. Other · Inv Date : (empty)
+13:39:25      80. Reference · (unlabelled, empty) : (empty)
+13:39:25      81. Other · Incoterm : Select option
+13:39:25      82. Incoterm · Incoterm : (empty)
+13:39:25      count per section: Shipment Details 10, House Air Waybill 1, Shipper 4, Consignee 4, Notify Party 2, For Delivery 2, Other 49, Segment 1 2, Segment 2 4, Freight 1, Reference 2, Incoterm 1  =  82 fields
+13:39:25    VALIDATION AGAINST THE DOCUMENT
+13:39:25    [Shipment Details]
+13:39:25      INFO            Job Number                     doc: no value found in the document (assigned | nexus:    [empty field, nothing to compare]
+13:39:25      INFO            Page Nos.                      doc: no value found in the document (assigned | nexus: 1   [assigned or held by Nexus; no document value]
+13:39:25      PASS            Bill No.                       doc: FGTJ2607000062                           | nexus: FGTJ2607000062   [printed on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 5]]
+13:39:25      FAIL            Shipper                        doc: 1X20GP CONTAINER (S) S.T.C. CY/CY SQUARE | nexus: SHANDONG JIANGHUA MACHINERY MANUFACTURE CO   [a different party: the bill prints '1X20GP CONTAINER (S) S.T.C. CY/CY SQUARE BALER HS CODE: 8433400000 CONTAINER (S) ONLY TIANJIN,CHINA THREE/3 AS CARRIER: CORPORATION' (Nexus has JIANGHUA, MACHINERY, MANUFACTURE, SHANDONG that the bill's name does not; the bill's name has 1X20GP, 8433400000, AS, BALER, CARRIER, CHINA, CODE, CONTAINER, CY, HS, ONLY, SQUARE, THREE, TIANJIN that Nexus does not) | every word is on the document | Nanonets (HITL): field not found]
+13:39:25      INFO            Shipper ID                     doc: no value found in the document (assigned | nexus:    [empty field, nothing to compare]
+13:39:25      INFO            Consignee                      doc: no value found in the document           | nexus: OSAW UDYOG PVT LTD   [3/4 words are on the document  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:39:25      INFO            Consignee ID                   doc: no value found in the document (assigned | nexus:    [empty field, nothing to compare]
+13:39:25      INFO            Branch                         doc: no value found in the document (assigned | nexus: LKO   [assigned or held by Nexus; no document value]
+13:39:25      INFO            Job Type                       doc: no value found in the document (assigned | nexus: New Job   [assigned or held by Nexus; no document value]
+13:39:25      INFO            Status                         doc: no value found in the document (assigned | nexus: Shipper Mapping Pending   [assigned or held by Nexus; no document value]
+13:39:25    [House Air Waybill]
+13:39:25      PASS            Master AWB Reference           doc: FGTJ2607000062                           | nexus: FGTJ2607000062   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 5]]
+13:39:25    [Shipper]
+13:39:25      FAIL            Name                           doc: 1X20GP CONTAINER (S) S.T.C. CY/CY SQUARE | nexus: SHANDONG JIANGHUA MACHINERY MANUFACTURE CO   [a different party: the bill prints '1X20GP CONTAINER (S) S.T.C. CY/CY SQUARE BALER HS CODE: 8433400000 CONTAINER (S) ONLY TIANJIN,CHINA THREE/3 AS CARRIER: CORPORATION' (Nexus has JIANGHUA, MACHINERY, MANUFACTURE, SHANDONG that the bill's name does not; the bill's name has 1X20GP, 8433400000, AS, BALER, CARRIER, CHINA, CODE, CONTAINER, CY, HS, ONLY, SQUARE, THREE, TIANJIN that Nexus does not) | Party Master Party Name (Medium): matches the document [block 'SHANDONGJIANGHUAMACHINERYMANUFACTURECO.,', bill page 5] | Nanonets (HITL) Shipper_Name='SHANDONG JIANGHUA MACHINERY MANUFACTURE CO . , LTD' -> Technical team (Nanonets)]
+13:39:25      PASS            Address                        doc: ADDRESS：JIANGHUAMACHINERYINTELLIGENTMANU | nexus: ADDRESS : JIANGHUA MACHINERY INTELLIGENT M   [Party Master Address (Low): matches the document [block 'SHANDONGJIANGHUAMACHINERYMANUFACTURECO.,', bill page 5]]
+13:39:25      PASS            Postal Code                    doc: SHANDONGPROVINCE                         | nexus: SHANDONGPROVINCE   [Party Master Pincode (High): printed in the party block on the document [block 'SHANDONGJIANGHUAMACHINERYMANUFACTURECO.,', bill page 5]]
+13:39:25      INFO            Party ID                       doc: no value found in the document (assigned | nexus: Select   [assigned or held by Nexus; no document value]
+13:39:25    [Consignee]
+13:39:25      PASS            Name                           doc: OSAWUDYOGPVTLTD                          | nexus: OSAW UDYOG PVT LTD   [Party Master Party Name (Medium): matches the document [block 'OSAWUDYOGPVTLTD', bill page 5]]
+13:39:25      PASS            Address                        doc: LS-77,VILLAGE-MANGLAIAMBALA-YAMUNANAGARR | nexus: LS - 77 , VILLAGE - MANGLAI AMBALA - YAMUN   [Party Master Address (Low): partial match (18/21 words) [block 'OSAWUDYOGPVTLTD', bill page 5]]
+13:39:25      PASS            Postal Code                    doc: 133104                                   | nexus: 133104   [Party Master Pincode (High): printed in the party block on the document [block 'OSAWUDYOGPVTLTD', bill page 5]]
+13:39:25      INFO            Party ID                       doc: no value found in the document (assigned | nexus: Select   [assigned or held by Nexus; no document value]
+13:39:25    [Notify Party]
+13:39:25      PASS            Name                           doc: no value found in the document           | nexus: SAME AS CONSIGNEE   [every word is on the document]
+13:39:25      PASS            Address                        doc: no value found in the document           | nexus: SAME AS CONSIGNEE   [every word is on the document]
+13:39:25    [For Delivery]
+13:39:25      INFO            Name                           doc: no value found in the document           | nexus: LOGISTEED BUTSTEED tactfor INDIA PVT . ETB   [only 2/6 words are on the document (the party master / Nexus value may differ from the bill)  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:39:25      PASS            Address                        doc: no value found in the document           | nexus: SCF 24 , 2ND FLOOR , PHASE -2 URBAN ESTATE   [every word is on the document]
+13:39:25    [Other]
+13:39:25      INFO            (unlabelled field)             doc: no value found in the document           | nexus:    [another '(unlabelled field)' field of this record holds the value; this one is an extra empty slot]
+13:39:25      PASS            Vessel Name                    doc: no value found in the document           | nexus: X - PRESS BARDSEY   [every word is on the document]
+13:39:25      PASS            Voyage Number                  doc: 629W                                     | nexus: 629W   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it); the box prints 'X-PRESSBARDSEY/629W', bill page 5]]
+13:39:25      PASS            Port Of Loading                doc: QINGDAO,CHINA                            | nexus: QINGDAO   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 5]]
+13:39:25      PASS            Ctn Pol City                   doc: no value found in the document as a code | nexus: QIN   [every word is on the document [document value read location code, bill page 5]]
+13:39:25      PASS            Ctn Pol Ctry                   doc: no value found in the document as a code | nexus: CN   [every word is on the document [document value read location code, bill page 5]]
+13:39:25      PASS            Port Of Discharge              doc: MUNDRA,INDIA                             | nexus: MUNDRA   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 5]]
+13:39:25      PASS            Place Of Delivery              doc: SAHNEWAL,PUNJAB,INDIA                    | nexus: SAHNEWAL , PUNJAB , INDIA   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 5]]
+13:39:25      PASS            Final Destination              doc: SAHNEWAL,PUNJAB,INDIA                    | nexus: SAHNEWAL , PUNJAB , INDIA   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 5]]
+13:39:25      PASS            Ctn Pod City                   doc: no value found in the document as a code | nexus: MUN   [every word is on the document [document value read location code, bill page 5]]
+13:39:25      PASS            Ctn Pod Ctry                   doc: no value found in the document as a code | nexus: IN   [every word is on the document [document value read location code, bill page 5]]
+13:39:25    [Segment 1]
+13:39:25      PASS            From                           doc: no value found in the document           | nexus: QIN   [every word is on the document]
+13:39:25    [Other]
+13:39:25      PASS            From Country                   doc: no value found in the document           | nexus: CN   [every word is on the document]
+13:39:25    [Segment 1]
+13:39:25      PASS            To                             doc: no value found in the document           | nexus: MUN   [every word is on the document]
+13:39:25    [Other]
+13:39:25      PASS            To Country                     doc: no value found in the document           | nexus: IN   [every word is on the document]
+13:39:25      PASS            Vessel Name                    doc: no value found in the document           | nexus: X - PRESS BARDSEY   [every word is on the document]
+13:39:25      PASS            Voyage Number                  doc: 629W                                     | nexus: 629W   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it); the box prints 'X-PRESSBARDSEY/629W', bill page 5]]
+13:39:25    [Segment 2]
+13:39:25      PASS            From                           doc: no value found in the document           | nexus: MUN   [every word is on the document]
+13:39:25    [Other]
+13:39:25      PASS            From Country                   doc: no value found in the document           | nexus: IN   [every word is on the document]
+13:39:25    [Segment 2]
+13:39:25      INFO            To                             doc: no value found in the document           | nexus: SWA   [only 0/1 words are on the document (the party master / Nexus value may differ from the bill)  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:39:25    [Other]
+13:39:25      PASS            To Country                     doc: no value found in the document           | nexus: IN   [every word is on the document]
+13:39:25      INFO            Vessel Name                    doc: no value found in the document           | nexus:    [another 'Vessel Name' field of this record holds the value; this one is an extra empty slot]
+13:39:25      INFO            Voyage Number                  doc: no value found in the document           | nexus:    [another 'Voyage Number' field of this record holds the value; this one is an extra empty slot]
+13:39:25      PASS            Container No                   doc: SUDU7851640                              | nexus: SUDU7851640   [every word is on the document [document value read value of this form printed on the document, bill page 5]]
+13:39:25      PASS            Seal No                        doc: CN7529663                                | nexus: CN7529663   [every word is on the document [document value read the seal number printed on the document, bill page 5]]
+13:39:25      INFO            Seal No1                       doc: no value found in the document           | nexus: N/A   [too short to compare]
+13:39:25      PASS            Container Qty                  doc: no value found in the document           | nexus: 1   [number printed on the document]
+13:39:25      PASS            Container Type                 doc: 20GP                                     | nexus: 20GP   [every word is on the document [document value read value of this form printed on the document, bill page 5]]
+13:39:25      PASS            No Of Pieces Value             doc: 2PACKAGE                                 | nexus: 2   [number printed on the document [document value read value of this form printed on the document, bill page 5]]
+13:39:25      PASS            No Of Pieces Unit              doc: no value found in the document           | nexus: PACKAGE   [every word is on the document]
+13:39:25      PASS            Gross Weight Value             doc: 4000.000KGS                              | nexus: 4000   [number printed on the document [document value read value of this form printed on the document, bill page 5]]
+13:39:25      INFO            Gross Weight Unit              doc: no value found in the document           | nexus: KGS   [unit not found as printed  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:39:25      REVIEW          Volume Of Goods Value          doc: 26.000CBM                                | nexus: 26   [the document prints no volume, so this value cannot be confirmed [document value read value of this form printed on the document, bill page 5] | Nanonets (HITL) VolumeOfGoodsValue='26.000' -> Passed]
+13:39:25      INFO            Volume Of Goods Unit           doc: no value found in the document           | nexus: CBM   [the document prints no volume, so this value cannot be confirmed  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:39:25      PASS            Description                    doc: no value found in the document           | nexus: SQUARE BALER   [every word is on the document]
+13:39:25      INFO            Split Info                     doc: no value found in the document (assigned | nexus:    [empty field, nothing to compare]
+13:39:25      PASS            (unlabelled field)             doc: QINGDAO,CHINA                            | nexus: QINGDAO   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 5]]
+13:39:25    [Freight]
+13:39:25      PASS            Freight Payment                doc: no value found in the document           | nexus: FREIGHT COLLECT   [every word is on the document]
+13:39:25    [Other]
+13:39:25      PASS            (unlabelled field)             doc: CY/CY                                    | nexus: CY/CY   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 5]]
+13:39:25      INFO            (unlabelled field)             doc: no value found in the document           | nexus: FCL   [only 0/1 words are on the document (the party master / Nexus value may differ from the bill)  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:39:25      INFO            (unlabelled field)             doc: no value found in the document           | nexus:    [another '(unlabelled field)' field of this record holds the value; this one is an extra empty slot]
+13:39:25      PASS            Value                          doc: 4000.000KGS26.000CBM                     | nexus: 4000   [number printed on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 5]]
+13:39:25      INFO            Unit                           doc: no value found in the document           | nexus: KGS   [unit not found as printed  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:39:25      PASS            Value                          doc: SUDU7851640/20GP/CN7529663/2PACKAGE(S)/4 | nexus: 26   [number printed on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 5]]
+13:39:25      INFO            Unit                           doc: no value found in the document           | nexus: CBM   [unit not found as printed  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:39:25      PASS            Value                          doc: no value found in the document           | nexus: 2   [number printed on the document]
+13:39:25      PASS            Unit                           doc: no value found in the document           | nexus: PACKAGE   [every word is on the document]
+13:39:25      PASS            (unlabelled field)             doc: no value found in the document           | nexus: SQUARE BALER   [every word is on the document]
+13:39:25      PASS            Place                          doc: TIANJIN,CHINA2026-07-18                  | nexus: TIANJIN   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 5]]
+13:39:25      PASS            Date                           doc: SUDU7851640/20GP/CN7529663/2PACKAGE(S)/4 | nexus: 18/07/2026   [date printed on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 5]]
+13:39:25    [Segment 2]
+13:39:25      PASS            Carrier Name                   doc: no value found in the document           | nexus: FOCUS GLOBAL LOGISTICS   [every word is on the document]
+13:39:25      INFO            Carrier Code                   doc: no value found in the document (assigned | nexus:    [empty field, nothing to compare]
+13:39:25    [Reference]
+13:39:25      INFO            Shippers Reference             doc: no value found in the document           | nexus:    [empty field, nothing to compare]
+13:39:25    [Other]
+13:39:25      INFO            Consignee Reference            doc: no value found in the document           | nexus:    [empty field, nothing to compare]
+13:39:25      INFO            Inv No                         doc: no value found in the document           | nexus:    [empty field, nothing to compare]
+13:39:25      INFO            Inv Date                       doc: no value found in the document           | nexus:    [empty field, nothing to compare]
+13:39:25    [Reference]
+13:39:25      INFO            (unlabelled, empty)            doc: no value found in the document           | nexus:    [empty field, nothing to compare]
+13:39:25    [Other]
+13:39:25      INFO            Incoterm                       doc: no value found in the document           | nexus: Select option   [only 0/2 words are on the document (the party master / Nexus value may differ from the bill)  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:39:25    [Incoterm]
+13:39:25      INFO            Incoterm                       doc: no value found in the document           | nexus:    [empty field, nothing to compare]
+13:39:25    82 fields shown in Nexus | compared with the document: 51 (PASS 48, FAIL 2, REVIEW 1, KNOWN 0) | INFO (no document value): 31 | NOT_VERIFIABLE: 0
+13:39:25  SEA-REG-004: checking the Manifest, Invoice and Packing List data against the documents ...
+13:40:29  WARNING uat: the email list did not finish loading
+13:40:31  INFO local_sender: SCREENING FJ-0018972 - Consolidated-Debit note.pdf: 4 page(s): HBL pages 1; INVOICE pages 2; DEBITNOTE pages 3; HBL pages 4
+13:40:31  INFO local_sender:     WARNING: sea file: reference taken from the file name (FJ-0018972)
+13:40:31  INFO local_sender:     WARNING: more than one House bill found: not a single-house sample?
+13:40:31  INFO local_sender:     MISSING required: MBL
+13:40:31  WARNING local_sender: send attempt 1/3 failed: [Errno 32] Broken pipe
+13:40:36  WARNING local_sender: Sent lookup 1/4 failed: [SSL: UNEXPECTED_EOF_WHILE_READING] unexpected eof while reading (_ssl.c:2711)
+13:40:52  INFO local_sender: Sent 'SEA-REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0018972 | CONSOLIDATED (HOUSE+INVOICE+DEBIT NOTE)' to test.prealert.nexus@unifo.in (message id 1a2a1f3f93cd6e38)
+13:40:52  SEA-REG-006: sent, now validating in Nexus ...
+13:40:52  INFO validate: SEA-REG-006: waiting 179s for Nexus to process the email before checking
+13:41:22  INFO validate: SEA-REG-006: waiting 149s for Nexus to process the email before checking
+13:41:52  INFO validate: SEA-REG-006: waiting 119s for Nexus to process the email before checking
+13:42:22  INFO validate: SEA-REG-006: waiting 89s for Nexus to process the email before checking
+13:42:52  INFO validate: SEA-REG-006: waiting 59s for Nexus to process the email before checking
+13:43:22  INFO validate: SEA-REG-006: waiting 29s for Nexus to process the email before checking
+13:44:56  WARNING uat: the email list did not finish loading
+13:44:57  INFO uat: SEA-REG-006 | not ready in Nexus yet, retrying in 20s
+13:46:09  SEA-REG-006: PASS CREATED_IN_NEXUS IPA/3755/2026-27 (seen 272s after sending)
+13:46:09  SEA-REG-006: checking the Master data against the document ...
+13:46:53  SEA-REG-006  MASTER DATA  ERROR      source:    TimeoutError: Locator.bounding_box: Timeout 30000ms exceeded.
+13:46:53  SEA-REG-006: checking the House data against the document ...
+13:47:57  WARNING uat: the email list did not finish loading
+13:47:58  SEA-REG-006  HOUSE DATA  ERROR      source:    no pre-alert for SEA-REG-006 in Nexus (checked the Pre-Alerts tab)
+13:47:58  SEA-REG-006: checking the Manifest, Invoice and Packing List data against the documents ...
+13:48:28  SEA-REG-006  DEBIT NOTE DATA  PASS   IPA/3755/2026-27   source: FJ-0018972 - Consolidated-Debit note.pdf page 3
+13:48:28    ALL FIELDS SHOWN IN NEXUS (21)
+13:48:28       1. Debit Note · House Bill No : HTHC26072463
+13:48:28       2. Debit Note · Master Bill No : SITTAGBO667780
+13:48:28       3. Debit Note · Invoice Number : (empty)
+13:48:28       4. Debit Note · Invoice Date : (empty)
+13:48:28       5. Debit Note · Grand Total : (empty)
+13:48:28       6. Debit Note · Currency Code : USD
+13:48:28       7. Debit Note · Po Number : (empty)
+13:48:28       8. Debit Note · Gross Weight : (empty)
+13:48:28       9. Shipper · Name : (empty)
+13:48:28      10. Shipper · Address : (empty)
+13:48:28      11. Shipper · Postal Code : (empty)
+13:48:28      12. Consignee · Name : (empty)
+13:48:28      13. Consignee · Address : (empty)
+13:48:28      14. Consignee · Postal Code : (empty)
+13:48:28      15. Debit Note · Order No : (empty)
+13:48:28      16. Debit Note · Account No : (empty)
+13:48:28      17. Debit Note · Customer No : (empty)
+13:48:28      18. Debit Note · Delivery No : (empty)
+13:48:28      19. Debit Note · Supplier No : (empty)
+13:48:28      20. Debit Note · Reference No : (empty)
+13:48:28      21. Debit Note · Incoterm : Select option
+13:48:28      count per section: Debit Note 15, Shipper 3, Consignee 3  =  21 fields
+13:48:28    VALIDATION AGAINST THE DOCUMENT
+13:48:28    [Debit Note]
+13:48:28      PASS            House Bill No                  doc: HTHC26072463                             | nexus: HTHC26072463   [same as the value printed on the document]
+13:48:28      PASS            Master Bill No                 doc: (found on the document)                  | nexus: SITTAGBO667780   [value found on the document]
+13:48:28      INFO            Invoice Number                 doc:                                          | nexus:    [empty in Nexus]
+13:48:28      INFO            Invoice Date                   doc:                                          | nexus:    [empty in Nexus]
+13:48:28      INFO            Grand Total                    doc:                                          | nexus:    [empty in Nexus]
+13:48:28      INFO            Currency Code                  doc:                                          | nexus: USD   [shown by Nexus, no rule for this field]
+13:48:28      INFO            Po Number                      doc:                                          | nexus:    [empty in Nexus]
+13:48:28      INFO            Gross Weight                   doc:                                          | nexus:    [empty in Nexus]
+13:48:28    [Shipper]
+13:48:28      INFO            Name                           doc:                                          | nexus:    [empty in Nexus]
+13:48:28      INFO            Address                        doc:                                          | nexus:    [empty in Nexus]
+13:48:28      INFO            Postal Code                    doc:                                          | nexus:    [empty in Nexus; no value located on the document]
+13:48:28    [Consignee]
+13:48:28      INFO            Name                           doc:                                          | nexus:    [empty in Nexus]
+13:48:28      INFO            Address                        doc:                                          | nexus:    [empty in Nexus]
+13:48:28      INFO            Postal Code                    doc:                                          | nexus:    [empty in Nexus; no value located on the document]
+13:48:28    [Debit Note]
+13:48:28      INFO            Order No                       doc:                                          | nexus:    [empty in Nexus]
+13:48:28      INFO            Account No                     doc:                                          | nexus:    [empty in Nexus]
+13:48:28      INFO            Customer No                    doc:                                          | nexus:    [empty in Nexus]
+13:48:28      INFO            Delivery No                    doc:                                          | nexus:    [empty in Nexus]
+13:48:28      INFO            Supplier No                    doc:                                          | nexus:    [empty in Nexus]
+13:48:28      INFO            Reference No                   doc:                                          | nexus:    [empty in Nexus]
+13:48:28      INFO            Incoterm                       doc:                                          | nexus: Select option   [shown by Nexus, no rule for this field]
+13:48:28    21 fields shown in Nexus | compared with the document: 2 (PASS 2, FAIL 0, REVIEW 0, KNOWN 0) | INFO (no document value): 19 | NOT_VERIFIABLE: 0
+13:48:28  SEA-REG-004 SENT              SEA-REG-004 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0001090 | CONSOLIDATED (MASTER+HOUSE)
+13:48:28  SEA-REG-006 SENT              SEA-REG-006 | QA agent trigger / Don't delete / Regression testing | Pre-Alert FJ-0018972 | CONSOLIDATED (HOUSE+INVOICE+DEBIT NOTE)
+13:48:28  Report: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_reports/suite_20261223_134828.csv
+13:48:28  UI VALIDATION
+13:48:28  SEA-REG-004 PASS     CREATED_IN_NEXUS  IPA/3754/2026-27
+13:48:28             MASTER: PASS (in Master)
+13:48:28             HOUSE: PASS (in House)
+13:48:28             unexpected: B/L in Master; B/L in Master; B/L in Master; B/L in Master; B/L in House
+13:48:28             IPA/3754/2026-27 seen -> Master (274099774): MBLx1, B/Lx1, B/Lx1, B/Lx1, B/Lx1; House (FGTJ2607000062): HBLx1, B/Lx1
+13:48:28  SEA-REG-006 PASS     CREATED_IN_NEXUS  IPA/3755/2026-27
+13:48:28             MASTER: PASS (in Master)
+13:48:28             HOUSE: PASS (in House)
+13:48:28             DEBIT NOTE: PASS (in Master)
+13:48:28             unexpected: B/L in Master; B/L in Master; B/L in House
+13:48:28             IPA/3755/2026-27 seen -> Master (SITTAGBO667780): MBLx1, B/Lx1, B/Lx1, DEBITNOTEx1; House (HTHC26072463): HBLx1, B/Lx1
+13:48:28  Validation report: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_reports/validate_20261223_134828.csv
+13:48:28  Master data report: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_reports/master_data_20261223_134828.csv
+13:48:28  House data report: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_reports/house_data_20261223_134828.csv
+13:48:29  BUG CANDIDATES: 3 new, 0 already known | 8 waiting for your decision.
+13:48:29  Nothing has been added to the bug sheet. Review them with:  ./nx bugs
+13:48:29  Debit Note Data report: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_reports/debitnote_data_20261223_134829.csv
+===== finished =====
+
+===== validate-house SEA-REG-006 · started 2026-12-23 13:52:09 =====
+13:52:09  live page: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_live/index.html
+13:52:10  INFO session: Reusing saved Nexus session /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/nexus_session.json
+13:52:10  INFO session: Write guard on
+13:52:42  WARNING retest_watch: re-test watch: tab 'India Tenant Bug List' not readable (<HttpError 403 when requesting https://sheets.googleapis.com/v4/spreadsheets/1hB7HAfvRMvMVPLBUIv-o5AYIeeMQ550qFGVaL2weiE)
+13:52:42  INFO retest_watch: re-test watch: 2 of 2 bug(s) waiting for QA: India Sl 55, India Sl 54
+13:53:13  SEA-REG-006  HOUSE DATA  FAIL   IPA/3755/2026-27   source: FJ-0018972 - Consolidated-Debit note.pdf page 4
+13:53:13    ALL FIELDS SHOWN IN NEXUS (82)
+13:53:13       1. Shipment Details · Job Number : (empty)
+13:53:13       2. Shipment Details · Page Nos. : 1
+13:53:13       3. Shipment Details · Bill No. : HTHC26072463
+13:53:13       4. Shipment Details · Shipper : TIANJIN RUIXIN TECHNOLOGY CO LTD
+13:53:13       5. Shipment Details · Shipper ID : TIARUIBJS
+13:53:13       6. Shipment Details · Consignee : SCHNEIDER ELECTRIC IT BUSINESS INDIA PRIVATE LIMITED
+13:53:13       7. Shipment Details · Consignee ID : SCHELEBLR10
+13:53:13       8. Shipment Details · Branch : BLR
+13:53:13       9. Shipment Details · Job Type : New Job
+13:53:13      10. Shipment Details · Status : Invoice Mapping Pending
+13:53:13      11. House Air Waybill · Master AWB Reference : HTHC26072463
+13:53:13      12. Shipper · Name : TIANJIN RUIXIN TECHNOLOGY CO LTD
+13:53:13      13. Shipper · Address : 5 NORTH HAI TAI ROAD, CN
+13:53:13      14. Shipper · Postal Code : 300384
+13:53:13      15. Shipper · Party ID : TIARUIBJS
+13:53:13      16. Consignee · Name : SCHNEIDER ELECTRIC IT BUSINESS INDIA PRIVATE LIMITED
+13:53:13      17. Consignee · Address : SY NO. 9,10,12,13,21,22,, THATTANAHALLI,SY.NO.534-576,, BENGALURU, KA, IN
+13:53:13      18. Consignee · Postal Code : 562107
+13:53:13      19. Consignee · Party ID : SCHELEBLR10
+13:53:13      20. Notify Party · Name : SAME AS CONSIGNEE
+13:53:13      21. Notify Party · Address : SAME AS CONSIGNEE
+13:53:13      22. For Delivery · Name : LOGISTEED INDIA PVT . LTD .
+13:53:13      23. For Delivery · Address : F - 102 , 1ST FLOOR , TOUCHDOWN BUILDING , NAMJOSHI
+13:53:13  RD ,
+13:53:13  INDUSTRIAL AREA HAL , BENGALURU ,
+13:53:13  KARNATAKA - 560037 , INDIA .
+13:53:13  TEL : 08067234500 MOB : 7829917440
+13:53:13  GST NO : 29AABCF2133M1ZL IEC : 0303062258
+13:53:13  PAN : AABCF2133M
+13:53:13      24. Other · (unlabelled field) : SEAMARCO
+13:53:13      25. Other · Vessel Name : SITC PORT KLANG
+13:53:13      26. Other · Voyage Number : V.2612S
+13:53:13      27. Other · Port Of Loading : QINGDAO , CHINA
+13:53:13      28. Other · Ctn Pol City : QIN
+13:53:13      29. Other · Ctn Pol Ctry : CN
+13:53:13      30. Other · Port Of Discharge : CHENNAI , INDIA
+13:53:13      31. Other · Place Of Delivery : BANGALORE , INDIA
+13:53:13      32. Other · Final Destination : BANGALORE , INDIA
+13:53:13      33. Other · Ctn Pod City : MAA
+13:53:13      34. Other · Ctn Pod Ctry : IN
+13:53:13      35. Segment 1 · From : QIN
+13:53:13      36. Other · From Country : CN
+13:53:13      37. Segment 1 · To : MAA
+13:53:13      38. Other · To Country : IN
+13:53:13      39. Other · Vessel Name : SITC PORT KLANG
+13:53:13      40. Other · Voyage Number : V.2612S
+13:53:13      41. Segment 2 · From : MAA
+13:53:13      42. Other · From Country : IN
+13:53:13      43. Segment 2 · To : BANGALORE , INDIA
+13:53:13      44. Other · To Country : (empty)
+13:53:13      45. Other · Vessel Name : (empty)
+13:53:13      46. Other · Voyage Number : (empty)
+13:53:13      47. Other · Container No : TIIU5499664
+13:53:13      48. Other · Seal No : SITZ836669
+13:53:13      49. Other · Seal No1 : N/A
+13:53:13      50. Other · Container Qty : 1
+13:53:13      51. Other · Container Type : 40'HQ
+13:53:13      52. Other · No Of Pieces Value : 37
+13:53:13      53. Other · No Of Pieces Unit : PALLETS
+13:53:13      54. Other · Gross Weight Value : 17875
+13:53:13      55. Other · Gross Weight Unit : KGS
+13:53:13      56. Other · Volume Of Goods Value : 26.74
+13:53:13      57. Other · Volume Of Goods Unit : CBM
+13:53:13      58. Other · Description : HEATSINK
+13:53:13      59. Other · Split Info : (empty)
+13:53:13      60. Other · (unlabelled field) : (empty)
+13:53:13      61. Freight · Freight Payment : FREIGHT COLLECT
+13:53:13      62. Other · (unlabelled field) : CY TO CY
+13:53:13      63. Other · (unlabelled field) : FCL
+13:53:13      64. Other · (unlabelled field) : (empty)
+13:53:13      65. Other · Value : 17875
+13:53:13      66. Other · Unit : KGS
+13:53:13      67. Other · Value : 26.74
+13:53:13      68. Other · Unit : CBM
+13:53:13      69. Other · Value : 37
+13:53:13      70. Other · Unit : PALLETS
+13:53:13      71. Other · (unlabelled field) : HEATSINK
+13:53:13      72. Other · Place : QINGDAO , CHINA
+13:53:13      73. Other · Date : 21/07/2026
+13:53:13      74. Segment 2 · Carrier Name : NINGBO SEAMARCO INTERNATIONAL LOGISTICS CO . , LTD
+13:53:13      75. Segment 2 · Carrier Code : (empty)
+13:53:13      76. Reference · Shippers Reference : (empty)
+13:53:13      77. Other · Consignee Reference : (empty)
+13:53:13      78. Other · Inv No : TJRX-26EX11717
+13:53:13      79. Other · Inv Date : (empty)
+13:53:13      80. Reference · (unlabelled, empty) : (empty)
+13:53:13      81. Other · Incoterm : Select option
+13:53:13      82. Incoterm · Incoterm : (empty)
+13:53:13      count per section: Shipment Details 10, House Air Waybill 1, Shipper 4, Consignee 4, Notify Party 2, For Delivery 2, Other 49, Segment 1 2, Segment 2 4, Freight 1, Reference 2, Incoterm 1  =  82 fields
+13:53:13    VALIDATION AGAINST THE DOCUMENT
+13:53:13    [Shipment Details]
+13:53:13      INFO            Job Number                     doc: no value found in the document (assigned | nexus:    [empty field, nothing to compare]
+13:53:13      INFO            Page Nos.                      doc: no value found in the document (assigned | nexus: 1   [assigned or held by Nexus; no document value]
+13:53:13      PASS            Bill No.                       doc: HTHC26072463                             | nexus: HTHC26072463   [printed on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      FAIL            Shipper                        doc: SAY THIRTY SEVEN PALLETS ONLY. Jul.21,20 | nexus: TIANJIN RUIXIN TECHNOLOGY CO LTD   [a different party: the bill prints 'SAY THIRTY SEVEN PALLETS ONLY. Jul.21,2026 QINGDAO,CHINA AS AGENT FOR THE CARRIER: SITC' (Nexus has RUIXIN, TECHNOLOGY, TIANJIN that the bill's name does not; the bill's name has 2026, 21, AGENT, AS, CARRIER, CHINA, FOR, JUL, ONLY, PALLETS, QINGDAO, SAY, SEVEN, SITC, THIRTY that Nexus does not) | every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4] | Nanonets (HITL): field not found]
+13:53:13      INFO            Shipper ID                     doc: no value found in the document (assigned | nexus: TIARUIBJS   [assigned or held by Nexus; no document value]
+13:53:13      PASS            Consignee                      doc: SCHNEIDER ELECTRIC IT BUSINESS INDIA PVT | nexus: SCHNEIDER ELECTRIC IT BUSINESS INDIA PRIVA   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      INFO            Consignee ID                   doc: no value found in the document (assigned | nexus: SCHELEBLR10   [assigned or held by Nexus; no document value]
+13:53:13      INFO            Branch                         doc: no value found in the document (assigned | nexus: BLR   [assigned or held by Nexus; no document value]
+13:53:13      INFO            Job Type                       doc: no value found in the document (assigned | nexus: New Job   [assigned or held by Nexus; no document value]
+13:53:13      INFO            Status                         doc: no value found in the document (assigned | nexus: Invoice Mapping Pending   [assigned or held by Nexus; no document value]
+13:53:13    [House Air Waybill]
+13:53:13      PASS            Master AWB Reference           doc: HTHC26072463                             | nexus: HTHC26072463   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13    [Shipper]
+13:53:13      FAIL            Name                           doc: SAY THIRTY SEVEN PALLETS ONLY. Jul.21,20 | nexus: TIANJIN RUIXIN TECHNOLOGY CO LTD   [a different party: the bill prints 'SAY THIRTY SEVEN PALLETS ONLY. Jul.21,2026 QINGDAO,CHINA AS AGENT FOR THE CARRIER: SITC' (Nexus has RUIXIN, TECHNOLOGY, TIANJIN that the bill's name does not; the bill's name has 2026, 21, AGENT, AS, CARRIER, CHINA, FOR, JUL, ONLY, PALLETS, QINGDAO, SAY, SEVEN, SITC, THIRTY that Nexus does not) | Party Master Party Name (Medium): matches the document [block 'TIANJIN RUIXIN TECHNOLOGY CO., LTD.', bill page 4] | Nanonets (HITL) Shipper_Name='TIANJIN RUIXIN TECHNOLOGY CO . , LTD .' -> Passed]
+13:53:13      PASS            Address                        doc: NO.5,NORTH HAI TAI ROAD,HUA YUAN INDUSTR | nexus: 5 NORTH HAI TAI ROAD, CN   [Party Master Address (Low): matches the document [block 'TIANJIN RUIXIN TECHNOLOGY CO., LTD.', bill page 4]]
+13:53:13      PASS            Postal Code                    doc: 300384                                   | nexus: 300384   [Party Master Pincode (High): printed in the party block on the document [block 'TIANJIN RUIXIN TECHNOLOGY CO., LTD.', bill page 4]]
+13:53:13      INFO            Party ID                       doc: no value found in the document (assigned | nexus: TIARUIBJS   [assigned or held by Nexus; no document value]
+13:53:13    [Consignee]
+13:53:13      PASS            Name                           doc: SCHNEIDER ELECTRIC IT BUSINESS INDIA PVT | nexus: SCHNEIDER ELECTRIC IT BUSINESS INDIA PRIVA   [Party Master Party Name (Medium): matches the document [block 'SCHNEIDER ELECTRIC IT BUSINESS INDIA PVT', bill page 4]]
+13:53:13      PASS            Address                        doc: PT.SY#9,10,12,13,21,22 THATTANAHALLI(V)  | nexus: SY NO. 9,10,12,13,21,22,, THATTANAHALLI,SY   [Party Master Address (Low): matches the document [block 'SCHNEIDER ELECTRIC IT BUSINESS INDIA PVT', bill page 4]]
+13:53:13      PASS            Postal Code                    doc: 562107                                   | nexus: 562107   [Party Master Pincode (High): printed in the party block on the document [block 'SCHNEIDER ELECTRIC IT BUSINESS INDIA PVT', bill page 4]]
+13:53:13      INFO            Party ID                       doc: no value found in the document (assigned | nexus: SCHELEBLR10   [assigned or held by Nexus; no document value]
+13:53:13    [Notify Party]
+13:53:13      PASS            Name                           doc: SAME AS CONSIGNEE                        | nexus: SAME AS CONSIGNEE   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      PASS            Address                        doc: SAME AS CONSIGNEE                        | nexus: SAME AS CONSIGNEE   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13    [For Delivery]
+13:53:13      PASS            Name                           doc: LOGISTEED INDIA PVT. LTD.                | nexus: LOGISTEED INDIA PVT . LTD .   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      PASS            Address                        doc: INDUSTRIAL AREA HAL, BENGALURU, KARNATAK | nexus: F - 102 , 1ST FLOOR , TOUCHDOWN BUILDING ,   [every word is on the document [document value read matching line on the document, bill page 4]]
+13:53:13    [Other]
+13:53:13      INFO            (unlabelled field)             doc: no value found in the document           | nexus: SEAMARCO   [only 0/1 words are on the document (the party master / Nexus value may differ from the bill)  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:53:13      PASS            Vessel Name                    doc: SITC PORT KLANG V.2612S QINGDAO,CHINA PA | nexus: SITC PORT KLANG   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      PASS            Voyage Number                  doc: SITC PORT KLANG V.2612S QINGDAO,CHINA PA | nexus: V.2612S   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      PASS            Port Of Loading                doc: QINGDAO,CHINA                            | nexus: QINGDAO , CHINA   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      PASS            Ctn Pol City                   doc: no value found in the document as a code | nexus: QIN   [every word is on the document [document value read location code, bill page 4]]
+13:53:13      INFO            Ctn Pol Ctry                   doc: no value found in the document as a code | nexus: CN   [only 0/1 words are on the document (the party master / Nexus value may differ from the bill) [document value read location code, bill page 4]  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:53:13      PASS            Port Of Discharge              doc: CHENNAI,INDIA                            | nexus: CHENNAI , INDIA   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      PASS            Place Of Delivery              doc: BANGALORE,INDIA                          | nexus: BANGALORE , INDIA   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      PASS            Final Destination              doc: BANGALORE,INDIA                          | nexus: BANGALORE , INDIA   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      INFO            Ctn Pod City                   doc: no value found in the document as a code | nexus: MAA   [only 0/1 words are on the document (the party master / Nexus value may differ from the bill) [document value read location code, bill page 4]  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:53:13      PASS            Ctn Pod Ctry                   doc: no value found in the document as a code | nexus: IN   [every word is on the document [document value read location code, bill page 4]]
+13:53:13    [Segment 1]
+13:53:13      PASS            From                           doc: no value found in the document           | nexus: QIN   [every word is on the document]
+13:53:13    [Other]
+13:53:13      INFO            From Country                   doc: no value found in the document           | nexus: CN   [only 0/1 words are on the document (the party master / Nexus value may differ from the bill)  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:53:13    [Segment 1]
+13:53:13      INFO            To                             doc: no value found in the document           | nexus: MAA   [only 0/1 words are on the document (the party master / Nexus value may differ from the bill)  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:53:13    [Other]
+13:53:13      PASS            To Country                     doc: no value found in the document           | nexus: IN   [every word is on the document]
+13:53:13      PASS            Vessel Name                    doc: SITC PORT KLANG V.2612S QINGDAO,CHINA PA | nexus: SITC PORT KLANG   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      PASS            Voyage Number                  doc: SITC PORT KLANG V.2612S QINGDAO,CHINA PA | nexus: V.2612S   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13    [Segment 2]
+13:53:13      INFO            From                           doc: no value found in the document           | nexus: MAA   [only 0/1 words are on the document (the party master / Nexus value may differ from the bill)  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:53:13    [Other]
+13:53:13      PASS            From Country                   doc: no value found in the document           | nexus: IN   [every word is on the document]
+13:53:13    [Segment 2]
+13:53:13      PASS            To                             doc: BANGALORE,INDIA                          | nexus: BANGALORE , INDIA   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13    [Other]
+13:53:13      INFO            To Country                     doc: no value found in the document           | nexus:    [another 'To Country' field of this record holds the value; this one is an extra empty slot]
+13:53:13      INFO            Vessel Name                    doc: no value found in the document           | nexus:    [another 'Vessel Name' field of this record holds the value; this one is an extra empty slot]
+13:53:13      INFO            Voyage Number                  doc: no value found in the document           | nexus:    [another 'Voyage Number' field of this record holds the value; this one is an extra empty slot]
+13:53:13      PASS            Container No                   doc: TIIU5499664                              | nexus: TIIU5499664   [every word is on the document [document value read value of this form printed on the document, bill page 4]]
+13:53:13      PASS            Seal No                        doc: SITZ836669                               | nexus: SITZ836669   [every word is on the document [document value read the seal number printed on the document, bill page 4]]
+13:53:13      INFO            Seal No1                       doc: no value found in the document           | nexus: N/A   [too short to compare]
+13:53:13      PASS            Container Qty                  doc: no value found in the document           | nexus: 1   [number printed on the document]
+13:53:13      PASS            Container Type                 doc: 40'HQ                                    | nexus: 40'HQ   [every word is on the document [document value read value of this form printed on the document, bill page 4]]
+13:53:13      PASS            No Of Pieces Value             doc: 37PALLETS                                | nexus: 37   [number printed on the document [document value read value of this form printed on the document, bill page 4]]
+13:53:13      PASS            No Of Pieces Unit              doc: SAY THIRTY SEVEN PALLETS ONLY.           | nexus: PALLETS   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      PASS            Gross Weight Value             doc: 17875KGS, 17875.0000KGS                  | nexus: 17875   [number printed on the document [document value read value of this form printed on the document, bill page 4]]
+13:53:13      INFO            Gross Weight Unit              doc: no value found in the document           | nexus: KGS   [unit not found as printed  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:53:13      REVIEW          Volume Of Goods Value          doc: 26.74CBM, 26.7400CBM                     | nexus: 26.74   [the document prints no volume, so this value cannot be confirmed [document value read value of this form printed on the document, bill page 4] | Nanonets (HITL) VolumeOfGoodsValue='26.7400' -> Technical team (Nanonets) | Development team (Nexus), code: nexus-prealert-service not synced src/services/bill-volume.ts: code path moved or not synced (rule bill-volume-nanonets-first to re-check) - the Nanonets volume is used first; the OCR-text recovery and the Gemini sweep run only when Nanonets returns nothing, so a misread Nanonets value is never cross-checked]
+13:53:13      INFO            Volume Of Goods Unit           doc: no value found in the document           | nexus: CBM   [the document prints no volume, so this value cannot be confirmed  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:53:13      PASS            Description                    doc: HEATSINK                                 | nexus: HEATSINK   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      INFO            Split Info                     doc: no value found in the document (assigned | nexus:    [empty field, nothing to compare]
+13:53:13      INFO            (unlabelled field)             doc: no value found in the document           | nexus:    [another '(unlabelled field)' field of this record holds the value; this one is an extra empty slot]
+13:53:13    [Freight]
+13:53:13      PASS            Freight Payment                doc: FREIGHT COLLECT                          | nexus: FREIGHT COLLECT   [every word is on the document [document value read value of this form printed on the document, bill page 4]]
+13:53:13    [Other]
+13:53:13      PASS            (unlabelled field)             doc: CY TO CY 1X40'HQ                         | nexus: CY TO CY   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      INFO            (unlabelled field)             doc: no value found in the document           | nexus: FCL   [only 0/1 words are on the document (the party master / Nexus value may differ from the bill)  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:53:13      INFO            (unlabelled field)             doc: no value found in the document           | nexus:    [another '(unlabelled field)' field of this record holds the value; this one is an extra empty slot]
+13:53:13      PASS            Value                          doc: /37PALLETS/17875.0000KGS/26.7400CBM      | nexus: 17875   [number printed on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      INFO            Unit                           doc: no value found in the document           | nexus: KGS   [unit not found as printed  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:53:13      PASS            Value                          doc: 26.74CBM                                 | nexus: 26.74   [number printed on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      INFO            Unit                           doc: no value found in the document           | nexus: CBM   [unit not found as printed  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:53:13      PASS            Value                          doc: no value found in the document           | nexus: 37   [number printed on the document]
+13:53:13      PASS            Unit                           doc: SAY THIRTY SEVEN PALLETS ONLY.           | nexus: PALLETS   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      PASS            (unlabelled field)             doc: HEATSINK                                 | nexus: HEATSINK   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      PASS            Place                          doc: QINGDAO,CHINA                            | nexus: QINGDAO , CHINA   [every word is on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13      PASS            Date                           doc: Jul.21,2026                              | nexus: 21/07/2026   [date printed on the document [document value read the cell printing this value on the document (this bill has no printed label for it), bill page 4]]
+13:53:13    [Segment 2]
+13:53:13      FAIL            Carrier Name                   doc: SITC                                     | nexus: NINGBO SEAMARCO INTERNATIONAL LOGISTICS CO   [only 3/6 words are on the document (the party master / Nexus value may differ from the bill) [document value read after the label 'CARRIER', bill page 4] | Nanonets (HITL) Carrier_Name='NINGBO SEAMARCO INTERNATIONAL LOGISTICS CO . , LTD' -> Technical team (Nanonets)]
+13:53:13      INFO            Carrier Code                   doc: no value found in the document (assigned | nexus:    [empty field, nothing to compare]
+13:53:13    [Reference]
+13:53:13      INFO            Shippers Reference             doc: no value found in the document           | nexus:    [empty field, nothing to compare]
+13:53:13    [Other]
+13:53:13      INFO            Consignee Reference            doc: no value found in the document           | nexus:    [empty field, nothing to compare]
+13:53:13      PASS            Inv No                         doc: TJRX-26EX11717                           | nexus: TJRX-26EX11717   [every word is on the document [document value read after the label 'INV.', bill page 4]]
+13:53:13      INFO            Inv Date                       doc: no value found in the document           | nexus:    [empty field, nothing to compare]
+13:53:13    [Reference]
+13:53:13      INFO            (unlabelled, empty)            doc: no value found in the document           | nexus:    [empty field, nothing to compare]
+13:53:13    [Other]
+13:53:13      INFO            Incoterm                       doc: no value found in the document           | nexus: Select option   [only 0/2 words are on the document (the party master / Nexus value may differ from the bill)  [checker guard: the document prints no value for this field: nothing to compare (Nexus value shown for reference)]]
+13:53:13    [Incoterm]
+13:53:13      INFO            Incoterm                       doc: no value found in the document           | nexus:    [empty field, nothing to compare]
+13:53:13    82 fields shown in Nexus | compared with the document: 48 (PASS 44, FAIL 3, REVIEW 1, KNOWN 0) | INFO (no document value): 34 | NOT_VERIFIABLE: 0
+13:53:13  Report: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_reports/house_data_20261223_135313.csv
+13:53:14  BUG CANDIDATES: 4 new, 0 already known | 12 waiting for your decision.
+13:53:14  Nothing has been added to the bug sheet. Review them with:  ./nx bugs
+13:53:14  HTML run report: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_reports/runreport_20261223.html   (opened once at the end of the run by ./nx runreport)
+===== finished =====
+
+===== delete IPA/3800/2026-27 IPA/3801/2026-27 IPA/3802/2026-27 IPA/3811/2026-27 IPA/3812/2026-27 · started 2026-12-23 20:45:02 =====
+20:45:02  live page: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_live/index.html
+20:45:03  INFO session: Reusing saved Nexus session /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/nexus_session.json
+20:45:03  INFO session: Write guard on (commanded writes allowed: delete_job)
+20:45:14  WARNING write_guard: write guard: ALLOWED DELETE /api/nexus/v1/emails/6b2bcee703c0312adb9c66ea (commanded: delete_job)
+20:45:22  IPA/3800/2026-27: Pre-Alerts deleted (confirmed in the 'Delete job' dialog)   LINRETEST-44 | QA agent trigger / Don't delete / Regression testing | 
+20:45:30  WARNING write_guard: write guard: ALLOWED DELETE /api/nexus/v1/emails/6b2bcf1703c0312adb9c66fd (commanded: delete_job)
+20:45:37  IPA/3801/2026-27: Pre-Alerts deleted (confirmed in the 'Delete job' dialog)   LINRETEST-48 | QA agent trigger / Don't delete / Regression testing | 
+20:45:45  WARNING write_guard: write guard: ALLOWED DELETE /api/nexus/v1/emails/6b2bcf3303c0312adb9c6727 (commanded: delete_job)
+20:46:51  WARNING uat: the email list did not finish loading
+20:46:52  IPA/3802/2026-27: Pre-Alerts deleted (confirmed in the 'Delete job' dialog)   LINRETEST-50 | QA agent trigger / Don't delete / Regression testing | 
+20:47:02  WARNING write_guard: write guard: ALLOWED DELETE /api/nexus/v1/emails/6b2bdad703c0312adb9c6b1a (commanded: delete_job)
+20:47:11  IPA/3811/2026-27: Pre-Alerts deleted (confirmed in the 'Delete job' dialog)   LINRETEST-47 | QA agent trigger / Don't delete / Regression testing | 
+20:47:19  WARNING write_guard: write guard: ALLOWED DELETE /api/nexus/v1/emails/6b2bdaea03c0312adb9c6b1d (commanded: delete_job)
+20:47:27  IPA/3812/2026-27: Pre-Alerts deleted (confirmed in the 'Delete job' dialog)   LINRETEST-J68 | QA agent trigger / Don't delete / Regression testing |
+===== finished =====
+
+===== delete IPA/3814/2026-27 IPA/3815/2026-27 IPA/3816/2026-27 IPA/3817/2026-27 IPA/3818/2026-27 · started 2026-12-23 22:05:12 =====
+22:05:12  live page: /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs/_live/index.html
+22:05:12  INFO session: Reusing saved Nexus session /home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/nexus_session.json
+22:05:13  INFO session: Write guard on (commanded writes allowed: delete_job)
+22:05:50  IPA/3814/2026-27: -          not found in Nexus (loaded list and ID search, both tabs)   
+22:06:56  WARNING uat: the email list did not finish loading
+22:07:16  IPA/3815/2026-27: -          not found in Nexus (loaded list and ID search, both tabs)   
+22:07:38  IPA/3816/2026-27: -          not found in Nexus (loaded list and ID search, both tabs)   
+22:08:41  WARNING uat: the email list did not finish loading
+22:09:01  IPA/3817/2026-27: -          not found in Nexus (loaded list and ID search, both tabs)   
+22:09:23  IPA/3818/2026-27: -          not found in Nexus (loaded list and ID search, both tabs)   
+===== finished =====
