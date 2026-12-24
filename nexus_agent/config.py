@@ -193,10 +193,18 @@ class Config:
         """True for a tenant that may be opened to look only (safety.yaml tenant_lock.view_only_tenants), e.g. the live LIN PROD."""
         return self.tenant in [str(t).strip().lower() for t in self._lock("view_only_tenants")]
 
+    @property
+    def frozen(self) -> bool:
+        """True for a tenant nothing may be tested on (safety.yaml tenant_lock.frozen_tenants): no session, no view, no send, push or delete."""
+        return self.tenant in [str(t).strip().lower() for t in self._lock("frozen_tenants")]
+
     def tenant_lock_problem(self, view: bool = False) -> str | None:
         """Tenant lock (user, 07-Dec-2026: test only India UAT / UNI). Checked before a browser session opens (view=True) and before
         an email is sent; offline commands are not affected. A view-only tenant passes only the view check."""
         allowed = [str(t).strip().lower() for t in self._lock("allowed_tenants")]
+        if self.frozen:                                   # no testing at all, not even a look (user, 21-Dec-2026: LIN PROD)
+            return (f"tenant '{self.tenant}' is frozen: no testing of any kind, not even viewing, no send, push or delete "
+                    f"(config/safety.yaml tenant_lock.frozen_tenants). Change it only on the QA owner's decision.")
         if view and self.view_only:
             return None
         if self.view_only or (allowed and self.tenant not in allowed):
@@ -211,7 +219,7 @@ class Config:
 
     def assert_send_allowed(self, case_id: str | None) -> None:
         """A view-only tenant gets an email only for a case the QA owner approved (tenant_lock.send_cases.<tenant>)."""
-        if not self.view_only:
+        if self.frozen or not self.view_only:
             return self.assert_tenant_allowed()
         cases = [str(c).upper() for c in ((self._lock("send_cases") or {}).get(self.tenant) or [])]
         if (case_id or "").upper() not in cases:
