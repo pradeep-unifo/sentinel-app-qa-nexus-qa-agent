@@ -45,7 +45,16 @@ class NexusSession:
         only. Everything else that is not a read is blocked in the browser."""
         self.cfg = cfg
         self.headless = headless
-        self.guard = WriteGuard(allow=frozenset(allow_writes), push_scope=frozenset(push_scope), merge_scope=frozenset(merge_scope))
+        allowed_lock = not cfg.tenant_lock_problem()       # a daily tenant before today's go may only LOOK: no commanded write
+        if cfg.daily_tenant and cfg.in_daily_run() and not cfg.daily_go_today() and not allowed_lock and (allow_writes or push_scope or merge_scope):
+            from ..config import ConfigError
+            raise ConfigError(f"Nothing was opened. tenant '{cfg.tenant}': today's go is not given (./nx daily go); view only until then")
+        strict = cfg.strict_read_only                    # LIN PROD read-only Auto-forwarding: GET only, no commanded write at all
+        if strict and (allow_writes or push_scope or merge_scope):
+            from ..config import ConfigError
+            raise ConfigError(f"Nothing was opened. tenant '{cfg.tenant}' is read-only (GET only): no write may be allowed in this session")
+        self.guard = WriteGuard(allow=frozenset(allow_writes), push_scope=frozenset(push_scope), merge_scope=frozenset(merge_scope),
+                                strict=strict)
         self.sel = cfg.selectors["login"]
         self.state_file = cfg.path(cfg.settings["nexus"]["session_file"])
         self._pw = self.browser = self.context = None

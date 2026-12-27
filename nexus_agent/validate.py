@@ -425,9 +425,8 @@ def run_validate(cfg: Config, cases: list[Case], headless: bool = True, ref: str
 
 
 def write_report(cfg: Config, rows: list[dict]) -> Path:
-    out = cfg.runs_dir / "_reports"
-    out.mkdir(parents=True, exist_ok=True)
-    path = out / f"validate_{datetime.now():%Y%m%d_%H%M%S}.csv"
+    from .master_check import unique_report_path
+    path = unique_report_path(cfg.runs_dir / "_reports", "validate")
     fields = ["case_id", "ref", "ipa", "nexus_status", "verdict", "appeared_after_s", "details", "evidence"]
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")

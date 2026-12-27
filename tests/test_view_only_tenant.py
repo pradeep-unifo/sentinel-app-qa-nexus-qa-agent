@@ -104,3 +104,54 @@ def test_merge_mail_only_within_scope():
     assert not decide("POST", base.format("aaa", "merge"), {"merge_mail"}, json.dumps({"childIds": ["bbb"]})).allow      # no scope = no merge
     assert not decide("POST", base.format("aaa", "merge"), set(), json.dumps({"childIds": ["bbb"]}), merge_scope=scope).allow
     assert not decide("DELETE", "https://uat.sentinel.unifo.in/api/nexus/v1/emails/aaa", {"merge_mail"}, merge_scope=scope).allow
+
+
+# ---- 24-Dec-2026: LIN PROD read-only Auto-forwarding exception (RULE: UI + GET API comparison, never change or touch PROD)
+from nexus_agent.nexus import write_guard as WG
+
+_FROZEN = {"tenant_lock": {"allowed_tenants": ["india"], "frozen_tenants": ["lin_prod"],
+                           "read_only_exceptions": {"lin_prod": ["autoforward"]}, "uni_profiles": {"japan_uni": "india"}}}
+
+
+def test_frozen_lin_prod_opens_only_for_autoforward_and_never_sends(monkeypatch):
+    monkeypatch.setattr(Config, "safety", property(lambda self: _FROZEN))
+    monkeypatch.delenv("NEXUS_PURPOSE", raising=False)
+    assert lin().tenant_lock_problem(view=True)                         # no purpose: still frozen
+    monkeypatch.setenv("NEXUS_PURPOSE", "suite")
+    assert lin().tenant_lock_problem(view=True)                         # another purpose: still frozen
+    monkeypatch.setenv("NEXUS_PURPOSE", "autoforward")
+    assert lin().tenant_lock_problem(view=True) is None and lin().strict_read_only
+    assert lin().tenant_lock_problem(view=False)                        # never a send, even with the purpose
+    with pytest.raises(ConfigError):
+        lin().assert_send_allowed("REG-001")
+
+
+def test_strict_session_refuses_any_commanded_write(monkeypatch):
+    monkeypatch.setattr(Config, "safety", property(lambda self: _FROZEN))
+    monkeypatch.setenv("NEXUS_PURPOSE", "autoforward")
+    for kw in ({"allow_writes": {"delete_job"}}, {"allow_writes": {"push_job"}, "push_scope": {"x"}}, {"merge_scope": {"y"}}):
+        with pytest.raises(ConfigError):
+            S.NexusSession(lin(), **kw)
+    assert S.NexusSession(lin()).guard.strict
+
+
+def test_strict_guard_is_get_only():
+    api = "https://sentinel.unifo.in/api/nexus/v1"
+    for m in ("GET", "HEAD", "OPTIONS"):
+        assert WG.decide(m, f"{api}/emails/1", strict=True).allow
+    for m, path in (("POST", "/emails/1/attachments/merged-preview"), ("POST", "/notifications/1/read"),
+                    ("DELETE", "/emails/1"), ("POST", "/emails/1/merge"), ("PUT", "/emails/1"), ("PATCH", "/emails/1")):
+        assert not WG.decide(m, api + path, allow=set(WG.COMMANDED_WRITES), strict=True).allow
+    assert WG.decide("POST", "https://x.auth.ap-south-1.amazoncognito.com/oauth2/token", strict=True).allow
+    assert WG.decide("POST", f"{api}/emails/1/attachments/merged-preview").allow     # normal sessions unchanged
+
+
+def test_japan_uni_follows_india_lock(monkeypatch):
+    monkeypatch.setattr(Config, "safety", property(lambda self: _FROZEN))
+    j = Config(profile="uat", tenant="japan_uni")
+    j.validate()
+    assert j.settings["nexus"]["organisation_code"] == "UNI" and j.tenant_lock_problem() is None
+    assert Config(profile="uat", tenant="japan").tenant_lock_problem()          # the LJP tenant stays locked
+    locked = {"tenant_lock": {**_FROZEN["tenant_lock"], "allowed_tenants": ["dubai"]}}
+    monkeypatch.setattr(Config, "safety", property(lambda self: locked))
+    assert Config(profile="uat", tenant="japan_uni").tenant_lock_problem()     # India not allowed -> japan_uni not either

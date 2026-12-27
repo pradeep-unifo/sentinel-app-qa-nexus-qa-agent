@@ -169,6 +169,8 @@ testsuite:
   sample_ref_overrides: {REG-011: FJ-0001012}     # REG-011's sample is split from the FJ-0001012 PDF (+ a dummy document), so the subject uses that FJ number
   samples_dir: samples/india                      # samples/india/_inbox/ (downloads) and samples/india/<CASE>/ (library); Dubai / Japan: samples/dubai, samples/japan
   case_interval_seconds: 300                      # wait between test cases (all emails of a case go together); 0 = no wait
+  send_first_case_gap_seconds: 30                 # --send-first: gap between cases = the email gap (every two emails >= 30 s apart); 24-Dec
+  check_windows: 2                                # --send-first: read-only check browsers in parallel (validate-run); 24-Dec
   subject_includes_case_id: true                  # <tag> | REG-001 | Pre-Alert ...
   columns:
     case_id: 'TC ID'
@@ -333,3 +335,8 @@ code_sync:
     - {rule: 'Air master number normalisation 618-70204945 (India Sl 54)', repo: nexus-prealert-service, path: src/services/extracted-data-normalizer.service.ts}
     - {rule: 'Manifest House drafts / no House draft with the Master number (India Sl 26, AMF cases)', repo: nexus-prealert-service, path: src/services/manifest-house-confirmation.ts}
     - {rule: 'Page classification and split (mapping verdicts of every case)', repo: nexus-email-service, path: lambdas/nexus-classification-worker/}
+
+# Daily morning E2E (user 24-Dec-2026): India's regression scope for `./nx daily india` (send-first, 2 check windows).
+# REG-003 stays out (same shipment as REG-007). Re-test cases for today's Resolved rows are added by the daily step when mapped.
+daily_scope: [REG-001, REG-002, REG-005, REG-006, REG-007, REG-009, REG-011, SEA-REG-001, SEA-REG-002, SEA-REG-003, SEA-REG-004,
+              SEA-REG-005, SEA-REG-006, SEA-REG-007, SEA-REG-008, SEA-REG-009]

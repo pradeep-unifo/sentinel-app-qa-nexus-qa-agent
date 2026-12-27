@@ -407,3 +407,8 @@ xml_rules:                          # Dubai XML checks (03 Dec 2026): ./nx --ten
     path: ShipmentType/Code
     report_only: true
 tenant: dubai
+
+# Daily morning E2E (user 24-Dec-2026): Dubai UAT regression scope for `./nx daily dubai` (also covers the Dubai PROD bug rows).
+# SEA-DXB-102 stays out: same shipment as SEA-DXB-002 (shared-sample rule).
+daily_scope: [DXB-003, DXB-004, DXB-005, DXB-006, DXB-007, DXB-008, DXB-009, DXB-010, DXB-011, DXB-013, SEA-DXB-001, SEA-DXB-002,
+              SEA-DXB-012, SEA-DXB-014, SEA-DXB-015, SEA-DXB-016]

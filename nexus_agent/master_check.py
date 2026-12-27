@@ -553,10 +553,24 @@ def run_master_check(cfg: Config, cases: list[Case], headless: bool = False, wai
     return results
 
 
-def write_report(cfg: Config, results: list[dict], prefix: str = "master_data") -> Path:
-    out = cfg.runs_dir / "_reports"
+def unique_report_path(out: Path, prefix: str) -> Path:
+    """<prefix>_<yyyymmdd_hhmmss>.csv, claimed atomically: two check windows writing in the same second get the next free second
+    (readers parse exactly this name, so no suffix is added)."""
+    from datetime import timedelta
     out.mkdir(parents=True, exist_ok=True)
-    path = out / f"{prefix}_{datetime.now():%Y%m%d_%H%M%S}.csv"
+    t = datetime.now()
+    for _ in range(120):
+        path = out / f"{prefix}_{t:%Y%m%d_%H%M%S}.csv"
+        try:
+            open(path, "x").close()
+            return path
+        except FileExistsError:
+            t += timedelta(seconds=1)
+    return path
+
+
+def write_report(cfg: Config, results: list[dict], prefix: str = "master_data") -> Path:
+    path = unique_report_path(cfg.runs_dir / "_reports", prefix)
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["case_id", "ipa", "source", "section", "field", "expected_from_document", "shown_in_nexus", "result", "note",

@@ -76,7 +76,7 @@ def body_sha(body: str | None) -> str:
 
 def decide(method: str, url: str, allow: frozenset[str] | set[str] = frozenset(), body: str | None = None,
            pinned: frozenset[str] | set[str] = frozenset(), push_scope: frozenset[str] | set[str] = frozenset(),
-           merge_scope: frozenset[str] | set[str] = frozenset()) -> Decision:
+           merge_scope: frozenset[str] | set[str] = frozenset(), strict: bool = False) -> Decision:
     """Allow or block one request. Pure: no browser needed, so every rule is unit-tested.
     push_scope: when not empty, a push_job is allowed only for these shipment ids (LIN PROD push test, user 17-Dec-2026)."""
     m = (method or "").upper()
@@ -84,6 +84,10 @@ def decide(method: str, url: str, allow: frozenset[str] | set[str] = frozenset()
         return Decision(True, "read")
     p = urlparse(url)
     path, host = p.path or "/", (p.hostname or "").lower()
+    if strict:                                           # LIN PROD read-only (RULE 24-Dec-2026: "don't change or touch in PROD env"):
+        if NEXUS_API not in path and (_AUTH_HOST.search(host) or _AUTH_PATH.search(path)):   # GET only + the sign-in request;
+            return Decision(True, "sign-in")             # no read-only POST, no commanded write, whatever the session asked for
+        return Decision(False, f"{m} blocked: strict read-only tenant (GET only)")
     if NEXUS_API in path:                                # the Nexus data API (also behind a path prefix): no sign-in exemption here
         path = path[path.index(NEXUS_API):]
         if m == "POST" and any(r.match(path) for r in READ_ONLY_POSTS):
@@ -121,10 +125,13 @@ class WriteGuard:
     push_scope: frozenset[str] = frozenset()         # shipment ids a push_job may reach (empty = any; required on a view-only tenant)
     merge_scope: frozenset[str] = frozenset()        # email ids a merge_mail may touch (empty = none)
     pinned: frozenset[str] = frozenset()             # sha256 of request bodies a PINNED_BODY write may send
+    strict: bool = False                             # GET only + sign-in (LIN PROD read-only, RULE 24-Dec-2026)
     blocked: list[dict] = field(default_factory=list)
     allowed_writes: list[dict] = field(default_factory=list)
 
     def install(self, context) -> None:
+        if self.strict and self.allow:
+            raise ValueError(f"strict read-only session: no commanded write may be allowed (asked: {sorted(self.allow)})")
         unknown = set(self.allow) - set(COMMANDED_WRITES)
         if unknown:
             raise ValueError(f"unknown commanded write(s): {sorted(unknown)}")
@@ -135,7 +142,7 @@ class WriteGuard:
             body = request.post_data
         except Exception:
             body = None
-        d = decide(request.method, request.url, self.allow, body, self.pinned, self.push_scope, self.merge_scope)
+        d = decide(request.method, request.url, self.allow, body, self.pinned, self.push_scope, self.merge_scope, self.strict)
         if d.allow:
             if d.reason.startswith("commanded"):
                 self.allowed_writes.append(self._row(request, d))

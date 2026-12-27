@@ -93710,3 +93710,27 @@ Call log:
 13:21:51  Nothing has been added to the bug sheet. Review them with:  ./nx bugs
 13:21:51  HTML run report: /home/unifo/Downloads/nexus_agent/runs/_reports/runreport_20261224.html   (opened once at the end of the run by ./nx runreport)
 ===== finished =====
+
+===== preflight REG-001 REG-002 REG-005 REG-006 REG-007 REG-009 REG-011 SEA-REG-001 SEA-REG-002 SEA-REG-003 SEA-REG-004 SEA-REG-005 SEA-REG-006 SEA-REG-007 SEA-REG-008 SEA-REG-009 · started 2026-12-24 15:22:30 =====
+15:22:30  live page: /home/unifo/Downloads/nexus_agent/runs/_live/index.html
+15:22:31  INFO session: Reusing saved Nexus session /home/unifo/Downloads/nexus_agent/state/nexus_session.json
+15:22:31  INFO session: Write guard on
+15:22:33  WARNING write_guard: write guard: BLOCKED POST /api/nexus/v1/notifications/6b2a2492ed152046ab69e6d8/read - POST to the Nexus data API is not allowed (read-only rule)
+15:22:34  WARNING write_guard: write guard: BLOCKED POST /api/nexus/v1/notifications/6b2a2492ed152046ab69e6d8/read - POST to the Nexus data API is not allowed (read-only rule)
+15:22:41  INFO cleanup: Bill No search 020-27293980 in Pre-Alerts: 0 row(s) []
+15:22:44  INFO cleanup: Bill No search 020-27293980 in Others: 0 row(s) []
+15:22:47  INFO cleanup: Bill No search ONAE26049373 in Pre-Alerts: 0 row(s) []
+15:22:50  INFO cleanup: Bill No search ONAE26049373 in Others: 0 row(s) []
+15:22:55  WARNING write_guard: write guard: BLOCKED POST /api/nexus/v1/notifications/6b2a2492ed152046ab69e6d8/read - POST to the Nexus data API is not allowed (read-only rule)
+15:23:03  INFO cleanup: ID search IPA/3584/2026-27 in Pre-Alerts: 0 row(s) []
+15:23:06  INFO cleanup: ID search IPA/3584/2026-27 in Others: 0 row(s) []
+15:23:09  INFO cleanup: ID search IPA/3543/2026-27 in Pre-Alerts: 0 row(s) []
+15:23:12  INFO cleanup: ID search IPA/3543/2026-27 in Others: 0 row(s) []
+15:23:15  INFO cleanup: ID search IPA/3402/2026-27 in Pre-Alerts: 0 row(s) []
+15:23:19  INFO cleanup: ID search IPA/3402/2026-27 in Others: 0 row(s) []
+15:23:22  INFO cleanup: ID search IPA/2928/2026-27 in Pre-Alerts: 0 row(s) []
+15:23:25  INFO cleanup: ID search IPA/2928/2026-27 in Others: 0 row(s) []
+15:23:30  WARNING write_guard: write guard: BLOCKED POST /api/nexus/v1/notifications/6b2a2492ed152046ab69e6d8/read - POST to the Nexus data API is not allowed (read-only rule)
+15:23:38  INFO cleanup: Email Subject search FJ-0000723 in Pre-Alerts: 0 row(s) []
+15:23:40  WARNING session: Write guard blocked 4 request(s) in this session: POST /api/nexus/v1/notifications/6b2a2492ed152046ab69e6d8/read; POST /api/nexus/v1/notifications/6b2a2492ed152046ab69e6d8/read; POST /api/nexus/v1/notifications/6b2a2492ed152046ab69e6d8/read; POST /api/nexus/v1/notifications/6b2a2492ed152046ab69e6d8/read
+===== finished =====

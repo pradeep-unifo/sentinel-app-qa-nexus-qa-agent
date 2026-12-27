@@ -6,6 +6,17 @@ tenant_lock:
   # A browser session or an email send for any other tenant stops before it starts.
   # Offline commands (dashboard, run-finalise, unit tests, replaying saved logs) are not affected.
   allowed_tenants: [india]
+  # 24-Dec-2026, user (daily morning E2E): the Japan suite runs on India UAT org UNI as profile 'japan_uni', tracked separately.
+  # A profile listed here may open Nexus / send exactly while its parent tenant is allowed AND its Org Code is UNI.
+  # (Kept out of allowed_tenants on purpose: the nightly India cleanup needs that list to be exactly [india].)
+  uni_profiles: {japan_uni: india}
+  # 24-Dec-2026, user RULE: "Lin prod UI Comparison include with GET API LEVEL BUT DON'T CHANGE OT TOUCH IN PROD ENV".
+  # A frozen tenant may be OPENED (never sent to, never written) only for these purposes (env NEXUS_PURPOSE, set by that command);
+  # the session's write guard is then strict: GET / HEAD / OPTIONS + the sign-in request only, no read-only POST, no commanded write.
+  read_only_exceptions: {lin_prod: [autoforward]}
+  # 24-Dec-2026, user (daily morning E2E, "Dubai on Dubai UAT", "one morning go"): these tenants may open Nexus / send ONLY inside a
+  # daily run (./nx daily sets NEXUS_DAILY_GO=<today>) when today's go is recorded (runs/_daily/<today>/go.json). Outside it they stay locked.
+  daily_tenants: [dubai]
   # LIN PROD is a LIVE customer organisation (user, 16-Dec-2026: "first send one mail and check"). Tenants here may open Nexus to LOOK;
   # no delete, push or edit. An email goes out only for the cases listed in send_cases. Kept out of allowed_tenants on purpose:
   # the nightly cleanup runs only while that list is exactly [india].

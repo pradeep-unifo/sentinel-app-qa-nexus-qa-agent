@@ -198,14 +198,50 @@ class Config:
         """True for a tenant nothing may be tested on (safety.yaml tenant_lock.frozen_tenants): no session, no view, no send, push or delete."""
         return self.tenant in [str(t).strip().lower() for t in self._lock("frozen_tenants")]
 
+    @property
+    def daily_tenant(self) -> bool:
+        return self.tenant in [str(t).lower() for t in (self._lock("daily_tenants") or [])]
+
+    def in_daily_run(self) -> bool:
+        from datetime import date
+        return os.getenv("NEXUS_DAILY_GO", "") == date.today().isoformat()
+
+    def daily_go_today(self) -> bool:
+        """True inside a daily run (NEXUS_DAILY_GO = today's date, set by ./nx daily) when today's go is recorded
+        (runs/_daily/<today>/go.json). The go is valid for that day only."""
+        from datetime import date
+        today = date.today().isoformat()
+        return self.in_daily_run() and (self.root / "runs" / "_daily" / today / "go.json").exists()
+
+    def read_only_exception(self) -> bool:
+        """A frozen tenant may be OPENED to look (never written to, never sent to) only for a purpose listed in
+        safety.yaml tenant_lock.read_only_exceptions.<tenant>; the purpose comes from NEXUS_PURPOSE, set by that command only.
+        User RULE 24-Dec-2026: LIN PROD Auto-forwarding = UI + GET API (+ Nanonets HITL) comparison, never change or touch PROD."""
+        purposes = [str(p).strip().lower() for p in ((self._lock("read_only_exceptions") or {}).get(self.tenant) or [])]
+        return bool(purposes) and os.getenv("NEXUS_PURPOSE", "").strip().lower() in purposes
+
+    @property
+    def strict_read_only(self) -> bool:
+        """The session must be GET only (write guard strict): a frozen tenant opened through a read-only exception."""
+        return self.frozen and self.read_only_exception()
+
     def tenant_lock_problem(self, view: bool = False) -> str | None:
         """Tenant lock (user, 07-Dec-2026: test only India UAT / UNI). Checked before a browser session opens (view=True) and before
         an email is sent; offline commands are not affected. A view-only tenant passes only the view check."""
         allowed = [str(t).strip().lower() for t in self._lock("allowed_tenants")]
+        if self.frozen and view and self.read_only_exception():   # 24-Dec-2026: LIN PROD read-only Auto-forwarding (GET only)
+            return None
         if self.frozen:                                   # no testing at all, not even a look (user, 21-Dec-2026: LIN PROD)
             return (f"tenant '{self.tenant}' is frozen: no testing of any kind, not even viewing, no send, push or delete "
                     f"(config/safety.yaml tenant_lock.frozen_tenants). Change it only on the QA owner's decision.")
         if view and self.view_only:
+            return None
+        if not self.view_only and self.daily_tenant and self.in_daily_run():
+            if self.daily_go_today() or view:              # daily morning run (24-Dec: Dubai UAT): a look before the go, writes after it
+                return None
+        uni = (self._lock("uni_profiles") or {}).get(self.tenant)       # a profile on India UAT org UNI (24-Dec: japan_uni) is allowed
+        if (not self.view_only and allowed and self.tenant not in allowed and uni and str(uni).lower() in allowed
+                and str((self.settings.get("nexus") or {}).get("organisation_code") or "").upper() == "UNI"):   # while its parent (india) is allowed
             return None
         if self.view_only or (allowed and self.tenant not in allowed):
             return (f"tenant '{self.tenant}' is locked: only {', '.join(allowed)} may open Nexus or send emails "

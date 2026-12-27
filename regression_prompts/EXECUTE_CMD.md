@@ -75,6 +75,9 @@ Settings: `config/settings.yaml` -> `bugsheet:` (`spreadsheet_id`, `tab_gid`, `e
 ./run_regression.sh REG-001 REG-002 --validate     # per case: send -> validate -> next
 ./run_regression.sh air-daily --validate           # REG-001, 002, 005, 009 validated (006, 007 are sent; their UI checks are not built yet)
 ./run_regression.sh air-daily                      # send only, 5-minute gap between cases
+./run_regression.sh --send-first india-all         # SEND-FIRST (24-Dec): all 16 India cases sent first (28 emails, one by one, >= 30 s apart),
+                                                   #   then checked in 2 read-only windows in parallel (validate-run, same run ID); target ~1 h
+./run_regression.sh --send-first --windows 3 REG-001 REG-002 SEA-REG-001   # any case list; --dry-run shows the send list and the window split
 ```
 Cases with samples: REG-001, 002, 005, 006, 007, 009. REG-003 is excluded (same shipment as REG-007); REG-016 is a hypothetical case with no sample (not executable). REG-011 uses a sample split from FJ-0001012 plus a dummy unclassified document (its own shipment, no collision with other cases): `./run_regression.sh REG-011 --validate`.
 
@@ -361,3 +364,23 @@ trace (one self-contained page per trace). Publish that folder as the run's Clau
 `./nx --tenant lin_prod party-ids-vs-uat` - compares every Shipment Details Shipper ID / Consignee ID in the tenant's latest field reports with the UAT
 twin (settings `uat_twin`, default india). PROD empty + UAT filled = FAIL. Output runs/<tenant>/_reports/party_ids_vs_uat_<time>.csv. Offline.
 The Master check now fails an empty Master Consignee ID when the consignee is LOGISTEED / FLYJAC (expected LIN_IN<branch>).
+
+
+## Daily morning E2E: offline pieces built 24-Dec-2026 (plan: India -> Japan on UNI -> Dubai UAT -> LIN PROD Auto-forwarding -> one report)
+- **Japan suite on UNI:** `--tenant japan_uni` (config/japan_uni/: Japan cases, samples, rules; Org UNI; own state/runs/staging; run prefix JUN).
+  Allowed exactly while India is allowed (safety.yaml `tenant_lock.uni_profiles`); `allowed_tenants` stays `[india]` for the nightly cleanup.
+  Example: `./run_regression.sh --tenant japan_uni --send-first --dry-run SEA-JPN-001 SEA-JPN-002`.
+  NOTE: SEA-JPN-00x and SEA-JPN-10x are the same shipments (consolidated vs individual): never both in one run (shared-sample rule).
+- **LIN PROD read-only exception (RULE 24-Dec: UI + GET API comparison, never change or touch PROD):** lin_prod stays frozen; a session opens
+  only with `NEXUS_PURPOSE=autoforward` (safety.yaml `tenant_lock.read_only_exceptions`), and then the write guard is STRICT: GET / HEAD /
+  OPTIONS + sign-in only (no read-only POST, no commanded write; a session asking for any write is refused). Sends are always refused.
+- **Consolidated report:** `./nx daily-report [--date yyyy-mm-dd]` -> runs/_daily/<date>/daily_report.html (+ .json): one section per
+  environment (re-tests, Passed/Failed/Review/Blocked/Error, completion %, new candidates by root-cause class, high priority, pending
+  developer actions; LIN PROD: document / UI / GET API / Nanonets and counts per class). Reads runs/_daily/<date>/retests_<section>.json
+  and lin_autoforward.json when the daily steps wrote them.
+- **Daily runner (27-Dec):** `./nx daily morning | go | india | japan | dubai | lin | report | status` (prompt: regression_prompts/
+  DAILY_MORNING_E2E.md). india / japan / dubai need today's go (`./nx daily go`, valid until midnight); `--dry-run` opens nothing;
+  a step done today is not repeated without `--force`. State in runs/_daily/<date>/ (<step>.json, morning_brief.md, retests_<section>.json).
+  Scopes: config/settings.yaml + config/dubai/settings.yaml `daily_scope`, config/japan_uni `daily_waves`.
+  New flags: `suite --follow-up-cases X`, `run_regression.sh --follow-up-case X` (only X skips the 'already in Nexus' stop).
+  Dubai daily lock: safety.yaml `daily_tenants: [dubai]` (look before the go, writes after it, only inside ./nx daily).
