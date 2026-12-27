@@ -85,9 +85,17 @@ def regression(cfg_root: Path, tenant: str, day: str) -> dict:
 
 
 def retests(cfg_root: Path, key: str, day: str) -> list[dict]:
-    f = cfg_root / "runs" / "_daily" / day / f"retests_{key}.json"
+    """The section's re-test results (runs/_daily/<date>/retest_results.json, written during the re-test pass); before the pass,
+    the waiting rows of the morning brief (retests_<section>.json, verdict PENDING)."""
+    from .retest_list import SECTION_OF
+    d = cfg_root / "runs" / "_daily" / day
     try:
-        return json.loads(f.read_text(encoding="utf-8"))
+        res = json.loads((d / "retest_results.json").read_text(encoding="utf-8"))
+        return [r for r in res if SECTION_OF.get(str(r.get("tab", "")).lower()) == key]
+    except (OSError, ValueError):
+        pass
+    try:
+        return json.loads((d / f"retests_{key}.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
 
@@ -127,9 +135,19 @@ def lin_results(cfg_root: Path, day: str) -> dict:
     return {"jobs": d.get("jobs", {}), "findings": findings, "by_class": by, "guard": d.get("guard", {})}
 
 
+def cleared(cfg_root: Path, day: str) -> list[dict]:
+    """Pre-alerts of other senders deleted under the UAT sample rule today (runs/<tenant>/<date>/_cleared_samples.csv)."""
+    import csv
+    rows = []
+    for f in sorted(glob.glob(str(cfg_root / "runs" / day / "_cleared_samples.csv")) + glob.glob(str(cfg_root / "runs" / "*" / day / "_cleared_samples.csv"))):
+        with open(f, encoding="utf-8") as fh:
+            rows += [r for r in csv.DictReader(fh) if r.get("dry_run") in ("False", "false", "0", "")]
+    return rows
+
+
 def build(cfg_root: Path, day: str | None = None) -> dict:
     day = day or datetime.now().strftime("%Y-%m-%d")
-    out = {"day": day, "generated_at": datetime.now().isoformat(timespec="seconds"), "sections": []}
+    out = {"day": day, "generated_at": datetime.now().isoformat(timespec="seconds"), "sections": [], "cleared": cleared(cfg_root, day)}
     for sec in SECTIONS:
         s = dict(sec)
         if sec["key"] == "lin_prod":
@@ -232,6 +250,12 @@ th{background:var(--mint)}tr.hi td{background:#fff4e5}a{color:var(--teal)}"""
 def render(data: dict, base: Path) -> str:
     from .run_package import _logo
     secs = "".join(_section(s, base) for s in data["sections"])
+    cl = data.get("cleared") or []
+    secs += ("<section><h2>Pre-alerts deleted under the UAT sample rule (other senders)</h2>" + (
+        "<table><tr><th>Tenant</th><th>Case</th><th>Job</th><th>From</th><th>Received</th><th>Result</th></tr>" + "".join(
+            f"<tr><td>{_e(r.get('tenant'))}</td><td>{_e(r.get('case'))}</td><td>{_e(r.get('ipa'))}</td><td>{_e(r.get('from'))}</td>"
+            f"<td>{_e(r.get('received'))}</td><td>{_e(r.get('result'))}</td></tr>" for r in cl) + "</table>" if cl else
+        "<p class='muted'>None today.</p>") + "</section>")
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>Daily QA report {_e(data['day'])}</title><style>{CSS}</style></head>"
             f"<body><header><div class='logo'>{_logo()}</div><div><h1 style='margin:0;font-size:20px'>Daily QA report – {_e(data['day'])}</h1>"
             f"<div>India · Japan (UNI) · Dubai UAT · LIN PROD Auto-forwarding — generated {_e(data['generated_at'])}</div></div></header>"

@@ -16,7 +16,7 @@ def cfg_for(t):
 def test_india_and_dubai_plans_delete_then_send_first():
     for step, n in (("india", 16), ("dubai", 16)):
         p = D.plan(cfg_for, step)
-        assert [x["cmd"][-n - 1] if "delete" in x["cmd"] else x["cmd"][0] for x in p][0] == "delete"
+        assert p[0]["cmd"][-n - 2:-n] == ["delete", "--any-sender"]                 # 27-Dec: UAT sample rule, any sender
         assert p[1]["cmd"][0] == "./run_regression.sh" and "--send-first" in p[1]["cmd"]
         assert D._cases_of(p[0]["cmd"]) == D._cases_of(p[1]["cmd"])         # deletes exactly the cases it then sends
     assert "SEA-DXB-102" not in D._cases_of(D.plan(cfg_for, "dubai")[1]["cmd"])   # twin of SEA-DXB-002 stays out
@@ -24,7 +24,7 @@ def test_india_and_dubai_plans_delete_then_send_first():
 
 def test_japan_two_waves_never_overlap_and_keep_air_001():
     p = D.plan(cfg_for, "japan")
-    assert [x["what"].split(":")[0] for x in p][1:] == ["wave A", f"delete wave A's own pre-alerts (keep SEA-JPN-010, JPN-AIR-001)", "wave B"]
+    assert [x["what"].split(":")[0] for x in p][1:] == ["wave A", f"delete wave A's pre-alerts, any sender (keep SEA-JPN-010, JPN-AIR-001)", "wave B"]
     a, b = set(D._cases_of(p[1]["cmd"])), {c.replace(" (follow-up)", "") for c in D._cases_of(p[3]["cmd"])}
     assert not a & b and "JPN-AIR-001" in a and "JPN-AIR-002" in b
     assert "JPN-AIR-001" not in D._cases_of(p[2]["cmd"]) and "SEA-JPN-010" not in D._cases_of(p[2]["cmd"])

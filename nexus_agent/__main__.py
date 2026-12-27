@@ -243,6 +243,9 @@ def _main(argv: list[str] | None = None) -> int:
     dl.add_argument("--dry-run", action="store_true", help="only list what would be deleted")
     dl.add_argument("--sender", default="", help="only rows sent from this mail id are deleted; others are listed for your confirmation")
     dl.add_argument("--bill", action="append", default=[], help="a bill number of the case to also look for (when it has no pre-alert of its own to read it from); repeatable")
+    dl.add_argument("--any-sender", action="store_true",
+                    help="RULE 27-Dec (UAT only: india / japan_uni / dubai): also delete OTHER senders' pre-alerts of the case's sample, without "
+                         "asking (protect_ipas stay); logged in runs/<date>/_cleared_samples.csv")
     dl.add_argument("--headless", action="store_true", help="hide the browser (default: shown)")
     nc = sub.add_parser("nightly-cleanup", help="India UNI only: delete developer copies of our regression samples and the agent's own rows of finished days "
                                                  "(mode from settings nightly_cleanup.mode; logs in runs/_cleanup/<date>/)")
@@ -334,6 +337,9 @@ def _main(argv: list[str] | None = None) -> int:
     su.add_argument("--follow-up-cases", nargs="*", default=[],
                     help="only these cases are follow-up sends to a job meant to exist (e.g. JPN-AIR-002 after JPN-AIR-001): they skip the "
                          "'sample already in Nexus' stop; every other case keeps its pre-send check (daily Japan wave B, 24-Dec)")
+    su.add_argument("--clear-samples", action="store_true",
+                    help="RULE 27-Dec (UAT only): a case whose sample is already in Nexus is NOT held: its pre-alerts are deleted whoever sent "
+                         "them (delete --any-sender), the case is checked again and sent; no permission asked")
     su.add_argument("--no-preflight", action="store_true",
                     help="skip the pre-send bill look-up (only when the user says so, e.g. an empty tenant: PROD demo 01 Dec 2026)")
 
@@ -585,7 +591,8 @@ def _main(argv: list[str] | None = None) -> int:
     if args.cmd == "delete":
         from . import cleanup as CL
         try:
-            return CL.run(cfg, args.cases, dry_run=args.dry_run, headless=args.headless, bills=args.bill, sender=args.sender)
+            return CL.run(cfg, args.cases, dry_run=args.dry_run, headless=args.headless, bills=args.bill, sender=args.sender,
+                          any_sender=getattr(args, "any_sender", False))
         except ValueError as exc:
             print(exc); return 2
 
@@ -945,6 +952,21 @@ def _main(argv: list[str] | None = None) -> int:
             from . import execution as EX
             EX.record_preflight(existing)
             blocked = [cid for cid, rows in existing.items() if rows]
+            if blocked and getattr(args, "clear_samples", False):      # UAT sample rule (27-Dec): clear them, check again, send
+                from . import cleanup as _CL
+                if cfg.tenant in _CL.ANY_SENDER_TENANTS:
+                    import subprocess as _sp
+                    print(f"Sample already in Nexus for {', '.join(blocked)}: deleting those pre-alerts (any sender, UAT sample rule) ...", flush=True)
+                    _t = [] if cfg.tenant == "india" else ["--tenant", cfg.tenant]
+                    _sp.run([sys.executable, "-m", "nexus_agent", *_t, "delete", "--any-sender", *blocked], cwd=cfg.root)
+                    again = CL.preflight(cfg, blocked, session=sess)
+                    EX.record_preflight(again)
+                    existing.update(again)
+                    blocked = [cid for cid, rows in again.items() if rows]
+                    if blocked:
+                        print(f"Still in Nexus after the clear (kept: protected / not our document / delete failed): {', '.join(blocked)}")
+                else:
+                    print(f"--clear-samples ignored: tenant '{cfg.tenant}' is not a UAT tenant of the sample rule")
             if blocked:                       # only the cases whose sample exists wait for your delete confirmation; the clear ones go on
                 chosen = [c for c in chosen if c.id not in blocked]
                 print(f"NOT sent (sample already in Nexus, confirm which rows to delete): {', '.join(blocked)}")

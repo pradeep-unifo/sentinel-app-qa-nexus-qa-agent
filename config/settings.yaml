@@ -294,7 +294,7 @@ nightly_cleanup:
   enabled: true
   mode: dry_run                 # dry_run = list only; switch to execute ONLY after the QA owner has confirmed a dry-run list
   base_url: https://uat.sentinel.unifo.in
-  window: '19:00-23:59'        # only runs in this window: a timer that fires late (laptop asleep at 20:30) must not run into the morning
+  window: '16:45-23:59'        # 27-Dec: timer at 17:00 (user: 'cleanup in the evening at 5 pm'); a timer that fires late next morning must not run into the regression
   max_deletes: 40               # more qualifying jobs than this in one night = nothing is deleted (a wrong search must not delete too much)
   protect_ipas: [IPA/3577/2026-27, IPA/3578/2026-27]   # jobs never to delete; 3577/3578 = RT-281 true-reply test of 15-Dec (held by the QA owner)
   skip_cases: [REG-016]         # cases whose copies are not looked for

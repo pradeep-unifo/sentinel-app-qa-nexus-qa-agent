@@ -8,7 +8,7 @@
 # Flags: --send-first [--windows N] (send all, then check in N parallel windows; 24-Dec)  --validate (after EACH case is sent: wait 3 min buffer, poll until Nexus shows it, validate the mapping; headed)  --dry-run (preview only, sends nothing)  --no-wait (no 5-minute gap)  --no-force (skip cases that fail screening)
 export PYTHONUNBUFFERED=1   # show output immediately, even through a pipe
 cd "$(dirname "$0")" && source .venv/bin/activate || exit 1
-cases=(); dry=(); force=(--force); wait=(); validate=0; tenant=(); nopf=(); sendfirst=(); windows=(); fucases=()
+cases=(); dry=(); force=(--force); wait=(); validate=0; tenant=(); nopf=(); sendfirst=(); windows=(); fucases=(); clear=()
 while [ $# -gt 0 ]; do
   a="$1"; shift
   case "$a" in
@@ -19,6 +19,7 @@ while [ $# -gt 0 ]; do
     --dry-run) dry=(--dry-run) ;;
     --validate) validate=1 ;;
     --send-first) sendfirst=(--send-first) ;;
+    --clear-samples) clear=(--clear-samples) ;;
     --follow-up-case) [ $# -gt 0 ] || { echo "--follow-up-case needs a case id"; exit 2; }; fucases+=("$1"); shift ;;
     --windows) [ $# -gt 0 ] || { echo "--windows needs a number"; exit 2; }; windows=(--windows "$1"); shift ;;
     india-all) cases+=(REG-001 REG-002 REG-005 REG-006 REG-007 REG-009 REG-011 SEA-REG-001 SEA-REG-002 SEA-REG-003 SEA-REG-004 SEA-REG-005 SEA-REG-006 SEA-REG-007 SEA-REG-008 SEA-REG-009) ;;
@@ -59,7 +60,7 @@ fi
 val=(); [ $validate -eq 1 ] && val=(--validate)      # validate right after each case is sent (headed browser, buffer + polling)
 [ ${#sendfirst[@]} -gt 0 ] && { val=(); validate=1; }   # send-first: the suite checks in its own windows after all sends (validate=1 keeps uat-compare)
 mkdir -p "$logdir"
-python -m nexus_agent "${tenant[@]}" suite "${dry[@]}" "${nopf[@]}" "${force[@]}" "${wait[@]}" "${val[@]}" "${sendfirst[@]}" "${windows[@]}" $([ ${#fucases[@]} -gt 0 ] && echo --follow-up-cases "${fucases[@]}") --cases "${cases[@]}" 2>&1 | grep --line-buffered -v -e fontTools -e "INFO nexus_agent.nexus.session" | tee -a "$logdir/run_$(date +%Y%m%d_%H%M%S).log"
+python -m nexus_agent "${tenant[@]}" suite "${dry[@]}" "${nopf[@]}" "${force[@]}" "${wait[@]}" "${val[@]}" "${sendfirst[@]}" "${windows[@]}" "${clear[@]}" $([ ${#fucases[@]} -gt 0 ] && echo --follow-up-cases "${fucases[@]}") --cases "${cases[@]}" 2>&1 | grep --line-buffered -v -e fontTools -e "INFO nexus_agent.nexus.session" | tee -a "$logdir/run_$(date +%Y%m%d_%H%M%S).log"
 [ ${#dry[@]} -eq 0 ] && [ $validate -eq 1 ] && python -m nexus_agent "${tenant[@]}" uat-compare --quiet --cases "${cases[@]}" 2>&1 | grep --line-buffered -v -e fontTools -e "^\[nexus-agent\]" | tee -a "$logdir/run_$(date +%Y%m%d_%H%M%S).log"   # PROD tenants: every finding vs the same sample on UAT
 [ ${#dry[@]} -eq 0 ] && python -m nexus_agent "${tenant[@]}" runreport 2>&1 | grep --line-buffered -v -e fontTools -e "INFO nexus_agent" | tee -a "$logdir/run_$(date +%Y%m%d_%H%M%S).log"   # observations, bugs and passed bugs of this run
 [ ${#dry[@]} -eq 0 ] && python -m nexus_agent "${tenant[@]}" upload-evidence 2>&1 | grep --line-buffered -v -e fontTools | tee -a "$logdir/run_$(date +%Y%m%d_%H%M%S).log"   # screenshots + report PDF of the day to the Drive evidence folder

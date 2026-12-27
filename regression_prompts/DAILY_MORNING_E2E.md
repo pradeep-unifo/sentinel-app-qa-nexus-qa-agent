@@ -1,5 +1,7 @@
 # Execute DAILY_MORNING_E2E
 
+**The daily run is now `regression_prompts/DAILY_QA_RUN.md` ("Execute DAILY_QA_RUN", 27-Dec); fixed plan: `DAILY_QA_PLAN.md` v2.0. This file is the step-by-step command reference. Change none of them without the QA lead.**
+
 The daily morning E2E run (user spec + decisions, 24-Dec-2026). Order: India UNI -> Japan suite on UNI -> Dubai UAT -> LIN PROD
 Auto-forwarding (read-only) -> one consolidated report. Each tenant part targets <= 70 min (send-first + 2 read-only check windows).
 

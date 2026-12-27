@@ -11,6 +11,8 @@ Steps, in the spec's order:
   lin      OFFLINE import of the LIN PROD Auto-forwarding round (run with its own read-only tools in the Auto-forwarding folder).
   report   the consolidated daily QA report (./nx daily-report).
   status   what each step did today and what is waiting for the QA lead.
+  retest-report  the simple re-test report from runs/_daily/<date>/retest_results.json (after the re-test pass).
+  run      (27-Dec) the start command is the day's go; then india -> japan -> dubai -> lin -> report without stopping.
 
 Gates (never skipped): india / japan / dubai need today's go; bug-sheet writes, new bugs and Cliq posts are never done here (they wait
 for the QA lead's yes per row / go). A step that finished today is not repeated unless --force. --dry-run prints every command and gate
@@ -25,7 +27,7 @@ import time
 from datetime import date, datetime
 from pathlib import Path
 
-STEPS = ("morning", "go", "india", "japan", "dubai", "lin", "report", "status")
+STEPS = ("morning", "go", "india", "japan", "dubai", "lin", "retest-report", "report", "run", "status")
 GATED = ("india", "japan", "dubai")
 SECTIONS = {"india": "india", "japan": "japan_uni", "dubai": "dubai"}
 
@@ -61,28 +63,28 @@ def _nx(tenant: str, *args: str) -> list[str]:
 def _rr(tenant: str, cases: list[str], follow_up: list[str] = ()) -> list[str]:
     t = [] if tenant == "india" else ["--tenant", tenant]
     fu = [x for c in follow_up for x in ("--follow-up-case", c)]
-    return ["./run_regression.sh", *t, "--send-first", *fu, *cases]
+    return ["./run_regression.sh", *t, "--send-first", "--clear-samples", *fu, *cases]     # RULE 27-Dec: never stop for an existing sample
 
 
 def plan(cfg_for, step: str) -> list[dict]:
     """The commands a step runs, in order: [{"what", "cmd"}]. cfg_for(tenant) -> Config. Pure apart from reading settings."""
     if step == "india":
         sc = list(cfg_for("india").settings.get("daily_scope") or [])
-        return [{"what": "delete our own agent-tagged pre-alerts of the scope", "cmd": _nx("india", "delete", *sc)},
+        return [{"what": "delete every pre-alert holding our samples (any sender, UAT rule)", "cmd": _nx("india", "delete", "--any-sender", *sc)},
                 {"what": "send-first regression, 2 check windows", "cmd": _rr("india", sc)}]
     if step == "dubai":
         sc = list(cfg_for("dubai").settings.get("daily_scope") or [])
-        return [{"what": "delete our own agent-tagged pre-alerts of the scope", "cmd": _nx("dubai", "delete", *sc)},
+        return [{"what": "delete every pre-alert holding our samples (any sender, UAT rule)", "cmd": _nx("dubai", "delete", "--any-sender", *sc)},
                 {"what": "send-first regression, 2 check windows", "cmd": _rr("dubai", sc)}]
     if step == "japan":
         waves = cfg_for("japan_uni").settings.get("daily_waves") or []
         every = [c for w in waves for c in w["cases"]]
-        out = [{"what": "delete yesterday's Japan pre-alerts (ours, agent-tagged) of both waves", "cmd": _nx("japan_uni", "delete", *every)}]
+        out = [{"what": "delete every pre-alert holding the Japan samples (any sender) of both waves", "cmd": _nx("japan_uni", "delete", "--any-sender", *every)}]
         for i, w in enumerate(waves):
             out.append({"what": f"wave {w['name']}: send-first, 2 check windows", "cmd": _rr("japan_uni", w["cases"], w.get("follow_up") or [])})
             if i < len(waves) - 1 and w.get("delete_after"):
-                out.append({"what": f"delete wave {w['name']}'s own pre-alerts (keep {', '.join(w.get('keep') or []) or '-'})",
-                            "cmd": _nx("japan_uni", "delete", *w["delete_after"])})
+                out.append({"what": f"delete wave {w['name']}'s pre-alerts, any sender (keep {', '.join(w.get('keep') or []) or '-'})",
+                            "cmd": _nx("japan_uni", "delete", "--any-sender", *w["delete_after"])})
         return out
     return []
 
@@ -90,7 +92,7 @@ def plan(cfg_for, step: str) -> list[dict]:
 def _cases_of(cmd: list[str]) -> list[str]:
     """The case ids of a planned command (after 'delete', or the run_regression.sh arguments that are not flags)."""
     if "delete" in cmd:
-        return cmd[cmd.index("delete") + 1:]
+        return [a for a in cmd[cmd.index("delete") + 1:] if not a.startswith("--")]
     fu = {cmd[i + 1] for i, a in enumerate(cmd[:-1]) if a == "--follow-up-case"}
     out, skip = [], False
     for a in cmd[1:]:
@@ -133,11 +135,10 @@ def morning(cfg_for, root: Path, dry_run: bool = False) -> dict:
         out["health"]["sheets"] = "ok"
     except Exception as exc:
         rows, out["health"]["sheets"] = [], f"not reachable: {exc}"[:200]
-    for key in ("india", "japan_uni", "dubai", "lin_pradeep"):
+    for key in ("india", "japan_uni", "dubai"):
         sel = [r for r in rows if r["section"] == key]
         out["retests"][key] = sel
-        if key != "lin_pradeep":
-            (day_dir(root) / f"retests_{key}.json").write_text(json.dumps(sel, indent=1, ensure_ascii=False), encoding="utf-8")
+        (day_dir(root) / f"retests_{key}.json").write_text(json.dumps(sel, indent=1, ensure_ascii=False), encoding="utf-8")
     for step in GATED:
         out["scope"][step] = [p["what"] + ": " + " ".join(_cases_of(p["cmd"])) for p in plan(cfg_for, step)]
     if not dry_run:                                                 # read-only: what the go would delete (our own rows only)
@@ -210,6 +211,40 @@ def lin_import(root: Path, day: str | None = None) -> int:
     return 0
 
 
+CHAIN = ("india", "japan", "dubai", "lin", "report")
+
+
+def run_chain(cfg_for, root: Path, dry_run: bool = False, force: bool = False) -> int:
+    """`./nx daily run` (user 27-Dec-2026): the start command is the day's go; then India -> Japan (2 waves) -> Dubai -> LIN import ->
+    consolidated report, one after another, never stopping: a failed or waiting step is recorded and the next one starts.
+    The re-test pass (row by row, by the agent) and `daily retest-report` come BEFORE this chain."""
+    if dry_run:
+        print("daily run (dry run): records today's go, then: " + " -> ".join(CHAIN))
+        for st in CHAIN:
+            if st in GATED:
+                run_step(st, cfg_for, root, dry_run=True)
+        return 0
+    if not go_given(root):
+        run_step("go", cfg_for, root)
+    if not _read(root, "morning"):
+        run_step("morning", cfg_for, root)
+    if not _read(root, "retest-report"):
+        run_step("retest-report", cfg_for, root)
+    results = {}
+    for st in CHAIN:
+        try:
+            results[st] = run_step(st, cfg_for, root, force=force)
+        except Exception as exc:                          # never stop the chain: record it and go on
+            results[st] = f"error: {type(exc).__name__}: {str(exc)[:160]}"
+            _write(root, st, {"step": st, "status": "ERROR", "at": datetime.now().isoformat(timespec="seconds"), "note": results[st]})
+        print(f"daily run: {st} -> {results[st]}", flush=True)
+    _write(root, "run", {"step": "run", "status": "DONE", "at": datetime.now().isoformat(timespec="seconds"),
+                         "note": ", ".join(f"{k} {v}" for k, v in results.items())})
+    print("\ndaily run finished. Next: triage, then the findings report goes to the QA lead for confirmation "
+          "(nothing is written to the bug sheet or posted before that).")
+    return 0
+
+
 def run_step(step: str, cfg_for, root: Path, dry_run: bool = False, force: bool = False) -> int:
     if step not in STEPS:
         print(f"unknown step '{step}': use one of {', '.join(STEPS)}")
@@ -217,7 +252,7 @@ def run_step(step: str, cfg_for, root: Path, dry_run: bool = False, force: bool 
     if step == "status":
         d = day_dir(root)
         print(f"Daily run {d.name}: go {'GIVEN' if go_given(root) else 'NOT given'}")
-        for s in STEPS[:-1]:
+        for s in [x for x in STEPS if x != "status"]:
             x = _read(root, s)
             print(f"  {s:8} {x.get('status', '-'):14} {x.get('at', '')}  {x.get('note', '')}")
         return 0
@@ -237,6 +272,16 @@ def run_step(step: str, cfg_for, root: Path, dry_run: bool = False, force: bool 
         p.write_text(brief_md(m), encoding="utf-8")
         print(f"Morning brief: {p}")
         return 0
+    if step == "retest-report":
+        from . import retest_report as RR
+        p = RR.write(day_dir(root))
+        rows = RR.load(day_dir(root))
+        _write(root, "retest-report", {"step": "retest-report", "status": "DONE", "at": datetime.now().isoformat(timespec="seconds"),
+                                        "note": RR.summary(rows), "file": str(p)})
+        print(f"{RR.summary(rows)}\nRe-test report: {p}")
+        return 0
+    if step == "run":                                    # the whole regression chain, never stopping (user 27-Dec-2026)
+        return run_chain(cfg_for, root, dry_run, force)
     if step == "report":
         from . import daily_report as DR
         p = DR.write(root)

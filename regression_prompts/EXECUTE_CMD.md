@@ -313,7 +313,7 @@ No second visit to Nexus for screenshots. Unresolved Documents rows are read one
 - Deletes developer/teammate copies of our regression samples (found by the samples' bill numbers, FJ refs and earlier job ids) and the agent's own rows of days whose evidence is in Drive. Keeps: jobs named in open rows of the India / UAT Functionality bug tabs, `protect_ipas`, anything not matching a sample.
 - Refuses (exit 2) unless tenant india / org UNI / uat / the configured URL, safety.yaml locked to [india], no regression command running and no unfinished India run today. More than `max_deletes` qualifying jobs = nothing deleted (exit 3).
 - Logs: runs/_cleanup/<date>/<time>/cleanup.log, cleanup.csv, cleanup.json, screens/ (identified / deleted / skipped with reason / failed). Summary line in docs/PROGRESS_LOG.md.
-- Timer: `deploy/systemd/install_nightly_cleanup.sh` (Mon-Sat 20:30 IST, user systemd, headed; a missed evening is not replayed). Stop: `systemctl --user disable --now nexus-nightly-cleanup.timer`.
+- Timer: `deploy/systemd/install_nightly_cleanup.sh` (Mon-Sat 17:00 IST since 27-Dec, window 16:45-23:59, user systemd, headed; a missed evening is not replayed). Stop: `systemctl --user disable --now nexus-nightly-cleanup.timer`.
 
 ## Party Master validation (added 16-Dec-2026, applies to Regression and Auto-forwarding)
 The original document is the source of truth. Shipper / Consignee Party Master values in the Nexus UI are compared with the party's own
@@ -384,3 +384,10 @@ The Master check now fails an empty Master Consignee ID when the consignee is LO
   Scopes: config/settings.yaml + config/dubai/settings.yaml `daily_scope`, config/japan_uni `daily_waves`.
   New flags: `suite --follow-up-cases X`, `run_regression.sh --follow-up-case X` (only X skips the 'already in Nexus' stop).
   Dubai daily lock: safety.yaml `daily_tenants: [dubai]` (look before the go, writes after it, only inside ./nx daily).
+- **Daily QA run (27-Dec, "Execute DAILY_QA_RUN" -> regression_prompts/DAILY_QA_RUN.md):** re-test pass across all tabs first (LIN PROD rows
+  on India UAT; results in runs/_daily/<date>/retest_results.json), `./nx daily retest-report` (simple page), then `./nx daily run`
+  (go + india -> japan -> dubai -> lin -> report, never stopping; a failed step is recorded and the next starts).
+  UAT sample RULE: `./nx [--tenant india|japan_uni|dubai] delete --any-sender <cases>` also deletes OTHER senders' pre-alerts holding the
+  sample (bill match or our case subject; protect_ipas and rows without the sample's bill are kept and listed), logged in
+  runs/.../<date>/_cleared_samples.csv; refused for lin_prod / dubai_prod / japan. `suite --clear-samples` / `run_regression.sh
+  --clear-samples`: a case whose sample exists is cleared and sent, never held (no pending_approval stop).

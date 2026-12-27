@@ -3,7 +3,7 @@
 A row waits for a re-test when the developers marked it done (Status: Resolved / Development Completed / Ready for Retesting / Fixed /
 Deployed) and the Re-test Status is still blank. Rows are grouped by the daily section that re-tests them (user rules 16-Dec / 23-Dec):
   India tab -> india (UNI); Japan tab -> japan_uni (UNI); Dubai UAT + Dubai PROD + Dubai PROD demo tabs -> dubai (Dubai UAT);
-  LIN PROD tab -> not re-tested by the agent (left to Pradeep), listed only.
+  LIN PROD tab -> india (re-tested on India UAT UNI with the same samples; nothing is opened on LIN PROD; user 27-Dec-2026).
 Nothing is written to the sheet here: every re-test write still needs the QA lead's yes per row."""
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ SECTION_OF = {
     "dubai_uat_tenant_bug tracker": "dubai",
     "dubai_logisteed_prod_bug": "dubai",
     "dubai_unifo_prod_demo_bug": "dubai",
-    "lin_logisteed_prod_bug": "lin_pradeep",
+    "lin_logisteed_prod_bug": "india",          # 27-Dec: LIN PROD rows are re-tested on India UAT (UNI), never on LIN PROD
 }
 DONE = re.compile(r"resolv|development completed|ready for re-?test|fixed|deployed", re.I)
 PROD_TABS = ("dubai_logisteed_prod_bug", "lin_logisteed_prod_bug", "dubai_unifo_prod_demo_bug")
