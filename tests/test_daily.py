@@ -69,3 +69,17 @@ def test_retest_rows_need_dev_done_and_blank_retest():
     rows = RL.pending_rows(vals, "DUBAI_UAT_Tenant_Bug tracker")
     assert [(r["sl"], r["section"], r["prod"]) for r in rows] == [("48", "dubai", False)]
     assert RL.pending_rows(vals, "Dubai_Logisteed_Prod_Bug")[0]["prod"] is True
+
+
+def test_lin_step_only_reads_the_round_results(tmp_path):
+    day = "2026-12-30"
+    rd = tmp_path / "Auto-forwarding_Pre-alerts_LIN_India_Tenant" / "runs" / day / "lin_prod_round1"
+    assert D.lin_import(tmp_path, day) == 3                                       # no round yet: nothing to import
+    rd.mkdir(parents=True)
+    (rd / "lin_autoforward.json").write_text('{"jobs": {"checked": 5}, "findings": [{"ipa": "IPA/1", "document": "HAWB X", '
+                                              '"block": "Consignee", "label": "Name", "ui": "A", "api": "B", "class": "Development logic issue"}]}')
+    (rd / "trace_log.csv").write_text("timestamp,system,action,url_or_screen,job,result\nt,N,GET,u,j,200\nt,N,POST BLOCKED,u,j,x\n")
+    assert D.lin_import(tmp_path, day) == 0
+    out = __import__("json").loads((tmp_path / "runs" / "_daily" / day / "lin_autoforward.json").read_text())
+    assert out["guard"] == {"get": 1, "blocked": 1} and out["findings"][0]["field"] == "Consignee / Name"
+    assert out["findings"][0]["nanonets"] == "not available"

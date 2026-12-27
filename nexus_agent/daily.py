@@ -8,7 +8,7 @@ Steps, in the spec's order:
   japan    Japan suite on UNI (profile japan_uni), both halves every day in two waves: delete -> wave A -> delete A (except keep)
            -> wave B (follow-up cases skip the 'already in Nexus' stop).
   dubai    Dubai UAT (org LAE; also the Dubai PROD bug rows): delete our own pre-alerts of the scope, then send-first regression.
-  lin      LIN PROD Auto-forwarding, read-only (document vs UI vs GET API vs Nanonets): not built yet, reported as such.
+  lin      OFFLINE import of the LIN PROD Auto-forwarding round (run with its own read-only tools in the Auto-forwarding folder).
   report   the consolidated daily QA report (./nx daily-report).
   status   what each step did today and what is waiting for the QA lead.
 
@@ -173,6 +173,43 @@ def brief_md(m: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+LIN_ROUNDS = "Auto-forwarding_Pre-alerts_LIN_India_Tenant/runs/{day}/lin_prod_round*/lin_autoforward.json"
+
+
+def lin_import(root: Path, day: str | None = None) -> int:
+    """The LIN PROD Auto-forwarding round runs with its OWN read-only tools in the Auto-forwarding folder (that project's rule: no
+    nexus_agent code runs against Nexus for it). This step only READS the round's lin_autoforward.json and its trace log, and writes
+    the summary for the consolidated report (runs/_daily/<date>/lin_autoforward.json). Nothing in Nexus is opened."""
+    import csv
+    day = day or date.today().isoformat()
+    files = sorted(Path(root).glob(LIN_ROUNDS.format(day=day)))
+    if not files:
+        _write(root, "lin", {"step": "lin", "status": "NO RESULTS", "at": datetime.now().isoformat(timespec="seconds"),
+                             "note": f"no LIN PROD round results for {day} (run the round in the Auto-forwarding folder)"})
+        print(f"lin: no LIN PROD round results for {day} yet ({LIN_ROUNDS.format(day=day)}).")
+        return 3
+    src = json.loads(files[-1].read_text(encoding="utf-8"))
+    get = blocked = 0
+    tl = files[-1].parent / "trace_log.csv"
+    if tl.exists():
+        for r in csv.DictReader(tl.open(encoding="utf-8")):
+            a = (r.get("action") or "").upper()
+            get += a.startswith("GET")
+            blocked += "BLOCKED" in a
+    findings = [{"ipa": f.get("ipa"), "document": f.get("document"), "field": " / ".join(x for x in (f.get("block"), f.get("label")) if x),
+                 "doc_value": f.get("doc_value"), "ui": f.get("ui"), "api": f.get("api"),
+                 "nanonets": f.get("nanonets") if f.get("nanonets") is not None else "not available", "class": f.get("class")}
+                for f in src.get("findings") or []]
+    out = {"source": str(files[-1]), "jobs": {"scope": src.get("jobs", {}).get("scope", "-"), "checked": src.get("jobs", {}).get("checked"),
+                                              "carried": src.get("jobs", {}).get("carried", "-")},
+           "guard": {"get": get, "blocked": blocked}, "findings": findings}
+    (day_dir(root, day) / "lin_autoforward.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+    _write(root, "lin", {"step": "lin", "status": "DONE", "at": datetime.now().isoformat(timespec="seconds"),
+                         "note": f"{len(findings)} finding(s) from {files[-1].parent.name}"})
+    print(f"lin: {len(findings)} finding(s) imported from {files[-1]}")
+    return 0
+
+
 def run_step(step: str, cfg_for, root: Path, dry_run: bool = False, force: bool = False) -> int:
     if step not in STEPS:
         print(f"unknown step '{step}': use one of {', '.join(STEPS)}")
@@ -206,11 +243,8 @@ def run_step(step: str, cfg_for, root: Path, dry_run: bool = False, force: bool 
         _write(root, "report", {"step": "report", "status": "DONE", "at": datetime.now().isoformat(timespec="seconds"), "file": str(p)})
         print(f"Daily QA report: {p}")
         return 0
-    if step == "lin":
-        _write(root, "lin", {"step": "lin", "status": "NOT BUILT", "at": datetime.now().isoformat(timespec="seconds"),
-                             "note": "LIN PROD read-only comparison (document / UI / GET API / Nanonets) is not built yet"})
-        print("LIN PROD Auto-forwarding comparison is not built yet (read-only safety exception is in place).")
-        return 0
+    if step == "lin":                                    # OFFLINE: read the Auto-forwarding round's results (never opens Nexus)
+        return lin_import(root)
     # gated steps
     prev = _read(root, step)
     if prev.get("status") == "DONE" and not force and not dry_run:

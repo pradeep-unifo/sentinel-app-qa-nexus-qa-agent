@@ -18,8 +18,10 @@ Auto-forwarding (read-only) -> one consolidated report. Each tenant part targets
    (keep SEA-JPN-010, JPN-AIR-001) -> wave B (JPN-AIR-002 = follow-up Debit Note to JPN-AIR-001's job).
 6. `./nx daily dubai` - Dubai UAT (org LAE; also covers the Dubai PROD bug rows). Dubai opens only inside the daily run: a look before
    the go, deletes / sends after it (safety.yaml daily_tenants). Nothing is ever sent to Dubai PROD.
-7. `./nx daily lin` - LIN PROD Auto-forwarding, read-only (RULE: UI + GET API comparison, + Nanonets when the HITL button is there,
-   never change or touch PROD). **Not built yet** (the strict GET-only safety exception is in place).
+7. LIN PROD Auto-forwarding, read-only (RULE: UI + GET API comparison, + Nanonets when the HITL button is there, never change or touch
+   PROD). It runs with its OWN tools in the Auto-forwarding folder (that project's rule: no nexus_agent code runs against Nexus for it):
+   Auto-forwarding_Pre-alerts_LIN_India_Tenant/runs/<date>/lin_prod_round<N>/ (see its README: list -> poll -> workers.py (3) ->
+   pdf_fetch -> fw_validate -> hitl_capture -> compare4). Then `./nx daily lin` only READS its lin_autoforward.json (offline).
 8. `./nx daily report` - consolidated HTML report (runs/_daily/<date>/daily_report.html). Publish the report artifact, upload to Drive.
    Daily update + Cliq posts are drafted in the short forms and posted only after the QA lead's go.
 9. `./nx daily status` at any time; `--dry-run` on any step prints the commands and gates and opens nothing; `--force` repeats a step.
