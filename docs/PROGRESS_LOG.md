@@ -810,3 +810,11 @@ The agent (Claude) also adds an entry whenever we finish a piece of work.
 - User: "Don't test anything from now in LIN Prod - Rule" (LIN PROD handed over to the client after the 19-Dec cleanup).
 - Enforced: config/safety.yaml tenant_lock.frozen_tenants: [lin_prod]; Config.frozen makes tenant_lock_problem refuse even view sessions and assert_send_allowed refuse every case, before any browser opens. Overrides view_only_tenants / send_cases / push_shipments / delete_cases for lin_prod. Tests: tests/test_view_only_tenant.py (+3), suite 479 passed.
 - LIN PROD bug-row re-tests move to India UAT org UNI. Offline work (bug sheet, reports, 19-Dec register) unaffected.
+
+## 2026-12-24
+
+- 24-Dec UAT UNI India regression: 16 cases sent (REG-001/002/003/005/006/007/009/011, SEA-REG-001/003/004/005/006/008/009); SEA-REG-007 NOT_STAGED; SEA-REG-002 held (Elangovan row IPA/3684). Own old rows deleted on user instruction.
+
+## 2026-12-28
+
+- 28-Dec recheck (view only, UAT UNI) of the 25 bugs in tab 'India Regression Bugs 24-12-2026': 20 still present, Sl 3 (SEA-REG-005 mapping) and Sl 9 (REG-011 ITG &/AND) now pass, Sl 1 not checkable (IPA/3879 deleted). IPA/3888 Master/House bill numbers match the PDF; Job Number column blank.

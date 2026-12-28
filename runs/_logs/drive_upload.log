@@ -1952,3 +1952,256 @@ Drive folder of 2026-12-16: https://drive.google.com/drive/folders/1qQsMPHZ6ZlO_
 screenshots: 0 uploaded, 0 already there
 report: no HTML report for this day yet (run ./nx runreport first)
 Drive folder of 2026-12-14: https://drive.google.com/drive/folders/1cxLbnXfuGYBMfbIsgIHKxlMsxEoke_R6
+
+--- 2026-12-24 14:27:28 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+2026-12-24: 11 screenshot(s) in 1 case folder(s) to upload
+screenshots: 11 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-24: https://drive.google.com/drive/folders/18cVellVqCHlKGc9zcob9trSxN9IZy8Zv
+2026-12-23: 109 screenshot(s) in 19 case folder(s) to upload
+screenshots: 19 uploaded, 90 already there
+report: Automated test report 2026-12-23.pdf updated in '03 Report'
+report: Automated test report 2026-12-23.html updated in '03 Report' (9 screenshots, 2 traces, 2 source PDFs embedded, 7.4 MB)
+Drive folder of 2026-12-23: https://drive.google.com/drive/folders/1xoTfFaxn5qkFnRdN4t2G7lT4MjOSdKiT
+2026-12-16: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-16: https://drive.google.com/drive/folders/1qQsMPHZ6ZlO_z2VtQiQBDemzj4wN2UAc
+
+--- 2026-12-24 14:35:13 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+2026-12-24: 17 screenshot(s) in 4 case folder(s) to upload
+screenshots: 6 uploaded, 11 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-24: https://drive.google.com/drive/folders/18cVellVqCHlKGc9zcob9trSxN9IZy8Zv
+2026-12-23: 109 screenshot(s) in 19 case folder(s) to upload
+screenshots: 0 uploaded, 109 already there
+report: Automated test report 2026-12-23.pdf updated in '03 Report'
+report: Automated test report 2026-12-23.html updated in '03 Report' (9 screenshots, 2 traces, 2 source PDFs embedded, 7.4 MB)
+Drive folder of 2026-12-23: https://drive.google.com/drive/folders/1xoTfFaxn5qkFnRdN4t2G7lT4MjOSdKiT
+2026-12-16: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-16: https://drive.google.com/drive/folders/1qQsMPHZ6ZlO_z2VtQiQBDemzj4wN2UAc
+
+--- 2026-12-24 14:48:24 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+2026-12-24: 17 screenshot(s) in 4 case folder(s) to upload
+screenshots: 0 uploaded, 17 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-24: https://drive.google.com/drive/folders/18cVellVqCHlKGc9zcob9trSxN9IZy8Zv
+2026-12-23: 109 screenshot(s) in 19 case folder(s) to upload
+screenshots: 0 uploaded, 109 already there
+report: Automated test report 2026-12-23.pdf updated in '03 Report'
+report: Automated test report 2026-12-23.html updated in '03 Report' (9 screenshots, 2 traces, 2 source PDFs embedded, 7.4 MB)
+Drive folder of 2026-12-23: https://drive.google.com/drive/folders/1xoTfFaxn5qkFnRdN4t2G7lT4MjOSdKiT
+2026-12-16: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-16: https://drive.google.com/drive/folders/1qQsMPHZ6ZlO_z2VtQiQBDemzj4wN2UAc
+
+--- 2026-12-24 14:57:45 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+2026-12-24: 17 screenshot(s) in 4 case folder(s) to upload
+screenshots: 0 uploaded, 17 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-24: https://drive.google.com/drive/folders/18cVellVqCHlKGc9zcob9trSxN9IZy8Zv
+2026-12-23: 109 screenshot(s) in 19 case folder(s) to upload
+screenshots: 0 uploaded, 109 already there
+report: Automated test report 2026-12-23.pdf updated in '03 Report'
+report: Automated test report 2026-12-23.html updated in '03 Report' (9 screenshots, 2 traces, 2 source PDFs embedded, 7.4 MB)
+Drive folder of 2026-12-23: https://drive.google.com/drive/folders/1xoTfFaxn5qkFnRdN4t2G7lT4MjOSdKiT
+2026-12-16: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-16: https://drive.google.com/drive/folders/1qQsMPHZ6ZlO_z2VtQiQBDemzj4wN2UAc
+
+--- 2026-12-24 15:03:19 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+2026-12-24: 17 screenshot(s) in 4 case folder(s) to upload
+screenshots: 0 uploaded, 17 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-24: https://drive.google.com/drive/folders/18cVellVqCHlKGc9zcob9trSxN9IZy8Zv
+2026-12-23: 109 screenshot(s) in 19 case folder(s) to upload
+screenshots: 0 uploaded, 109 already there
+report: Automated test report 2026-12-23.pdf updated in '03 Report'
+report: Automated test report 2026-12-23.html updated in '03 Report' (9 screenshots, 2 traces, 2 source PDFs embedded, 7.4 MB)
+Drive folder of 2026-12-23: https://drive.google.com/drive/folders/1xoTfFaxn5qkFnRdN4t2G7lT4MjOSdKiT
+2026-12-16: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-16: https://drive.google.com/drive/folders/1qQsMPHZ6ZlO_z2VtQiQBDemzj4wN2UAc
+
+--- 2026-12-24 15:10:54 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+2026-12-24: 26 screenshot(s) in 5 case folder(s) to upload
+screenshots: 9 uploaded, 17 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-24: https://drive.google.com/drive/folders/18cVellVqCHlKGc9zcob9trSxN9IZy8Zv
+2026-12-23: 109 screenshot(s) in 19 case folder(s) to upload
+screenshots: 0 uploaded, 109 already there
+report: Automated test report 2026-12-23.pdf updated in '03 Report'
+report: Automated test report 2026-12-23.html updated in '03 Report' (9 screenshots, 2 traces, 2 source PDFs embedded, 7.4 MB)
+Drive folder of 2026-12-23: https://drive.google.com/drive/folders/1xoTfFaxn5qkFnRdN4t2G7lT4MjOSdKiT
+2026-12-16: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-16: https://drive.google.com/drive/folders/1qQsMPHZ6ZlO_z2VtQiQBDemzj4wN2UAc
+
+--- 2026-12-24 16:03:43 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+2026-12-24: 86 screenshot(s) in 7 case folder(s) to upload
+screenshots: 62 uploaded, 24 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-24: https://drive.google.com/drive/folders/18cVellVqCHlKGc9zcob9trSxN9IZy8Zv
+2026-12-23: 109 screenshot(s) in 19 case folder(s) to upload
+screenshots: 0 uploaded, 109 already there
+report: Automated test report 2026-12-23.pdf updated in '03 Report'
+report: Automated test report 2026-12-23.html updated in '03 Report' (9 screenshots, 2 traces, 2 source PDFs embedded, 7.4 MB)
+Drive folder of 2026-12-23: https://drive.google.com/drive/folders/1xoTfFaxn5qkFnRdN4t2G7lT4MjOSdKiT
+2026-12-16: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-16: https://drive.google.com/drive/folders/1qQsMPHZ6ZlO_z2VtQiQBDemzj4wN2UAc
+
+--- 2026-12-24 16:08:24 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+2026-12-24: 103 screenshot(s) in 8 case folder(s) to upload
+
+--- 2026-12-24 16:08:26 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+Drive upload: another upload is already running
+screenshots: 90 uploaded, 13 already there
+report: Automated test report 2026-12-24.pdf updated in '03 Report'
+report: Automated test report 2026-12-24.html updated in '03 Report' (28 screenshots, 5 traces, 10 source PDFs embedded, 29.8 MB)
+Drive folder of 2026-12-24: https://drive.google.com/drive/folders/18cVellVqCHlKGc9zcob9trSxN9IZy8Zv
+2026-12-23: 109 screenshot(s) in 19 case folder(s) to upload
+screenshots: 0 uploaded, 109 already there
+report: Automated test report 2026-12-23.pdf updated in '03 Report'
+report: Automated test report 2026-12-23.html updated in '03 Report' (9 screenshots, 2 traces, 2 source PDFs embedded, 7.4 MB)
+Drive folder of 2026-12-23: https://drive.google.com/drive/folders/1xoTfFaxn5qkFnRdN4t2G7lT4MjOSdKiT
+2026-12-16: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-16: https://drive.google.com/drive/folders/1qQsMPHZ6ZlO_z2VtQiQBDemzj4wN2UAc
+
+--- 2026-12-24 17:37:39 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+2026-12-24: 258 screenshot(s) in 14 case folder(s) to upload
+
+--- 2026-12-24 17:37:43 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+Drive upload: another upload is already running
+screenshots: 157 uploaded, 101 already there
+report: Automated test report 2026-12-24.pdf updated in '03 Report'
+report: Automated test report 2026-12-24.html updated in '03 Report' (85 screenshots, 13 traces, 21 source PDFs embedded, 55.9 MB)
+Drive folder of 2026-12-24: https://drive.google.com/drive/folders/18cVellVqCHlKGc9zcob9trSxN9IZy8Zv
+2026-12-23: 109 screenshot(s) in 19 case folder(s) to upload
+screenshots: 0 uploaded, 109 already there
+report: Automated test report 2026-12-23.pdf updated in '03 Report'
+
+--- 2026-12-24 17:48:20 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+Drive upload: another upload is already running
+report: Automated test report 2026-12-23.html updated in '03 Report' (9 screenshots, 2 traces, 2 source PDFs embedded, 7.4 MB)
+Drive folder of 2026-12-23: https://drive.google.com/drive/folders/1xoTfFaxn5qkFnRdN4t2G7lT4MjOSdKiT
+2026-12-16: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-16: https://drive.google.com/drive/folders/1qQsMPHZ6ZlO_z2VtQiQBDemzj4wN2UAc
+
+--- 2026-12-24 17:48:48 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+2026-12-24: 266 screenshot(s) in 15 case folder(s) to upload
+screenshots: 8 uploaded, 258 already there
+report: Automated test report 2026-12-24.pdf updated in '03 Report'
+report: Automated test report 2026-12-24.html updated in '03 Report' (89 screenshots, 14 traces, 22 source PDFs embedded, 57.3 MB)
+Drive folder of 2026-12-24: https://drive.google.com/drive/folders/18cVellVqCHlKGc9zcob9trSxN9IZy8Zv
+2026-12-23: 109 screenshot(s) in 19 case folder(s) to upload
+screenshots: 0 uploaded, 109 already there
+report: Automated test report 2026-12-23.pdf updated in '03 Report'
+report: Automated test report 2026-12-23.html updated in '03 Report' (9 screenshots, 2 traces, 2 source PDFs embedded, 7.4 MB)
+Drive folder of 2026-12-23: https://drive.google.com/drive/folders/1xoTfFaxn5qkFnRdN4t2G7lT4MjOSdKiT
+2026-12-16: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-16: https://drive.google.com/drive/folders/1qQsMPHZ6ZlO_z2VtQiQBDemzj4wN2UAc
+
+--- 2026-12-24 17:57:36 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+2026-12-24: 278 screenshot(s) in 16 case folder(s) to upload
+
+--- 2026-12-24 17:57:40 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+Drive upload: another upload is already running
+screenshots: 10 uploaded, 268 already there
+report: Automated test report 2026-12-24.pdf updated in '03 Report'
+2026-12-24 18:01:47,936 WARNING nexus_agent.drive_evidence: the HTML report with attachments was not uploaded: The read operation timed out
+report: HTML with attachments NOT uploaded (TimeoutError: The read operation timed out)
+Drive folder of 2026-12-24: https://drive.google.com/drive/folders/18cVellVqCHlKGc9zcob9trSxN9IZy8Zv
+2026-12-23: 109 screenshot(s) in 19 case folder(s) to upload
+screenshots: 0 uploaded, 109 already there
+report: Automated test report 2026-12-23.pdf updated in '03 Report'
+report: Automated test report 2026-12-23.html updated in '03 Report' (9 screenshots, 2 traces, 2 source PDFs embedded, 7.4 MB)
+Drive folder of 2026-12-23: https://drive.google.com/drive/folders/1xoTfFaxn5qkFnRdN4t2G7lT4MjOSdKiT
+2026-12-16: 0 screenshot(s) in 0 case folder(s) to upload
+screenshots: 0 uploaded, 0 already there
+report: no HTML report for this day yet (run ./nx runreport first)
+Drive folder of 2026-12-16: https://drive.google.com/drive/folders/1qQsMPHZ6ZlO_z2VtQiQBDemzj4wN2UAc
+
+--- 2026-12-28 11:39:07 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+2026-12-28: 64 screenshot(s) in 10 case folder(s) to upload
+
+--- 2026-12-28 11:39:52 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+Drive upload: another upload is already running
+
+--- 2026-12-28 11:42:48 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+Drive upload: another upload is already running
+screenshots: 64 uploaded, 0 already there
+report: Automated test report 2026-12-28.pdf uploaded in '03 Report'
+report: Automated test report 2026-12-28.html uploaded in '03 Report' (42 screenshots, 8 traces, 22 source PDFs embedded, 28.7 MB)
+Drive folder of 2026-12-28: https://drive.google.com/drive/folders/1t57ccvJSOWwJ7ZU3Q1mcxiMAJzwenit-
+2026-12-24: 290 screenshot(s) in 20 case folder(s) to upload
+screenshots: 12 uploaded, 278 already there
+report: Automated test report 2026-12-24.pdf updated in '03 Report'
+report: Automated test report 2026-12-24.html updated in '03 Report' (94 screenshots, 15 traces, 27 source PDFs embedded, 60.4 MB)
+Drive folder of 2026-12-24: https://drive.google.com/drive/folders/18cVellVqCHlKGc9zcob9trSxN9IZy8Zv
+2026-12-23: 109 screenshot(s) in 19 case folder(s) to upload
+screenshots: 0 uploaded, 109 already there
+report: Automated test report 2026-12-23.pdf updated in '03 Report'
+report: Automated test report 2026-12-23.html updated in '03 Report' (9 screenshots, 2 traces, 2 source PDFs embedded, 7.4 MB)
+Drive folder of 2026-12-23: https://drive.google.com/drive/folders/1xoTfFaxn5qkFnRdN4t2G7lT4MjOSdKiT
+
+--- 2026-12-28 11:59:35 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+2026-12-28: 183 screenshot(s) in 11 case folder(s) to upload
+
+--- 2026-12-28 12:03:06 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+Drive upload: another upload is already running
+
+--- 2026-12-28 12:04:59 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+Drive upload: another upload is already running
+
+--- 2026-12-28 12:06:26 auto upload started ---
+[nexus-agent] tenant=india org=UNI profile=uat nexus=https://uat.sentinel.unifo.in config=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/config db=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/state/agent.db runs=/home/ej/Documents/Nexus_Automation/sentinel-app-qa-nexus-qa-agent/runs
+Drive upload: another upload is already running
+screenshots: 176 uploaded, 7 already there
+report: Automated test report 2026-12-28.pdf updated in '03 Report'
+report: Automated test report 2026-12-28.html updated in '03 Report' (72 screenshots, 9 traces, 22 source PDFs embedded, 36.4 MB)
+Drive folder of 2026-12-28: https://drive.google.com/drive/folders/1t57ccvJSOWwJ7ZU3Q1mcxiMAJzwenit-
+2026-12-24: 290 screenshot(s) in 20 case folder(s) to upload
+screenshots: 0 uploaded, 290 already there
+report: Automated test report 2026-12-24.pdf updated in '03 Report'
+report: Automated test report 2026-12-24.html updated in '03 Report' (94 screenshots, 15 traces, 27 source PDFs embedded, 60.4 MB)
+Drive folder of 2026-12-24: https://drive.google.com/drive/folders/18cVellVqCHlKGc9zcob9trSxN9IZy8Zv
+2026-12-23: 109 screenshot(s) in 19 case folder(s) to upload
+screenshots: 0 uploaded, 109 already there
+report: Automated test report 2026-12-23.pdf updated in '03 Report'
+report: Automated test report 2026-12-23.html updated in '03 Report' (9 screenshots, 2 traces, 2 source PDFs embedded, 7.4 MB)
+Drive folder of 2026-12-23: https://drive.google.com/drive/folders/1xoTfFaxn5qkFnRdN4t2G7lT4MjOSdKiT
