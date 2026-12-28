@@ -70,7 +70,7 @@ class Store:
     def __init__(self, db_path: Path):
         db_path.parent.mkdir(parents=True, exist_ok=True)
         self.path = Path(db_path)
-        self.db = sqlite3.connect(db_path)
+        self.db = sqlite3.connect(db_path, timeout=60)      # two check windows share the store (send-first pipeline, 24-Dec)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
 

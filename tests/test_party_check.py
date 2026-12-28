@@ -127,3 +127,47 @@ def test_address_not_readable_or_read_in_part():
     assert P.validate("Address", ["BRAKES INDIA", ": 1 pkg : 5.00 kgs"], "", located=True)["result"] == "NOT_VERIFIABLE"
     r = P.validate("Address", ["LOGISTEED", "25-32 READYMADE GARMENT"], "25-32 READYMADE GARMENT COMPLEX SIDCO INDUSTRIAL ESTATE", located=True)
     assert r["result"] == "PASS" and "in part" in r["note"]
+
+
+def test_round6_lin_false_alarms_21dec():
+    # IPA/5019: Unicode hyphen and a space inside a Japanese postal code
+    assert P.validate("Postal Code", ["HITACHI ASTEMO", "OWARIASAHI SHI, AICHI KEN,", "488\u2010 8501,JAPAN"], "488-8501")["result"] == "PASS"
+    # IPA/4746: OCR 'l' for '1' in a Canadian postal code; '9.563-8080' is a phone, not a Japanese postal code
+    assert P.validate("Postal Code", ["GARLOCK OF CANADA LTD", "41OO RUE GARLOCK", "SHERBROOKE, QC JlL1W5", "Canada", "81 9.563-8080"],
+                      "J1L 1W5")["result"] == "PASS"
+    # IPA/5046: the postal code after a P.O. box is the box's; the street address has its own -> REVIEW, not FAIL
+    r = P.validate("Postal Code", ["F. REYHER Nchfg. GmbH & Co. KG \u00b7 Postfach 501263 \u00b7 22712 Hamburg Germany"], "22769")
+    assert r["result"] == "REVIEW"
+    # IPA/3988: the next labelled field ('Shipper : ...') ends the block
+    lines = [" On A/C                     : SCHNEIDER ELECTRIC IT BUSINESS INDIA PVT LTD",
+             " Shipper                    : SMET SINGAPORE PTE LTD",
+             "                              230 VICTORIA STREET SINGAPORE",
+             "                              188024"]
+    blk, _ = P.locate_block(lines, "SCHNEIDER ELECTRIC IT BUSINESS INDIA PVT LTD")
+    assert not any("188024" in x or "SMET" in x for x in blk)
+    # IPA/5012: equal name scores go to the cell with the legal form too ('soplar s.a.', not 'Soplar (India) Pvt. Ltd.')
+    lines = ["                                       Soplar (India) Pvt. Ltd.",
+             "                                       IN 562123 Bangalore Rural",
+             "",
+             "Exporter:",
+             "soplar s.a.",
+             "Transportstrasse 1",
+             "CH 9450 Altstatten"]
+    blk, _ = P.locate_block(lines, "soplar s.a.")
+    assert blk and blk[0].lower().startswith("soplar s.a") and any("9450" in x for x in blk)
+
+
+def test_round6_side_effects_21dec():
+    # an en dash in a phone number is not a hyphen: 73037 stays a postal code (IPA/3498 replay)
+    r = P.validate("Postal Code", ["X GMBH", "KUHNBERGSTRASSE 1 T: +49 (7161) 8509 \u2013 170 73037 GOEPPINGEN"], "73037")
+    assert r["result"] == "PASS"
+    # IPA/5019: the layout splits '488\u2010' and '8501' over two lines
+    assert P.validate("Postal Code", ["IKEGAMI, HARUOKA-CHO,", "8501,JAPAN 488\u2010"], "488-8501")["result"] == "PASS"
+
+
+def test_your_reference_line_is_not_the_party_block():
+    lines = ["Shipment Number: 122.630.2612.0170                        Your Reference: AGRO 99461 HUBER",
+             "Shipper:         AGRO AG                                  Consignee:      Hensel Electric India Pvt. Ltd.",
+             "                 CH \u2013 Hunzenschwil                                        IN \u2013 Sriperumbudu"]
+    blk, _ = P.locate_block(lines, "AGRO AG")
+    assert blk and "REFERENCE" not in blk[0].upper() and not any("99461" in x for x in blk)

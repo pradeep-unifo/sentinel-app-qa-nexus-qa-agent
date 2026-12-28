@@ -13,3 +13,4 @@ fonttools>=4.0
 openpyxl>=3.1
 pdfplumber>=0.11
 rapidocr-onnxruntime>=1.2   # OCR for scanned documents (CPU, pip only)
+pytesseract>=0.3   # second OCR engine for scanned pages (checker step 4; needs the tesseract-ocr system package)

@@ -243,6 +243,9 @@ def _main(argv: list[str] | None = None) -> int:
     dl.add_argument("--dry-run", action="store_true", help="only list what would be deleted")
     dl.add_argument("--sender", default="", help="only rows sent from this mail id are deleted; others are listed for your confirmation")
     dl.add_argument("--bill", action="append", default=[], help="a bill number of the case to also look for (when it has no pre-alert of its own to read it from); repeatable")
+    dl.add_argument("--any-sender", action="store_true",
+                    help="RULE 27-Dec (UAT only: india / japan_uni / dubai): also delete OTHER senders' pre-alerts of the case's sample, without "
+                         "asking (protect_ipas stay); logged in runs/<date>/_cleared_samples.csv")
     dl.add_argument("--headless", action="store_true", help="hide the browser (default: shown)")
     nc = sub.add_parser("nightly-cleanup", help="India UNI only: delete developer copies of our regression samples and the agent's own rows of finished days "
                                                  "(mode from settings nightly_cleanup.mode; logs in runs/_cleanup/<date>/)")
@@ -324,9 +327,19 @@ def _main(argv: list[str] | None = None) -> int:
     su.add_argument("--validate", action="store_true",
                     help="after each case is sent, wait a buffer, poll until Nexus shows the pre-alert and validate its mapping (headed browser)")
     su.add_argument("--interval", type=int, help="seconds to wait between cases (default: testsuite.case_interval_seconds; 0 = none)")
+    su.add_argument("--send-first", action="store_true",
+                    help="send ALL cases first (emails still one by one, email gap kept; testsuite.send_first_case_gap_seconds between cases), "
+                         "then check the sent cases in --windows read-only browsers in parallel (validate-run); same run ID")
+    su.add_argument("--windows", type=int, help="check windows for --send-first (default: testsuite.check_windows, 2)")
     su.add_argument("--resend", action="store_true", help="send again even if the file was sent before")
     su.add_argument("--follow-up", action="store_true",
                     help="the named cases are a follow-up send to a job that is meant to exist (e.g. HBL after its MBL): skip the 'sample already in Nexus' stop for them only")
+    su.add_argument("--follow-up-cases", nargs="*", default=[],
+                    help="only these cases are follow-up sends to a job meant to exist (e.g. JPN-AIR-002 after JPN-AIR-001): they skip the "
+                         "'sample already in Nexus' stop; every other case keeps its pre-send check (daily Japan wave B, 24-Dec)")
+    su.add_argument("--clear-samples", action="store_true",
+                    help="RULE 27-Dec (UAT only): a case whose sample is already in Nexus is NOT held: its pre-alerts are deleted whoever sent "
+                         "them (delete --any-sender), the case is checked again and sent; no permission asked")
     su.add_argument("--no-preflight", action="store_true",
                     help="skip the pre-send bill look-up (only when the user says so, e.g. an empty tenant: PROD demo 01 Dec 2026)")
 
@@ -351,6 +364,14 @@ def _main(argv: list[str] | None = None) -> int:
     db_.add_argument("--runs", nargs="*", help="run IDs to show instead of a day, e.g. DXB-20261128-001 JPN-20261128-001")
     db_.add_argument("--tenants", nargs="*", default=["india", "dubai", "japan"])
     db_.add_argument("--no-open", action="store_true")
+    dy = sub.add_parser("daily", help="daily morning E2E run: morning | go | india | japan | dubai | lin | report | status "
+                                      "(india/japan/dubai need today's go; --dry-run opens nothing)")
+    dy.add_argument("step")
+    dy.add_argument("--dry-run", action="store_true")
+    dy.add_argument("--force", action="store_true", help="run a step again that already finished today")
+    dr = sub.add_parser("daily-report", help="consolidated daily QA report: India UNI, Japan UNI, Dubai UAT, LIN PROD Auto-forwarding "
+                                             "(offline; runs/_daily/<date>/daily_report.html)")
+    dr.add_argument("--date", help="yyyy-mm-dd (default today)")
     rs = sub.add_parser("run-start", help="start a run (prints its run ID; export it as NEXUS_RUN_ID so the commands of a runner share it)")
     rs.add_argument("--label", default="")
     rf = sub.add_parser("run-finalise", help="finalise a run once: data.json, report/summary.csv, report/details.csv, manifest.json")
@@ -570,7 +591,8 @@ def _main(argv: list[str] | None = None) -> int:
     if args.cmd == "delete":
         from . import cleanup as CL
         try:
-            return CL.run(cfg, args.cases, dry_run=args.dry_run, headless=args.headless, bills=args.bill, sender=args.sender)
+            return CL.run(cfg, args.cases, dry_run=args.dry_run, headless=args.headless, bills=args.bill, sender=args.sender,
+                          any_sender=getattr(args, "any_sender", False))
         except ValueError as exc:
             print(exc); return 2
 
@@ -811,6 +833,17 @@ def _main(argv: list[str] | None = None) -> int:
         print(f"CSV: {UC.write_csv(cfg.runs_dir, rows, uonly)}")
         return 0
 
+    if args.cmd == "daily":
+        from . import daily as DY
+        from .config import Config as _C
+        return DY.run_step(args.step, lambda t: cfg if t == cfg.tenant else _C(None, profile="uat", tenant=t), cfg.root,
+                           args.dry_run, args.force)
+
+    if args.cmd == "daily-report":
+        from . import daily_report as DR
+        print(f"Daily QA report: {DR.write(cfg.root, args.date)}")
+        return 0
+
     if args.cmd == "validate-run":
         from contextlib import ExitStack
         from . import testsuite as T
@@ -910,7 +943,8 @@ def _main(argv: list[str] | None = None) -> int:
                 reuse = CL.fresh_clear(cfg, [c.id for c in chosen], Store(cfg.state_dir / "agent.db"))   # CLEAR in a preflight minutes ago, nothing sent since
                 if reuse:
                     print(f"Pre-send check reused from the preflight just run (CLEAR, nothing sent since): {', '.join(reuse)}")
-                rest = [c.id for c in chosen if c.id not in reuse]
+                fu = {x.upper() for x in (getattr(args, "follow_up_cases", None) or [])}
+                rest = [c.id for c in chosen if c.id not in reuse and c.id not in fu]
                 existing = {**{cid: [] for cid in reuse}, **(CL.preflight(cfg, rest, session=sess) if rest else {})}
             except SessionExpired as exc:
                 print(f"Nothing was sent. {exc}")
@@ -918,6 +952,21 @@ def _main(argv: list[str] | None = None) -> int:
             from . import execution as EX
             EX.record_preflight(existing)
             blocked = [cid for cid, rows in existing.items() if rows]
+            if blocked and getattr(args, "clear_samples", False):      # UAT sample rule (27-Dec): clear them, check again, send
+                from . import cleanup as _CL
+                if cfg.tenant in _CL.ANY_SENDER_TENANTS:
+                    import subprocess as _sp
+                    print(f"Sample already in Nexus for {', '.join(blocked)}: deleting those pre-alerts (any sender, UAT sample rule) ...", flush=True)
+                    _t = [] if cfg.tenant == "india" else ["--tenant", cfg.tenant]
+                    _sp.run([sys.executable, "-m", "nexus_agent", *_t, "delete", "--any-sender", *blocked], cwd=cfg.root)
+                    again = CL.preflight(cfg, blocked, session=sess)
+                    EX.record_preflight(again)
+                    existing.update(again)
+                    blocked = [cid for cid, rows in again.items() if rows]
+                    if blocked:
+                        print(f"Still in Nexus after the clear (kept: protected / not our document / delete failed): {', '.join(blocked)}")
+                else:
+                    print(f"--clear-samples ignored: tenant '{cfg.tenant}' is not a UAT tenant of the sample rule")
             if blocked:                       # only the cases whose sample exists wait for your delete confirmation; the clear ones go on
                 chosen = [c for c in chosen if c.id not in blocked]
                 print(f"NOT sent (sample already in Nexus, confirm which rows to delete): {', '.join(blocked)}")
@@ -935,6 +984,26 @@ def _main(argv: list[str] | None = None) -> int:
         mrows: list[dict] = []
         hrows: list[dict] = []
         drows: list[dict] = []
+        if getattr(args, "send_first", False):
+            if args.interval is None:
+                interval = cfg.settings["testsuite"].get("send_first_case_gap_seconds", 30)
+            rows = T.run_suite(cfg, sender, chosen, args.dry_run, args.force, args.resend, interval_seconds=interval)
+            from . import execution as EX
+            from . import pipeline as PL
+            EX.record_send(rows)
+            for r in rows:
+                print(f"{r['case_id']:8} {r['status']:17} {r['subject'] or r['warnings']}")
+            print(f"\nReport: {T.write_report(cfg, rows)}")
+            todo = PL.sent_cases(rows)
+            if args.dry_run or not todo:
+                print("Send-first: nothing was sent, so nothing to check." if not args.dry_run else
+                      f"Send-first (dry run): would check in {args.windows or cfg.settings['testsuite'].get('check_windows', 2)} windows: "
+                      + " | ".join(" ".join(g) for g in PL.split([c.id for c in chosen], args.windows or cfg.settings["testsuite"].get("check_windows", 2))))
+                return 0
+            run = EX.current()
+            n = args.windows or cfg.settings["testsuite"].get("check_windows", 2)
+            print(f"\nAll sends done. Checking {len(todo)} case(s) in {n} read-only window(s) ...", flush=True)
+            return PL.run_windows(cfg.tenant, todo, n, run.run_id if run else os.getenv("NEXUS_RUN_ID"))
         if args.validate and not args.dry_run:
             from .nexus.pages import NexusPages
             from .nexus.uat import UatPages

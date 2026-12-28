@@ -49,6 +49,7 @@ pytest==9.1.1
 python-dotenv==1.2.4
 PyYAML==6.0.3
 rapidocr-onnxruntime==1.2.3
+pytesseract==0.3.13
 reportlab==5.0.1
 requests==2.34.2
 requests-oauthlib==2.0.0

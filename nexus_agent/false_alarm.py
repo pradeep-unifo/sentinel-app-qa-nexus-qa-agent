@@ -9,6 +9,7 @@ Real bugs are kept: a location code that names ANOTHER place (BDQ for Vado Ligur
 """
 from __future__ import annotations
 
+import os
 import re
 
 GUARD = "checker guard"
@@ -152,4 +153,7 @@ def guard(rows: list[dict], doc_text: str = "", location_codes: dict | None = No
                 r["note"] = (r.get("note") + "  " if r.get("note") else "") + f"[{GUARD}: {shown} is the code of {names[0]}, not of '{doc}']"
                 r["result"] = "FAIL"
             continue
+    if os.environ.get("NEXUS_VERDICT3", "1") != "0":     # step 1 of the checker plan, live from 24-Dec-2026 (off switch: NEXUS_VERDICT3=0)
+        from .verdict3 import apply_live
+        apply_live(rows)
     return rows

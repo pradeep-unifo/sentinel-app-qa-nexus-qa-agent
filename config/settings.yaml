@@ -4,7 +4,7 @@
 gmail:
   # Gmail search that identifies NEW pre-alert emails.
   query: 'in:inbox subject:(pre-alert OR prealert) has:attachment -label:Nexus/Forwarded newer_than:2d'
-  forward_to: test.prealert.nexus@unifo.in
+  forward_to: uat.prealert.nexus@unifo.in   # changed 21-Dec on the user's request (was test.prealert.nexus@unifo.in: intake stopped 12:47); same mailbox as Dubai / Japan
   processed_label: Nexus/Forwarded
   credentials_file: secrets/gmail_credentials.json   # OAuth client (Desktop app) from Google Cloud
   token_file: secrets/gmail_token.json               # created on first authorisation
@@ -101,6 +101,8 @@ pdf_split_sea:
   ocr_scanned: true                                            # read pages without a text layer with OCR when screening
 
 pdf_split:
+  page_types:                         # sample files whose page types the keywords cannot read (scans)
+    SEA-DXB-015/BL-MEDUY0476679.pdf: [MBL, OTHER]   # MSC Direct BL, scanned (same as config/dubai); the House is the same bill
   # A page is given the FIRST type (in this order) whose phrases it contains (case-insensitive).
   # Pages that match nothing continue the previous document. Tuned on real Quadance exports.
   keywords:
@@ -155,10 +157,20 @@ testsuite:
     - {id: SEA-JRT-059, mode: email, scenario: 'Japan Sl 59 re-test on India UNI: Sea MBL HKNGO26126471 + HBL NGO-26003 + invoice/packing list in ONE email; Master carrier code must be captured (Japan expected CHKM_WW)', docs: 'MBL + HBL + Invoice/Packing List (one email, as received)', sample_ref: HKNGO26126471}
     - {id: SEA-JRT-061A, mode: individual, scenario: 'Japan Sl 61 re-test on India UNI, email 1: Direct BL PASU6473325060 (261130_TOKYO.pdf)', docs: 'Direct BL', sample_ref: PASU6473325060}
     - {id: SEA-JRT-061B, mode: individual, scenario: 'Japan Sl 61 re-test on India UNI, email 2 (separate email, after 061A): Direct BL PASU6472382300 must become its own shipment, not a House of the 061A job', docs: 'Direct BL', sample_ref: PASU6472382300}
+    - {id: SEA-JRT-065, mode: email, scenario: 'Japan Sl 65 + Sl 66 re-test on India UNI (user 22-Dec, highest priority): Sea HBL 4239079/26 (SERPA, 2 containers MRSU3716593 / SEKU6992859, 110 packages each, Brazilian number format); packages must be 110 for both containers, House chargeable must not be 30815400.0', docs: 'HBL (combined transport BL, 2 pages)', sample_ref: 4239079/26}
+    - {id: SEA-JRT-067, mode: email, scenario: 'Japan Sl 67 re-test on India UNI (user 22-Dec, highest priority): Sea MBL TPE/OSA/2609062 (WAN HAI 295 V.N072) + HBL GTF-202609102A and GTF-202609102B in ONE email; the job must show TWO Houses, not one merged House', docs: 'MBL + HBL x2 (TLX, one email, as received)', sample_ref: TPE/OSA/2609062}
+    - {id: SEA-DXB-012, mode: email, scenario: 'Dubai UAT Sl 45 re-test on India UNI (user 21-Dec): Sea MBL HASLC56261001533 + HBL HNBJEA2604779 + delivery note, the MBL comes twice (obd copy); the job must finish in a few minutes, not stay Re-processing ~30 min', docs: 'MBL + OBD (MBL copy + HBL) + Delivery Note (one email)', sample_ref: HASLC56261001533}
+    - {id: SEA-DXB-015, mode: email, scenario: 'Dubai UAT Sl 47 / Sl 48 re-test on India UNI (user 21-Dec): Sea Direct BL MEDUY0476679 + Commercial Invoice + Packing List + CO draft in one email; invoice and packing list GTM-M-26070-2 linked under the House; Re-classify dropdown must not list unlinked docs under the House', docs: 'Direct BL + Invoice + Packing List + CO draft (one email)', sample_ref: MEDUY0476679}
+    - {id: SEA-RT-L41, mode: email, scenario: 'LIN PROD Sl 41 (+ Sl 40) re-test on India UNI (user 22-Dec): Sea House only HBL HAMNSA6309591V (LINAK A/S to MIDMARK INDIA, as LIN PROD IPA/28); the House must be extracted, and Missing Docs must not say All present (Master missing)', docs: 'HBL only (1 page, as received)', sample_ref: HAMNSA6309591V}
+    - {id: RT-L42, mode: email, scenario: 'LIN PROD Sl 42 re-test on India UNI (user 22-Dec): Air MAWB 160-22507601 + HAWB W11A26120650 + manifest + Section II Lithium Battery Declaration in ONE email (as LIN PROD IPA/52); the lithium declaration (shipper document) must not be classified as a House', docs: 'MAWB + HAWB + Manifest + Lithium Battery Declaration (one email, as received)', sample_ref: 160-22507601}
+    - {id: RT-L46, mode: email, scenario: 'LIN PROD Sl 46 re-test on India UNI (user 23-Dec, PROD bugs first): Air MAWB 978-24317381 (CARGOTEAM to LOGISTEED India) + HAWB H26120009 (2 pages) + manifest in ONE email (as LIN PROD IPA/123); the job must show ONE Master and ONE House, not two Masters and a House draft', docs: 'MAWB + HAWB + Manifest (one email, as received)', sample_ref: 978-24317381}
+    - {id: RT-D08, mode: email, scenario: 'Dubai PROD Sl 8 re-test on India UNI (user 23-Dec, PROD bugs first): Air HAWB AGDXBN3091 (MAWB 176-33145722, YEALINK to AVIENTEK FZCO) alone, as Dubai PROD IPA/927; when the document is (re)classified as a House, House Number must be AGDXBN3091 and the Master Number 176-33145722 (House number must not go into the Master Number)', docs: 'HAWB only (as received)', sample_ref: AGDXBN3091}
     - {id: UNR-001, scenario: 'Valid multi-document PDF sent first, then an UNRELATED document in the same email subject (the unrelated one must not be mapped into the job)', docs: 'Master + Manifest + House, then an unrelated PDF (same subject)', sample_ref: FJ-0003315}
   sample_ref_overrides: {REG-011: FJ-0001012}     # REG-011's sample is split from the FJ-0001012 PDF (+ a dummy document), so the subject uses that FJ number
   samples_dir: samples/india                      # samples/india/_inbox/ (downloads) and samples/india/<CASE>/ (library); Dubai / Japan: samples/dubai, samples/japan
   case_interval_seconds: 300                      # wait between test cases (all emails of a case go together); 0 = no wait
+  send_first_case_gap_seconds: 30                 # --send-first: gap between cases = the email gap (every two emails >= 30 s apart); 24-Dec
+  check_windows: 2                                # --send-first: read-only check browsers in parallel (validate-run); 24-Dec
   subject_includes_case_id: true                  # <tag> | REG-001 | Pre-Alert ...
   columns:
     case_id: 'TC ID'
@@ -200,6 +212,9 @@ retest_watch:
 
 validation:
   nanonets_hitl: true            # Master/House FAIL/REVIEW -> read the Nanonets value on the Verify (HITL) page (read-only; spec 13-Dec)
+  nanonets_hitl_all: true        # step 2 (user go 24-Dec-2026): read the HITL page for EVERY Master/House and compare all fields (Rule A/B)
+  boxread: true                  # step 3 (user go 24-Dec-2026): re-read FAIL/REVIEW party / vessel / port fields from the ruled box (lowers only)
+  ocr2: true                     # step 4 (user go 24-Dec-2026): Tesseract second OCR votes on scanned-page REVIEW rows (lowers only; needs tesseract-ocr)
   nexus_code_check: true         # after the HITL step: Nexus code path for the field at the pinned deployed tag (config/nexus_code_rules.yaml; rule 16-Dec)
   # How Nexus' own type labels / document names are normalised to the canonical types used by the test cases.
   type_aliases:
@@ -279,7 +294,7 @@ nightly_cleanup:
   enabled: true
   mode: dry_run                 # dry_run = list only; switch to execute ONLY after the QA owner has confirmed a dry-run list
   base_url: https://uat.sentinel.unifo.in
-  window: '19:00-23:59'        # only runs in this window: a timer that fires late (laptop asleep at 20:30) must not run into the morning
+  window: '16:45-23:59'        # 27-Dec: timer at 17:00 (user: 'cleanup in the evening at 5 pm'); a timer that fires late next morning must not run into the regression
   max_deletes: 40               # more qualifying jobs than this in one night = nothing is deleted (a wrong search must not delete too much)
   protect_ipas: [IPA/3577/2026-27, IPA/3578/2026-27]   # jobs never to delete; 3577/3578 = RT-281 true-reply test of 15-Dec (held by the QA owner)
   skip_cases: [REG-016]         # cases whose copies are not looked for
@@ -320,3 +335,8 @@ code_sync:
     - {rule: 'Air master number normalisation 618-70204945 (India Sl 54)', repo: nexus-prealert-service, path: src/services/extracted-data-normalizer.service.ts}
     - {rule: 'Manifest House drafts / no House draft with the Master number (India Sl 26, AMF cases)', repo: nexus-prealert-service, path: src/services/manifest-house-confirmation.ts}
     - {rule: 'Page classification and split (mapping verdicts of every case)', repo: nexus-email-service, path: lambdas/nexus-classification-worker/}
+
+# Daily morning E2E (user 24-Dec-2026): India's regression scope for `./nx daily india` (send-first, 2 check windows).
+# REG-003 stays out (same shipment as REG-007). Re-test cases for today's Resolved rows are added by the daily step when mapped.
+daily_scope: [REG-001, REG-002, REG-005, REG-006, REG-007, REG-009, REG-011, SEA-REG-001, SEA-REG-002, SEA-REG-003, SEA-REG-004,
+              SEA-REG-005, SEA-REG-006, SEA-REG-007, SEA-REG-008, SEA-REG-009]

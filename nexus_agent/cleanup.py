@@ -599,8 +599,42 @@ def fresh_clear(cfg: Config, case_ids: list[str], store: Store, now: datetime | 
     return out
 
 
-def run(cfg: Config, names: list[str], dry_run: bool = False, headless: bool = False, out=print, bills: list[str] | None = None, sender: str = "") -> int:
+ANY_SENDER_TENANTS = ("india", "japan_uni", "dubai")      # RULE 27-Dec-2026: in UAT our samples belong only to the regression
+
+
+def holds_sample(row: dict) -> bool:
+    """A review row that holds OUR sample: found by one of the sample's bill numbers, or our case's own subject sent by someone else.
+    A row whose subject only names the case but carries none of the sample's bills is not our document: never deleted under the rule."""
+    why = str(row.get("why", ""))
+    return why.startswith("carries bill") or "but it was sent from" in why
+
+
+def cleared_csv(cfg: Config) -> Path:
+    """Every pre-alert of another sender deleted under the UAT sample rule, for the end-of-run report."""
+    return cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / "_cleared_samples.csv"
+
+
+def _log_cleared(cfg: Config, case_id: str, row: dict, result: str, dry_run: bool) -> None:
+    import csv
+    f = cleared_csv(cfg)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    new = not f.exists()
+    with f.open("a", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        if new:
+            w.writerow(["time", "tenant", "case", "ipa", "tab", "from", "received", "subject", "bill", "result", "dry_run"])
+        w.writerow([datetime.now().isoformat(timespec="seconds"), cfg.tenant, case_id, row.get("ipa", ""), row.get("tab", ""),
+                    row.get("from", ""), row.get("received", ""), row.get("subject", ""), row.get("bill", ""), result, dry_run])
+
+
+def run(cfg: Config, names: list[str], dry_run: bool = False, headless: bool = False, out=print, bills: list[str] | None = None, sender: str = "",
+        any_sender: bool = False) -> int:
+    """any_sender (RULE 27-Dec-2026, UAT only: india / japan_uni / dubai): the other senders' pre-alerts of the case's shipment are deleted
+    too, without asking (nightly_cleanup.protect_ipas stay); each one is logged in runs/<date>/_cleared_samples.csv."""
     cases = expand(names)
+    if any_sender and cfg.tenant not in ANY_SENDER_TENANTS:
+        raise ValueError(f"Nothing was deleted. --any-sender is for UAT tenants {', '.join(ANY_SENDER_TENANTS)} only, not '{cfg.tenant}'.")
+    protect = {str(x) for x in ((cfg.settings.get("nightly_cleanup") or {}).get("protect_ipas") or [])}
     if cfg.view_only and not dry_run and not cfg.delete_allowed(cases):
         raise ValueError(f"Nothing was deleted. Tenant '{cfg.tenant}' is view-only; deleting {', '.join(cases)} needs today's approval in "
                          f"config/safety.yaml tenant_lock.delete_cases.{cfg.tenant} (date + cases).")
@@ -624,7 +658,11 @@ def run(cfg: Config, names: list[str], dry_run: bool = False, headless: bool = F
                 evidence.mkdir(parents=True, exist_ok=True)
                 before = ""
                 plan = plans[case_id]
-                report_review(case_id, plan, out)
+                if any_sender and plan["review"]:          # UAT sample rule: other senders' rows of this shipment go too, no confirmation
+                    out(f"{case_id}: bill numbers of this case: {', '.join(plan['bills']) or '-'}")
+                    out(f"{case_id}: {sum(1 for x in plan['review'] if holds_sample(x))} other sender row(s) holding this sample: deleted under the UAT sample rule")
+                else:
+                    report_review(case_id, plan, out)
                 tabs = tuple(t for t in ("Pre-Alerts", "Others") if t in plan["own_tabs"])
                 if tabs and not dry_run:
                     ui.open_list(); before = counts(ui)
@@ -634,6 +672,28 @@ def run(cfg: Config, names: list[str], dry_run: bool = False, headless: bool = F
                     if not before and not dry_run:
                         ui.open_list(); before = counts(ui)
                     res += delete_ipa(ui, ipa, evidence, dry_run)
+                if any_sender:
+                    done = {r["ipa"] for r in res}
+                    holds = [x for x in plan["review"] if x.get("ipa") and holds_sample(x)]
+                    for rv in {x["ipa"]: x for x in holds}.values():
+                        if rv["ipa"] in done:
+                            continue
+                        if rv["ipa"] in protect:
+                            out(f"{case_id}: {rv['ipa']} kept (protected: nightly_cleanup.protect_ipas)")
+                            _log_cleared(cfg, case_id, rv, "kept (protected)", dry_run)
+                            continue
+                        if not before and not dry_run:
+                            ui.open_list(); before = counts(ui)
+                        got = delete_ipa(ui, rv["ipa"], evidence, dry_run)
+                        for r in got:
+                            _log_cleared(cfg, case_id, rv, r["result"], dry_run)
+                        res += got
+                        done.add(rv["ipa"])
+                    plan = {**plan, "review": [x for x in plan["review"] if x.get("ipa") in protect or not holds_sample(x)]}
+                    for x in plan["review"]:
+                        if not holds_sample(x):
+                            out(f"{case_id}: {x.get('ipa')} NOT deleted: its subject names the case but it does not carry this sample's bill "
+                                f"(not our document; listed for you)")
                 if not res:
                     out(f"{case_id}: nothing to delete in Nexus" + (f" (but {len(plan['review'])} row(s) were left for your confirmation)" if plan["review"] else ""))
                 for r in res:

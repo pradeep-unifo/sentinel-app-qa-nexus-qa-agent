@@ -264,6 +264,23 @@ def replay(rows: list[dict]) -> dict:
         if truth == "none" and v["verdict"] == V.FAIL and _group(r["result"]) != "FLAGGED":
             new_fail_unlab += 1
     caught, fa = t["BUG"][V.FAIL], t["OK"][V.FAIL]
+    lv = {k: Counter() for k in ("BUG", "OK", "none")}                 # the conservative live mapping (verdict3.live_result)
+    for r in rows:
+        old = r["result"] if r["result"] in V._RANK else ""
+        r["live"] = V.live_result(old, V.LIVE[r["v3"]["verdict"]], r["v3"]["rule"], r["shown"]) if old else r["result"]
+        lv[(r.get("label") or {}).get("truth", "none")][r["live"]] += 1
+    ov = {k: Counter(r["result"] for r in rows if (r.get("label") or {}).get("truth", "none") == k) for k in ("BUG", "OK")}
+    ob, oo = ov["BUG"], ov["OK"]
+    old_live = {"fail_precision": _pct(ob["FAIL"], ob["FAIL"] + oo["FAIL"]),
+                "flag_precision": _pct(ob["FAIL"] + ob["REVIEW"], ob["FAIL"] + ob["REVIEW"] + oo["FAIL"] + oo["REVIEW"]),
+                "bug_fail": ob["FAIL"], "bug_review": ob["REVIEW"], "ok_fail": oo["FAIL"], "ok_review": oo["REVIEW"],
+                "bug_not_flagged": sum(n for k, n in ob.items() if k not in ("FAIL", "REVIEW", "KNOWN"))}
+    lb, lo = lv["BUG"], lv["OK"]
+    live = {"fail_precision": _pct(lb["FAIL"], lb["FAIL"] + lo["FAIL"]),
+            "flag_precision": _pct(lb["FAIL"] + lb["REVIEW"], lb["FAIL"] + lb["REVIEW"] + lo["FAIL"] + lo["REVIEW"]),
+            "bug_fail": lb["FAIL"], "bug_review": lb["REVIEW"], "bug_known": lb["KNOWN"],
+            "bug_not_flagged": sum(n for k, n in lb.items() if k not in ("FAIL", "REVIEW", "KNOWN")),
+            "ok_fail": lo["FAIL"], "ok_review": lo["REVIEW"], "by_truth": {k: dict(v) for k, v in lv.items()}, "before": old_live}
     last = max((r["day"] for r in rows if _group(r["result"]) == "FLAGGED"), default="")
     lr = [r for r in rows if r["day"] == last]
     last_run = {"day": last, "old_flags": sum(1 for r in lr if r["result"] in ("FAIL", "REVIEW")),
@@ -271,7 +288,7 @@ def replay(rows: list[dict]) -> dict:
                                     or r["v3"]["verdict"] in (V.FAIL, V.LOOK))),
                 "new_fail_list": [_brief(r) | {"rule": r["v3"]["rule"], "truth": (r.get("label") or {}).get("truth", "?")}
                                   for r in lr if r["v3"]["verdict"] == V.FAIL]}
-    return {"by_truth": {k: dict(v) for k, v in t.items()}, "last_run": last_run,
+    return {"by_truth": {k: dict(v) for k, v in t.items()}, "last_run": last_run, "live": live,
             "fail_precision": _pct(caught, caught + fa), "bug_caught_as_fail": caught, "bug_as_needs_look": t["BUG"][V.LOOK],
             "bug_missed": len(missed), "false_fails": fa, "ok_as_needs_look": t["OK"][V.LOOK],
             "unlabelled_fail": t["none"][V.FAIL], "unlabelled_needs_look": t["none"][V.LOOK],
@@ -279,6 +296,71 @@ def replay(rows: list[dict]) -> dict:
             "false_fail_rules": dict(rules_fa), "needs_look_rules": dict(rules_look),
             "missed": missed[:40],
             "false_fail_examples": [_brief(r) | {"rule": r["v3"]["rule"]} for r in list({r["fp"]: r for r in wrong_fail}.values())[:40]]}
+
+
+def box_replay(cfg, rows: list[dict]) -> dict:
+    """Step 3: run boxread.recheck on every labelled row still FAIL / REVIEW after the live mapping (needs replay() first).
+    Reads the sample PDFs offline (same source finders as the live checks). A real bug lowered here = the step must not go live."""
+    from . import boxread as BR, sea_check as S, testsuite as T
+    from .master_check import find_master_source
+    from .house_check import find_house_source
+    cases = {c.id: c for c in T.read_cases(cfg) + T.read_sea_cases(cfg) + T.read_extra_cases(cfg)}
+    srcs: dict = {}
+
+    def src_of(cid, doc):
+        if (cid, doc) not in srcs:
+            out, c = None, cases.get(cid)
+            try:
+                if c and doc in ("Master", "House"):
+                    if cid.startswith("SEA-"):
+                        x = S.sea_source(cfg, c, "MBL" if doc == "Master" else "HBL")
+                        out = (x["pdf"], x["pages"], bool(x.get("scanned"))) if x else None
+                    else:
+                        x = (find_master_source if doc == "Master" else find_house_source)(cfg, c)
+                        if x:
+                            import pdfplumber
+                            with pdfplumber.open(str(x[0])) as pdf:
+                                scan = len((pdf.pages[x[1]].extract_text() or "").strip()) < 30
+                            out = (x[0], [x[1] + 1], scan)
+            except Exception:
+                out = None
+            srcs[(cid, doc)] = out
+        return srcs[(cid, doc)]
+
+    from . import ocr2 as O2
+    cnt, bug_lowered, ok_lowered = Counter(), [], []
+    o_cnt, o_bug, o_ok = Counter(), [], 0
+    for r in rows:                                      # step 4: Tesseract vote on REVIEW rows of scanned documents
+        truth = (r.get("label") or {}).get("truth")
+        if truth not in ("BUG", "OK") or r.get("live") != "REVIEW" or not O2.available():
+            continue
+        s = src_of(r["case_id"], r["document"])
+        if not s or not s[2]:
+            continue
+        row = {"field": r["field"], "expected_from_document": r["expected"], "shown_in_nexus": r["shown"], "result": "REVIEW", "note": ""}
+        if O2.recheck([row], *s):
+            o_cnt[f"{truth} REVIEW->PASS"] += 1
+            if truth == "BUG":
+                o_bug.append(_brief(r))
+            else:
+                o_ok += 1
+        else:
+            o_cnt[f"{truth} unchanged"] += 1
+    for r in rows:
+        truth = (r.get("label") or {}).get("truth")
+        if truth not in ("BUG", "OK") or r.get("live") not in ("FAIL", "REVIEW") or BR.field_key(r["field"]) is None:
+            continue
+        s = src_of(r["case_id"], r["document"])
+        if not s:
+            continue
+        row = {"field": r["field"], "expected_from_document": r["expected"], "shown_in_nexus": r["shown"], "result": r["live"], "note": ""}
+        if BR.recheck([row], *s):
+            cnt[f"{truth} {r['live']}->{row['result']}"] += 1
+            (bug_lowered if truth == "BUG" else ok_lowered).append(_brief(r) | {"to": row["result"]})
+        else:
+            cnt[f"{truth} unchanged"] += 1
+    return {"counts": dict(cnt), "bug_lowered": bug_lowered[:40], "ok_lowered": len(ok_lowered),
+            "ocr2": {"available": O2.available(), "counts": dict(o_cnt), "bug_lowered": o_bug[:40], "ok_lowered": o_ok}}
 
 
 def render_replay(x: dict, old: dict) -> str:
@@ -362,6 +444,7 @@ def run(cfg, out=print, day: str | None = None, do_replay: bool = False) -> Path
     md = render(b, len(queue), labels_path)
     if do_replay:
         x = replay(rows)
+        x["boxread"] = box_replay(cfg, rows)
         (dest / "replay.json").write_text(json.dumps(x, indent=1, ensure_ascii=False), encoding="utf-8")
         md += render_replay(x, b)
     (dest / "baseline.md").write_text(md, encoding="utf-8")

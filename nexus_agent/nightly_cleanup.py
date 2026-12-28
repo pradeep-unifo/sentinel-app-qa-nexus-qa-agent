@@ -209,7 +209,7 @@ def write_outputs(folder: Path, jobs: list[dict], meta: dict) -> None:
 
 
 def outside_window(st: dict, now: datetime, manual: bool = False) -> str:
-    """'' when the cleanup may run now. The timer can fire late (a laptop that slept through 20:30 runs it on wake-up, e.g. 08:29):
+    """'' when the cleanup may run now. The timer can fire late (a laptop that slept through the 17:00 timer runs it on wake-up, e.g. 08:29):
     outside nightly_cleanup.window (default 19:00-23:59) it refuses, so it never runs into the morning regression. A confirmed manual run
     (--execute / --only) is not limited."""
     if manual:

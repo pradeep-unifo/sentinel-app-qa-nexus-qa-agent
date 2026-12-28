@@ -75,6 +75,9 @@ Settings: `config/settings.yaml` -> `bugsheet:` (`spreadsheet_id`, `tab_gid`, `e
 ./run_regression.sh REG-001 REG-002 --validate     # per case: send -> validate -> next
 ./run_regression.sh air-daily --validate           # REG-001, 002, 005, 009 validated (006, 007 are sent; their UI checks are not built yet)
 ./run_regression.sh air-daily                      # send only, 5-minute gap between cases
+./run_regression.sh --send-first india-all         # SEND-FIRST (24-Dec): all 16 India cases sent first (28 emails, one by one, >= 30 s apart),
+                                                   #   then checked in 2 read-only windows in parallel (validate-run, same run ID); target ~1 h
+./run_regression.sh --send-first --windows 3 REG-001 REG-002 SEA-REG-001   # any case list; --dry-run shows the send list and the window split
 ```
 Cases with samples: REG-001, 002, 005, 006, 007, 009. REG-003 is excluded (same shipment as REG-007); REG-016 is a hypothetical case with no sample (not executable). REG-011 uses a sample split from FJ-0001012 plus a dummy unclassified document (its own shipment, no collision with other cases): `./run_regression.sh REG-011 --validate`.
 
@@ -203,6 +206,38 @@ a name box that ran into the address, location code vs name (table `LOCATION_COD
 A blank document value (no reading, e.g. a scan) is never decided by the guard. Unresolved rows remarked 'duplicate ...' after a follow-up email are expected.
 New false alarm -> add a rule + a test from the real row (tests/test_false_alarm.py) and replay the LOGGED bugs of all tenants: none may become INFO / PASS.
 
+**verdict3 (live from 24-Dec-2026, checker plan step 1).** At the end of `guard()` every row is re-judged by `nexus_agent/verdict3.py`
+`apply_live()` (named rules: folding, numbers, look-alike letters, flight carrier prefix, box over-read, document words, party master ...).
+The live mapping only LOWERS a flag (FAIL -> REVIEW / PASS / NOT_VERIFIABLE, REVIEW -> PASS / NOT_VERIFIABLE); the one raise is a flight
+number missing the carrier prefix that another segment has (PASS -> FAIL, India Sl 27/59). REVIEW is never raised to FAIL (OCR rule), a flag
+where Nexus shows nothing is never lowered, and KNOWN / ERROR / Party Master rows are left alone. A changed row keeps the old verdict in
+`result_v1` and says `[verdict3: OLD -> NEW; why]` in its note. Off switch: `NEXUS_VERDICT3=0`.
+Measure every checker change with `./nx checker-baseline --replay` ("live" block in replay.json: before vs after on the labelled rows).
+
+**Nanonets on every field (live from 24-Dec-2026, checker plan step 2).** `validation.nanonets_hitl_all: true` (config/settings.yaml): the
+Verify (HITL) page is read for EVERY Master / House (also with no mismatch; read-only, left by URL), and each field gets
+`nanonets_field / nanonets_value / nanonets_agree` (yes / no / n/a; n/a = not a fair pair: codes vs names, units, a leg field vs an
+unsegmented Nanonets field, day-only dates). Rule A: bill not read (INFO / NOT_VERIFIABLE), Nexus blank, Nanonets has a value printed on
+the document -> REVIEW, 'Nexus issue' (Nexus dropped it), with a HITL screenshot. Rule B: a FAIL that Nanonets classifies 'Passed' (and
+Nexus is not blank) -> REVIEW, never PASS. Field CSVs have two new columns: `nanonets_agree`, `result_v1` (verdict before verdict3 / Nanonets).
+Off: `nanonets_hitl_all: false` (back to FAIL / REVIEW rows only).
+
+**Ruled-box reader (live from 24-Dec-2026, checker plan step 3).** `validation.boxread: true`: after the Nanonets step, FAIL / REVIEW rows of
+box fields (Shipper / Consignee / Notify name + address, Vessel, Port of Loading / Discharge, Place of Receipt / Delivery, Final Destination)
+are re-read by `nexus_agent/boxread.py`: the label is found on the page, the cell is taken from the PDF's own drawn lines (a label strip ->
+the cell below), and only the words inside are read. If that box holds the Nexus value: FAIL -> REVIEW, REVIEW -> PASS, note
+`[boxread: ...]`. Never raises a row; skips scans (no lines), blank Nexus values and ambiguous labels (found in more than one box).
+`./nx checker-baseline --replay` re-runs it on the golden set ('boxread' block: real bugs lowered must be 0).
+Rule A (step 2) does not apply to Place of Delivery / Final Destination (a blank one is accepted, project rule).
+
+**Second OCR engine (live from 24-Dec-2026, checker plan step 4).** `validation.ocr2: true`: on a scanned Master / House / Sea bill,
+REVIEW rows are looked up again in the **Tesseract** text of the same page (`nexus_agent/ocr2.py`; Tesseract 5 = system package
+`tesseract-ocr`, wrapper `pytesseract`; free, local). Same look-up as `ocr_adjust` does on the RapidOCR text (`_found_in_scan`:
+spaces dropped, dates, numbers, look-alike letters, 75% of name / address words): found -> PASS with `[ocr2: ...]` in the note.
+Only specific values (>= 6 letters/digits with a letter) or rows RapidOCR did not find at all; units and Nexus codes (KGS, VIR_WW)
+are never looked up; FAIL and blank-Nexus rows are untouched; nothing is raised. No Tesseract installed = no-op.
+Tesseract text is cached in state/ocr_cache/<hash>_<page>_tess.txt. Golden replay: 'ocr2' block in checker-baseline --replay.
+
 ### Field evidence in the run itself (27 Nov 2026)
 Every check run (all tenants, all validate commands, `--validate` runs) captures each FAIL / REVIEW left after the false-alarm guard on the spot:
 the field is found inside its own section box, outlined red and screenshotted with the document beside it
@@ -278,7 +313,7 @@ No second visit to Nexus for screenshots. Unresolved Documents rows are read one
 - Deletes developer/teammate copies of our regression samples (found by the samples' bill numbers, FJ refs and earlier job ids) and the agent's own rows of days whose evidence is in Drive. Keeps: jobs named in open rows of the India / UAT Functionality bug tabs, `protect_ipas`, anything not matching a sample.
 - Refuses (exit 2) unless tenant india / org UNI / uat / the configured URL, safety.yaml locked to [india], no regression command running and no unfinished India run today. More than `max_deletes` qualifying jobs = nothing deleted (exit 3).
 - Logs: runs/_cleanup/<date>/<time>/cleanup.log, cleanup.csv, cleanup.json, screens/ (identified / deleted / skipped with reason / failed). Summary line in docs/PROGRESS_LOG.md.
-- Timer: `deploy/systemd/install_nightly_cleanup.sh` (Mon-Sat 20:30 IST, user systemd, headed; a missed evening is not replayed). Stop: `systemctl --user disable --now nexus-nightly-cleanup.timer`.
+- Timer: `deploy/systemd/install_nightly_cleanup.sh` (Mon-Sat 17:00 IST since 27-Dec, window 16:45-23:59, user systemd, headed; a missed evening is not replayed). Stop: `systemctl --user disable --now nexus-nightly-cleanup.timer`.
 
 ## Party Master validation (added 16-Dec-2026, applies to Regression and Auto-forwarding)
 The original document is the source of truth. Shipper / Consignee Party Master values in the Nexus UI are compared with the party's own
@@ -329,3 +364,30 @@ trace (one self-contained page per trace). Publish that folder as the run's Clau
 `./nx --tenant lin_prod party-ids-vs-uat` - compares every Shipment Details Shipper ID / Consignee ID in the tenant's latest field reports with the UAT
 twin (settings `uat_twin`, default india). PROD empty + UAT filled = FAIL. Output runs/<tenant>/_reports/party_ids_vs_uat_<time>.csv. Offline.
 The Master check now fails an empty Master Consignee ID when the consignee is LOGISTEED / FLYJAC (expected LIN_IN<branch>).
+
+
+## Daily morning E2E: offline pieces built 24-Dec-2026 (plan: India -> Japan on UNI -> Dubai UAT -> LIN PROD Auto-forwarding -> one report)
+- **Japan suite on UNI:** `--tenant japan_uni` (config/japan_uni/: Japan cases, samples, rules; Org UNI; own state/runs/staging; run prefix JUN).
+  Allowed exactly while India is allowed (safety.yaml `tenant_lock.uni_profiles`); `allowed_tenants` stays `[india]` for the nightly cleanup.
+  Example: `./run_regression.sh --tenant japan_uni --send-first --dry-run SEA-JPN-001 SEA-JPN-002`.
+  NOTE: SEA-JPN-00x and SEA-JPN-10x are the same shipments (consolidated vs individual): never both in one run (shared-sample rule).
+- **LIN PROD read-only exception (RULE 24-Dec: UI + GET API comparison, never change or touch PROD):** lin_prod stays frozen; a session opens
+  only with `NEXUS_PURPOSE=autoforward` (safety.yaml `tenant_lock.read_only_exceptions`), and then the write guard is STRICT: GET / HEAD /
+  OPTIONS + sign-in only (no read-only POST, no commanded write; a session asking for any write is refused). Sends are always refused.
+- **Consolidated report:** `./nx daily-report [--date yyyy-mm-dd]` -> runs/_daily/<date>/daily_report.html (+ .json): one section per
+  environment (re-tests, Passed/Failed/Review/Blocked/Error, completion %, new candidates by root-cause class, high priority, pending
+  developer actions; LIN PROD: document / UI / GET API / Nanonets and counts per class). Reads runs/_daily/<date>/retests_<section>.json
+  and lin_autoforward.json when the daily steps wrote them.
+- **Daily runner (27-Dec):** `./nx daily morning | go | india | japan | dubai | lin | report | status` (prompt: regression_prompts/
+  DAILY_MORNING_E2E.md). india / japan / dubai need today's go (`./nx daily go`, valid until midnight); `--dry-run` opens nothing;
+  a step done today is not repeated without `--force`. State in runs/_daily/<date>/ (<step>.json, morning_brief.md, retests_<section>.json).
+  Scopes: config/settings.yaml + config/dubai/settings.yaml `daily_scope`, config/japan_uni `daily_waves`.
+  New flags: `suite --follow-up-cases X`, `run_regression.sh --follow-up-case X` (only X skips the 'already in Nexus' stop).
+  Dubai daily lock: safety.yaml `daily_tenants: [dubai]` (look before the go, writes after it, only inside ./nx daily).
+- **Daily QA run (27-Dec, "Execute DAILY_QA_RUN" -> regression_prompts/DAILY_QA_RUN.md):** re-test pass across all tabs first (LIN PROD rows
+  on India UAT; results in runs/_daily/<date>/retest_results.json), `./nx daily retest-report` (simple page), then `./nx daily run`
+  (go + india -> japan -> dubai -> lin -> report, never stopping; a failed step is recorded and the next starts).
+  UAT sample RULE: `./nx [--tenant india|japan_uni|dubai] delete --any-sender <cases>` also deletes OTHER senders' pre-alerts holding the
+  sample (bill match or our case subject; protect_ipas and rows without the sample's bill are kept and listed), logged in
+  runs/.../<date>/_cleared_samples.csv; refused for lin_prod / dubai_prod / japan. `suite --clear-samples` / `run_regression.sh
+  --clear-samples`: a case whose sample exists is cleared and sent, never held (no pending_approval stop).

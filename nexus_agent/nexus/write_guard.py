@@ -53,6 +53,10 @@ COMMANDED_WRITES = {
     # The viewer's Save (nexus-app changeset.ts applyChangeset). Only with pinned bodies: the exact request body seen blocked in a
     # dry pass and checked field by field.
     "edit_fields": ("POST", re.compile(r"^/api/nexus/v1/emails/[^/]+/apply-changeset/?$")),
+    # User, 21-Dec-2026 ("Cover these re-test as part of Regression": India Tenant Sl 66, merge then demerge of the agent's own test jobs).
+    # nexus-prealert-service v.uat.1.0.499 email.routes.ts POST /emails/{id}/merge (body childIds) and /emails/{id}/demerge.
+    # Always scoped: every email id in the path AND in childIds must be in the session's merge_scope.
+    "merge_mail": ("POST", re.compile(r"^/api/nexus/v1/emails/[^/]+/(merge|demerge)/?$")),
 }
 PINNED_BODY = frozenset({"edit_fields"})          # these writes also need the body's sha256 in the session's pinned set
 
@@ -71,7 +75,8 @@ def body_sha(body: str | None) -> str:
 
 
 def decide(method: str, url: str, allow: frozenset[str] | set[str] = frozenset(), body: str | None = None,
-           pinned: frozenset[str] | set[str] = frozenset(), push_scope: frozenset[str] | set[str] = frozenset()) -> Decision:
+           pinned: frozenset[str] | set[str] = frozenset(), push_scope: frozenset[str] | set[str] = frozenset(),
+           merge_scope: frozenset[str] | set[str] = frozenset(), strict: bool = False) -> Decision:
     """Allow or block one request. Pure: no browser needed, so every rule is unit-tested.
     push_scope: when not empty, a push_job is allowed only for these shipment ids (LIN PROD push test, user 17-Dec-2026)."""
     m = (method or "").upper()
@@ -79,6 +84,10 @@ def decide(method: str, url: str, allow: frozenset[str] | set[str] = frozenset()
         return Decision(True, "read")
     p = urlparse(url)
     path, host = p.path or "/", (p.hostname or "").lower()
+    if strict:                                           # LIN PROD read-only (RULE 24-Dec-2026: "don't change or touch in PROD env"):
+        if NEXUS_API not in path and (_AUTH_HOST.search(host) or _AUTH_PATH.search(path)):   # GET only + the sign-in request;
+            return Decision(True, "sign-in")             # no read-only POST, no commanded write, whatever the session asked for
+        return Decision(False, f"{m} blocked: strict read-only tenant (GET only)")
     if NEXUS_API in path:                                # the Nexus data API (also behind a path prefix): no sign-in exemption here
         path = path[path.index(NEXUS_API):]
         if m == "POST" and any(r.match(path) for r in READ_ONLY_POSTS):
@@ -92,6 +101,16 @@ def decide(method: str, url: str, allow: frozenset[str] | set[str] = frozenset()
                     sid = path.split("/")[5] if len(path.split("/")) > 5 else ""
                     if sid not in push_scope:
                         return Decision(False, f"push_job: shipment {sid or '-'} is not in this session's push scope")
+                if name == "merge_mail":
+                    eid = path.split("/")[5] if len(path.split("/")) > 5 else ""
+                    try:
+                        kids = [str(x) for x in ((__import__("json").loads(body or "{}") or {}).get("childIds") or [])]
+                        target = (__import__("json").loads(body or "{}") or {}).get("targetEmailId")
+                    except ValueError:
+                        return Decision(False, "merge_mail: request body is not JSON")
+                    ids = {eid, *kids} | ({str(target)} if target else set())
+                    if not merge_scope or not ids <= set(merge_scope):
+                        return Decision(False, f"merge_mail: {sorted(ids - set(merge_scope)) or 'ids'} not in this session's merge scope")
                 return Decision(True, f"commanded: {name}")
         return Decision(False, f"{m} to the Nexus data API is not allowed (read-only rule)")
     if _AUTH_HOST.search(host) or _AUTH_PATH.search(path):
@@ -104,11 +123,15 @@ class WriteGuard:
     """Installed on a Playwright BrowserContext; keeps the list of blocked requests for the run's log and report."""
     allow: frozenset[str] = frozenset()
     push_scope: frozenset[str] = frozenset()         # shipment ids a push_job may reach (empty = any; required on a view-only tenant)
+    merge_scope: frozenset[str] = frozenset()        # email ids a merge_mail may touch (empty = none)
     pinned: frozenset[str] = frozenset()             # sha256 of request bodies a PINNED_BODY write may send
+    strict: bool = False                             # GET only + sign-in (LIN PROD read-only, RULE 24-Dec-2026)
     blocked: list[dict] = field(default_factory=list)
     allowed_writes: list[dict] = field(default_factory=list)
 
     def install(self, context) -> None:
+        if self.strict and self.allow:
+            raise ValueError(f"strict read-only session: no commanded write may be allowed (asked: {sorted(self.allow)})")
         unknown = set(self.allow) - set(COMMANDED_WRITES)
         if unknown:
             raise ValueError(f"unknown commanded write(s): {sorted(unknown)}")
@@ -119,7 +142,7 @@ class WriteGuard:
             body = request.post_data
         except Exception:
             body = None
-        d = decide(request.method, request.url, self.allow, body, self.pinned, self.push_scope)
+        d = decide(request.method, request.url, self.allow, body, self.pinned, self.push_scope, self.merge_scope, self.strict)
         if d.allow:
             if d.reason.startswith("commanded"):
                 self.allowed_writes.append(self._row(request, d))

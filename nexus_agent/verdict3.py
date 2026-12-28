@@ -123,12 +123,12 @@ def verdict(field: str, expected: str, shown: str, *, result: str = "", nanonets
         return out(*r)
     if _not_read(e):                                   # the old checker flagged it but read nothing from the bill
         return out(LOOK, "not_read", "the old checker flagged it; check the bill by eye")
-    if fold(e) == fold(s):
+    if fold(e) == fold(s) and re.findall(r"\d+", e) == re.findall(r"\d+", s):   # '12 10121' vs '1210121' = merged numbers, not the same
         return out(PASS, "same")
     if same_value(field, e, s) and not re.sub(r"[\d.,\s]", "", s):    # '1PALLET' for Pieces is not 'the same number'
         return out(PASS, "numbers")
-    if fold(e.translate(LOOKALIKE)) == fold(s.translate(LOOKALIKE)) or \
-            fold(unicodedata.normalize("NFKD", e)) == fold(unicodedata.normalize("NFKD", s)):
+    if re.findall(r"\d+", e) == re.findall(r"\d+", s) and (fold(e.translate(LOOKALIKE)) == fold(s.translate(LOOKALIKE)) or
+                                                            fold(unicodedata.normalize("NFKD", e)) == fold(unicodedata.normalize("NFKD", s))):
         return out(PASS, "lookalike")
     if _blank(s) and PODEL.search(field or ""):
         return out(PASS, "podel_blank")
@@ -157,3 +157,41 @@ def siblings_of(rows: list[dict]) -> dict[tuple, dict]:
         if FLIGHT.search(r.get("field", "")) and _segment(r["field"]):
             out.setdefault((r["ipa"] or r["day"], r["document"]), {})[_segment(r["field"])] = r.get("shown", "")
     return out
+
+
+# ---------------------------------------------------------------- step 1 live (user go 24-Dec-2026): verdict3 in the live checkers
+LIVE = {PASS: "PASS", FAIL: "FAIL", LOOK: "REVIEW", NOTCHK: "NOT_VERIFIABLE"}
+_RANK = {"PASS": 0, "INFO": 0, "NOT_VERIFIABLE": 1, "REVIEW": 2, "FAIL": 3}
+
+
+def live_result(old: str, new: str, rule: str, shown: str = "x") -> str:
+    """The live mapping is conservative: verdict3 may only LOWER a flag (FAIL -> REVIEW / PASS / NOT_VERIFIABLE,
+    REVIEW -> PASS / NOT_VERIFIABLE). The one raise allowed is its measured flight rule (PASS -> FAIL, India Sl 27/59).
+    REVIEW is never raised to FAIL, so scanned-page (OCR) differences stay REVIEW as before. A flag where Nexus shows nothing is
+    never lowered (the false-alarm guard keeps those too: Nexus extracted nothing)."""
+    if old in ("PASS", "INFO"):
+        return "FAIL" if new == "FAIL" and rule == "carrier_prefix_missing" else old
+    if old not in ("FAIL", "REVIEW"):
+        return old
+    if not " ".join((shown or "").split()) and rule != "podel_blank":   # Nexus shows nothing: a misread bill cannot explain that
+        return old                                                     # (SEA-REG-009, REG-001); a blank PoDel/Final Dest. is a project rule
+    return new if _RANK[new] < _RANK[old] else old
+
+
+def apply_live(rows: list[dict]) -> list[dict]:
+    """Runs verdict3 on the rows of ONE document after the false-alarm guard; mutates and returns `rows`.
+    Each changed row keeps the old verdict in `result_v1` and says why in its note. KNOWN, ERROR and Party Master rows are left alone."""
+    sib = {_segment(r.get("field", "")): r.get("shown_in_nexus", "") for r in rows
+           if FLIGHT.search(r.get("field", "") or "") and _segment(r.get("field", ""))}
+    for r in rows:
+        old = r.get("result", "")
+        if old not in _RANK or r.get("party_check"):
+            continue
+        v = verdict(r.get("field", ""), r.get("expected_from_document", ""), r.get("shown_in_nexus", ""),
+                    result=old, note=r.get("note", ""), siblings=sib)
+        new = live_result(old, LIVE[v["verdict"]], v["rule"], r.get("shown_in_nexus", ""))
+        r["v3_rule"] = v["rule"]
+        if new != old:
+            r["result_v1"], r["result"] = old, new
+            r["note"] = (r.get("note") + "  " if r.get("note") else "") + f"[verdict3: {old} -> {new}; {v['why']}]"
+    return rows

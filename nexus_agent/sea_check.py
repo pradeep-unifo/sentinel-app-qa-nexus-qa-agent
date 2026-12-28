@@ -420,8 +420,14 @@ def check_sea_one(cfg: Config, ui: UatPages, store: Store, case: Case, kind: str
     capture(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, title.lower(), cfg=cfg)            # field evidence in the run itself
     from . import nanonets_hitl                        # Master / House mismatch -> Nanonets (HITL) value, read-only (spec 13-Dec)
     res["hitl"] = nanonets_hitl.check(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, title.lower(), kind, cfg.settings["validation"].get("nanonets_hitl", True), src.get("text", ""),
-                                      bill_no=(rec or {}).get("Bill No.", ""))
+                                      bill_no=(rec or {}).get("Bill No.", ""), all_fields=cfg.settings["validation"].get("nanonets_hitl_all", True))
     from . import nexus_code_check                     # Nanonets classified -> Nexus code path at the deployed tag (rule 16-Dec)
+    if cfg.settings["validation"].get("boxread", True):    # step 3 (24-Dec-2026): second reader from the ruled box (lowers only)
+        from . import boxread
+        res["boxread"] = boxread.recheck(res["rows"], src.get("pdf"), src.get("pages"), bool(src.get("scanned")))
+    if cfg.settings["validation"].get("ocr2", True):       # step 4 (24-Dec-2026): Tesseract votes on scanned-page REVIEW rows
+        from . import ocr2
+        res["ocr2"] = ocr2.recheck(res["rows"], src.get("pdf"), src.get("pages"), bool(src.get("scanned")))
     res["nexus_code"] = nexus_code_check.annotate(cfg, res["rows"])
     res["verdict"] = verdict(res["rows"])
     return res

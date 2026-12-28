@@ -516,8 +516,14 @@ def _check_one(cfg: Config, ui: UatPages, store: Store, case: Case, wait_seconds
     capture(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, "master", cfg=cfg)                 # field evidence in the run itself
     from . import nanonets_hitl                        # Master / House mismatch -> Nanonets (HITL) value, read-only (spec 13-Dec)
     res["hitl"] = nanonets_hitl.check(ui, res["rows"], cfg.runs_dir / datetime.now().strftime("%Y-%m-%d") / case.id, "master", "MAWB", cfg.settings["validation"].get("nanonets_hitl", True), doc.get("text") or "",
-                                      bill_no=(mrec or {}).get("Bill No.", ""))
+                                      bill_no=(mrec or {}).get("Bill No.", ""), all_fields=cfg.settings["validation"].get("nanonets_hitl_all", True))
     from . import nexus_code_check                     # Nanonets classified -> Nexus code path at the deployed tag (rule 16-Dec)
+    if cfg.settings["validation"].get("boxread", True):    # step 3 (24-Dec-2026): second reader from the ruled box (lowers only)
+        from . import boxread
+        res["boxread"] = boxread.recheck(res["rows"], src[0], [src[1] + 1], bool(doc.get("ocr")))
+    if cfg.settings["validation"].get("ocr2", True):       # step 4 (24-Dec-2026): Tesseract votes on scanned-page REVIEW rows
+        from . import ocr2
+        res["ocr2"] = ocr2.recheck(res["rows"], src[0], [src[1] + 1], bool(doc.get("ocr")))
     res["nexus_code"] = nexus_code_check.annotate(cfg, res["rows"])
     res["verdict"] = verdict(res["rows"])
     return res
@@ -547,19 +553,35 @@ def run_master_check(cfg: Config, cases: list[Case], headless: bool = False, wai
     return results
 
 
-def write_report(cfg: Config, results: list[dict], prefix: str = "master_data") -> Path:
-    out = cfg.runs_dir / "_reports"
+def unique_report_path(out: Path, prefix: str) -> Path:
+    """<prefix>_<yyyymmdd_hhmmss>.csv, claimed atomically: two check windows writing in the same second get the next free second
+    (readers parse exactly this name, so no suffix is added)."""
+    from datetime import timedelta
     out.mkdir(parents=True, exist_ok=True)
-    path = out / f"{prefix}_{datetime.now():%Y%m%d_%H%M%S}.csv"
+    t = datetime.now()
+    for _ in range(120):
+        path = out / f"{prefix}_{t:%Y%m%d_%H%M%S}.csv"
+        try:
+            open(path, "x").close()
+            return path
+        except FileExistsError:
+            t += timedelta(seconds=1)
+    return path
+
+
+def write_report(cfg: Config, results: list[dict], prefix: str = "master_data") -> Path:
+    path = unique_report_path(cfg.runs_dir / "_reports", prefix)
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["case_id", "ipa", "source", "section", "field", "expected_from_document", "shown_in_nexus", "result", "note",
-                    "nanonets_field", "nanonets_value", "nanonets_class", "hitl_status", "hitl_evidence", "nexus_code"])                       # Nanonets (HITL) columns, spec 13-Dec
+                    "nanonets_field", "nanonets_value", "nanonets_class", "hitl_status", "hitl_evidence", "nexus_code",
+                    "nanonets_agree", "result_v1"])          # Nanonets (HITL) columns, spec 13-Dec; agree + old verdict: checker plan 24-Dec
         for r in results:
             from .docextract import fill_blanks
             for x in fill_blanks(r["rows"] or [{"field": "", "expected_from_document": "", "shown_in_nexus": "",
                                                 "result": r["verdict"], "note": r["message"]}]):
                 w.writerow([r["case_id"], r["ipa"], r["source"], x.get("section", ""), x["field"], x["expected_from_document"],
                             x["shown_in_nexus"], x["result"], x["note"], x.get("nanonets_field", ""), x.get("nanonets_value", ""),
-                            x.get("defect_class", ""), x.get("hitl_status", ""), x.get("hitl_shot", ""), x.get("nexus_code", "")])
+                            x.get("defect_class", ""), x.get("hitl_status", ""), x.get("hitl_shot", ""), x.get("nexus_code", ""),
+                            x.get("nanonets_agree", ""), x.get("result_v1", "")])
     return path

@@ -54,3 +54,68 @@ def test_nanonets_names_the_source():
 
 def test_missing_freight_with_a_clear_bill_value_fails():
     assert v("Freight · Freight Payment", "FREIGHT PREPAID", "FREIGHT NOT FOUND", result="REVIEW")["verdict"] == V.FAIL
+
+
+# ---- live mapping (step 1 live, 24-Dec-2026)
+from nexus_agent.verdict3 import apply_live, live_result
+
+
+def _row(field, doc, shown, result, **kw):
+    return {"field": field, "expected_from_document": doc, "shown_in_nexus": shown, "result": result, "note": ""} | kw
+
+
+def test_live_only_lowers_a_flag():
+    assert live_result("FAIL", "PASS", "same") == "PASS"
+    assert live_result("FAIL", "REVIEW", "doc_words") == "REVIEW"
+    assert live_result("REVIEW", "FAIL", "differs") == "REVIEW"          # never raised: scanned-page differences stay REVIEW
+    assert live_result("PASS", "FAIL", "differs") == "PASS"
+    assert live_result("PASS", "FAIL", "carrier_prefix_missing") == "FAIL"  # the one measured raise (India Sl 27/59)
+    assert live_result("KNOWN", "PASS", "same") == "KNOWN"
+
+
+def test_live_keeps_flag_when_nexus_is_blank():
+    assert live_result("FAIL", "REVIEW", "not_read", "") == "FAIL"        # Nexus extracted nothing (SEA-REG-009)
+    assert live_result("FAIL", "REVIEW", "box_overread", "  ") == "FAIL"
+
+
+def test_apply_live_folds_equal_values_and_notes_it():
+    rows = [_row("Shipper · Name", "ACME & CO. LTD", "ACME AND CO LTD", "FAIL")]
+    apply_live(rows)
+    assert rows[0]["result"] == "PASS" and rows[0]["result_v1"] == "FAIL" and "verdict3: FAIL -> PASS" in rows[0]["note"]
+
+
+def test_apply_live_catches_missing_carrier_prefix():
+    rows = [_row("Segment 1 · Flight Number", "AF963", "AF963", "PASS"),
+            _row("Segment 2 · Flight Number", "194", "194", "PASS")]
+    apply_live(rows)
+    assert [r["result"] for r in rows] == ["PASS", "FAIL"]
+
+
+def test_apply_live_leaves_party_known_and_real_fail():
+    rows = [_row("Consignee · Postal Code", "400099", "", "FAIL", party_check=True),
+            _row("Cargo · Gross Weight", "1200 KGS", "120", "KNOWN"),
+            _row("Cargo · Gross Weight", "1200", "1250", "FAIL")]
+    apply_live(rows)
+    assert [r["result"] for r in rows] == ["FAIL", "KNOWN", "FAIL"]
+
+
+def test_guard_runs_verdict3_and_off_switch(monkeypatch):
+    from nexus_agent.false_alarm import guard
+    rows = [_row("Shipper · Name", "ACME & CO. LTD", "ACME AND CO LTD", "FAIL")]
+    monkeypatch.setenv("NEXUS_VERDICT3", "0")
+    guard([dict(rows[0])])
+    r0 = dict(rows[0]); guard([r0]); assert r0["result"] == "FAIL"
+    monkeypatch.setenv("NEXUS_VERDICT3", "1")
+    r1 = dict(rows[0]); guard([r1]); assert r1["result"] == "PASS"
+
+
+def test_merged_numbers_are_not_the_same():
+    rows = [_row("Shipper · Address", "VIA ROMA 12 10121 TORINO", "VIA ROMA 1210121 TORINO", "FAIL")]
+    apply_live(rows)
+    assert rows[0]["result"] == "FAIL"
+
+
+def test_blank_place_of_delivery_project_rule_still_passes():
+    rows = [_row("Other · Place Of Delivery", "CMA CGM COLUMBIA GENOA KOLKATA(CALCUTTA)", "", "FAIL")]
+    apply_live(rows)
+    assert rows[0]["result"] == "PASS"
