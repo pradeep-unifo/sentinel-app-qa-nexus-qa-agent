@@ -1,0 +1,322 @@
+# Nexus Pre-Alert Agent - main settings
+# Paths are relative to the project root.
+
+gmail:
+  # Gmail search that identifies NEW pre-alert emails.
+  query: 'in:inbox subject:(pre-alert OR prealert) has:attachment -label:Nexus/Forwarded newer_than:2d'
+  forward_to: dev.prealert.nexus@unifo.in   # DEV mailbox (user, 24 Dec 2026)
+  processed_label: Nexus/Forwarded
+  credentials_file: secrets/gmail_credentials.json   # OAuth client (Desktop app) from Google Cloud
+  token_file: secrets/gmail_token.json               # created on first authorisation
+  max_messages_per_run: 50
+
+references:
+  # Which reference is used to find the pre-alert in Nexus: hawb | mawb
+  match_by: hawb
+  # Regexes used to pull references out of the email subject, body and attachment names.
+  hawb_pattern: '\b(UNF\d{4,10})\b'           # TODO: replace with Unifo's real HAWB format
+  # Fallback reference for consolidated PDFs with no HAWB in the text: the job number in the file name.
+  job_pattern: '(?<![A-Za-z0-9])(FJ-\d{4,10})(?!\d)'
+  mawb_pattern: '\b(\d{3}-?\d{8})\b'
+
+nexus:
+  base_url: https://dev.sentinel.unifo.in       # override with env NEXUS_BASE_URL
+  home_path: /sentinel-nexus/email              # pre-alert (email) list
+  # Part of the URL that only the login page has (e.g. /login). Leave empty if unknown:
+  # the agent then relies on login.logged_in_marker in selectors.yaml.
+  login_path: /auth/logIn
+  # The organisation (Org Code on the login form) this tenant's runs must be signed in to. Every UI run checks it against the
+  # session's ID token and stops on any other organisation. India = UNI (read from the India session in use, 25 Nov 2026).
+  organisation_code: UNI
+  # To test against the bundled mock instead: base_url http://127.0.0.1:5055, home_path /prealerts, login_path /login
+  session_file: state/dev/nexus_session.json
+  navigation_timeout_ms: 30000
+
+timing:
+  prealert_wait_seconds: 600      # how long to wait for the pre-alert to show up in Nexus
+  prealert_poll_seconds: 30
+  approval_wait_seconds: 900      # how long to wait for TMS push approval
+  approval_poll_seconds: 30
+  ui_retries: 2
+
+paths:
+  state_dir: state/dev
+  runs_dir: runs/dev
+  corrections_dir: corrections
+
+xml_capture:
+  # How to get the XML after approval: text | download | clipboard
+  mode: text
+
+local_docs:
+  preflight_reuse_minutes: 60   # a send within 60 min of a CLEAR preflight (nothing sent since) skips the second Nexus search; 0 = always search again
+  email_gap_seconds: 30                         # wait between emails: sent strictly one by one, never in parallel (Nexus groups parallel emails wrongly)
+  case_email_gap_seconds: {REG-011: 60}   # this scenario only: 60 s between its mails (House, Manifest, Master, then the unclassified document)
+  # Knowledge base. Consolidated PDFs are NOT split: each one is screened and mailed as-is (one email).
+  #   consolidated/*.pdf   -> screening check -> one email with the original file -> moved to sent/<REF>/
+  #   individual/<REF>/*   -> documents that already come separately: one email per file
+  root: knowledge_base/india
+  consolidated_dir: consolidated
+  individual_dir: individual
+  # Agent: "Nexus E2E Regression QA Agent". The tag lets Nexus testers filter QA mail from real pre-alerts.
+  subject_tag: "QA agent trigger / Don't delete / Regression testing"
+  subject_org_code: false   # the Org Code goes in the BODY, not the subject (user, 25 Nov 2026)
+  subject_org_format: ' | org : {org}'   # how the Org Code is written at the end of the subject (user, 25 Nov 2026)
+  body_org_code: true                      # first body line 'org : <Org Code>': one shared mailbox, Nexus routes by it
+  body_org_format: 'Org:{org}'   # exactly as Logisteed's own pre-alerts write it (e.g. 'Org:LJP', reference IPA/7 in Japan)
+  same_subject_cases: {UNR-001: {ref: FJ-0003315, types: 'MASTER+MANIFEST+HOUSE'}, RT-281: {ref: FJ-0002020, types: 'MASTER+HOUSE+INVOICE'}}   # every email of these cases carries ONE identical subject
+  reply_cases: [RT-281]               # 2nd+ email of these cases is a TRUE reply to the first: "Re: <subject>", same Gmail thread, In-Reply-To/References (UAT row 281, 15 Dec 2026)
+  priority: high                      # sets X-Priority / Importance headers on every email
+  # The same documents are used again and again for regression, so nothing is moved or hidden after sending.
+  archive_after_send: false           # true = move each sent file to <root>/sent_dir/<REF>/ (sent_dir: sent)
+  sent_dir: sent                      # only used when archive_after_send is true
+  skip_already_sent: false            # true = never send the same file twice (the --resend flag then overrides)
+  consolidated_subject_template: '{tag} | Pre-Alert {ref} | CONSOLIDATED ({types})'   # types e.g. MASTER+MANIFEST+HOUSE
+  subject_template: '{tag} | Pre-Alert {ref} | INDIVIDUAL | {doc}'                   # one email per individual file
+  # How a document type is written in the subject (type -> label).
+  doc_labels: {MBL: MASTER, HBL: HOUSE, INVOICE: INVOICE, PACKING: PACKING LIST, MANIFEST: MANIFEST,
+               SHIPPERDOC: SHIPPER DOC, DEBITNOTE: DEBIT NOTE, DELIVERY: DELIVERY NOTE, PO: PO, OTHER: DOCUMENT}
+  # Words in an individual file name that identify its type (otherwise the PDF text is checked).
+  filename_types: {MASTER: MBL, MBL: MBL, MAWB: MBL, HOUSE: HBL, HBL: HBL, HAWB: HBL, INVOICE: INVOICE,
+                   PACKING: PACKING, PACKINGLIST: PACKING, PL: PACKING, PKL: PACKING, MANIFEST: MANIFEST, SHIPPERDOC: SHIPPERDOC,
+                   SLI: SHIPPERDOC, CERTIFICATE: SHIPPERDOC, PO: PO, DEBITNOTE: DEBITNOTE, DELIVERY: DELIVERY, DELIVERYNOTE: DELIVERY}
+
+screening:
+  # A consolidated PDF is only sent if every type listed here is found in it (use --force to override).
+  # Page types come from pdf_split.keywords. Use [] to only warn.
+  required_types: [MBL, HBL]
+  required_types_sea: [MBL, HBL]
+
+pdf_split_sea:
+  # Sea bills of lading: the carrier's waybill is the MASTER; a bill that starts with the forwarder's own reference
+  # (e.g. FGNB2608000033, SLLQDJAI611765) or says HOUSE BILL OF LADING is the HOUSE. Continuation pages stay with their bill.
+  house_ref_pattern: '^[A-Z]{2,10}\d{6,}[A-Z0-9]*$'          # first line of a house bill
+  carrier_form: ['WAYBILL', 'BILL OF LADING', 'SCAC']          # a carrier form (master, or a house when it is a second, different bill)
+  continuation_starts: ['B/L:', 'PAGE:']                       # first line of page 2+ of the same bill
+  invoice: ['COMMERCIAL INVOICE', 'TAX INVOICE', 'INVOICE NUMBER', 'INVOICENUMBER', 'INVOICE NO']   # only looked for at the top of a page
+  packing: ['PACKING LIST']
+  debitnote: ['DEBIT NOTE']
+  manifest: ['CARGO MANIFEST', 'MANIFEST']
+  head_chars: 300
+  ocr_scanned: true                                            # read pages without a text layer with OCR when screening
+
+pdf_split:
+  # A page is given the FIRST type (in this order) whose phrases it contains (case-insensitive).
+  # Pages that match nothing continue the previous document. Tuned on real Quadance exports.
+  keywords:
+    MBL: ['MASTER AIR WAYBILL', 'MASTER AIR WAY BILL', 'MASTER BILL OF LADING', 'MASTER B/L', 'MBL NO']
+    AWBFORM: ["SHIPPER'S NAME AND ADDRESS", "SHIPPER’S NAME AND ADDRESS", "CHECK B/L"]   # air waybill form (checked before manifest): house if it quotes a MAWB/HAWB, else master
+    MANIFEST: ['CARGO MANIFEST', 'FREIGHT MANIFEST', 'CONSOLIDATED CARGO MANIFEST', 'HOUSE AIRWAYBILL LIST', 'HOUSE AIR WAYBILL LIST']
+    DELIVERY: ['DELIVERY NOTE', 'DELIVERY CHALLAN']
+    INVOICE__1: ['COMMERCIAL INVOICE', 'TAX INVOICE']     # `__n` only keeps YAML keys unique; the type is INVOICE
+    PACKING: ['PACKING LIST']
+    INVOICE: ['INVOICE NO', 'INVOICE DATE', 'THIS INVOICE']
+    DEBITNOTE: ['DEBIT NOTE']
+    PO: ['PO CONFIRMATION', 'PURCHASE ORDER', 'ORDER CONFIRMATION']
+    SHIPPERDOC: ["SHIPPER'S LETTER OF INSTRUCTION", 'SHIPPERS LETTER OF INSTRUCTION', 'SHIPPING INSTRUCTION']
+    HBL: ['HAWB', 'HOUSE AIR WAYBILL', 'HOUSE AIR WAY BILL', 'HOUSE BILL OF LADING', 'BILL OF LADING', 'HBL']
+    MBL_WEAK: ['MAWB', 'MASTER AWB']
+  # HAWB is read from the PDF text after one of these labels (token must contain a digit).
+  hawb_label_pattern: '\bHAWB\s*(?:NO\.?|NUMBER|#)?\s*[:：#]?\s*([A-Z0-9]+(?:\s?-\s?[A-Z0-9]+)*)'
+
+testsuite:
+  # Test cases are read from the Excel suite you export into knowledge_base/india/testcases/ (re-export when it changes).
+  workbook: 'knowledge_base/india/testcases/*.xlsx'
+  sheet_tab: 'AIr Master and House - Single'      # tab title prefix (case-insensitive)
+  id_pattern: '^REG-\d+$'                         # only rows whose test-case id matches (skips VAG-*, repeated headers)
+  # Scope: Consolidated and single-house Individual mapping scenarios.
+  scenarios: ['Consolidated Mapping', 'Individual Mapping']
+  exclude_doc_contains: ['multiple house']         # drops multi-house cases (e.g. REG-004)
+  sample_ref_pattern: '(FJ-\d{4,10})'             # sample (Quadance job) number inside the sheet cell / file name
+  # Air manifest / order scenarios (not part of the default run; asked for by id): see air_manifest_scenarios below
+  extra_cases:
+    - {id: AMF-001, scenario: 'Air manifest first / order scenarios', docs: 'Master + Manifest + House + Invoice + Packing List', sample_ref: FJ-0002417}
+    - {id: AMF-002, scenario: 'Air manifest first / order scenarios', docs: 'Master + Manifest + House', sample_ref: FJ-0002564}
+    - {id: AMF-003, scenario: 'Air manifest first / order scenarios', docs: 'Master + Manifest + 2 House (multi-house)', sample_ref: FJ-0002945}
+    - {id: AMF-004, scenario: 'Air manifest first / order scenarios', docs: 'Master + Manifest + House + Invoice + Packing List', sample_ref: FJ-0003067}
+    - {id: AMF-005, scenario: 'Air manifest first / order scenarios', docs: 'Master + House + Certificate of Origin (no manifest)', sample_ref: FJ-0003153}
+    - {id: AMF-006, scenario: 'Air manifest first / order scenarios', docs: 'Master + Manifest + House', sample_ref: FJ-0003221}
+    - {id: AMF-007, scenario: 'Logisteed raised bug sample (Transway)', docs: 'Master + Manifest + House + 2 Invoice', sample_ref: 020-02468826}
+    - {id: AMF-008, scenario: 'Logisteed raised bug sample (Triple Crown)', docs: 'Master + Manifest + House + Invoice + Packing List', sample_ref: 232-17354245}
+    - {id: MH-001, scenario: 'Air multi-house consolidated (1 Master + 3 Houses + manifest + 1 duplicate House page)', docs: 'Master + Manifest + 3 House (multi-house, consolidated)', sample_ref: FJ-0000088}
+    - {id: MH-002, scenario: 'Air multi-house, Houses uploaded before the Master (REG-014): 3 Houses first, then Master + Manifest', docs: 'House x3, then Master + Manifest (individual sends)', sample_ref: FJ-0000088}
+    - {id: MH-003, scenario: 'Air multi-house, a new House added after the first processing (REG-015): Master + 2 Houses, then the third House', docs: 'Master + House x2, then House (individual sends)', sample_ref: FJ-0000088}
+    - {id: MH-004, scenario: 'Air multi-house, a House that is never sent (REG-020): Master + Manifest + 2 Houses', docs: 'Master + Manifest + House x2 (third House omitted)', sample_ref: FJ-0000088}
+    - {id: DBL-001, scenario: 'Air Direct BL (Master only, MAWB 406-91177402, SZX to DEL, consignee not FLYJAC/LOGISTEED): House must be auto-created from the Master', docs: 'Master only (no House document)', sample_ref: 406-91177402}
+    - {id: TC-002, mode: consolidated, scenario: 'Air third country, Direct Master (MXP to Riyadh, Saudi Arabia), scanned - UAT twin of LIN PROD IPA/44 (user 17-Dec: is it a Direct BL?)', docs: 'Master + Invoice (no House document)', sample_ref: 065-44734616}
+    - {id: DBL-002, mode: email, scenario: 'Air Direct BL documents after the Master (TC-DBL-012 to 015): invoice + packing list and the freight certificate for MAWB 406-91177402; compare with LIN PROD Sl 13 (freight certificate stays Unresolved?)', docs: 'CI and PL + Freight Certificate (one email, as on LIN PROD)', sample_ref: 406-91177402}
+    - {id: SEA-MH-001, scenario: 'Sea multi-house consolidated (1 Master + 2 Houses, one House with an attachment page)', docs: 'Master + 2 House (multi-house, consolidated)', sample_ref: FJ-0001314}
+    - {id: SEA-RT-270, scenario: 'Bug row 270 re-test: Sea MBL sent first, HBL sent separately afterwards (HBL must link to the existing Master)', docs: 'MBL then HBL (separate emails)', sample_ref: FJ-0002245}
+    - {id: RT-054, scenario: 'India Sl 54 re-test: Air HAWB printing the MAWB with letters (176 SFO 6651 5584); Nexus must store 176-66515584', docs: 'House only', sample_ref: AH26110041}
+    - {id: RT-263, mode: email, scenario: 'UAT bug row 263 re-test (as received): Sea HBL BCNMAA06983 + HBL 1605213872 + invoice + 61666 in ONE email; the invoice continuation page must be linked to the House invoice, not Duplicate', docs: 'HBL x2 + Invoice + document (one email)', sample_ref: BCNMAA06983}
+    - {id: RT-269, mode: consolidated, scenario: 'UAT bug row 269 re-test: Sea single consolidated document; only the right invoices under House 264580227, Packing List No filled', docs: 'Master + House + Invoice + Packing List (consolidated)', sample_ref: FJ-0002858}
+    - {id: RT-281, mode: individual, scenario: 'UAT bug row 281 re-test: second email with the SAME subject carries a different shipment; it must not become a job in both Pre-Alerts and Others', docs: 'consolidated FJ-0002020, then consolidated FJ-0002321 (same subject)', sample_ref: FJ-0002020}
+    - {id: JRT-057, mode: consolidated, scenario: 'Japan Sl 57 re-test on India UNI: Air consolidated HAWB + Invoice + Packing List; invoice and packing list details must show in the Nexus document preview', docs: 'HAWB + Invoice + Packing List (consolidated)', sample_ref: RMS2611285}
+    - {id: SEA-JRT-059, mode: email, scenario: 'Japan Sl 59 re-test on India UNI: Sea MBL HKNGO26126471 + HBL NGO-26003 + invoice/packing list in ONE email; Master carrier code must be captured (Japan expected CHKM_WW)', docs: 'MBL + HBL + Invoice/Packing List (one email, as received)', sample_ref: HKNGO26126471}
+    - {id: SEA-JRT-061A, mode: individual, scenario: 'Japan Sl 61 re-test on India UNI, email 1: Direct BL PASU6473325060 (261130_TOKYO.pdf)', docs: 'Direct BL', sample_ref: PASU6473325060}
+    - {id: SEA-JRT-061B, mode: individual, scenario: 'Japan Sl 61 re-test on India UNI, email 2 (separate email, after 061A): Direct BL PASU6472382300 must become its own shipment, not a House of the 061A job', docs: 'Direct BL', sample_ref: PASU6472382300}
+    - {id: UNR-001, scenario: 'Valid multi-document PDF sent first, then an UNRELATED document in the same email subject (the unrelated one must not be mapped into the job)', docs: 'Master + Manifest + House, then an unrelated PDF (same subject)', sample_ref: FJ-0003315}
+  sample_ref_overrides: {REG-011: FJ-0001012}     # REG-011's sample is split from the FJ-0001012 PDF (+ a dummy document), so the subject uses that FJ number
+  samples_dir: samples/india                      # samples/india/_inbox/ (downloads) and samples/india/<CASE>/ (library); Dubai / Japan: samples/dubai, samples/japan
+  case_interval_seconds: 300                      # wait between test cases (all emails of a case go together); 0 = no wait
+  subject_includes_case_id: true                  # <tag> | REG-001 | Pre-Alert ...
+  columns:
+    case_id: 'TC ID'
+    scenario: 'Scenario'
+    docs: 'Document Combination'
+    expected_mapping: 'Expected Mapping'
+    xml_rule: 'XML / CargoWise Validation'
+    expected_result: 'Expected Result'
+    quadance_job: 'Quadance Job no.'
+    nexus_job: 'NexusJob no.'
+
+testsuite_sea:
+  # Sea single-house daily set (own workbook, human-readable columns). Selected by asking for SEA-REG-nnn cases; never part of the Air default.
+  workbook: 'knowledge_base/india/testcases/Sea_Single_House_Daily_Regression.xlsx'
+  sheet_tab: 'Sea Single House - Daily'
+  id_pattern: '^SEA-REG-\d+$'
+  scenarios: []                                   # every row of the daily sheet is in scope
+  exclude_doc_contains: []
+  sample_ref_pattern: '(FJ-\d{4,10})'
+  columns:
+    case_id: 'TC ID'
+    scenario: 'Scenario'
+    mode: 'Mode'
+    docs: 'Document Combination'
+    expected_mapping: 'Expected Mapping'
+    xml_rule: 'XML / CargoWise Validation'
+    expected_result: 'Expected Result'
+    quadance_job: 'Sample Files'
+    nexus_job: 'Last Known Nexus Job'
+
+# Re-test evidence (15-Dec-2026): while a bug row waits for QA (dev Status Resolved / Development Completed, Re-test status blank or
+# 'Development Completed'), its fields below that PASS are outlined GREEN and screenshotted in the same pass (one picture per section).
+# check = master | house | invoice | packing | manifest | debitnote (the field_shots prefix); fields = 'Section · Label' patterns (* allowed).
+retest_watch:
+  - {bug: 'India Sl 55', sheet: 1hB7HAfvRMvMVPLBUIv-o5AYIeeMQ550qFGVaL2weiEI, tab: India Tenant Bug List, sl: '55',
+     cases: [REG-007, REG-003], check: house, fields: ['Flight Route · *', 'Segment 1 · *', 'Segment 2 · *']}
+  - {bug: 'India Sl 54', sheet: 1hB7HAfvRMvMVPLBUIv-o5AYIeeMQ550qFGVaL2weiEI, tab: India Tenant Bug List, sl: '54',
+     cases: [RT-054], check: house, fields: ['* · Master Air*']}   # House MAWB without letters, hyphen after 3 digits (AH26110041: 176-66515584)
+
+validation:
+  nanonets_hitl: true            # Master/House FAIL/REVIEW -> read the Nanonets value on the Verify (HITL) page (read-only; spec 13-Dec)
+  nexus_code_check: true         # after the HITL step: Nexus code path for the field at the pinned deployed tag (config/nexus_code_rules.yaml; rule 16-Dec)
+  # How Nexus' own type labels / document names are normalised to the canonical types used by the test cases.
+  type_aliases:
+    MASTER: [MASTER, MAWB, MBL, MASTER AWB, MASTER AIR WAYBILL]
+    HOUSE: [HOUSE, HAWB, HBL, HOUSE AWB, HOUSE AIR WAYBILL]
+    MANIFEST: [MANIFEST]
+    "PACKING LIST": [PACKING]
+    INVOICE: [INVOICE]
+    "DEBIT NOTE": [DEBIT]
+    "DELIVERY NOTE": [DELIVERY NOTE, DELIVERYNOTE, DLV]
+    "SHIPPER DOCUMENT": [SHIPPER DOC, SHIPPERDOC, CERTIFICATE OF ORIGIN, DECLARATION]
+    PO: [PO CONFIRMATION, PURCHASE ORDER, ORDER CONFIRMATION, PO]
+  # Timing after an email is sent (counted from the send time): wait the buffer, then poll until the pre-alert
+  # appears (typically 2-3 min, up to 5-7 min).
+  initial_wait_seconds: 180
+  poll_seconds: 20
+  max_wait_seconds: 420
+  # Master row of the 'Shipment Details' table (expanded list row)
+  expected_job_type: New Job
+  expected_master_status: CW Sync Pending
+  expected_house_status: CW Sync Pending       # a House still showing 'Invoice Mapping Pending' is reported as not final
+  airport_names: {MAA: [CHENNAI, MADRAS], BOM: [MUMBAI, BOMBAY], DEL: [DELHI], BLR: [BANGALORE, BENGALURU],
+                  HYD: [HYDERABAD], CCU: [KOLKATA, CALCUTTA], COK: [COCHIN, KOCHI], AMD: [AHMEDABAD]}   # branch code -> city
+  # A type Nexus has no class for is shown as another one: PO pages appear as 'Shipper Document' (result REVIEW, not FAIL)
+  type_alternates: {PO: [SHIPPER DOCUMENT]}
+  fail_on_unexpected: false           # true = extra/unclassified documents also fail the case
+  evidence: true                      # screenshots in runs/<date>/<case>/
+  # Tenant-specific hints shown in the trace's "Probable root cause" box (validate.root_causes). Another tenant sets its own or none.
+  known_root_causes:
+    master_split: "dev finding on the REG-006 bug: the MAWB number is normalised inconsistently, e.g. a missing '-', when the job is first created by the Manifest and the Master arrives later in a different email"
+
+direct_bl:
+  # India's Direct BL rules (requirement "Direct BL Shipment Requirement (Only for Air MOT)", point 1). Each tenant sets its own;
+  # a tenant without this block gets NOT_RUN for these points, never India's values.
+  destination_country: IN                         # Segment 1 Podctry must equal this
+  destination_name: India
+  destination_expected: India (DELHI on the document)
+  excluded_consignees: [FLYJAC, LOGISTEED]        # these consignees follow the existing flow, not Direct BL
+
+bugsheet:
+  # UAT functionality bug sheet. Nothing is EVER added without your confirmation (./nx bugs asks per bug).
+  spreadsheet_id: 1jZoh-xbEiENFSZN1t2Bh9fRfMlztY3Oaf-tJX939uBE
+  tab_gid: 11340084
+  tab_name: ''                  # the tab's title (only needed for backend: sheets)
+  backend: auto                 # auto = sheets once `./nx bugs --check-sheet` has succeeded, otherwise paste; or force paste / sheets
+                                # paste = writes a ready-to-paste file (no credentials); sheets = appends via the Google Sheets API
+  token_file: secrets/google_bugs_token.json     # one login for the sheet (Sheets) and the evidence folder (Drive)
+  evidence_folder_id: 1eHTlsLWfCO0zNkMFEdYvsLVppRdXZVYe   # the team's Drive folder for UAT bug evidence
+  evidence_path: [Regression testing, Nexus Automated Test Evidence, '{date}', 02 Bugs]   # bug evidence of the day; the run screenshots and the report PDF sit next to it (drive_evidence.py)
+  evidence_date_format: '%Y-%m-%d'   # folder names sort by day (earlier bug evidence is in 'Reg - Air & Sea' / dd-mm-yyyy and stays there)
+  reported_by: Vigneshwaran S
+  date_format: '%d/%m/%Y'       # the sheet writes 24/10/2026
+  defaults: {Status: Not Taken, Severity: High, MOT: Air, 'Reported Team': QA Team}   # a new bug: Status Not Taken; Priority/MOT are overridden per bug
+  # Column order of the bug sheet (header names). Unknown names stay empty. Fields available:
+  # Bug ID, Date, Module, Test Case ID, Quadance Job No, Nexus Job No, Document, Field, Bug Summary, Expected Result,
+  # Actual Result, Result, Note, Severity, Status, Evidence, Reported By
+  columns: [Bug ID, Date, Module, Test Case ID, Quadance Job No, Nexus Job No, Bug Summary, Expected Result, Actual Result, Severity, Status, Evidence, Reported By]
+
+air_manifest_scenarios:
+  # Phases (./nx phase AMF-001 --phase manifest): manifest = only the Manifest; house-master = House(s) first, then Master;
+  # master-house = Master, House(s), Manifest, Invoice, Packing List, Certificate of Origin. 30 s between emails, delete the
+  # previous phase's pre-alerts first (same shipment).
+  folder: air manifest individual scenarios
+  cases:
+    AMF-001: {fj: FJ-0002417, master: 098-32591204, houses: [S00005958]}
+    AMF-002: {fj: FJ-0002564, master: 098-30723070, houses: [SCF26100068]}
+    AMF-003: {fj: FJ-0002945, master: 160-18759882, houses: [SJ202606239, SJ202606240]}
+    AMF-004: {fj: FJ-0003067, master: 112-95369492, houses: [SJ202606229]}
+    AMF-005: {fj: FJ-0003153, master: 312-77376736, houses: [ARV10429]}
+    AMF-006: {fj: FJ-0003221, master: 098-32197163, houses: [HY202611020]}
+    AMF-007: {fj: 020-02468826, master: 020-02468826, houses: [TWW-00221556]}      # no FJ number given: reference = Master number
+    AMF-008: {fj: 232-17354245, master: 232-17354245, houses: [CHJE262209]}
+
+nightly_cleanup:
+  # India UNI UAT only (approved 15-Dec-2026): every evening after the regression, delete developer/teammate copies of our regression
+  # samples and the agent's own rows of days whose evidence is in Drive. ./nx nightly-cleanup; logs in runs/_cleanup/<date>/.
+  enabled: false
+  mode: dry_run                 # dry_run = list only; switch to execute ONLY after the QA owner has confirmed a dry-run list
+  base_url: https://dev.sentinel.unifo.in
+  window: '19:00-23:59'        # only runs in this window: a timer that fires late (laptop asleep at 20:30) must not run into the morning
+  max_deletes: 40               # more qualifying jobs than this in one night = nothing is deleted (a wrong search must not delete too much)
+  protect_ipas: [IPA/3577/2026-27, IPA/3578/2026-27]   # jobs never to delete; 3577/3578 = RT-281 true-reply test of 15-Dec (held by the QA owner)
+  skip_cases: [REG-016]         # cases whose copies are not looked for
+  bug_tabs:                     # jobs named in an OPEN row of these tabs are kept (bug evidence a developer may still need)
+    - {spreadsheet_id: 1hB7HAfvRMvMVPLBUIv-o5AYIeeMQ550qFGVaL2weiEI, tab: India Tenant Bug List}
+    - {spreadsheet_id: 1jZoh-xbEiENFSZN1t2Bh9fRfMlztY3Oaf-tJX939uBE, tab: UAT Functionality Bugs}
+
+code_sync:
+  # Daily read-only sync of the Nexus source to the DEPLOYED tag (v.uat.* for UAT runs, v.prod.* for PROD): ./nx code-sync,
+  # run at the start of every run_regression.sh and by the morning timer. Report: runs/_code_sync/latest.md. Approved 16-Dec-2026.
+  enabled: true
+  source_root: ~/Downloads/nexus_app_source        # the 4 clones (outside this repo; never copied into it)
+  repos: [nexus-prealert-service, nexus-email-service, nexus-extract, nexus-app]
+  baseline:                                        # first comparison point when no sync has run yet = the tags of the 08-Dec root-cause trace
+    uat: {nexus-prealert-service: v.uat.1.0.488, nexus-email-service: v.uat.1.0.182, nexus-extract: v.uat.1.0.64, nexus-app: v.uat.1.0.229}
+  area_map:                                        # changed file path (regex) -> the part of OUR validation it affects
+    - {match: 'extraction-enricher|post-ocr-enrich|normaliz|airport|port-master|carrier', area: 'Master/House field values: flight no., carrier, airports, routing'}
+    - {match: 'consensus|mawb|master-number|awb', area: 'Master AWB / Master number'}
+    - {match: 'party-matching|party-slot|party-set|to-order|consignee|shipper|notify', area: 'Shipper / Consignee / Notify parties and Party IDs'}
+    - {match: 'manifest|synth-house|house-only|direct-bl|draft', area: 'Manifest drafts, House/Master creation (AMF, MH, DBL cases)'}
+    - {match: 'linking|relink|reconcile|supporting|pdf-merge|irn|einvoice', area: 'Document mapping: Invoice / Packing List / Debit Note under Master/House'}
+    - {match: 'missing-docs|customer-reply|reply', area: 'Missing Docs and reply emails (RT-281)'}
+    - {match: 'sea-|hbl|mbl|move-type|load-term|container|volume', area: 'Sea fields: move type, load term, containers, volume'}
+    - {match: 'cargowise|xml|push', area: 'CargoWise push / XML'}
+    - {match: 'classification|split|page-discrimination|doctype|vision-doctype', area: 'Classification and page split (mapping of every case)'}
+    - {match: 'email-routing|sender|inbound|thread|follow', area: 'Email routing: Pre-Alerts vs Others, follow-ups'}
+    - {match: 'extractors/packinglist|packing', area: 'Extraction: Packing List'}
+    - {match: 'extractors/invoice|package_weight|invoice', area: 'Extraction: Invoice'}
+    - {match: 'extractors/deliverynote|delivery_note', area: 'Extraction: Delivery Note'}
+    - {match: 'extractors/(hawb|mawb|air)|/prompts/', area: 'Extraction prompts / Air waybill extraction'}
+    - {match: 'jobs-view|selectParents|missingDocuments|email-columns|EmailDetailView|jobs/view|email/page', area: 'Nexus UI screens our checks read'}
+    - {match: 'rbac|featureFlags|build-args|config/', area: 'Config / access rights (login permissions, feature flags)'}
+    - {match: 'cost|ledger|llm-cost', area: 'Cost accounting (not checked by the framework)'}
+  watch:                                           # rules our checker relies on, by source file: a change marks them 'check again'
+    - {rule: 'Flight number gets the IATA carrier prefix when not printed (India Sl 27; REG-005 AF963 / Segment 2 194)', repo: nexus-prealert-service, path: src/services/extraction-enricher.service.ts}
+    - {rule: 'Airport labels resolved through the port master (Sl 6, Sl 7; REG-002 House BOMBAY)', repo: nexus-prealert-service, path: src/services/extraction-enricher.service.ts}
+    - {rule: 'Party IDs from the party master; postal code / name come from the master record (REG-005, REG-011 accepted issues)', repo: nexus-prealert-service, path: src/services/party-matching.service.ts}
+    - {rule: 'Air master number normalisation 618-70204945 (India Sl 54)', repo: nexus-prealert-service, path: src/services/extracted-data-normalizer.service.ts}
+    - {rule: 'Manifest House drafts / no House draft with the Master number (India Sl 26, AMF cases)', repo: nexus-prealert-service, path: src/services/manifest-house-confirmation.ts}
+    - {rule: 'Page classification and split (mapping verdicts of every case)', repo: nexus-email-service, path: lambdas/nexus-classification-worker/}
